@@ -330,11 +330,5 @@ namespace ZeroUI.WinForms.Containers
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-/// <summary>
-    /// Convenience alias for <see cref="ZPanel"/>.
-    /// </summary>
-    public class ZPanelControl : ZPanel { }
-
     #endregion
 }

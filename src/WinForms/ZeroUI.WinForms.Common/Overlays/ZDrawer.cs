@@ -431,14 +431,6 @@ namespace ZeroUI.WinForms.Overlays
 
         #endregion
     }
-
-/// <summary>
-    /// Standard alias for <see cref="ZDrawer"/>.
-    /// </summary>
-    public class Drawer : ZDrawer
-    {
-    }
-
     /// <summary>
     /// High-performance container panel with enabled double-buffering and zero-flicker flags.
     /// </summary>

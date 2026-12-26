@@ -24,16 +24,5 @@ namespace ZeroUI.WinForms.Charts
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPyramidChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [System.Obsolete("PyramidChart is deprecated and will be removed in 5 release cycles. Please migrate to ZPyramidChart instead.")]
-    [ToolboxItem(false)]
-    public class PyramidChart : ZPyramidChart
-    {
-    }
-
     #endregion
 }

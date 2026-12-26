@@ -993,12 +993,6 @@ namespace ZeroUI.Wpf.Reporting
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZSpreadsheet"/>.
-    /// </summary>
-    public class ZSpreadsheetControl : ZSpreadsheet { }
-
 #endregion
 
 }

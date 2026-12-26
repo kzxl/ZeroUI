@@ -496,11 +496,5 @@ namespace ZeroUI.WinForms.Containers
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-/// <summary>
-    /// Convenience alias for <see cref="ZGroupBox"/>.
-    /// </summary>
-    public class ZGroupControl : ZGroupBox { }
-
     #endregion
 }

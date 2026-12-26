@@ -571,13 +571,4 @@ namespace ZeroUI.WinForms.Navigation
 
         private void OnThemeChanged(object? sender, EventArgs e) => Invalidate();
     }
-
-/// <summary>
-    /// Alias for <see cref="ZSideNav"/> for 100% cross-platform parity with WPF SideNav.
-    /// </summary>
-    [ToolboxItem(true)]
-    public class SideNav : ZSideNav
-    {
-    }
-
 }

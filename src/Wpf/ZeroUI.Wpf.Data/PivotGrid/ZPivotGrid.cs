@@ -335,11 +335,5 @@ namespace ZeroUI.Wpf.PivotGrid
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZPivotGrid"/>.
-    /// </summary>
-    public class ZPivotGridControl : ZPivotGrid { }
-
 #endregion
 }

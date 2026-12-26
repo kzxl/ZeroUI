@@ -529,17 +529,6 @@ namespace ZeroUI.Wpf.Charts
     private void OnThemeChanged() => InvalidateVisual();
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZChart"/>.
-    /// </summary>
-    public class ZChartControl : ZChart { }
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZChart"/>.
-    /// </summary>
-    public class ZeroChartControl : ZChart { }
-
 #endregion
 
 }

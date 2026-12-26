@@ -298,25 +298,4 @@ namespace ZeroUI.Wpf.Validation
 
         #endregion
     }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ValidationProvider"/>.
-    /// </summary>
-    public class ZeroErrorProvider : ValidationProvider
-    {
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ValidationProvider"/>.
-    /// </summary>
-    public class ZeroValidationProvider : ValidationProvider
-    {
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ValidationProvider"/>.
-    /// </summary>
-    public class ErrorProvider : ValidationProvider
-    {
-    }
 }

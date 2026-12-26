@@ -1282,7 +1282,7 @@
                                 </Border>
 
                                 <Border Grid.Row="1" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}">
-                                    <ind:ZGanttControl x:Name="DemoGanttChart" />
+                                    <ind:ZGantt x:Name="DemoGanttChart" />
                                 </Border>
                             </Grid>
                         </TabItem>

@@ -692,12 +692,6 @@ namespace ZeroUI.Wpf.Reporting
 }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZPdfViewer"/>.
-    /// </summary>
-    public class ZPdfViewerControl : ZPdfViewer { }
-
 #endregion
 
 }

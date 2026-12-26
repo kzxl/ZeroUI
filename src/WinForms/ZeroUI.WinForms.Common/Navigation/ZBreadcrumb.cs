@@ -440,15 +440,4 @@ namespace ZeroUI.WinForms.Navigation
     }
 
 }
-
-    /// <summary>
-    /// Alias for BreadcrumbControl providing hierarchical path navigation.
-    /// </summary>
-    [ToolboxItem(true)]
-    [Category("ZeroUI - Layout")]
-    [Description("Hierarchical breadcrumb navigation bar")]
-    public class BreadcrumbNavigation : ZBreadcrumb
-    {
-    }
-
 }

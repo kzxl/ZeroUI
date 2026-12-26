@@ -111,11 +111,5 @@ namespace ZeroUI.WinForms.Navigation
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-/// <summary>
-    /// Convenience alias for <see cref="ZMenuBar"/>.
-    /// </summary>
-    public class ZMenuStrip : ZMenuBar { }
-
     #endregion
 }

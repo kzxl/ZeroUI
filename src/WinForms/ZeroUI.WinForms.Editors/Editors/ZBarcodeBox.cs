@@ -283,13 +283,4 @@ namespace ZeroUI.WinForms.Editors
 
         #endregion
     }
-
-    /// <summary>
-    /// Alias for BarcodeBox matching the BarcodeEdit convention.
-    /// </summary>
-    [ToolboxItem(false)]
-    public class BarcodeEdit : ZBarcodeBox
-    {
-    }
-
 }

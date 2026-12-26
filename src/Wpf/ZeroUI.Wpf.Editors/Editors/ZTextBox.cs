@@ -201,12 +201,6 @@ namespace ZeroUI.Wpf.Editors
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZTextBox"/>.
-    /// </summary>
-    public class ZTextEdit : ZTextBox { }
-
 #endregion
 
 }

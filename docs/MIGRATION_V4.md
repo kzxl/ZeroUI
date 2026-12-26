@@ -1198,3 +1198,47 @@ This guide summarizes the breaking changes introduced in **Wave 1** (performance
 | `ZeroScreenCapture` | class | `ZScreenCapture` |
 | `ZeroThumbnailGrid` | class | `ZThumbnailGrid` |
 | `ZeroTokenPatternEditor` | class | `ZTokenPatternEditor` |
+
+
+---
+
+## Wave 3.6A Addendum — Additional Empty Subclass Aliases Removed
+
+The following empty subclass aliases were pruned after Wave 1.5 (zero runtime behavior change). Replace any references with the canonical `Z*` type name:
+
+| Removed Alias | Canonical Replacement |
+| :--- | :--- |
+| `BarcodeEdit` | `ZBarcodeBox` |
+| `BreadcrumbNavigation` | `ZBreadcrumb` |
+| `Drawer` | `ZDrawer` |
+| `ErrorProvider`, `ZeroErrorProvider`, `ZeroValidationProvider` | `ValidationProvider` |
+| `PyramidChart` | `ZPyramidChart` |
+| `SideNav` | `ZSideNav` |
+| `StatisticCard` | `ZStatisticControl` |
+| `TreeListControl`, `ZTreeListControl` | `ZTreeList` |
+| `ZAlarmBannerControl`, `ZeroAlarmBanner` | `ZAlarmBanner` |
+| `ZChartControl`, `ZeroChartControl` | `ZChart` |
+| `ZCheckEdit` | `ZCheckBox` |
+| `ZCheckedComboBoxEdit` | `ZCheckedComboBox` |
+| `ZColorPickEdit` | `ZColorPicker` |
+| `ZComboBoxEdit` | `ZComboBox` |
+| `ZDocumentPreviewControl` | `ZDocumentPreview` |
+| `ZEmergencyStopControl`, `ZeroEmergencyStop` | `ZEmergencyStop` |
+| `ZGanttControl` (WPF file renamed `ZGanttControl.cs` -> `ZGantt.cs`) | `ZGantt` |
+| `ZGridControl` | `ZGrid` |
+| `ZGroupControl` | `ZGroupBox` |
+| `ZLabelControl` | `ZLabel` |
+| `ZMaskedTextBox` | `ZMaskBox` |
+| `ZMenuStrip` | `ZMenuBar` |
+| `ZPaginationControl` | `ZPagination` |
+| `ZPanelControl` | `ZPanel` |
+| `ZPdfViewerControl` | `ZPdfViewer` |
+| `ZPivotGridControl` | `ZPivotGrid` |
+| `ZProgressBarControl` | `ZProgressBar` |
+| `ZPropertyGridControl` | `ZPropertyGrid` |
+| `ZRadioEdit` | `ZRadioButton` |
+| `ZRatingControl` | `ZRating` |
+| `ZSegmentedControl` | `ZSegmented` |
+| `ZSlider`, `ZSliderControl` | `ZTrackBar` |
+| `ZSpreadsheetControl` | `ZSpreadsheet` |
+| `ZTextEdit` | `ZTextBox` |

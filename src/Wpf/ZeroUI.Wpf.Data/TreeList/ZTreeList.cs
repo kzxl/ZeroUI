@@ -410,16 +410,5 @@ namespace ZeroUI.Wpf.TreeList
 }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZTreeList"/>.
-    /// </summary>
-    public class ZTreeListControl : ZTreeList { }
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZTreeList"/>.
-    /// </summary>
-    public class TreeListControl : ZTreeList { }
-
 #endregion
 }
