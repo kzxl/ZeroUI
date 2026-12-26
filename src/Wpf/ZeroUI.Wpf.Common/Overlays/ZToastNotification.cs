@@ -5,7 +5,9 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using ZeroUI.Core.Icons;
 using ZeroUI.Core.Overlays;
+using ZeroUI.Wpf.Icons;
 using ZeroUI.Wpf.Theme;
 using ZeroUI.Core.Notification;
 
@@ -69,13 +71,13 @@ namespace ZeroUI.Wpf.Overlays
                 _ => Color.FromRgb(79, 70, 229)
             };
 
-            string icon = type switch
+            IconKey iconKey = type switch
             {
-                ToastType.Success => "✔",
-                ToastType.Warning => "⚠",
-                ToastType.Error => "✕",
-                ToastType.Alarm => "⚡",
-                _ => "ℹ"
+                ToastType.Success => IconKey.Success,
+                ToastType.Warning => IconKey.Warning,
+                ToastType.Error => IconKey.Error,
+                ToastType.Alarm => IconKey.Warning,
+                _ => IconKey.Info
             };
 
             var border = new Border
@@ -90,10 +92,10 @@ namespace ZeroUI.Wpf.Overlays
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Effect = new System.Windows.Media.Effects.DropShadowEffect
             {
-                BlurRadius = 14,
+                BlurRadius = 12,
                 Color = Colors.Black,
-                Opacity = 0.28,
-                ShadowDepth = 3
+                Opacity = 0.16,
+                ShadowDepth = 2
             }
             };
 
@@ -102,18 +104,13 @@ namespace ZeroUI.Wpf.Overlays
             mainGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             mainGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            // 1. Icon block
-            var iconBlock = new TextBlock
-            {
-                Text = icon,
-                FontWeight = FontWeights.Bold,
-                FontSize = 15.0,
-                Foreground = new SolidColorBrush(accent),
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 10, 0)
-            };
-            Grid.SetColumn(iconBlock, 0);
-            mainGrid.Children.Add(iconBlock);
+            // 1. Vector icon (16px)
+            var accentBrush = new SolidColorBrush(accent);
+            accentBrush.Freeze();
+            var iconElement = ZeroWpfVectorIcons.CreateIcon(iconKey, 16, accentBrush);
+            iconElement.Margin = new Thickness(0, 0, 10, 0);
+            Grid.SetColumn(iconElement, 0);
+            mainGrid.Children.Add(iconElement);
 
             // 2. Text Content (Title + Message or Message alone)
             var textStack = new StackPanel
@@ -158,26 +155,26 @@ namespace ZeroUI.Wpf.Overlays
             Grid.SetColumn(textStack, 1);
             mainGrid.Children.Add(textStack);
 
-            // 3. Close Button (✕)
-            var closeBlock = new TextBlock
+            // 3. Close Button (12px vector icon)
+            var closeIcon = ZeroWpfVectorIcons.CreateIcon(IconKey.Close, 12, ZeroWpfTheme.TextMuted);
+            var closeHost = new Border
             {
-                Text = "✕",
-                FontWeight = FontWeights.Bold,
-                FontSize = 11.0,
-                Foreground = ZeroWpfTheme.TextMuted,
+                Child = closeIcon,
+                Background = Brushes.Transparent,
+                Padding = new Thickness(2),
                 VerticalAlignment = VerticalAlignment.Top,
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Margin = new Thickness(4, 0, 0, 0)
             };
-            closeBlock.MouseEnter += (s, e) => closeBlock.Foreground = ZeroWpfTheme.TextPrimary;
-            closeBlock.MouseLeave += (s, e) => closeBlock.Foreground = ZeroWpfTheme.TextMuted;
-            closeBlock.MouseDown += (s, e) =>
+            closeHost.MouseEnter += (s, e) => closeIcon.Stroke = ZeroWpfTheme.TextPrimary;
+            closeHost.MouseLeave += (s, e) => closeIcon.Stroke = ZeroWpfTheme.TextMuted;
+            closeHost.MouseDown += (s, e) =>
             {
                 e.Handled = true;
                 Dismiss();
             };
-            Grid.SetColumn(closeBlock, 2);
-            mainGrid.Children.Add(closeBlock);
+            Grid.SetColumn(closeHost, 2);
+            mainGrid.Children.Add(closeHost);
 
             border.Child = mainGrid;
             Content = border;

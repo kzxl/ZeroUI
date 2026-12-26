@@ -3,6 +3,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using ZeroUI.Core.Icons;
+using ZeroUI.Wpf.Icons;
 using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Overlays
@@ -206,29 +208,37 @@ namespace ZeroUI.Wpf.Overlays
 
         public static void Warning(Window owner, string title, string message)
         {
-            var textBlock = new TextBlock
+            var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            var icon = ZeroWpfVectorIcons.CreateIcon(IconKey.Warning, 18, ZeroWpfTheme.WarningAccent);
+            icon.Margin = new Thickness(0, 0, 10, 0);
+            panel.Children.Add(icon);
+            panel.Children.Add(new TextBlock
             {
-                Text = $"⚠  {message}",
+                Text = message,
                 FontSize = 13.0,
                 Foreground = ZeroWpfTheme.WarningAccent,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center
-            };
-            var modal = new ZModalDialog(owner, title, textBlock, "OK", "", false, 420, 190);
+            });
+            var modal = new ZModalDialog(owner, title, panel, "OK", "", false, 420, 190);
             modal.ShowDialog();
         }
 
         public static void Error(Window owner, string title, string message)
         {
-            var textBlock = new TextBlock
+            var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            var icon = ZeroWpfVectorIcons.CreateIcon(IconKey.Error, 18, ZeroWpfTheme.DangerAccent);
+            icon.Margin = new Thickness(0, 0, 10, 0);
+            panel.Children.Add(icon);
+            panel.Children.Add(new TextBlock
             {
-                Text = $"✕  {message}",
+                Text = message,
                 FontSize = 13.0,
                 Foreground = ZeroWpfTheme.DangerAccent,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center
-            };
-            var modal = new ZModalDialog(owner, title, textBlock, "OK", "", false, 420, 190);
+            });
+            var modal = new ZModalDialog(owner, title, panel, "OK", "", false, 420, 190);
             modal.ShowDialog();
         }
     }

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using ZeroUI.Core.Icons;
 using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
@@ -14,7 +15,7 @@ namespace ZeroUI.WinForms.Navigation
     {
         public string Id { get; set; } = "";
         public string Title { get; set; } = "Nav Item";
-        public string Icon { get; set; } = "📌";
+        public string Icon { get; set; } = string.Empty;
         public string Category { get; set; } = "";
         public int BadgeCount { get; set; } = 0;
         public Color? BadgeColor { get; set; }
@@ -72,7 +73,7 @@ namespace ZeroUI.WinForms.Navigation
         private int _collapsedWidth = 64;
         private float _currentDpiScale = 1.0f;
 
-        private string _brandLogo = "⚡";
+        private string _brandLogo = "Z";
         private string _brandTitle = "ZeroUI Suite";
         private string _brandSubtitle = "Enterprise Workstation";
 
@@ -161,7 +162,7 @@ namespace ZeroUI.WinForms.Navigation
         public List<SideNavItem> Items => _items;
 
         [Category("Appearance")]
-        [DefaultValue("⚡")]
+        [DefaultValue("Z")]
         public string BrandLogo
         {
             get => _brandLogo;
@@ -544,7 +545,8 @@ namespace ZeroUI.WinForms.Navigation
                 }
                 else
                 {
-                    g.DrawString("⚡", footFont, footBrush, (w - 12 * _currentDpiScale) / 2f, footerY + 10 * _currentDpiScale);
+                    float iconSz = 16f * _currentDpiScale;
+                    ZeroVectorIcons.Draw(g, IconKey.Settings, new RectangleF((w - iconSz) / 2f, footerY + 8 * _currentDpiScale, iconSz, iconSz), palette.TextSecondary);
                 }
             }
         }

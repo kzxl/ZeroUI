@@ -1,5 +1,6 @@
 using System;
 
+using ZeroUI.Core.Icons;
 using ZeroUI.WinForms.Icons;
 using System.ComponentModel;
 using System.Drawing;
@@ -119,17 +120,17 @@ namespace ZeroUI.WinForms.Feedback
                 g.DrawPath(borderPen, path);
             }
 
-            // 2. Draw Severity Icon
+            // 2. Draw Severity Vector Icon (16px)
             int iconX = 14;
             int centerY = Height / 2;
-            Rectangle iconRect = new Rectangle(iconX, centerY - 10, 20, 20);
-            TextRenderer.DrawText(
-                g,
-                iconChar,
-                ZeroFontCache.Get("Segoe UI", 11f, FontStyle.Bold),
-                iconRect,
-                iconCol,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+            IconKey severityKey = _severity switch
+            {
+                ZeroAlertSeverity.Success => IconKey.Success,
+                ZeroAlertSeverity.Warning => IconKey.Warning,
+                ZeroAlertSeverity.Error => IconKey.Error,
+                _ => IconKey.Info
+            };
+            ZeroVectorIcons.Draw(g, severityKey, new RectangleF(iconX, centerY - 8f, 16f, 16f), iconCol);
 
             // 3. Draw Title & Message
             int textLeft = iconX + 26;
@@ -157,12 +158,12 @@ namespace ZeroUI.WinForms.Feedback
                 TextRenderer.DrawText(g, _message, msgFont, msgRect, palette.TextSecondary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
             }
 
-            // 4. Draw Close Button
+            // 4. Draw Close Button (16px vector icon)
             if (_isClosable)
             {
                 _closeRect = new Rectangle(Width - 28, centerY - 10, 20, 20);
                 Color closeColor = _isCloseHovered ? palette.TextPrimary : palette.TextSecondary;
-                TextRenderer.DrawText(g, "✕", ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold), _closeRect, closeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                ZeroVectorIcons.Draw(g, IconKey.Close, new RectangleF(_closeRect.X + 3f, _closeRect.Y + 3f, 14f, 14f), closeColor);
             }
             else
             {
