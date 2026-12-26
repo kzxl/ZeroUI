@@ -21,10 +21,16 @@
     <ProjectReference Include="..\ZeroUI.Wpf.Charts\ZeroUI.Wpf.Charts.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' == 'true'">
     <ProjectReference Include="..\..\..\..\ZeroGraphics\src\ZeroGraphics.Core\ZeroGraphics.Core.csproj" />
     <ProjectReference Include="..\..\..\..\ZeroGraphics\src\ZeroGraphics.DirectX\ZeroGraphics.DirectX.csproj" />
     <ProjectReference Include="..\..\..\..\ZeroGraphics\src\ZeroGraphics.Waveform\ZeroGraphics.Waveform.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' != 'true'">
+    <PackageReference Include="ZeroGraphics.Core" Version="$(ZeroGraphicsPackageVersion)" />
+    <PackageReference Include="ZeroGraphics.DirectX" Version="$(ZeroGraphicsPackageVersion)" />
+    <PackageReference Include="ZeroGraphics.Waveform" Version="$(ZeroGraphicsPackageVersion)" />
   </ItemGroup>
 
 </Project>

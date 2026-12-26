@@ -3,9 +3,8 @@
 All notable changes to the `ZeroUI.*` package family are documented in this file.
 
 `ZeroUI` is versioned independently from `ZeroPlatform`: the single source of truth is
-`<VersionPrefix>` in `ZeroUI/Directory.Build.props`, and releases are published by pushing
-a `ui-v<VersionPrefix>` tag. See `.project-rule.md` §Independent Versioning and
-`../.project-rule.md` §2.
+`<VersionPrefix>` in `Directory.Build.props`, and releases are published from `kzxl/ZeroUI`
+by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 

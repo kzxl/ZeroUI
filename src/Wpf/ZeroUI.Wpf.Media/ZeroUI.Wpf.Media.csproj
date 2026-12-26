@@ -17,6 +17,13 @@
   <ItemGroup>
     <ProjectReference Include="..\..\ZeroUI.Core\ZeroUI.Core.csproj" />
     <ProjectReference Include="..\ZeroUI.Wpf.Common\ZeroUI.Wpf.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' == 'true'">
     <ProjectReference Include="..\..\..\..\ZeroOcr\src\ZeroOcr.Core\ZeroOcr.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' != 'true'">
+    <PackageReference Include="ZeroOcr.Core" Version="$(ZeroPlatformPackageVersion)" />
   </ItemGroup>
 </Project>

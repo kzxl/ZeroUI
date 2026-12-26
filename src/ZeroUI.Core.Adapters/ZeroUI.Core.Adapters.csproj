@@ -23,8 +23,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ZeroUI.Core\ZeroUI.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' == 'true'">
     <ProjectReference Include="..\..\..\ZeroSignal\src\ZeroSignal.Core\ZeroSignal.Core.csproj" />
     <ProjectReference Include="..\..\..\ZeroGeometry\src\ZeroGeometry.Core\ZeroGeometry.Core.csproj" />
     <ProjectReference Include="..\..\..\ZeroStorage\src\ZeroStorage.Core\ZeroStorage.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalZeroPlatform)' != 'true'">
+    <PackageReference Include="ZeroSignal.Core" Version="$(ZeroPlatformPackageVersion)" />
+    <PackageReference Include="ZeroGeometry.Core" Version="$(ZeroPlatformPackageVersion)" />
+    <PackageReference Include="ZeroStorage.Core" Version="$(ZeroPlatformPackageVersion)" />
   </ItemGroup>
 </Project>

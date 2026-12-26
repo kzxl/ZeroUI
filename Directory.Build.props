@@ -1,15 +1,34 @@
 <Project>
-  <!-- Must precede the root import: root Directory.Build.props only assigns VersionPrefix when still empty. -->
   <PropertyGroup>
     <VersionPrefix Condition="'$(UiVersion)' != ''">$(UiVersion)</VersionPrefix>
     <VersionPrefix Condition="'$(VersionPrefix)' == ''">3.1.0</VersionPrefix>
     <AssemblyVersion Condition="'$(AssemblyVersion)' == ''">3.1.0.0</AssemblyVersion>
+    <FileVersion Condition="'$(FileVersion)' == ''">$(VersionPrefix).0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>true</IncludeSourceRevisionInInformationalVersion>
+    <UseLocalZeroPlatform Condition="'$(UseLocalZeroPlatform)' == '' And Exists('$(MSBuildThisFileDirectory)..\ZeroPlatform.slnx')">true</UseLocalZeroPlatform>
+    <UseLocalZeroPlatform Condition="'$(UseLocalZeroPlatform)' == ''">false</UseLocalZeroPlatform>
+    <ZeroPrimitivesPackageVersion Condition="'$(ZeroPrimitivesPackageVersion)' == ''">3.2.0</ZeroPrimitivesPackageVersion>
+    <ZeroPlatformPackageVersion Condition="'$(ZeroPlatformPackageVersion)' == ''">3.1.0</ZeroPlatformPackageVersion>
+    <!-- ZeroGraphics.DirectX 3.1.0 on NuGet.org requires unpublished ZeroGraphics.Rhi 3.1.0; pin 1.7.0 until ZeroGraphics.Rhi 3.1.1+ is published. -->
+    <ZeroGraphicsPackageVersion Condition="'$(ZeroGraphicsPackageVersion)' == ''">1.7.0</ZeroGraphicsPackageVersion>
   </PropertyGroup>
 
-  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <Import Project="$(MSBuildThisFileDirectory)..\Directory.Build.props"
+          Condition="'$(UseLocalZeroPlatform)' == 'true' And Exists('$(MSBuildThisFileDirectory)..\Directory.Build.props')" />
 
-  <!-- .NET 10 WinForms designer analyzer (WFO1000) is advisory for custom controls; do not fail Release builds. -->
   <PropertyGroup>
+    <Authors Condition="'$(Authors)' == ''">Phong Võ, ZeroUI Contributors</Authors>
+    <Company Condition="'$(Company)' == ''">ZeroUniverse</Company>
+    <Copyright Condition="'$(Copyright)' == ''">Copyright © 2026 Phong Võ</Copyright>
+    <PackageLicenseExpression Condition="'$(PackageLicenseExpression)' == ''">MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/kzxl/ZeroUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/kzxl/ZeroUI.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
+    <LangVersion Condition="'$(LangVersion)' == ''">latest</LangVersion>
+    <Nullable Condition="'$(Nullable)' == ''">enable</Nullable>
+    <Deterministic Condition="'$(Deterministic)' == ''">true</Deterministic>
+    <!-- .NET 10 WinForms designer analyzer (WFO1000) is advisory for custom controls; do not fail Release builds. -->
     <NoWarn>$(NoWarn);WFO1000</NoWarn>
   </PropertyGroup>
 
@@ -20,6 +39,6 @@
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Condition="Exists('README.md')" Include="README.md" Pack="true" PackagePath="\" />
     <None Condition="!Exists('README.md') And Exists('$(MSBuildThisFileDirectory)README.md')" Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
-    <None Condition="Exists('$(MSBuildThisFileDirectory)icon.png')" Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="\" />
+    <None Condition="'$(UseLocalZeroPlatform)' != 'true' And Exists('$(MSBuildThisFileDirectory)icon.png')" Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 </Project>
