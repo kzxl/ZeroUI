@@ -5,7 +5,7 @@
 [![ZeroPlatform Tier](https://img.shields.io/badge/ZeroPlatform-Tier%205%20(Presentation%20%26%20Apps)-e11d48.svg)](https://github.com/kzxl/ZeroPlatform)
 [![NuGet Version](https://img.shields.io/badge/nuget-3.1.0%20%7C%20v4.0%20dev-blue.svg)](https://www.nuget.org/packages/ZeroUI.Core)
 [![GPU Acceleration](https://img.shields.io/badge/GPU%20Acceleration-Direct3D%2011%20%7C%20Direct2D-cyan.svg)](https://github.com/kzxl/ZeroGraphics)
-[![Unit Tests](https://img.shields.io/badge/tests-688%20Core%20%7C%20447%20Desktop%20passed-brightgreen.svg)]()
+[![Unit Tests](https://img.shields.io/badge/tests-692%20Core%20%7C%20447%20Desktop%20passed-brightgreen.svg)]()
 [![Target Frameworks](https://img.shields.io/badge/targets-netstandard2.0%20%7C%20net462%20%7C%20net8.0%20%7C%20net10.0-blue.svg)](#-package-matrix)
 [![UI Frame Latency](https://img.shields.io/badge/Frame%20Latency-%3C%204ms%20P95-brightgreen.svg)](docs/BENCHMARKS.md)
 [![GC Allocations](https://img.shields.io/badge/Hot%20Path%20Allocations-0%20B%20(Zero--Alloc)-brightgreen.svg)](docs/BENCHMARKS.md)
@@ -71,6 +71,7 @@ In-depth technical specifications and architectural documentation are modularize
 | Document | Description |
 | :--- | :--- |
 | 🚀 **[v4.0 Migration Guide](docs/MIGRATION_V4.md)** | Complete v3.x -> v4.0 breaking changes and canonical `Z*` type replacement tables. |
+| 🤖 **[AI Extensions Blueprint](docs/architecture/ai-extensions-blueprint.md)** | Wave 3.5 three-layer architecture for `IZeroAiClient`, guardrails, and agentic/industrial AI controls. |
 | 🏗️ **[v4.0 Master Restructure Plan](docs/architecture/v4-restructure-plan.md)** | Phased architecture, design system, parity, and performance roadmap (Waves 1–5). |
 | 📊 **[Verified Benchmarks](docs/BENCHMARKS.md)** | Frame budgets, 10M rows virtualization, GC allocations, and telemetry throughput. |
 | 🎛️ **[Controls Catalog](docs/CONTROLS_CATALOG.md)** | Full reference for 80+ canonical `Z*` controls (`ZGrid`, `ZPivotGrid`, SCADA, Charts, Media, Editors). |
