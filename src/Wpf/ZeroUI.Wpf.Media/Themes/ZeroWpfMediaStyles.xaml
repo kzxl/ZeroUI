@@ -1,0 +1,97 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:media="clr-namespace:ZeroUI.Wpf.Media">
+
+<!-- 34. PICTUREEDIT STYLE -->
+    <Style TargetType="{x:Type media:ZPictureEdit}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Width" Value="64" />
+        <Setter Property="Height" Value="64" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgCard}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type media:ZPictureEdit}">
+                    <Grid>
+                        <Border x:Name="mainBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                ClipToBounds="True">
+                            <Grid>
+                                <!-- Fallback Initials -->
+                                <Border x:Name="fallbackBorder"
+                                        Background="{TemplateBinding FallbackBackground}"
+                                        Visibility="Collapsed">
+                                    <TextBlock Text="{TemplateBinding FallbackText}"
+                                               Foreground="{DynamicResource ZeroUI.TextPrimary}"
+                                               FontWeight="Bold"
+                                               FontSize="16"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+
+                                <!-- Actual Image -->
+                                <Image x:Name="partImage"
+                                       Source="{TemplateBinding ImageSource}"
+                                       Stretch="UniformToFill" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Status Indicator Dot -->
+                        <Border x:Name="statusDot"
+                                Width="12" Height="12"
+                                CornerRadius="6"
+                                BorderBrush="{DynamicResource ZeroUI.BorderDefault}"
+                                BorderThickness="2"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,1,1"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ImageSource" Value="{x:Null}">
+                            <Setter TargetName="partImage" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="fallbackBorder" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsCircle" Value="True">
+                            <Setter TargetName="mainBorder" Property="CornerRadius" Value="999" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Online">
+                            <Setter TargetName="statusDot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="statusDot" Property="Background" Value="{DynamicResource ZeroUI.SuccessAccent}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Busy">
+                            <Setter TargetName="statusDot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="statusDot" Property="Background" Value="{DynamicResource ZeroUI.DangerAccent}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Away">
+                            <Setter TargetName="statusDot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="statusDot" Property="Background" Value="{DynamicResource ZeroUI.WarningAccent}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Offline">
+                            <Setter TargetName="statusDot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="statusDot" Property="Background" Value="{DynamicResource ZeroUI.TextMuted}" />
+                        </Trigger>
+                        <Trigger Property="ScaleMode" Value="Contain">
+                            <Setter TargetName="partImage" Property="Stretch" Value="Uniform" />
+                        </Trigger>
+                        <Trigger Property="ScaleMode" Value="Center">
+                            <Setter TargetName="partImage" Property="Stretch" Value="None" />
+                        </Trigger>
+                        <Trigger Property="ScaleMode" Value="Stretch">
+                            <Setter TargetName="partImage" Property="Stretch" Value="Fill" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="mainBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
