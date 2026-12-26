@@ -204,16 +204,31 @@ namespace ZeroUI.WinForms.DataGrid
         public event EventHandler? SelectionChanged;
         public event EventHandler<CustomRowCellEditEventArgs>? CustomRowCellEdit;
 
-        // Color Palettes (Win32 0x00BBGGRR format)
-        private uint _headerBgColor = 0x00F0F0F0;
-        private uint _headerTextColor = 0x00202020;
-        private uint _rowBgColor = 0x00FFFFFF;
-        private uint _altRowBgColor = 0x00FAFAFA;
-        private uint _selectedBgColor = 0x00E0D0B0;
-        private uint _gridLineColor = 0x00E5E5E5;
-        private uint _cellTextColor = 0x00101010;
-        private uint _footerBgColor = 0x00F4F4F5;
-        private uint _pinnedBorderColor = 0x006366F1; // Indigo accent border
+        // Color Palettes (Win32 0x00BBGGRR format). Every value is resolved from the active
+        // ZeroTheme palette tokens in UpdateTheme(), which runs from the constructor.
+        private uint _headerBgColor;
+        private uint _headerTextColor;
+        private uint _rowBgColor;
+        private uint _altRowBgColor;
+        private uint _selectedBgColor;
+        private uint _gridLineColor;
+        private uint _cellTextColor;
+        private uint _footerBgColor;
+        private uint _pinnedBorderColor;
+        private uint _headerSeparatorColor;
+        private uint _footerTextColor;
+        private uint _secondaryTextColor;
+        private uint _cardBgColor;
+        private uint _cardBorderColor;
+        private uint _selectedTextColor;
+
+        // Font ownership & cached metrics
+        private Font? _ownedFont;
+        private int _cachedFontHeight;
+
+        // Reusable per-frame buffers
+        private int[] _visibleColWidths = Array.Empty<int>();
+        private readonly CellMergeRowCache _mergeCache = new CellMergeRowCache();
 
         public ZGrid()
         {
@@ -226,7 +241,8 @@ namespace ZeroUI.WinForms.DataGrid
 
             DoubleBuffered = false; // We use our own zero-copy DIB Section
             TabStop = true;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            _ownedFont = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            Font = _ownedFont;
 
             _flushScrollConflationAction = FlushScrollConflation;
             ZeroAnimationClock.AutoSynchronizeWithDisplay();
@@ -340,16 +356,18 @@ namespace ZeroUI.WinForms.DataGrid
             _headerBgColor = ToBgr(p.HeaderBackground);
             _headerTextColor = ToBgr(p.TextPrimary);
             _rowBgColor = ToBgr(p.Surface);
-            _altRowBgColor = ToBgr(ZeroTheme.IsDark
-                ? Color.FromArgb(Math.Min(255, p.Surface.R + 6), Math.Min(255, p.Surface.G + 6), Math.Min(255, p.Surface.B + 10))
-                : Color.FromArgb(249, 250, 251));
-            _selectedBgColor = ToBgr(ZeroTheme.IsDark
-                ? Color.FromArgb(45, 55, 90)
-                : Color.FromArgb(224, 208, 176));
+            _altRowBgColor = ToBgr(MixColors(p.Surface, p.Hover, 0.35f));
+            _selectedBgColor = ToBgr(MixColors(p.Surface, p.Primary, 0.18f));
             _gridLineColor = ToBgr(p.Border);
             _cellTextColor = ToBgr(p.TextPrimary);
             _footerBgColor = ToBgr(p.HeaderBackground);
             _pinnedBorderColor = ToBgr(p.Primary);
+            _headerSeparatorColor = ToBgr(p.Border);
+            _footerTextColor = ToBgr(p.TextPrimary);
+            _secondaryTextColor = ToBgr(p.TextSecondary);
+            _cardBgColor = ToBgr(p.CardBackground);
+            _cardBorderColor = ToBgr(p.Border);
+            _selectedTextColor = ToBgr(p.TextPrimary);
 
             _inPlaceEditor.BackColor = p.Surface;
             _inPlaceEditor.ForeColor = p.TextPrimary;
@@ -357,27 +375,87 @@ namespace ZeroUI.WinForms.DataGrid
             Invalidate();
         }
 
+        /// <summary>Linearly interpolates two opaque theme tokens (amount 0 = <paramref name="from"/>, 1 = <paramref name="to"/>).</summary>
+        private static Color MixColors(Color from, Color to, float amount)
+        {
+            amount = Math.Max(0f, Math.Min(1f, amount));
+            int r = (int)Math.Round(from.R + (to.R - from.R) * amount);
+            int g = (int)Math.Round(from.G + (to.G - from.G) * amount);
+            int b = (int)Math.Round(from.B + (to.B - from.B) * amount);
+            return Color.FromArgb(255, r, g, b);
+        }
+
         private void EnsureFonts()
         {
             if (_cachedFont != Font || _hFont == IntPtr.Zero)
             {
-                if (_hFont != IntPtr.Zero)
-                {
-                    NativeMethods.DeleteObject(_hFont);
-                    _hFont = IntPtr.Zero;
-                }
-                if (_hHeaderFont != IntPtr.Zero)
-                {
-                    NativeMethods.DeleteObject(_hHeaderFont);
-                    _hHeaderFont = IntPtr.Zero;
-                }
+                ReleaseNativeFonts();
 
-                _cachedFont = Font;
-                _hFont = Font.ToHfont();
-                using var boldFont = new Font(Font, FontStyle.Bold);
+                Font font = Font;
+                _cachedFont = font;
+                _cachedFontHeight = font.Height;
+                _hFont = font.ToHfont();
+                using var boldFont = new Font(font, FontStyle.Bold);
                 _hHeaderFont = boldFont.ToHfont();
             }
         }
+
+        /// <summary>
+        /// Gets the cached pixel height of the active grid font, refreshed only when the font changes.
+        /// </summary>
+        private int ActiveFontHeight
+        {
+            get
+            {
+                if (_cachedFont != Font || _cachedFontHeight <= 0)
+                {
+                    _cachedFontHeight = Font.Height;
+                }
+                return _cachedFontHeight;
+            }
+        }
+
+        /// <summary>
+        /// Deletes the GDI font handles. The fonts are first deselected from the memory DC (restoring the
+        /// original object) so a handle is never deleted while it is still selected into a device context.
+        /// </summary>
+        private void ReleaseNativeFonts()
+        {
+            if (_hFont != IntPtr.Zero || _hHeaderFont != IntPtr.Zero)
+            {
+                _dibSection.DeselectFont();
+            }
+            if (_hFont != IntPtr.Zero)
+            {
+                NativeMethods.DeleteObject(_hFont);
+                _hFont = IntPtr.Zero;
+            }
+            if (_hHeaderFont != IntPtr.Zero)
+            {
+                NativeMethods.DeleteObject(_hHeaderFont);
+                _hHeaderFont = IntPtr.Zero;
+            }
+            _cachedFont = null;
+            _cachedFontHeight = 0;
+        }
+
+        /// <summary>
+        /// Assigns a Font allocated by this grid. The previous owned instance is disposed only once the
+        /// grid itself is disposed, because in-place editors may still reference it.
+        /// </summary>
+        private void AdoptOwnedFont(Font font)
+        {
+            Font? previous = _ownedFont;
+            _ownedFont = font;
+            Font = font;
+            if (previous != null && !ReferenceEquals(previous, font))
+            {
+                _retiredFonts ??= new List<Font>();
+                _retiredFonts.Add(previous);
+            }
+        }
+
+        private List<Font>? _retiredFonts;
 
         #region High-DPI Per-Monitor V2 Dynamic Scaling
 
@@ -411,17 +489,7 @@ namespace ZeroUI.WinForms.DataGrid
                 }
             }
 
-            if (_hFont != IntPtr.Zero)
-            {
-                NativeMethods.DeleteObject(_hFont);
-                _hFont = IntPtr.Zero;
-            }
-            if (_hHeaderFont != IntPtr.Zero)
-            {
-                NativeMethods.DeleteObject(_hHeaderFont);
-                _hHeaderFont = IntPtr.Zero;
-            }
-            _cachedFont = null;
+            ReleaseNativeFonts();
 
             UpdateScrollBars();
             Invalidate();
@@ -458,17 +526,7 @@ namespace ZeroUI.WinForms.DataGrid
             {
                 _inPlaceEditor.Font = Font;
             }
-            if (_hFont != IntPtr.Zero)
-            {
-                NativeMethods.DeleteObject(_hFont);
-                _hFont = IntPtr.Zero;
-            }
-            if (_hHeaderFont != IntPtr.Zero)
-            {
-                NativeMethods.DeleteObject(_hHeaderFont);
-                _hHeaderFont = IntPtr.Zero;
-            }
-            _cachedFont = null;
+            ReleaseNativeFonts();
             Invalidate();
         }
 
@@ -511,6 +569,7 @@ namespace ZeroUI.WinForms.DataGrid
             if (_enableMasterDetail)
             {
                 _expandedMasterRows.Clear();
+                MarkExpandedRowsChanged();
                 ClearDetailControls();
             }
             _scrollY = 0;
@@ -1021,12 +1080,13 @@ namespace ZeroUI.WinForms.DataGrid
             if (_dataSource == null) return;
 
             int total = _dataSource.TotalRowCount;
-            var active = new List<KeyValuePair<int, string>>();
+            var active = new List<KeyValuePair<int, ParsedFilter>>();
             foreach (var kvp in _columnFilters)
             {
                 if (!string.IsNullOrWhiteSpace(kvp.Value))
                 {
-                    active.Add(kvp);
+                    // Criteria are parsed once per filter pass instead of once per cell.
+                    active.Add(new KeyValuePair<int, ParsedFilter>(kvp.Key, ParsedFilter.Parse(kvp.Value)));
                 }
             }
 
@@ -1045,11 +1105,9 @@ namespace ZeroUI.WinForms.DataGrid
                     for (int i = 0; i < active.Count; i++)
                     {
                         int c = active[i].Key;
-                        string filter = active[i].Value;
                         buf.Reset();
                         GetCellValueResolved(mRow, c, ref buf);
-                        string cellText = buf.Text.ToString();
-                        if (!MatchesFilter(cellText, filter))
+                        if (!MatchesFilter(buf.Text, active[i].Value))
                         {
                             match = false;
                             break;
@@ -1076,36 +1134,131 @@ namespace ZeroUI.WinForms.DataGrid
             NotifyFilterPanelChanged();
         }
 
-        private static bool MatchesFilter(string cellText, string query)
+        /// <summary>
+        /// Pre-parsed auto filter criterion. Parsing (trim, operator detection, numeric conversion) happens once per
+        /// filter pass so the per-cell match only performs span comparisons.
+        /// </summary>
+        private readonly struct ParsedFilter
         {
-            if (string.IsNullOrEmpty(query)) return true;
-            if (string.IsNullOrEmpty(cellText)) return false;
+            public readonly string Query;
+            public readonly bool IsNumeric;
+            public readonly char Operator;
+            public readonly bool HasEqual;
+            public readonly double Target;
 
-            query = query.Trim();
-
-            // Check numeric comparison prefixes: >, <, >=, <=, =
-            if (query.Length > 1 && (query[0] == '>' || query[0] == '<' || query[0] == '='))
+            private ParsedFilter(string query, bool isNumeric, char op, bool hasEqual, double target)
             {
-                bool hasEqual = query.Length > 1 && query[1] == '=';
-                char op = query[0];
-                string numStr = query.Substring(hasEqual ? 2 : 1).Trim();
+                Query = query;
+                IsNumeric = isNumeric;
+                Operator = op;
+                HasEqual = hasEqual;
+                Target = target;
+            }
 
-                if (double.TryParse(numStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double targetNum))
+            public static ParsedFilter Parse(string? raw)
+            {
+                string query = (raw ?? string.Empty).Trim();
+
+                // Numeric comparison prefixes: >, <, >=, <=, =
+                if (query.Length > 1 && (query[0] == '>' || query[0] == '<' || query[0] == '='))
                 {
-                    string cleanCell = cellText.Replace(",", "").Trim('$', ' ', 'p', 'c', 's');
-                    if (double.TryParse(cleanCell, NumberStyles.Any, CultureInfo.InvariantCulture, out double cellNum))
+                    bool hasEqual = query[1] == '=';
+                    char op = query[0];
+                    string numStr = query.Substring(hasEqual ? 2 : 1).Trim();
+                    if (double.TryParse(numStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double target))
                     {
-                        if (op == '>' && hasEqual) return cellNum >= targetNum;
-                        if (op == '>') return cellNum > targetNum;
-                        if (op == '<' && hasEqual) return cellNum <= targetNum;
-                        if (op == '<') return cellNum < targetNum;
-                        if (op == '=') return Math.Abs(cellNum - targetNum) < 0.00001;
+                        return new ParsedFilter(query, true, op, hasEqual, target);
                     }
                 }
+
+                return new ParsedFilter(query, false, '\0', false, 0d);
+            }
+        }
+
+        private static bool MatchesFilter(ReadOnlySpan<char> cellText, in ParsedFilter filter)
+        {
+            if (filter.Query.Length == 0) return true;
+            if (cellText.IsEmpty) return false;
+
+            if (filter.IsNumeric && TryParseCellNumber(cellText, out double cellNum))
+            {
+                char op = filter.Operator;
+                double targetNum = filter.Target;
+                if (op == '>' && filter.HasEqual) return cellNum >= targetNum;
+                if (op == '>') return cellNum > targetNum;
+                if (op == '<' && filter.HasEqual) return cellNum <= targetNum;
+                if (op == '<') return cellNum < targetNum;
+                if (op == '=') return Math.Abs(cellNum - targetNum) < 0.00001;
             }
 
             // Substring case-insensitive match
-            return cellText.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+            return cellText.IndexOf(filter.Query.AsSpan(), StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>
+        /// Parses a numeric cell value for filter comparison: group separators are removed and the
+        /// currency / unit decorations '$', ' ', 'p', 'c', 's' are trimmed from both ends.
+        /// </summary>
+        private static bool TryParseCellNumber(ReadOnlySpan<char> text, out double value)
+        {
+            // Group separators are logically removed before trimming, so commas are transparent at the edges.
+            int start = 0;
+            int end = text.Length - 1;
+            while (start <= end && (text[start] == ',' || IsFilterTrimChar(text[start]))) start++;
+            while (end >= start && (text[end] == ',' || IsFilterTrimChar(text[end]))) end--;
+
+            if (start > end)
+            {
+                value = 0d;
+                return false;
+            }
+
+            return TryParseInvariantNumber(text.Slice(start, end - start + 1), stripGroupSeparators: true, out value);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static bool IsFilterTrimChar(char ch) => ch == '$' || ch == ' ' || ch == 'p' || ch == 'c' || ch == 's';
+
+        /// <summary>
+        /// Parses an invariant-culture number from a span without allocating on modern runtimes.
+        /// When <paramref name="stripGroupSeparators"/> is set, ',' characters are removed first.
+        /// </summary>
+        private static bool TryParseInvariantNumber(ReadOnlySpan<char> text, bool stripGroupSeparators, out double value)
+        {
+            if (text.IsEmpty)
+            {
+                value = 0d;
+                return false;
+            }
+
+            if (stripGroupSeparators && text.IndexOf(',') >= 0)
+            {
+                if (text.Length <= 128)
+                {
+                    Span<char> scratch = stackalloc char[text.Length];
+                    int len = 0;
+                    for (int i = 0; i < text.Length; i++)
+                    {
+                        char ch = text[i];
+                        if (ch != ',') scratch[len++] = ch;
+                    }
+                    return TryParseInvariantSpan(scratch.Slice(0, len), out value);
+                }
+
+                return TryParseInvariantSpan(text.ToString().Replace(",", string.Empty).AsSpan(), out value);
+            }
+
+            return TryParseInvariantSpan(text, out value);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static bool TryParseInvariantSpan(ReadOnlySpan<char> text, out double value)
+        {
+#if NETFRAMEWORK
+            return double.TryParse(text.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out value);
+#else
+            return double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out value);
+#endif
         }
 
         private void AutoFilterEditor_TextChanged(object? sender, EventArgs e)
@@ -1844,7 +1997,7 @@ namespace ZeroUI.WinForms.DataGrid
 
         private void DrawCheckBoxGlyph(int x, int y, int size, CheckState state)
         {
-            uint borderColor = state != CheckState.Unchecked ? _pinnedBorderColor : 0x00B0B0B0;
+            uint borderColor = state != CheckState.Unchecked ? _pinnedBorderColor : _secondaryTextColor;
             uint bgColor = state != CheckState.Unchecked ? _pinnedBorderColor : _rowBgColor;
 
             _dibSection.FillRectangle(x, y, size, size, borderColor);
@@ -1852,7 +2005,7 @@ namespace ZeroUI.WinForms.DataGrid
 
             if (state == CheckState.Checked)
             {
-                uint white = 0x00FFFFFF;
+                uint white = _rowBgColor;
                 _dibSection.FillRectangle(x + 3, y + 7, 2, 3, white);
                 _dibSection.FillRectangle(x + 4, y + 8, 2, 3, white);
                 _dibSection.FillRectangle(x + 5, y + 9, 2, 3, white);
@@ -1865,7 +2018,7 @@ namespace ZeroUI.WinForms.DataGrid
             }
             else if (state == CheckState.Indeterminate)
             {
-                uint white = 0x00FFFFFF;
+                uint white = _rowBgColor;
                 _dibSection.FillRectangle(x + 3, y + (size / 2) - 1, size - 6, 2, white);
             }
         }
@@ -1949,12 +2102,26 @@ namespace ZeroUI.WinForms.DataGrid
             return flags;
         }
 
+        /// <summary>
+        /// Returns the per-column visible widths (0 for hidden columns) in a reusable buffer.
+        /// The buffer is refilled from the live column collection on every call, so widths are never stale after a
+        /// column is added, removed, resized or hidden; it is reallocated only when the column count changes.
+        /// Callers must consume the result before the next call.
+        /// </summary>
         private int[] GetVisibleColumnWidths()
         {
-            int[] widths = new int[_columns.Count];
-            for (int i = 0; i < _columns.Count; i++)
+            int count = _columns.Count;
+            int[] widths = _visibleColWidths;
+            if (widths.Length != count)
             {
-                widths[i] = _columns[i].IsVisible ? _columns[i].Width : 0;
+                widths = count == 0 ? Array.Empty<int>() : new int[count];
+                _visibleColWidths = widths;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                ZeroColumn column = _columns[i];
+                widths[i] = column.IsVisible ? column.Width : 0;
             }
             return widths;
         }
@@ -2043,7 +2210,7 @@ namespace ZeroUI.WinForms.DataGrid
             try
             {
                 EnsureFonts();
-                int textHeight = Font.Height;
+                int textHeight = ActiveFontHeight;
 
                 _dibSection.EnsureSize(width, height, hdc);
                 _dibSection.Clear(_rowBgColor);
@@ -2077,15 +2244,23 @@ namespace ZeroUI.WinForms.DataGrid
                     }
                     else
                     {
-                        while (startRow < totalRows - 1 && GetRowY(startRow + 1) <= _scrollY)
-                        {
-                            startRow++;
-                        }
+                        int found = FindVisualRowAtContentY(_scrollY, totalRows);
+                        startRow = found >= 0 ? found : (_scrollY > 0 ? totalRows - 1 : 0);
                     }
                     int visibleRowCount = (clientDataHeight / Math.Max(1, recordH)) + 4;
                     int endRow = Math.Min(totalRows - 1, startRow + visibleRowCount);
 
                     CellValueBuffer cellBuffer = new CellValueBuffer();
+                    bool hasCustomDrawCell = CustomDrawCell != null;
+                    bool hasAnyMerge = false;
+                    for (int mc = 0; mc < totalCols; mc++)
+                    {
+                        if (_columns[mc].AllowCellMerge) { hasAnyMerge = true; break; }
+                    }
+                    if (hasAnyMerge)
+                    {
+                        _mergeCache.BeginFrame(totalCols);
+                    }
                     int firstRowY = GetRowY(startRow) - _scrollY;
                     int currentY = topOffset + firstRowY;
 
@@ -2178,7 +2353,8 @@ namespace ZeroUI.WinForms.DataGrid
 
                                 // A handled cell owns its whole interior, so the default content pass is skipped
                                 // while the grid keeps painting the surrounding gridlines.
-                                bool skipContent = RaiseCustomDraw(CustomDrawCell, ZGridDrawRegion.Cell, r, modelRow, c, ToClientRect(cellRect), isSelected, cellBuffer.Text.ToString(), textHeight);
+                                bool skipContent = hasCustomDrawCell
+                                    && RaiseCustomDraw(CustomDrawCell, ZGridDrawRegion.Cell, r, modelRow, c, ToClientRect(cellRect), isSelected, cellBuffer.Text.ToString(), textHeight);
 
                                 if (cellBuffer.HasCustomBackground && !skipContent)
                                 {
@@ -2200,15 +2376,10 @@ namespace ZeroUI.WinForms.DataGrid
                                 }
 
                                 bool isMergedWithPrevious = skipContent;
-                                if (!skipContent && _columns[c].AllowCellMerge && r > 0)
+                                if (!skipContent && _columns[c].AllowCellMerge && r > 0
+                                    && _mergeCache.TryGet(this, r - 1, c, out ReadOnlySpan<char> prevText))
                                 {
-                                    int prevModelRow = GetModelRowIndex(r - 1);
-                                    if (prevModelRow >= 0)
-                                    {
-                                        CellValueBuffer prevBuf = new CellValueBuffer();
-                                        GetCellValueResolved(prevModelRow, c, ref prevBuf);
-                                        if (cellBuffer.Text.SequenceEqual(prevBuf.Text)) isMergedWithPrevious = true;
-                                    }
+                                    if (cellBuffer.Text.SequenceEqual(prevText)) isMergedWithPrevious = true;
                                 }
 
                                 if (!isMergedWithPrevious)
@@ -2307,7 +2478,8 @@ namespace ZeroUI.WinForms.DataGrid
 
                             ApplyCellStyle(r, modelRow, c, isSelected, ref cellBuffer);
 
-                            bool skipPinnedContent = RaiseCustomDraw(CustomDrawCell, ZGridDrawRegion.Cell, r, modelRow, c, ToClientRect(cellRect), isSelected, cellBuffer.Text.ToString(), textHeight);
+                            bool skipPinnedContent = hasCustomDrawCell
+                                && RaiseCustomDraw(CustomDrawCell, ZGridDrawRegion.Cell, r, modelRow, c, ToClientRect(cellRect), isSelected, cellBuffer.Text.ToString(), textHeight);
 
                             if (cellBuffer.HasCustomBackground && !skipPinnedContent)
                             {
@@ -2329,15 +2501,10 @@ namespace ZeroUI.WinForms.DataGrid
                             }
 
                             bool isMergedWithPrevious = skipPinnedContent;
-                            if (!skipPinnedContent && _columns[c].AllowCellMerge && r > 0)
+                            if (!skipPinnedContent && _columns[c].AllowCellMerge && r > 0
+                                && _mergeCache.TryGet(this, r - 1, c, out ReadOnlySpan<char> prevPinnedText))
                             {
-                                int prevModelRow = GetModelRowIndex(r - 1);
-                                if (prevModelRow >= 0)
-                                {
-                                    CellValueBuffer prevBuf = new CellValueBuffer();
-                                    GetCellValueResolved(prevModelRow, c, ref prevBuf);
-                                    if (cellBuffer.Text.SequenceEqual(prevBuf.Text)) isMergedWithPrevious = true;
-                                }
+                                if (cellBuffer.Text.SequenceEqual(prevPinnedText)) isMergedWithPrevious = true;
                             }
 
                             if (!isMergedWithPrevious)
@@ -2386,12 +2553,6 @@ namespace ZeroUI.WinForms.DataGrid
                         }
 
                         // Horizontal Gridline (draw per cell if merging is used to avoid cutting through merged cells)
-                        bool hasAnyMerge = false;
-                        for (int mc = 0; mc < totalCols; mc++)
-                        {
-                            if (_columns[mc].AllowCellMerge) { hasAnyMerge = true; break; }
-                        }
-
                         if (!hasAnyMerge)
                         {
                             if (_showGridLines)
@@ -2408,19 +2569,8 @@ namespace ZeroUI.WinForms.DataGrid
                                 int colW = colWidths[c];
                                 if (colW > 0 && hUnpinnedX + colW > pinnedW && hUnpinnedX < width)
                                 {
-                                    bool mergesNext = false;
-                                    if (_columns[c].AllowCellMerge && r + 1 < totalRows)
-                                    {
-                                        int nextMRow = GetModelRowIndex(r + 1);
-                                        if (nextMRow >= 0)
-                                        {
-                                            CellValueBuffer nextBuf = new CellValueBuffer();
-                                            GetCellValueResolved(nextMRow, c, ref nextBuf);
-                                            cellBuffer.Reset();
-                                            GetCellValueResolved(modelRow, c, ref cellBuffer);
-                                            if (cellBuffer.Text.SequenceEqual(nextBuf.Text)) mergesNext = true;
-                                        }
-                                    }
+                                    bool mergesNext = _columns[c].AllowCellMerge && r + 1 < totalRows
+                                        && _mergeCache.RowsMatch(this, r, r + 1, c);
                                     if (!mergesNext)
                                     {
                                         int segLeft = Math.Max(pinnedW, hUnpinnedX);
@@ -2452,19 +2602,8 @@ namespace ZeroUI.WinForms.DataGrid
                                 int colW = colWidths[c];
                                 if (colW > 0)
                                 {
-                                    bool mergesNext = false;
-                                    if (_columns[c].AllowCellMerge && r + 1 < totalRows)
-                                    {
-                                        int nextMRow = GetModelRowIndex(r + 1);
-                                        if (nextMRow >= 0)
-                                        {
-                                            CellValueBuffer nextBuf = new CellValueBuffer();
-                                            GetCellValueResolved(nextMRow, c, ref nextBuf);
-                                            cellBuffer.Reset();
-                                            GetCellValueResolved(modelRow, c, ref cellBuffer);
-                                            if (cellBuffer.Text.SequenceEqual(nextBuf.Text)) mergesNext = true;
-                                        }
-                                    }
+                                    bool mergesNext = _columns[c].AllowCellMerge && r + 1 < totalRows
+                                        && _mergeCache.RowsMatch(this, r, r + 1, c);
                                     if (!mergesNext)
                                     {
                                         _dibSection.FillRectangle(hPinnedX, currentY + recordH - 1, colW, 1, _gridLineColor);
@@ -2517,11 +2656,11 @@ namespace ZeroUI.WinForms.DataGrid
                     {
                         _dibSection.SelectFont(_hHeaderFont);
                         RECT emptyTitleRect = new RECT(20, emptyCenterY, width - 20, emptyCenterY + 24);
-                        _dibSection.DrawText("No matching data found".AsSpan(), ref emptyTitleRect, _headerTextColor, CellAlignment.Center, Font.Height);
+                        _dibSection.DrawText("No matching data found".AsSpan(), ref emptyTitleRect, _headerTextColor, CellAlignment.Center, textHeight);
 
                         _dibSection.SelectFont(_hFont);
                         RECT emptySubRect = new RECT(20, emptyCenterY + 26, width - 20, emptyCenterY + 50);
-                        _dibSection.DrawText("Try adjusting your search keywords or clearing active filters".AsSpan(), ref emptySubRect, ToBgr(ZeroTheme.Colors.TextSecondary), CellAlignment.Center, Font.Height);
+                        _dibSection.DrawText("Try adjusting your search keywords or clearing active filters".AsSpan(), ref emptySubRect, _secondaryTextColor, CellAlignment.Center, textHeight);
                     }
                 }
 
@@ -2543,8 +2682,8 @@ namespace ZeroUI.WinForms.DataGrid
                             RECT bRect = new RECT(entry.X, entry.Y, entry.X + entry.Width, entry.Y + entry.Height);
                             _dibSection.FillRectangle(entry.X, entry.Y, entry.Width, entry.Height, _headerBgColor);
                             _dibSection.DrawText(entry.Band.Title.AsSpan(), ref bRect, _headerTextColor, CellAlignment.Center, textHeight);
-                            _dibSection.FillRectangle(entry.X + entry.Width - 1, entry.Y, 1, entry.Height, 0x00CCCCCC);
-                            _dibSection.FillRectangle(entry.X, entry.Y + entry.Height - 1, entry.Width, 1, 0x00CCCCCC);
+                            _dibSection.FillRectangle(entry.X + entry.Width - 1, entry.Y, 1, entry.Height, _headerSeparatorColor);
+                            _dibSection.FillRectangle(entry.X, entry.Y + entry.Height - 1, entry.Width, 1, _headerSeparatorColor);
                         }
                     }
                 }
@@ -2570,7 +2709,7 @@ namespace ZeroUI.WinForms.DataGrid
                         {
                             _dibSection.DrawText(text.AsSpan(), ref colRect, _headerTextColor, _columns[c].Alignment, textHeight);
                         }
-                        _dibSection.FillRectangle(unpinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, 0x00CCCCCC);
+                        _dibSection.FillRectangle(unpinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
                     }
                     unpinnedHdrX += colW;
                 }
@@ -2580,7 +2719,7 @@ namespace ZeroUI.WinForms.DataGrid
                 if (_enableMasterDetail)
                 {
                     _dibSection.FillRectangle(0, bandH, _masterDetailColumnWidth, _headerHeight, _headerBgColor);
-                    _dibSection.FillRectangle(_masterDetailColumnWidth - 1, bandH + 4, 1, _headerHeight - 8, 0x00CCCCCC);
+                    _dibSection.FillRectangle(_masterDetailColumnWidth - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
                     pinnedHdrX += _masterDetailColumnWidth;
                 }
 
@@ -2597,7 +2736,7 @@ namespace ZeroUI.WinForms.DataGrid
                         else if (selCount > 0) allState = CheckState.Indeterminate;
                     }
                     DrawCheckBoxGlyph(cbX, cbY, cbSize, allState);
-                    _dibSection.FillRectangle(pinnedHdrX + CheckBoxColWidth - 1, bandH + 4, 1, _headerHeight - 8, 0x00CCCCCC);
+                    _dibSection.FillRectangle(pinnedHdrX + CheckBoxColWidth - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
                     pinnedHdrX += CheckBoxColWidth;
                 }
 
@@ -2618,12 +2757,12 @@ namespace ZeroUI.WinForms.DataGrid
                     {
                         _dibSection.DrawText(text.AsSpan(), ref colRect, _headerTextColor, _columns[c].Alignment, textHeight);
                     }
-                    _dibSection.FillRectangle(pinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, 0x00CCCCCC);
+                    _dibSection.FillRectangle(pinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
 
                     pinnedHdrX += colW;
                 }
 
-                _dibSection.FillRectangle(0, effHeaderH - 1, width, 1, 0x00CCCCCC);
+                _dibSection.FillRectangle(0, effHeaderH - 1, width, 1, _headerSeparatorColor);
                 if (pinnedW > 0)
                 {
                     _dibSection.FillRectangle(pinnedW - 2, 0, 2, effHeaderH, _pinnedBorderColor);
@@ -2655,7 +2794,7 @@ namespace ZeroUI.WinForms.DataGrid
                             }
                             else
                             {
-                                _dibSection.DrawText("🔍 Filter...".AsSpan(), ref textRect, ToBgr(ZeroTheme.Colors.TextSecondary), CellAlignment.Left, textHeight);
+                                _dibSection.DrawText("🔍 Filter...".AsSpan(), ref textRect, _secondaryTextColor, CellAlignment.Left, textHeight);
                             }
                             _dibSection.FillRectangle(unpinnedFilterX + colW - 1, filterY, 1, filterH, _gridLineColor);
                         }
@@ -2688,7 +2827,7 @@ namespace ZeroUI.WinForms.DataGrid
                         }
                         else
                         {
-                            _dibSection.DrawText("🔍 Filter...".AsSpan(), ref textRect, ToBgr(ZeroTheme.Colors.TextSecondary), CellAlignment.Left, textHeight);
+                            _dibSection.DrawText("🔍 Filter...".AsSpan(), ref textRect, _secondaryTextColor, CellAlignment.Left, textHeight);
                         }
                         _dibSection.FillRectangle(pinnedFilterX + colW - 1, filterY, 1, filterH, _gridLineColor);
                         pinnedFilterX += colW;
@@ -2718,7 +2857,7 @@ namespace ZeroUI.WinForms.DataGrid
                 {
                     int footerY = height - footerH;
                     _dibSection.FillRectangle(0, footerY, width, footerH, _footerBgColor);
-                    _dibSection.FillRectangle(0, footerY, width, 1, 0x00D4D4D8);
+                    _dibSection.FillRectangle(0, footerY, width, 1, _headerSeparatorColor);
                     _dibSection.SelectFont(_hHeaderFont);
 
                     // (A) Unpinned Footer summaries
@@ -2736,9 +2875,9 @@ namespace ZeroUI.WinForms.DataGrid
                             if (!RaiseCustomDraw(CustomDrawFooterCell, ZGridDrawRegion.FooterCell, -1, -1, c, new Rectangle(unpinnedFootX, footerY, colW, footerH), false, summaryText, textHeight)
                                 && !string.IsNullOrEmpty(summaryText))
                             {
-                                _dibSection.DrawText(summaryText.AsSpan(), ref fRect, 0x00333333, _columns[c].Alignment, textHeight);
+                                _dibSection.DrawText(summaryText.AsSpan(), ref fRect, _footerTextColor,_columns[c].Alignment, textHeight);
                             }
-                            _dibSection.FillRectangle(unpinnedFootX + colW - 1, footerY + 3, 1, footerH - 6, 0x00D4D4D8);
+                            _dibSection.FillRectangle(unpinnedFootX + colW - 1, footerY + 3, 1, footerH - 6, _headerSeparatorColor);
                         }
                         unpinnedFootX += colW;
                     }
@@ -2747,7 +2886,7 @@ namespace ZeroUI.WinForms.DataGrid
                     int pinnedFootX = _showCheckBoxSelectorColumn ? CheckBoxColWidth : 0;
                     if (_showCheckBoxSelectorColumn)
                     {
-                        _dibSection.FillRectangle(CheckBoxColWidth - 1, footerY + 3, 1, footerH - 6, 0x00D4D4D8);
+                        _dibSection.FillRectangle(CheckBoxColWidth - 1, footerY + 3, 1, footerH - 6, _headerSeparatorColor);
                     }
 
                     for (int c = 0; c < totalCols; c++)
@@ -2761,9 +2900,9 @@ namespace ZeroUI.WinForms.DataGrid
                         if (!RaiseCustomDraw(CustomDrawFooterCell, ZGridDrawRegion.FooterCell, -1, -1, c, new Rectangle(pinnedFootX, footerY, colW, footerH), false, summaryText, textHeight)
                             && !string.IsNullOrEmpty(summaryText))
                         {
-                            _dibSection.DrawText(summaryText.AsSpan(), ref fRect, 0x00333333, _columns[c].Alignment, textHeight);
+                            _dibSection.DrawText(summaryText.AsSpan(), ref fRect, _footerTextColor,_columns[c].Alignment, textHeight);
                         }
-                        _dibSection.FillRectangle(pinnedFootX + colW - 1, footerY + 3, 1, footerH - 6, 0x00D4D4D8);
+                        _dibSection.FillRectangle(pinnedFootX + colW - 1, footerY + 3, 1, footerH - 6, _headerSeparatorColor);
                         pinnedFootX += colW;
                     }
 
@@ -2794,12 +2933,13 @@ namespace ZeroUI.WinForms.DataGrid
             _cardLayout.UpdateLayout(width, totalRows);
             _cardLayout.GetVisibleRange(_scrollY, height, totalRows, out int startCard, out int endCard);
 
-            uint cardBg = ZeroTheme.IsDark ? 0x00261F1Eu : 0x00FFFFFFu;
-            uint cardBorder = ZeroTheme.IsDark ? 0x003A302Du : 0x00E2E8F0u;
+            uint cardBg = _cardBgColor;
+            uint cardBorder = _cardBorderColor;
             uint cardSelectedBg = _selectedBgColor;
             uint cardSelectedBorder = _pinnedBorderColor;
             uint titleColor = _cellTextColor;
-            uint labelColor = ZeroTheme.IsDark ? 0x0094A3B8u : 0x0064748Bu;
+            uint selectedTitleColor = _selectedTextColor;
+            uint labelColor = _secondaryTextColor;
 
             CellValueBuffer cellBuffer = new CellValueBuffer();
 
@@ -2853,7 +2993,7 @@ namespace ZeroUI.WinForms.DataGrid
                     cellBuffer.Reset();
                     GetCellValueResolved(modelRow, firstVisibleCol, ref cellBuffer);
                     RECT titleRect = new RECT(cx + 10, fieldY, cx + cw - 10, fieldY + textHeight + 2);
-                    _dibSection.DrawText(cellBuffer.Text, ref titleRect, isSelected ? 0x00FFFFFFu : titleColor, CellAlignment.Left, textHeight);
+                    _dibSection.DrawText(cellBuffer.Text, ref titleRect, isSelected ? selectedTitleColor : titleColor, CellAlignment.Left, textHeight);
                     fieldY += textHeight + 6;
 
                     // Divider below title
@@ -2881,7 +3021,7 @@ namespace ZeroUI.WinForms.DataGrid
 
                     // Value (right)
                     RECT valRect = new RECT(cx + (cw / 2), fieldY, cx + cw - 10, fieldY + textHeight);
-                    _dibSection.DrawText(cellBuffer.Text, ref valRect, isSelected ? 0x00FFFFFFu : titleColor, CellAlignment.Right, textHeight);
+                    _dibSection.DrawText(cellBuffer.Text, ref valRect, isSelected ? selectedTitleColor : titleColor, CellAlignment.Right, textHeight);
 
                     fieldY += textHeight + 4;
                     fieldCount++;
@@ -3711,9 +3851,15 @@ namespace ZeroUI.WinForms.DataGrid
             Invalidate();
 
             var source = _dataSource;
-            _sortCts?.Cancel();
-            _sortCts = new System.Threading.CancellationTokenSource();
-            var token = _sortCts.Token;
+            var previousSortCts = _sortCts;
+            if (previousSortCts != null)
+            {
+                try { previousSortCts.Cancel(); } catch (ObjectDisposedException) { }
+                previousSortCts.Dispose();
+            }
+            var sortCts = new System.Threading.CancellationTokenSource();
+            _sortCts = sortCts;
+            var token = sortCts.Token;
 
             bool isIdentity = _rowIndexMap.IsIdentity;
             int[]? working = null;
@@ -3767,6 +3913,11 @@ namespace ZeroUI.WinForms.DataGrid
             }
             finally
             {
+                if (ReferenceEquals(_sortCts, sortCts))
+                {
+                    _sortCts = null;
+                    sortCts.Dispose();
+                }
                 _isSorting = false;
                 _sortingColumnIndex = -1;
                 Cursor = Cursors.Default;
@@ -4389,6 +4540,7 @@ namespace ZeroUI.WinForms.DataGrid
                     {
                         ClearDetailControls();
                         _expandedMasterRows.Clear();
+                        MarkExpandedRowsChanged();
                     }
                     UpdateScrollBars();
                     Invalidate();
@@ -4429,15 +4581,91 @@ namespace ZeroUI.WinForms.DataGrid
 
         public bool IsMasterRowExpanded(int visualRow) => _expandedMasterRows.Contains(visualRow);
 
+        // Sorted snapshot of _expandedMasterRows, rebuilt lazily after every mutation so row/offset
+        // lookups are O(log E) binary searches instead of O(E) scans per row.
+        private int[] _sortedExpandedRows = Array.Empty<int>();
+        private bool _sortedExpandedRowsDirty;
+
+        private void MarkExpandedRowsChanged()
+        {
+            _sortedExpandedRowsDirty = true;
+        }
+
+        private int[] GetSortedExpandedRows()
+        {
+            if (_sortedExpandedRowsDirty || _sortedExpandedRows.Length != _expandedMasterRows.Count)
+            {
+                int[] sorted = _expandedMasterRows.Count == 0 ? Array.Empty<int>() : new int[_expandedMasterRows.Count];
+                _expandedMasterRows.CopyTo(sorted);
+                Array.Sort(sorted);
+                _sortedExpandedRows = sorted;
+                _sortedExpandedRowsDirty = false;
+            }
+            return _sortedExpandedRows;
+        }
+
+        /// <summary>Returns the number of entries in <paramref name="sorted"/> strictly less than <paramref name="value"/>.</summary>
+        private static int LowerBound(int[] sorted, int value)
+        {
+            int lo = 0;
+            int hi = sorted.Length;
+            while (lo < hi)
+            {
+                int mid = lo + ((hi - lo) >> 1);
+                if (sorted[mid] < value) lo = mid + 1;
+                else hi = mid;
+            }
+            return lo;
+        }
+
         public int GetExpandedCountBefore(int visualRow)
         {
             if (!_enableMasterDetail || _expandedMasterRows.Count == 0) return 0;
-            int count = 0;
-            foreach (int r in _expandedMasterRows)
+            return LowerBound(GetSortedExpandedRows(), visualRow);
+        }
+
+        /// <summary>
+        /// Finds the visual row whose band (record plus any expanded detail area) contains the content-space
+        /// offset <paramref name="contentY"/>. Runs in O(log E) over the expanded rows. Returns -1 when the offset is
+        /// negative or lies past the last row.
+        /// </summary>
+        private int FindVisualRowAtContentY(int contentY, int totalRows)
+        {
+            if (contentY < 0 || totalRows <= 0) return -1;
+
+            int recordH = Math.Max(1, GetRecordHeight());
+            if (!_enableMasterDetail || _expandedMasterRows.Count == 0)
             {
-                if (r < visualRow) count++;
+                int plain = contentY / recordH;
+                return plain < totalRows ? plain : -1;
             }
-            return count;
+
+            int detailH = _detailRowHeight;
+            int[] expanded = GetSortedExpandedRows();
+
+            // Binary search the number k of expanded rows that end entirely above contentY.
+            // Expanded row e_k (0-based rank k) ends at (e_k + 1) * recordH + (k + 1) * detailH.
+            int lo = 0;
+            int hi = expanded.Length;
+            while (lo < hi)
+            {
+                int mid = lo + ((hi - lo) >> 1);
+                long bandEnd = ((long)expanded[mid] + 1) * recordH + ((long)mid + 1) * detailH;
+                if (bandEnd <= contentY) lo = mid + 1;
+                else hi = mid;
+            }
+
+            int k = lo;
+            long relative = (long)contentY - (long)k * detailH;
+            int row = (int)(relative / recordH);
+
+            // When the offset falls inside the detail area of the k-th expanded row, it belongs to that row.
+            if (k < expanded.Length && row > expanded[k])
+            {
+                row = expanded[k];
+            }
+
+            return row >= 0 && row < totalRows ? row : -1;
         }
 
         public int GetRowY(int visualRow)
@@ -4466,17 +4694,7 @@ namespace ZeroUI.WinForms.DataGrid
                 return (r >= 0 && r < VisualRowCount) ? r : -1;
             }
 
-            int currY = 0;
-            for (int r = 0; r < VisualRowCount; r++)
-            {
-                int h = recordH + (IsMasterRowExpanded(r) ? _detailRowHeight : 0);
-                if (relY >= currY && relY < currY + h)
-                {
-                    return r;
-                }
-                currY += h;
-            }
-            return -1;
+            return FindVisualRowAtContentY(relY, VisualRowCount);
         }
 
         private Control? GetOrCreateDetailControl(int visualRow, int modelRow)
@@ -4503,10 +4721,11 @@ namespace ZeroUI.WinForms.DataGrid
                         DataSource = args.ChildDataSource,
                         RowHeight = Math.Max(20, _rowHeight - 2),
                         HeaderHeight = Math.Max(22, _headerHeight - 4),
-                        Font = new Font(Font.FontFamily, Math.Max(8f, Font.Size - 1f)),
                         ViewType = GridViewType.Table,
                         Dock = DockStyle.None
                     };
+                    // The child grid owns (and disposes) the reduced-size font allocated for it.
+                    childGrid.AdoptOwnedFont(new Font(Font.FontFamily, Math.Max(8f, Font.Size - 1f)));
                     if (args.ChildColumns != null && args.ChildColumns.Count > 0)
                     {
                         childGrid.Columns.Clear();
@@ -4639,6 +4858,7 @@ namespace ZeroUI.WinForms.DataGrid
 
                 if (_expandedMasterRows.Add(visualRow))
                 {
+                    MarkExpandedRowsChanged();
                     UpdateScrollBars();
                     UpdateDetailControlsLayout();
                     Invalidate();
@@ -4650,6 +4870,7 @@ namespace ZeroUI.WinForms.DataGrid
         {
             if (_expandedMasterRows.Remove(visualRow))
             {
+                MarkExpandedRowsChanged();
                 int modelRow = GetModelRowIndex(visualRow);
                 if (_detailControls.TryGetValue(visualRow, out var ctrl))
                 {
@@ -4670,7 +4891,7 @@ namespace ZeroUI.WinForms.DataGrid
 
         /// <summary>
         /// Gets the underlying domain model instance for the specified visual row index.
-        /// Equivalent to DevExpress GridView.GetRow(rowHandle).
+        /// Returns null when the data source does not expose item instances.
         /// </summary>
         public object? GetRow(int visualRow)
         {
@@ -4692,7 +4913,7 @@ namespace ZeroUI.WinForms.DataGrid
 
         /// <summary>
         /// Gets the underlying domain model instance of the currently selected row.
-        /// Equivalent to DevExpress GridView.GetFocusedRow().
+        /// Returns null when no row is focused or the data source does not expose item instances.
         /// </summary>
         public object? GetFocusedRow()
         {
@@ -5158,8 +5379,7 @@ namespace ZeroUI.WinForms.DataGrid
         public void InvalidateSummaries()
         {
             _summariesDirty = true;
-            _summaryCts?.Cancel();
-            _summaryCts = null;
+            CancelAndDisposeSummaryCts();
             _isCalculatingSummaries = false;
             _cachedSummaryTexts.Clear();
             if (ShowFooter && IsHandleCreated)
@@ -5202,6 +5422,10 @@ namespace ZeroUI.WinForms.DataGrid
             {
                 string syncText = CalculateColumnSummarySync(colIndex, col, count);
                 _cachedSummaryTexts[colIndex] = syncText;
+
+                // The cache is now authoritative for this column; columns without a cached entry are still
+                // computed on demand because the clean-path lookup requires a cache hit.
+                _summariesDirty = false;
                 return syncText;
             }
 
@@ -5232,9 +5456,7 @@ namespace ZeroUI.WinForms.DataGrid
                 int mRow = isIdentity ? i : _rowIndexMap[i];
                 buf.Reset();
                 GetCellValueResolved(mRow, colIndex, ref buf);
-                string s = buf.Text.ToString();
-                if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
-                    double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
+                if (TryParseSummaryValue(buf.Text, out double val))
                 {
                     sum += val;
                     if (val < min) min = val;
@@ -5269,11 +5491,30 @@ namespace ZeroUI.WinForms.DataGrid
             };
         }
 
+        /// <summary>
+        /// Parses a summary operand from a cell span: the raw text first, then with group separators removed.
+        /// Allocation-free on modern runtimes.
+        /// </summary>
+        private static bool TryParseSummaryValue(ReadOnlySpan<char> text, out double value)
+        {
+            if (TryParseInvariantSpan(text, out value)) return true;
+            return text.IndexOf(',') >= 0 && TryParseInvariantNumber(text, stripGroupSeparators: true, out value);
+        }
+
+        private void CancelAndDisposeSummaryCts()
+        {
+            var cts = _summaryCts;
+            _summaryCts = null;
+            if (cts == null) return;
+            try { cts.Cancel(); } catch (ObjectDisposedException) { }
+            cts.Dispose();
+        }
+
         private void TriggerBackgroundSummaryCalculation()
         {
             if (_isCalculatingSummaries || _dataSource == null) return;
             _isCalculatingSummaries = true;
-            _summaryCts?.Cancel();
+            CancelAndDisposeSummaryCts();
             _summaryCts = new System.Threading.CancellationTokenSource();
             var token = _summaryCts.Token;
 
@@ -5294,6 +5535,7 @@ namespace ZeroUI.WinForms.DataGrid
             {
                 _summariesDirty = false;
                 _isCalculatingSummaries = false;
+                CancelAndDisposeSummaryCts();
                 return;
             }
 
@@ -5317,9 +5559,7 @@ namespace ZeroUI.WinForms.DataGrid
                         int mRow = isIdentity ? i : _rowIndexMap[i];
                         buf.Reset();
                         source.GetCellValue(mRow, item.ColIndex, ref buf);
-                        string s = buf.Text.ToString();
-                        if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
-                            double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
+                        if (TryParseSummaryValue(buf.Text, out double val))
                         {
                             sum += val;
                             if (val < min) min = val;
@@ -5371,6 +5611,15 @@ namespace ZeroUI.WinForms.DataGrid
                             }
                             _summariesDirty = false;
                             _isCalculatingSummaries = false;
+
+                            // The calculation finished: release its token source if it is still the active one.
+                            var completedCts = _summaryCts;
+                            if (completedCts != null && completedCts.Token == token)
+                            {
+                                _summaryCts = null;
+                                completedCts.Dispose();
+                            }
+
                             if (ShowFooter && IsHandleCreated)
                             {
                                 int footerH = _footerHeight;
@@ -5393,27 +5642,120 @@ namespace ZeroUI.WinForms.DataGrid
                 UnwireAsyncVirtualSource();
                 RemoveClockSubscribed();
                 ZeroTheme.ThemeChanged -= OnThemeChanged;
-                _summaryCts?.Cancel();
-                _summaryCts?.Dispose();
-                _summaryCts = null;
+                CancelAndDisposeSummaryCts();
+                var sortCts = _sortCts;
+                _sortCts = null;
+                if (sortCts != null)
+                {
+                    try { sortCts.Cancel(); } catch (ObjectDisposedException) { }
+                    sortCts.Dispose();
+                }
                 _autoFilterEditor.Dispose();
                 _inPlaceEditor.Dispose();
                 _numericEditor.Dispose();
                 _dateEditor.Dispose();
                 _maskedEditor.Dispose();
+
+                // Deselect the fonts from the memory DC before deleting the HFONT handles.
+                ReleaseNativeFonts();
                 _dibSection.Dispose();
-                if (_hFont != IntPtr.Zero)
-                {
-                    NativeMethods.DeleteObject(_hFont);
-                    _hFont = IntPtr.Zero;
-                }
-                if (_hHeaderFont != IntPtr.Zero)
-                {
-                    NativeMethods.DeleteObject(_hHeaderFont);
-                    _hHeaderFont = IntPtr.Zero;
-                }
             }
             base.Dispose(disposing);
+
+            if (disposing)
+            {
+                if (_retiredFonts != null)
+                {
+                    foreach (var retired in _retiredFonts) retired.Dispose();
+                    _retiredFonts = null;
+                }
+                if (_ownedFont != null)
+                {
+                    _ownedFont.Dispose();
+                    _ownedFont = null;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Per-frame cache of raw cell text for merge-enabled columns. Holds a three-row ring (previous, current,
+        /// next) so each merge comparison reuses already-resolved neighbors instead of re-reading them from the
+        /// data source several times per cell and frame.
+        /// </summary>
+        private sealed class CellMergeRowCache
+        {
+            private const int Slots = 3;
+            private char[][] _text = Array.Empty<char[]>();
+            private int[] _length = Array.Empty<int>();
+            private int[] _row = Array.Empty<int>();
+            private int _columns;
+
+            /// <summary>Invalidates all cached rows; must be called at the start of every frame.</summary>
+            public void BeginFrame(int columnCount)
+            {
+                int needed = Math.Max(0, columnCount) * Slots;
+                if (_text.Length < needed)
+                {
+                    var text = new char[needed][];
+                    Array.Copy(_text, text, _text.Length);
+                    _text = text;
+                    Array.Resize(ref _length, needed);
+                    Array.Resize(ref _row, needed);
+                }
+                _columns = columnCount;
+                for (int i = 0; i < needed; i++)
+                {
+                    _row[i] = int.MinValue;
+                }
+            }
+
+            /// <summary>
+            /// Gets the raw text of a data cell; returns false for group/invalid rows.
+            /// The span is valid until the same slot is reused for another row.
+            /// </summary>
+            public bool TryGet(ZGrid grid, int visualRow, int column, out ReadOnlySpan<char> text)
+            {
+                text = ReadOnlySpan<char>.Empty;
+                if (visualRow < 0 || column < 0 || column >= _columns) return false;
+
+                int index = (visualRow % Slots) * _columns + column;
+                if (_row[index] != visualRow)
+                {
+                    _row[index] = visualRow;
+                    int modelRow = grid.GetModelRowIndex(visualRow);
+                    if (modelRow < 0)
+                    {
+                        _length[index] = -1;
+                    }
+                    else
+                    {
+                        CellValueBuffer buffer = new CellValueBuffer();
+                        grid.GetCellValueResolved(modelRow, column, ref buffer);
+                        ReadOnlySpan<char> source = buffer.Text;
+                        char[]? store = _text[index];
+                        if (store == null || store.Length < source.Length)
+                        {
+                            store = new char[Math.Max(16, source.Length)];
+                            _text[index] = store;
+                        }
+                        source.CopyTo(store);
+                        _length[index] = source.Length;
+                    }
+                }
+
+                int length = _length[index];
+                if (length < 0) return false;
+                text = new ReadOnlySpan<char>(_text[index], 0, length);
+                return true;
+            }
+
+            /// <summary>Returns true when both rows are data rows whose cell texts are equal.</summary>
+            public bool RowsMatch(ZGrid grid, int rowA, int rowB, int column)
+            {
+                return TryGet(grid, rowA, column, out ReadOnlySpan<char> a)
+                    && TryGet(grid, rowB, column, out ReadOnlySpan<char> b)
+                    && a.SequenceEqual(b);
+            }
         }
     }
 

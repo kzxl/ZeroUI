@@ -51,22 +51,65 @@ namespace ZeroUI.WinForms.Editors
                 ControlStyles.SupportsTransparentBackColor, true);
 
             Size = new Size(130, 36);
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            SetOwnedFont(new Font(ZeroUIConfig.DefaultFont.FontFamily, BaseFontSize, FontStyle.Bold));
             Cursor = Cursors.Hand;
             BackColor = Color.Transparent;
 
-            ZeroUIConfig.CornerStyleChanged += (s, e) =>
-            {
-                UpdateRegion();
-                Invalidate();
-            };
-            ZeroUIConfig.FontChanged += (s, e) =>
-            {
-                Font = new Font(ZeroUIConfig.DefaultFont.FontFamily, 9.5f, FontStyle.Bold);
-                UpdateRegion();
-                Invalidate();
-            };
+            ZeroUIConfig.CornerStyleChanged += OnCornerStyleChanged;
+            ZeroUIConfig.FontChanged += OnGlobalFontChanged;
         }
+
+        private const float BaseFontSize = 9.5f;
+        private const float BadgeFontSize = 7.5f;
+
+        // Pressed states mix the hover color further toward the contrast token so that
+        // Normal, Hover and Pressed are always visually distinct for every style and skin.
+        private const float HoverMix = 0.12f;
+        private const float PressedMix = 0.26f;
+
+        private Font? _ownedFont;
+        private Region? _ownedRegion;
+        private bool _isDisposed;
+
+        private void OnCornerStyleChanged(object? sender, EventArgs e)
+        {
+            if (_isDisposed || IsDisposed) return;
+            UpdateRegion();
+            Invalidate();
+        }
+
+        private void OnGlobalFontChanged(object? sender, EventArgs e)
+        {
+            if (_isDisposed || IsDisposed) return;
+            SetOwnedFont(new Font(ZeroUIConfig.DefaultFont.FontFamily, BaseFontSize, FontStyle.Bold));
+            UpdateRegion();
+            Invalidate();
+        }
+
+        /// <summary>
+        /// Assigns a Font allocated by this control and disposes the previously owned instance.
+        /// Fonts assigned by consumers are never disposed by the button.
+        /// </summary>
+        private void SetOwnedFont(Font font)
+        {
+            Font? previous = _ownedFont;
+            _ownedFont = font;
+            Font = font;
+            if (previous != null && !ReferenceEquals(previous, font))
+            {
+                previous.Dispose();
+            }
+        }
+
+        /// <summary>Gets a value indicating whether the pointer is over the button.</summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool IsHovered => _isHovered;
+
+        /// <summary>Gets a value indicating whether the primary mouse button is held down on the button.</summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool IsPressed => _isPressed;
 
         protected override void OnThemeChanged(ZeroSkin skin)
         {
@@ -189,16 +232,55 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
+            if (_isDisposed || Width <= 0 || Height <= 0) return;
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
+            Region? next = null;
             if (effRadius > 0)
             {
                 using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                Region = new Region(path);
+                next = new Region(path);
             }
-            else
+
+            ReplaceOwnedRegion(next);
+        }
+
+        /// <summary>
+        /// Swaps the control clip region and disposes the region previously created by this button.
+        /// </summary>
+        private void ReplaceOwnedRegion(Region? next)
+        {
+            Region? previous = _ownedRegion;
+            _ownedRegion = next;
+            Region = next;
+            if (previous != null && !ReferenceEquals(previous, next))
             {
-                Region = null;
+                previous.Dispose();
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && !_isDisposed)
+            {
+                _isDisposed = true;
+                ZeroUIConfig.CornerStyleChanged -= OnCornerStyleChanged;
+                ZeroUIConfig.FontChanged -= OnGlobalFontChanged;
+            }
+
+            base.Dispose(disposing);
+
+            if (disposing)
+            {
+                if (_ownedRegion != null)
+                {
+                    _ownedRegion.Dispose();
+                    _ownedRegion = null;
+                }
+                if (_ownedFont != null)
+                {
+                    _ownedFont.Dispose();
+                    _ownedFont = null;
+                }
             }
         }
 
@@ -251,15 +333,16 @@ namespace ZeroUI.WinForms.Editors
 
                 var badgeRect = new Rectangle(Width - badgeW - 8, (Height - badgeH) / 2, badgeW, badgeH);
                 using var badgePath = CreateRoundedRectangle(badgeRect, 9);
-                using var badgeBg = new SolidBrush(Color.FromArgb(220, 38, 38));
+                var badgePalette = CurrentPalette;
+                using var badgeBg = new SolidBrush(badgePalette.Danger);
                 g.FillPath(badgeBg, badgePath);
 
                 TextRenderer.DrawText(
                     g,
                     _badgeText,
-                    ZeroFontCache.Get("Segoe UI", 7.5f, FontStyle.Bold),
+                    ZeroFontCache.Get(Font.Name, BadgeFontSize, FontStyle.Bold),
                     badgeRect,
-                    Color.White,
+                    badgePalette.Surface,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             }
 
@@ -281,44 +364,54 @@ namespace ZeroUI.WinForms.Editors
 
             if (!Enabled)
             {
-                Color disabledBg = EffectiveSkin.IsDark ? Color.FromArgb(40, 44, 60) : Color.FromArgb(229, 231, 235);
-                return (disabledBg, palette.TextSecondary, Color.Transparent);
+                return (palette.Border, palette.TextSecondary, Color.Transparent);
             }
 
-            return _style switch
+            // Filled styles render their caption with the surface token, which contrasts with every accent token
+            // in both light and dark skins.
+            Color onAccent = palette.Surface;
+            Color contrast = palette.TextPrimary;
+
+            switch (_style)
             {
-                ZeroButtonStyle.Primary => _isPressed
-                    ? (palette.PrimaryHover, Color.White, Color.Transparent)
-                    : _isHovered
-                        ? (palette.PrimaryHover, Color.White, Color.Transparent)
-                        : (palette.Primary, Color.White, Color.Transparent),
+                case ZeroButtonStyle.Secondary:
+                    if (_isPressed) return (Mix(palette.Hover, palette.Primary, PressedMix), contrast, palette.Primary);
+                    if (_isHovered) return (palette.Hover, contrast, palette.Primary);
+                    return (palette.Surface, contrast, palette.Border);
 
-                ZeroButtonStyle.Secondary => _isPressed
-                    ? (palette.Hover, palette.TextPrimary, palette.Primary)
-                    : _isHovered
-                        ? (palette.Hover, palette.TextPrimary, palette.Border)
-                        : (palette.Surface, palette.TextPrimary, palette.Border),
+                case ZeroButtonStyle.Success:
+                    return (StateFill(palette.Success, contrast), onAccent, Color.Transparent);
 
-                ZeroButtonStyle.Success => _isPressed
-                    ? (palette.Success, Color.White, Color.Transparent)
-                    : _isHovered
-                        ? (palette.Success, Color.White, Color.Transparent)
-                        : (palette.Success, Color.White, Color.Transparent),
+                case ZeroButtonStyle.Danger:
+                    return (StateFill(palette.Danger, contrast), onAccent, Color.Transparent);
 
-                ZeroButtonStyle.Danger => _isPressed
-                    ? (palette.Danger, Color.White, Color.Transparent)
-                    : _isHovered
-                        ? (palette.Danger, Color.White, Color.Transparent)
-                        : (palette.Danger, Color.White, Color.Transparent),
+                case ZeroButtonStyle.Ghost:
+                    if (_isPressed) return (Mix(palette.Hover, palette.Primary, PressedMix), contrast, Color.Transparent);
+                    if (_isHovered) return (palette.Hover, contrast, Color.Transparent);
+                    return (Color.Transparent, contrast, Color.Transparent);
 
-                ZeroButtonStyle.Ghost => _isPressed
-                    ? (palette.Hover, palette.TextPrimary, Color.Transparent)
-                    : _isHovered
-                        ? (palette.Hover, palette.TextPrimary, Color.Transparent)
-                        : (Color.Transparent, palette.TextPrimary, Color.Transparent),
+                default:
+                    if (_isPressed) return (Mix(palette.PrimaryHover, contrast, PressedMix), onAccent, Color.Transparent);
+                    if (_isHovered) return (palette.PrimaryHover, onAccent, Color.Transparent);
+                    return (palette.Primary, onAccent, Color.Transparent);
+            }
+        }
 
-                _ => (palette.Primary, Color.White, Color.Transparent)
-            };
+        private Color StateFill(Color baseColor, Color contrast)
+        {
+            if (_isPressed) return Mix(baseColor, contrast, PressedMix);
+            if (_isHovered) return Mix(baseColor, contrast, HoverMix);
+            return baseColor;
+        }
+
+        /// <summary>Linearly interpolates two opaque theme tokens (amount 0 = <paramref name="from"/>, 1 = <paramref name="to"/>).</summary>
+        private static Color Mix(Color from, Color to, float amount)
+        {
+            amount = Math.Max(0f, Math.Min(1f, amount));
+            int r = (int)Math.Round(from.R + (to.R - from.R) * amount);
+            int g = (int)Math.Round(from.G + (to.G - from.G) * amount);
+            int b = (int)Math.Round(from.B + (to.B - from.B) * amount);
+            return Color.FromArgb(255, r, g, b);
         }
 
         private static GraphicsPath CreateRoundedRectangle(Rectangle rect, int radius) =>

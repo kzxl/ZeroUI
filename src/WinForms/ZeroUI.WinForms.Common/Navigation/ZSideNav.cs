@@ -94,8 +94,34 @@ namespace ZeroUI.WinForms.Navigation
             _expandedWidth = (int)Math.Round(_baseExpandedWidth * scaleFactor);
             _collapsedWidth = (int)Math.Round(_baseCollapsedWidth * scaleFactor);
             Width = _isCollapsed ? _collapsedWidth : _expandedWidth;
-            Font = new Font("Segoe UI", 9.5f, Font.Style);
+
+            // Point-based fonts are already rasterized at the device DPI, so the base size is applied once
+            // (never multiplied by the scale factor) and the current family is preserved.
+            var current = Font;
+            if (!ReferenceEquals(current, _ownedFont) || Math.Abs(current.Size - BaseFontSize) > 0.001f)
+            {
+                SetOwnedFont(new Font(current.FontFamily, BaseFontSize, current.Style));
+            }
             Invalidate();
+        }
+
+        private const float BaseFontSize = 9.5f;
+        private const string EmojiFamily = "Segoe UI Emoji";
+        private Font? _ownedFont;
+
+        /// <summary>
+        /// Assigns a Font allocated by this control and disposes the previously owned instance.
+        /// Ambient or externally assigned fonts are never disposed.
+        /// </summary>
+        private void SetOwnedFont(Font font)
+        {
+            Font? previous = _ownedFont;
+            _ownedFont = font;
+            Font = font;
+            if (previous != null && !ReferenceEquals(previous, font))
+            {
+                previous.Dispose();
+            }
         }
 
         protected override void OnHandleCreated(EventArgs e)
@@ -119,12 +145,14 @@ namespace ZeroUI.WinForms.Navigation
 
             Dock = DockStyle.Left;
             Width = _expandedWidth;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            SetOwnedFont(new Font(ZeroUIConfig.DefaultFont.FontFamily, BaseFontSize, FontStyle.Regular));
             BackColor = Color.Transparent;
 
             ZeroTheme.ThemeChanged += OnThemeChanged;
-            ZeroUIConfig.CornerStyleChanged += (s, e) => Invalidate();
+            ZeroUIConfig.CornerStyleChanged += OnCornerStyleChanged;
         }
+
+        private void OnCornerStyleChanged(object? sender, EventArgs e) => Invalidate();
 
         #region Public Properties
 
@@ -373,9 +401,12 @@ namespace ZeroUI.WinForms.Navigation
 
             // 2. Brand Header (Top 56px)
             int headerH = (int)Math.Round(_baseHeaderHeight * _currentDpiScale);
-            var logoFont = ZeroFontCache.Get("Segoe UI Emoji", 15f * _currentDpiScale, FontStyle.Regular);
-            var titleFont = ZeroFontCache.Get("Segoe UI", 10.5f * _currentDpiScale, FontStyle.Bold);
-            var subFont = ZeroFontCache.Get("Segoe UI", 7.5f * _currentDpiScale, FontStyle.Regular);
+            // Point-sized fonts are rasterized at the device DPI by GDI+, so sizes are applied once (unscaled);
+            // only pixel geometry is multiplied by the DPI scale factor.
+            string familyName = Font.Name;
+            var logoFont = ZeroFontCache.Get(EmojiFamily, 15f, FontStyle.Regular);
+            var titleFont = ZeroFontCache.Get(familyName, 10.5f, FontStyle.Bold);
+            var subFont = ZeroFontCache.Get(familyName, 7.5f, FontStyle.Regular);
             using (var logoBrush = new SolidBrush(palette.Primary))
             using (var titleBrush = new SolidBrush(palette.TextPrimary))
             using (var subBrush = new SolidBrush(palette.TextSecondary))
@@ -405,11 +436,11 @@ namespace ZeroUI.WinForms.Navigation
             int paddingX = _isCollapsed ? (int)Math.Round(6 * _currentDpiScale) : (int)Math.Round(10 * _currentDpiScale);
             int itemW = w - (paddingX * 2);
 
-            var catFont = ZeroFontCache.Get("Segoe UI", 7.5f * _currentDpiScale, FontStyle.Bold);
-            var itemFont = ZeroFontCache.Get("Segoe UI", 9.2f * _currentDpiScale, FontStyle.Regular);
-            var itemBold = ZeroFontCache.Get("Segoe UI", 9.2f * _currentDpiScale, FontStyle.Bold);
-            var iconFont = ZeroFontCache.Get("Segoe UI Emoji", 11f * _currentDpiScale, FontStyle.Regular);
-            var badgeFont = ZeroFontCache.Get("Segoe UI", 7.5f * _currentDpiScale, FontStyle.Bold);
+            var catFont = ZeroFontCache.Get(familyName, 7.5f, FontStyle.Bold);
+            var itemFont = ZeroFontCache.Get(familyName, 9.2f, FontStyle.Regular);
+            var itemBold = ZeroFontCache.Get(familyName, 9.2f, FontStyle.Bold);
+            var iconFont = ZeroFontCache.Get(EmojiFamily, 11f, FontStyle.Regular);
+            var badgeFont = ZeroFontCache.Get(familyName, 7.5f, FontStyle.Bold);
 
             for (int i = 0; i < _items.Count; i++)
             {
@@ -419,7 +450,7 @@ namespace ZeroUI.WinForms.Navigation
                 if (!_isCollapsed && !string.IsNullOrEmpty(item.Category) && item.Category != lastCategory)
                 {
                     lastCategory = item.Category;
-                    using var catBrush = new SolidBrush(Color.FromArgb(148, 163, 184));
+                    using var catBrush = new SolidBrush(palette.TextSecondary);
                     g.DrawString(item.Category.ToUpperInvariant(), catFont, catBrush, 16 * _currentDpiScale, curY + 4 * _currentDpiScale);
                     curY += (int)Math.Round(_baseCatHeight * _currentDpiScale);
                 }
@@ -487,8 +518,8 @@ namespace ZeroUI.WinForms.Navigation
                         using var bPath = ZeroUIConfig.CreateRoundedRectangle(bRect, (int)Math.Round(8 * _currentDpiScale));
                         g.FillPath(bBrush, bPath);
 
-                        using var bTextBrush = new SolidBrush(Color.White);
-                        var sfBadge = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                        using var bTextBrush = new SolidBrush(palette.Surface);
+                        using var sfBadge = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                         g.DrawString(bStr, badgeFont, bTextBrush, bRect, sfBadge);
                     }
                 }
@@ -504,7 +535,7 @@ namespace ZeroUI.WinForms.Navigation
                 g.DrawLine(sepPen, 8 * _currentDpiScale, footerY, w - 8 * _currentDpiScale, footerY);
             }
 
-            var footFont = ZeroFontCache.Get("Segoe UI", 7.5f * _currentDpiScale, FontStyle.Regular);
+            var footFont = ZeroFontCache.Get(familyName, 7.5f, FontStyle.Regular);
             using (var footBrush = new SolidBrush(palette.TextSecondary))
             {
                 if (!_isCollapsed)
@@ -524,15 +555,20 @@ namespace ZeroUI.WinForms.Navigation
         {
             if (disposing)
             {
-            ZeroTheme.ThemeChanged -= OnThemeChanged;
+                ZeroTheme.ThemeChanged -= OnThemeChanged;
+                ZeroUIConfig.CornerStyleChanged -= OnCornerStyleChanged;
                 _toolTip.Dispose();
             }
             base.Dispose(disposing);
+            if (disposing && _ownedFont != null)
+            {
+                _ownedFont.Dispose();
+                _ownedFont = null;
+            }
         }
-    
-    private void OnThemeChanged(object sender, EventArgs e) => Invalidate();
 
-}
+        private void OnThemeChanged(object? sender, EventArgs e) => Invalidate();
+    }
 
     [Obsolete("Use SideNavItem instead.")]
     public class ZeroSideNavItem : SideNavItem

@@ -62,8 +62,7 @@ namespace ZeroUI.WinForms.Rendering
 
         internal static int RoundBackingDimension(int requested)
         {
-            int rounded = Math.Max(256, ((requested + 255) / 256) * 256);
-            return rounded > requested * 2L ? Math.Max(256, ((requested + 255) / 256) * 256) : rounded;
+            return Math.Max(256, ((requested + 255) / 256) * 256);
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
@@ -100,6 +99,25 @@ namespace ZeroUI.WinForms.Rendering
         }
 
         private IntPtr _selectedFont;
+
+        /// <summary>
+        /// Restores the font that was selected into the memory DC before the first <see cref="SelectFont"/> call.
+        /// Callers must invoke this before deleting an HFONT that may still be selected into this DC.
+        /// </summary>
+        public void DeselectFont()
+        {
+            if (_hMemDC != IntPtr.Zero && _hOldFont != IntPtr.Zero)
+            {
+                NativeMethods.SelectObject(_hMemDC, _hOldFont);
+            }
+            _hOldFont = IntPtr.Zero;
+            _selectedFont = IntPtr.Zero;
+        }
+
+        /// <summary>
+        /// Gets the HFONT currently selected into the memory DC through <see cref="SelectFont"/>, or zero when none is selected.
+        /// </summary>
+        public IntPtr SelectedFont => _selectedFont;
 
         public void FillRectangle(int x, int y, int width, int height, uint colorRef)
         {

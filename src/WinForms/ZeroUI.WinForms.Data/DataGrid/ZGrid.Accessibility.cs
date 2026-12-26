@@ -181,13 +181,14 @@ namespace ZeroUI.WinForms.DataGrid
             int topOffset = DataTopOffset();
             if (clientY < topOffset) return -1;
 
-            for (int r = 0; r < VisualRowCount; r++)
-            {
-                int y = topOffset + GetRowY(r) - _scrollY;
-                if (clientY >= y && clientY < y + _rowHeight) return r;
-            }
+            // O(log E) lookup of the row band containing the point, then confirm it lies inside the
+            // record line itself rather than the expanded detail area below it.
+            int contentY = clientY - topOffset + _scrollY;
+            int r = FindVisualRowAtContentY(contentY, VisualRowCount);
+            if (r < 0) return -1;
 
-            return -1;
+            int y = topOffset + GetRowY(r) - _scrollY;
+            return clientY >= y && clientY < y + _rowHeight ? r : -1;
         }
 
         protected override AccessibleObject CreateAccessibilityInstance()
