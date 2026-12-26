@@ -124,7 +124,7 @@ namespace ZeroUI.WinForms.DataGrid
             return text;
         }
 
-        partial void PaintRowPreviewIfEnabled(int width, int height, int topOffset, int footerH, int textHeight)
+        private void PaintRowPreviewIfEnabled(int width, int height, int topOffset, int footerH, int textHeight)
         {
             if (!IsRowPreviewEnabled || width <= 0) return;
 
