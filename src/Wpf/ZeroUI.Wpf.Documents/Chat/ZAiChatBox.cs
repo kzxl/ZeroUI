@@ -42,7 +42,7 @@ namespace ZeroUI.Wpf.Documents
         private bool _useStreaming = true;
         private bool _showReasoning = true;
         private bool _showContextBar = false;
-        private string _contextBarPrefix = "📌 Context:";
+        private string _contextBarPrefix = "Context:";
         private string _contextBarEmptyText = "Global";
         private string _attachmentDataKey = "image_base64";
         private System.Threading.CancellationTokenSource? _activeFlowCts;
@@ -319,7 +319,7 @@ namespace ZeroUI.Wpf.Documents
             var titleStack = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             var botIcon = new TextBlock
             {
-                Text = "🤖",
+                Text = "AI",
                 FontSize = 18,
                 Margin = new Thickness(0, 0, 8, 0),
                 VerticalAlignment = VerticalAlignment.Center
@@ -347,7 +347,7 @@ namespace ZeroUI.Wpf.Documents
 
             _clearButton = new Button
             {
-                Content = "🗑 Clear",
+                Content = "Clear",
                 Background = Brushes.Transparent,
                 Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
                 BorderThickness = new Thickness(0),
@@ -485,7 +485,7 @@ namespace ZeroUI.Wpf.Documents
 
             _sendButton = new Button
             {
-                Content = "Send ➢",
+                Content = "Send",
                 Background = new SolidColorBrush(Color.FromRgb(79, 70, 229)), // Indigo
                 Foreground = Brushes.White,
                 FontWeight = FontWeights.SemiBold,
@@ -710,7 +710,7 @@ namespace ZeroUI.Wpf.Documents
             {
                 if (assistantMsg == null)
                 {
-                    AppendAssistantMessage($"⚠️ {ex.Message}");
+                    AppendAssistantMessage(ex.Message);
                 }
                 StreamingState = ChatStreamingState.Error;
                 return null;
@@ -880,7 +880,7 @@ namespace ZeroUI.Wpf.Documents
             string timeAndLatency = msg.Timestamp.ToLocalTime().ToString("HH:mm:ss");
             if (!isUser && msg.LatencyMs.HasValue && msg.LatencyMs.Value > 0)
             {
-                timeAndLatency += $"  ⚡ {msg.LatencyMs.Value:F0}ms";
+                timeAndLatency += $"  {msg.LatencyMs.Value:F0}ms";
             }
 
             var timeTextBlock = new TextBlock
@@ -898,7 +898,7 @@ namespace ZeroUI.Wpf.Documents
             {
                 var reasoningBlock = new TextBlock
                 {
-                    Text = $"🧠 {msg.Reasoning}",
+                    Text = msg.Reasoning,
                     FontSize = 11,
                     FontStyle = FontStyles.Italic,
                     Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
@@ -934,7 +934,7 @@ namespace ZeroUI.Wpf.Documents
                         : string.Empty;
                     var actBtn = new Button
                     {
-                        Content = $"🔗 {act.Label}{modesBadge}",
+                        Content = $"{act.Label}{modesBadge}",
                         Background = new SolidColorBrush(Color.FromRgb(23, 37, 84)),
                         Foreground = new SolidColorBrush(Color.FromRgb(147, 197, 253)),
                         BorderBrush = new SolidColorBrush(Color.FromRgb(59, 130, 246)),
@@ -956,7 +956,7 @@ namespace ZeroUI.Wpf.Documents
             {
                 var copyButton = new Button
                 {
-                    Content = "📋 Copy",
+                    Content = "Copy",
                     Background = Brushes.Transparent,
                     Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
                     BorderThickness = new Thickness(0),

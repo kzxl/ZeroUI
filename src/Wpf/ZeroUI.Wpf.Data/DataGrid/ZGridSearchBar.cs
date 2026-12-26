@@ -54,7 +54,7 @@ namespace ZeroUI.Wpf.DataGrid
             var searchStack = new DockPanel();
             var searchIcon = new TextBlock
             {
-                Text = "🔍",
+                Text = "Find:",
                 FontSize = 11,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 6, 0),
@@ -90,14 +90,14 @@ namespace ZeroUI.Wpf.DataGrid
             grid.Children.Add(_matchCounter);
 
             // 3. Density Button
-            _densityBtn = CreateToolbarButton("📏 Density: Normal");
+            _densityBtn = CreateToolbarButton("Density: Normal");
             _densityBtn.Margin = new Thickness(0, 0, 8, 0);
             _densityBtn.Click += (s, e) => ToggleDensity();
             Grid.SetColumn(_densityBtn, 3);
             grid.Children.Add(_densityBtn);
 
             // 4. Export Button
-            _exportBtn = CreateToolbarButton("📥 Export CSV");
+            _exportBtn = CreateToolbarButton("Export CSV");
             _exportBtn.Click += (s, e) => ExportTriggered?.Invoke(this, EventArgs.Empty);
             Grid.SetColumn(_exportBtn, 4);
             grid.Children.Add(_exportBtn);
@@ -154,10 +154,10 @@ namespace ZeroUI.Wpf.DataGrid
 
             _densityBtn.Content = _currentDensity switch
             {
-                GridDensity.Compact => "📏 Density: Compact",
-                GridDensity.Middle => "📏 Density: Normal",
-                GridDensity.Loose => "📏 Density: Comfortable",
-                _ => "📏 Density"
+                GridDensity.Compact => "Density: Compact",
+                GridDensity.Middle => "Density: Normal",
+                GridDensity.Loose => "Density: Comfortable",
+                _ => "Density"
             };
 
             DensityChanged?.Invoke(this, _currentDensity);

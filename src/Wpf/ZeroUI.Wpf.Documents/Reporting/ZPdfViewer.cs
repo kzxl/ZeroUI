@@ -86,7 +86,7 @@ namespace ZeroUI.Wpf.Reporting
                     _viewMode = value;
                     if (_btnViewMode != null)
                     {
-                        _btnViewMode.Content = _viewMode == PdfViewMode.ContinuousScroll ? "📜 Continuous" : "📄 Single Page";
+                        _btnViewMode.Content = _viewMode == PdfViewMode.ContinuousScroll ? "Continuous" : "Single Page";
                     }
                     RebuildPages();
                 }
@@ -146,8 +146,8 @@ namespace ZeroUI.Wpf.Reporting
             var barPanel = new StackPanel { Orientation = Orientation.Horizontal };
 
             // Open & Print buttons
-            var btnOpen = CreateToolbarButton("📂 Open", (s, e) => OpenFileDialogPrompt());
-            var btnPrint = CreateToolbarButton("🖨️ Print", (s, e) => ExecutePrint());
+            var btnOpen = CreateToolbarButton("Open", (s, e) => OpenFileDialogPrompt());
+            var btnPrint = CreateToolbarButton("Print", (s, e) => ExecutePrint());
             barPanel.Children.Add(btnOpen);
             barPanel.Children.Add(btnPrint);
             barPanel.Children.Add(CreateSeparator());
@@ -177,16 +177,16 @@ namespace ZeroUI.Wpf.Reporting
             barPanel.Children.Add(CreateSeparator());
 
             // View Mode
-            _btnViewMode = CreateToolbarButton("📜 Continuous", (s, e) =>
+            _btnViewMode = CreateToolbarButton("Continuous", (s, e) =>
                 ViewMode = (_viewMode == PdfViewMode.ContinuousScroll) ? PdfViewMode.SinglePage : PdfViewMode.ContinuousScroll);
             barPanel.Children.Add(_btnViewMode);
             barPanel.Children.Add(CreateSeparator());
 
             // Zoom Controls
-            var btnZoomOut = CreateToolbarButton("➖", (s, e) => ZoomFactor *= 0.85);
-            var btnZoomIn = CreateToolbarButton("➕", (s, e) => ZoomFactor *= 1.15);
+            var btnZoomOut = CreateToolbarButton("−", (s, e) => ZoomFactor *= 0.85);
+            var btnZoomIn = CreateToolbarButton("+", (s, e) => ZoomFactor *= 1.15);
             var btnFitWidth = CreateToolbarButton("↔ Fit Width", (s, e) => ApplyFitWidth());
-            var btnFitPage = CreateToolbarButton("⛶ Fit Page", (s, e) => ApplyFitPage());
+            var btnFitPage = CreateToolbarButton("Fit Page", (s, e) => ApplyFitPage());
 
             barPanel.Children.Add(btnZoomOut);
             barPanel.Children.Add(btnZoomIn);
