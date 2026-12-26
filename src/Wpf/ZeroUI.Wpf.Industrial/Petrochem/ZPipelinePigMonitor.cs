@@ -258,8 +258,5 @@ namespace ZeroUI.Wpf.Petrochem
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

@@ -248,7 +248,4 @@ public void CompleteUnit()
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

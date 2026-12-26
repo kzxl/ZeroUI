@@ -354,7 +354,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

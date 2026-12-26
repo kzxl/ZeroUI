@@ -9,7 +9,8 @@ Key objectives:
 1. **Wave 1 — P0 Performance, Resource Safety & Broken Flagship Visuals — COMPLETED (`6f49797`..`e95a3ed`)**: Eliminated frame-loop CPU waste, hot-path GC allocations, GDI/Font leaks, `NU1903` vulnerable transitive dependencies (`SQLitePCLRaw.bundle_e_sqlite3 3.0.3`), and broken dark/light flagship visuals across Core, WinForms, and WPF.
 2. **Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning) — COMPLETED (`a55694f`..`29b0030`)**: Removed all 1,113 `[Obsolete]` shims (`10,670+` lines deleted), removed `<NoWarn>CS0618</NoWarn>` from all 13 `.csproj` files, eliminated all `57` `CS0067` and `2` `CS0414` warnings, canonicalized `ZeroWpfStyles` XAML, and published `docs/MIGRATION_V4.md`.
 3. **Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & Compiled XAML — COMPLETED (PR #8, #9, #10 + Wave 2D)**: Expanded to 33 semantic tokens + `ZeroDesignMetrics`, achieved WCAG 2.1 AA across all 9 built-in skins, added `ZeroSvgPaths`/`ZeroWpfVectorIcons` and removed flagship chrome emoji, added solid 1.5px WinForms focus rings, compiled `ZeroWpfStyles` into 8 BAML `ResourceDictionary` files (fixing 4 dead `DynamicResource` keys and capping shadow opacity `<= 0.16`), and tokenized flagship chrome colors/cached WinForms paint fonts.
-4. **Wave 3 — Core Engine Extraction & Monolith Decomposition**: Extract shared grid, layout, chart, and process-map view engines into `ZeroUI.Core` and split oversized files into cohesive, maintainable partial/module units.
+4. **Wave 3 — Core Engine Extraction & Monolith Decomposition — COMPLETED (PR #12, #13, #14 + Wave 3D)**: Extracted pure-BCL `GridFilterEngine`, `GridSummaryEngine`, `GridLayoutSerializer`, and `ProcessMapEngine` into `ZeroUI.Core`; decomposed WinForms `ZGrid.cs` (5,769 -> 657 lines, 6 partials), WinForms `ZProcessMap.cs` (3,349 -> 888 lines, 4 partials), and WPF `ZProcessMap.cs` (1,945 -> 439 lines, 4 partials); removed 313 empty legacy compatibility regions.
+5. **Wave 3.5 — ZeroUI AI Extensions & Agentic Controls Suite**: Pure-BCL `IZeroAiClient` + `ZeroAiGuardrailPipeline` + `ZeroAiControlModels`, `ZAgentRunInspector` (WinForms/WPF), and phased rollout of smart search/paste/diff/OCR/SCADA AI controls (see [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md)).
 5. **Wave 4 — Full WinForms & WPF Parity (8 Clusters)**: Achieve feature and control parity across all 8 cluster packages (`Common`, `Design`, `Editors`, `Data`, `Charts`, `Industrial`, `Documents`, `Media`), including porting missing WPF-only creative/inspection `Media` editors to WinForms and hardening automated parity inspection tests.
 6. **Wave 5 — Modular Demos, CI Benchmarks & Release Readiness**: Decompose monolithic demo hosts into feature-area modules, add real CI regression benchmarks, and complete `v4.0.0` pre-release verification.
 
@@ -94,11 +95,19 @@ Executed as 3 parallel disjoint worktrees:
 - **Wave 2C — Compiled WPF BAML Styles (PR #10, `c81ae64`)**: Extracted 2,700+ lines of inline XAML from `ZeroWpfStyles.cs` into 8 compiled BAML `ResourceDictionary` files across `Common`, `Editors`, `Industrial`, and `Media`; fixed 4 dead `DynamicResource` keys (`TextPlaceholder`, `FocusBorder`, `BorderHover`, `BgDarker`); capped popup/menu/flyout `DropShadowEffect` opacity at `<= 0.16`; replaced `ZInfoBar` emoji with vector `<Path>` elements and `ZeroUI.On*` tokens; added `PackUriHelper.UriSchemePack` registration and recursive `Style.Seal()` for headless STA safety.
 - **Wave 2D — Flagship Chrome Tokenization, Font-Cache Cleanup & Docs (`feat/wave2d-token-cleanup-docs`)**: Reduced hardcoded color literals across `WinForms.Common`, `WinForms.Editors`, `Wpf.Common`, and `Wpf.Editors` from **650 -> 519** (`-131`, keeping intentional swatches in `ZColorPicker`, diagnostic HUDs, and semantic alpha overlays) and per-control/per-paint `new Font(...)` calls from **248 -> 170** (`-78`) via `ZeroFontCache.Get(...)`. Updated theming, UI standards, roadmap, changelog, and README.
 
-### Wave 3 — Core Engine Extraction & Monolith Decomposition
+### Wave 3 — Core Engine Extraction & Monolith Decomposition (COMPLETED)
 
-- Extract shared headless data/layout/chart/process-map engines into `ZeroUI.Core` so WinForms and WPF act as thin, deterministic rendering shells.
-- Split oversized monolithic classes (`WinForms ZGrid.cs`, `WinForms ZProcessMap.cs`, `WPF ZProcessMap.cs`) into cohesive partial/module files with single responsibilities.
-- Enforce `net462`, `net8.0`, and `net10.0` compatibility without sacrificing hot-path zero-allocation invariants.
+- **Wave 3A — Shared Core Engines (PR #12, `46e6c33`)**: Extracted pure-BCL `GridFilterEngine`, `GridSummaryEngine`, `GridLayoutSerializer`, and `ProcessMapEngine` into `ZeroUI.Core` (`netstandard2.0;net462;net8.0;net10.0`). Wired WinForms `ZGrid`, WPF `ZGrid.DataOperations` (eliminating per-cell summary string allocations), and WinForms/WPF `ZProcessMap`. Added `tests/ZeroUI.Core.Tests/Wave3CoreEnginesTests.cs` (`692/692` Core tests).
+- **Wave 3B — WinForms `ZGrid` Decomposition (PR #13, `77563fa`)**: Split `ZGrid.cs` (5,435 lines after 3A) into 6 partial modules (`ZGrid.cs` 657, `DataOperations` 1,453, `Rendering` 1,192, `Input` 1,252, `Editing` 620, `MasterDetail` 452) with zero API/behavioral change.
+- **Wave 3C — WinForms & WPF `ZProcessMap` Decomposition (PR #14, `aaf85fa`)**: Split WinForms `ZProcessMap.cs` (3,334 -> 4 partials: 888 / 1,010 / 1,189 / 311) and WPF `ZProcessMap.cs` (1,930 -> 4 partials: 439 / 563 / 799 / 189).
+- **Wave 3D — Hygiene & Docs (`chore/wave3d-hygiene-and-docs`)**: Removed 313 empty legacy `#region Backward Compatibility Shims` blocks across `ZeroUI/src/`, published [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md), and synced architecture/roadmap/changelog docs.
+
+### Wave 3.5 — ZeroUI AI Extensions & Agentic Controls Suite
+
+See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md) for the complete 3-layer design:
+- **Wave 3.5A (Core Foundation & Inspector MVP)**: `IZeroAiClient`, `ZeroAiGuardrailPipeline` (PII redaction, token budget, Human-in-the-Loop approval), `ZeroAiControlModels`, and WinForms/WPF `ZAgentRunInspector`.
+- **Wave 3.5B (Enterprise Behaviors & Diff Review)**: `ZSmartSearchBehavior`, `ZSmartPasteBehavior`, `ZAiDiffReviewOverlay`.
+- **Wave 3.5C (Document, Media & Industrial AI)**: `ZAiWritingBehavior`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, `ZPromptStudio`, `ZVoiceInputButton`.
 
 ### Wave 4 — Full WinForms & WPF Parity (All 8 Clusters)
 

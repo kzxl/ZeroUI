@@ -312,7 +312,4 @@ namespace ZeroUI.WinForms.Logistics
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

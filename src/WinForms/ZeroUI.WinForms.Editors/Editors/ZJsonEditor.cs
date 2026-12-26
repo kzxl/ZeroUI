@@ -419,7 +419,4 @@ namespace ZeroUI.WinForms.Editors
         #endregion
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

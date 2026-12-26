@@ -329,7 +329,4 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

@@ -42,7 +42,4 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

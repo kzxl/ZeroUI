@@ -294,7 +294,4 @@ namespace ZeroUI.WinForms.Process
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

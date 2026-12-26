@@ -261,8 +261,5 @@ namespace ZeroUI.Wpf.Network
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

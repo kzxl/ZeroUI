@@ -8,6 +8,12 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Core Engines & Monolith Decomposition (Wave 3 — PR #12, #13, #14 + Wave 3D)
+- **Shared Core Engines (PR #12, `46e6c33`)**: Extracted pure-BCL `GridFilterEngine`, `GridSummaryEngine`, `GridLayoutSerializer`, and `ProcessMapEngine` into `ZeroUI.Core` (`netstandard2.0;net462;net8.0;net10.0`). Wired WinForms `ZGrid`, WPF `ZGrid.DataOperations` (eliminating per-cell summary string allocations), and WinForms/WPF `ZProcessMap`. Added `Wave3CoreEnginesTests.cs`.
+- **WinForms `ZGrid` Split (PR #13, `77563fa`)**: Decomposed `ZGrid.cs` (5,435 lines after 3A) into 6 partial modules (`ZGrid.cs` 657, `DataOperations` 1,453, `Rendering` 1,192, `Input` 1,252, `Editing` 620, `MasterDetail` 452) with zero API or behavioral change.
+- **WinForms & WPF `ZProcessMap` Split (PR #14, `aaf85fa`)**: Decomposed WinForms `ZProcessMap.cs` into 4 partials (888 / 1,010 / 1,189 / 311) and WPF `ZProcessMap.cs` into 4 partials (439 / 563 / 799 / 189).
+- **Hygiene & AI Blueprint (Wave 3D)**: Stripped 313 empty legacy `#region Backward Compatibility Shims` blocks across `ZeroUI/src/` and published [`docs/architecture/ai-extensions-blueprint.md`](docs/architecture/ai-extensions-blueprint.md) detailing Wave 3.5 AI Extensions & Agentic Controls.
+
 ### Design System, Vector Icons & BAML (Wave 2 — PR #8, #9, #10 + Wave 2D)
 - **Semantic Tokens & WCAG 2.1 AA (PR #8, `84e7c83`)**: Expanded `ZeroPaletteTokens` to 33 tokens (`OnPrimary`, `OnSuccess`, `OnWarning`, `OnDanger`, `OnInfo`, `SurfaceElevated`, `FocusRing`, `Divider`, `OverlayBackdrop`) and added `ZeroDesignMetrics`. Fixed `ZeroColorUtils.GetBestContrastTextColor` and added `EnsureContrast`; achieved 0 WCAG 2.1 AA failures across all 9 built-in skins. Fixed `ZeroWpfTheme.ApplyPalette` to recompute `OnPrimary` when `PrimaryAccent` falls back to `SecondaryAccent`. Removed duplicate `ControlBase` theme subscription. Upgraded `PaintHelper.DrawFocusRing` to a solid 1.5px anti-aliased ring and wired focus rings + `On*` foregrounds into flagship WinForms/WPF controls.
 - **Vector Icons & Chrome Emoji Removal (PR #9, `f95f296`)**: Added `ZeroSvgPaths` (normalized 16x16 SVG paths for every `IconKey`), `MenuIcons.TryGetIconKey`, and `ZeroWpfVectorIcons` (thread-safe frozen `Geometry` cache). Replaced chrome emoji with vector icons across flagship WinForms and WPF `ZSideNav`, `ZEmptyState`, `ZAlertBanner`, `ZToastNotification`, and `ZModalDialog`; softened WPF toast shadow opacity to `0.16`.

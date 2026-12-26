@@ -361,7 +361,4 @@ internal sealed class FilterOperatorDisplayItem
         public override string ToString() => Operator.GetLocalizedName();
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

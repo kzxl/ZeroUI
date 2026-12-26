@@ -896,8 +896,5 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => UpdateThemeColors(isFocused: IsFocused);
 }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

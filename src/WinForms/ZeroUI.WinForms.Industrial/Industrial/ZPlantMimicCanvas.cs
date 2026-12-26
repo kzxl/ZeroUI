@@ -629,7 +629,4 @@ private void DrawGrid(Graphics g, bool isDark)
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

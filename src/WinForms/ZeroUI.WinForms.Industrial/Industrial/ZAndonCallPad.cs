@@ -257,7 +257,4 @@ Size = new Size(360, 90);
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

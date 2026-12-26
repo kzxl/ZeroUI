@@ -232,7 +232,4 @@ protected override void Dispose(bool disposing)
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

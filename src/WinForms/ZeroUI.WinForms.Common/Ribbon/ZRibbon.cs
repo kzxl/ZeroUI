@@ -1337,7 +1337,4 @@ namespace ZeroUI.WinForms.Ribbon
         public override Color MenuItemBorder => Color.Transparent;
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

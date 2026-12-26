@@ -1061,7 +1061,4 @@ namespace ZeroUI.Wpf.Documents
         #endregion
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

@@ -106,7 +106,4 @@ namespace ZeroUI.WinForms.Documents
         #endregion
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

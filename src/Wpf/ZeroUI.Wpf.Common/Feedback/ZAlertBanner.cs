@@ -23,7 +23,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

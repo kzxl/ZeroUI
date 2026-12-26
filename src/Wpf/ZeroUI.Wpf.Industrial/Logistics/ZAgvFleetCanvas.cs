@@ -220,8 +220,5 @@ namespace ZeroUI.Wpf.Logistics
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

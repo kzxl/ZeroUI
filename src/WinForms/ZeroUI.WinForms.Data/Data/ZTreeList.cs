@@ -1396,7 +1396,4 @@ namespace ZeroUI.WinForms.Data
     /// Preserved for 100% backward compatibility.
     /// </summary>
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

@@ -218,7 +218,4 @@ namespace ZeroUI.WinForms.Rendering.Optimizer
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }
