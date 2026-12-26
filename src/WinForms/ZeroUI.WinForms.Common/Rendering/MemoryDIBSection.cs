@@ -28,12 +28,13 @@ namespace ZeroUI.WinForms.Rendering
         public void EnsureSize(int width, int height, IntPtr hScreenDC)
         {
             if (width <= 0 || height <= 0) return;
-            if (_hMemDC != IntPtr.Zero && _width >= width && _height >= height) return;
+            if (_hMemDC != IntPtr.Zero && _width >= width && _height >= height &&
+                _width <= Math.Max(256L, width * 2L) && _height <= Math.Max(256L, height * 2L)) return;
 
             ReleaseResources();
 
-            _width = Math.Max(width, 100);
-            _height = Math.Max(height, 100);
+            _width = RoundBackingDimension(width);
+            _height = RoundBackingDimension(height);
 
             _hMemDC = NativeMethods.CreateCompatibleDC(hScreenDC);
 
@@ -57,6 +58,12 @@ namespace ZeroUI.WinForms.Rendering
             _hOldBmp = NativeMethods.SelectObject(_hMemDC, _hBitmap);
 
             NativeMethods.SetBkMode(_hMemDC, NativeMethods.TRANSPARENT);
+        }
+
+        internal static int RoundBackingDimension(int requested)
+        {
+            int rounded = Math.Max(256, ((requested + 255) / 256) * 256);
+            return rounded > requested * 2L ? Math.Max(256, ((requested + 255) / 256) * 256) : rounded;
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
@@ -83,13 +90,16 @@ namespace ZeroUI.WinForms.Rendering
 
         public void SelectFont(IntPtr hFont)
         {
-            if (_hMemDC == IntPtr.Zero || hFont == IntPtr.Zero) return;
+            if (_hMemDC == IntPtr.Zero || hFont == IntPtr.Zero || hFont == _selectedFont) return;
             IntPtr old = NativeMethods.SelectObject(_hMemDC, hFont);
             if (_hOldFont == IntPtr.Zero)
             {
                 _hOldFont = old;
             }
+            _selectedFont = hFont;
         }
+
+        private IntPtr _selectedFont;
 
         public void FillRectangle(int x, int y, int width, int height, uint colorRef)
         {
@@ -137,20 +147,12 @@ namespace ZeroUI.WinForms.Rendering
 
             fixed (char* pText = text)
             {
-                if (alignment == CellAlignment.Right)
-                {
-                    if (NativeMethods.GetTextExtentPoint32(_hMemDC, pText, text.Length, out SIZE sz))
-                    {
-                        x = Math.Max(rect.Left + 4, rect.Right - sz.cx - 8);
-                    }
-                }
-                else if (alignment == CellAlignment.Center)
-                {
-                    if (NativeMethods.GetTextExtentPoint32(_hMemDC, pText, text.Length, out SIZE sz))
-                    {
-                        x = Math.Max(rect.Left + 4, rect.Left + (rect.Width - sz.cx) / 2);
-                    }
-                }
+                uint align = alignment == CellAlignment.Right ? NativeMethods.TA_RIGHT :
+                    alignment == CellAlignment.Center ? NativeMethods.TA_CENTER : NativeMethods.TA_LEFT;
+                NativeMethods.SetTextAlign(_hMemDC, align | NativeMethods.TA_TOP | NativeMethods.TA_NOUPDATECP);
+                if (alignment == CellAlignment.Right) x = rect.Right - 8;
+                else if (alignment == CellAlignment.Center) x = rect.Left + rect.Width / 2;
+                else x = rect.Left + 8;
 
                 NativeMethods.ExtTextOut(
                     _hMemDC,
@@ -203,6 +205,7 @@ namespace ZeroUI.WinForms.Rendering
                 _hMemDC = IntPtr.Zero;
                 _pBits = null;
                 _lastTextColor = 0xFFFFFFFF;
+                _selectedFont = IntPtr.Zero;
             }
         }
 

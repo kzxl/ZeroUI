@@ -45,10 +45,10 @@ namespace ZeroUI.WinForms.Native
         public const int WM_SETCURSOR = 0x0020;
 
 
-        [DllImport("gdi32.dll", SetLastError = true)]
+        [DllImport("gdi32.dll", SetLastError = false)]
         public static extern IntPtr CreateCompatibleDC(IntPtr hdc);
 
-        [DllImport("gdi32.dll", SetLastError = true)]
+        [DllImport("gdi32.dll", SetLastError = false)]
         public static extern IntPtr CreateDIBSection(
             IntPtr hdc,
             ref BITMAPINFO pbmi,
@@ -57,7 +57,7 @@ namespace ZeroUI.WinForms.Native
             IntPtr hSection,
             uint dwOffset);
 
-        [DllImport("gdi32.dll", ExactSpelling = true, SetLastError = true)]
+        [DllImport("gdi32.dll", ExactSpelling = true, SetLastError = false)]
         public static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
 
         [DllImport("gdi32.dll", ExactSpelling = true, SetLastError = true)]
@@ -81,7 +81,7 @@ namespace ZeroUI.WinForms.Native
             int nYSrc,
             int dwRop);
 
-        [DllImport("gdi32.dll", EntryPoint = "ExtTextOutW", SetLastError = true, ExactSpelling = true)]
+        [DllImport("gdi32.dll", EntryPoint = "ExtTextOutW", SetLastError = false, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool ExtTextOut(
             IntPtr hdc,
@@ -100,6 +100,10 @@ namespace ZeroUI.WinForms.Native
             char* lpString,
             int c,
             out SIZE lpSize);
+
+        public const uint TA_LEFT = 0x0000, TA_RIGHT = 0x0002, TA_CENTER = 0x0006, TA_TOP = 0x0000, TA_NOUPDATECP = 0x0000;
+        [DllImport("gdi32.dll", ExactSpelling = true, SetLastError = false)]
+        public static extern uint SetTextAlign(IntPtr hdc, uint align);
 
 
         [DllImport("gdi32.dll", ExactSpelling = true)]

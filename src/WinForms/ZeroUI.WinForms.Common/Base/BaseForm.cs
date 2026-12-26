@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Threading.Tasks;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using ZeroUI.WinForms.Overlays;
 using ZeroUI.WinForms.Theme;
@@ -32,6 +33,7 @@ namespace ZeroUI.WinForms.Base
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
+            ApplyTitleBarTheme();
 
             if (!DesignMode)
             {
@@ -134,9 +136,19 @@ namespace ZeroUI.WinForms.Base
         {
             var palette = ZeroTheme.Palette;
             BackColor = palette.Surface;
+            ApplyTitleBarTheme();
             ForeColor = palette.TextPrimary;
             Invalidate(true);
         }
+
+        private void ApplyTitleBarTheme()
+        {
+            if (!IsHandleCreated || Environment.OSVersion.Platform != PlatformID.Win32NT || Environment.OSVersion.Version.Build < 17763) return;
+            try { int dark = ZeroTheme.IsDark ? 1 : 0; DwmSetWindowAttribute(Handle, 20, ref dark, sizeof(int)); } catch { }
+        }
+
+        [DllImport("dwmapi.dll", ExactSpelling = true)]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
         #region Built-in Overlay & Notification Helpers
 

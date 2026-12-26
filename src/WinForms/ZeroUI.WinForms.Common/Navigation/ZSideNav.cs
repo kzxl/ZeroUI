@@ -94,7 +94,7 @@ namespace ZeroUI.WinForms.Navigation
             _expandedWidth = (int)Math.Round(_baseExpandedWidth * scaleFactor);
             _collapsedWidth = (int)Math.Round(_baseCollapsedWidth * scaleFactor);
             Width = _isCollapsed ? _collapsedWidth : _expandedWidth;
-            Font = new Font(Font.FontFamily, 9.5f * scaleFactor, Font.Style);
+            Font = new Font("Segoe UI", 9.5f, Font.Style);
             Invalidate();
         }
 

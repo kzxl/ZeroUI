@@ -33,7 +33,7 @@ namespace ZeroUI.WinForms.Rendering
                 unchecked
                 {
                     int hash = 17;
-                    hash = hash * 31 + (family != null ? family.GetHashCode() : 0);
+                    hash = hash * 31 + (family != null ? StringComparer.OrdinalIgnoreCase.GetHashCode(family) : 0);
                     hash = hash * 31 + size.GetHashCode();
                     hash = hash * 31 + (int)style;
                     _hashCode = hash;

@@ -35,10 +35,10 @@ namespace ZeroUI.WinForms.Base
             {
                 _animSub = ZeroAnimationClock.Subscribe((delta, frame) =>
                 {
-                    if (IsHandleCreated && !IsDisposed)
+                    if (IsHandleCreated && !IsDisposed && Visible)
                     {
                         OnAnimationTick(delta, frame);
-                        Invalidate();
+                        if (IsHandleCreated && Visible && !IsDisposed) Invalidate();
                     }
                 });
             }
