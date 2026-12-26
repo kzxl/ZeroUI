@@ -6,7 +6,7 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-namespace ZeroUI.WinForms.Industrial.Workflow
+namespace ZeroUI.WinForms.Editors
 {
     /// <summary>
     /// ZFacetedFilterBar control for Workflow.

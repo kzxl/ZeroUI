@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ZeroUI.Wpf.Theme;
 
-namespace ZeroUI.Wpf.Industrial
+namespace ZeroUI.Wpf.Containers
 {
     /// <summary>
     /// Modern Fluent Design Card container with header, subtitle, and elevation styling.

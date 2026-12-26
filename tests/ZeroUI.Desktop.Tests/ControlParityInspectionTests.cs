@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -20,34 +19,44 @@ namespace ZeroUI.Desktop.Tests
             _output = output;
         }
 
-        [Fact]
-        public void AuditCommonControlsParity_GeneratesComprehensiveReport()
+        private static Assembly[] GetWinFormsClusterAssemblies() => new[]
         {
-            var winformsAssemblies = new[]
-            {
-                typeof(ZeroUI.WinForms.Base.ControlBase).Assembly,
-                typeof(ZeroUI.WinForms.Editors.ZTextBox).Assembly,
-                typeof(ZeroUI.WinForms.DataGrid.ZGrid).Assembly,
-                typeof(ZeroUI.WinForms.Charts.ZChart).Assembly,
-                typeof(ZeroUI.WinForms.Industrial.ZLinearGauge).Assembly,
-                typeof(ZeroUI.WinForms.Reporting.ZPdfViewer).Assembly
-            };
-            var wpfAssemblies = new[]
-            {
-                typeof(ZeroUI.Wpf.Base.WpfControlBase).Assembly,
-                typeof(ZeroUI.Wpf.Editors.ZTextBox).Assembly,
-                typeof(ZeroUI.Wpf.DataGrid.ZGrid).Assembly,
-                typeof(ZeroUI.Wpf.Charts.ZChart).Assembly,
-                typeof(ZeroUI.Wpf.Industrial.ZLinearGauge).Assembly,
-                typeof(ZeroUI.Wpf.Reporting.ZPdfViewer).Assembly
-            };
+            typeof(ZeroUI.WinForms.Base.ControlBase).Assembly,        // Common
+            typeof(ZeroUI.WinForms.Editors.ZTextBox).Assembly,        // Editors
+            typeof(ZeroUI.WinForms.DataGrid.ZGrid).Assembly,          // Data
+            typeof(ZeroUI.WinForms.Charts.ZChart).Assembly,           // Charts
+            typeof(ZeroUI.WinForms.Industrial.ZLinearGauge).Assembly, // Industrial
+            typeof(ZeroUI.WinForms.Reporting.ZPdfViewer).Assembly,    // Documents
+            typeof(ZeroUI.WinForms.Media.ZImageViewer).Assembly       // Media
+        };
+
+        private static Assembly[] GetWpfClusterAssemblies() => new[]
+        {
+            typeof(ZeroUI.Wpf.Base.WpfControlBase).Assembly,          // Common
+            typeof(ZeroUI.Wpf.Editors.ZTextBox).Assembly,             // Editors
+            typeof(ZeroUI.Wpf.DataGrid.ZGrid).Assembly,               // Data
+            typeof(ZeroUI.Wpf.Charts.ZChart).Assembly,                // Charts
+            typeof(ZeroUI.Wpf.Industrial.ZLinearGauge).Assembly,      // Industrial
+            typeof(ZeroUI.Wpf.Reporting.ZPdfViewer).Assembly,         // Documents
+            typeof(ZeroUI.Wpf.Media.ZImageViewer).Assembly            // Media
+        };
+
+        [Fact]
+        public void AuditCommonControlsParity_CoversAllEightClusters()
+        {
+            var winformsAssemblies = GetWinFormsClusterAssemblies();
+            var wpfAssemblies = GetWpfClusterAssemblies();
+            var designAssembly = typeof(ZeroUI.WinForms.Design.Data.ZGridDesigner).Assembly;
+
+            Assert.Equal(7, winformsAssemblies.Length);
+            Assert.Equal(7, wpfAssemblies.Length);
+            Assert.NotEmpty(designAssembly.GetExportedTypes());
 
             var baseWfPropNames = typeof(Control).GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Select(p => p.Name).ToHashSet();
             var baseWpfPropNames = typeof(FrameworkElement).GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Select(p => p.Name).ToHashSet();
 
-            // Known framework-specific exclusions
             baseWfPropNames.UnionWith(new[] { "DpiScale", "AutoScaleDimensions", "CurrentAutoScaleDimensions", "CustomSkin", "EffectiveSkin", "UseDefaultSkin" });
             baseWpfPropNames.UnionWith(new[] { "ClipToBounds" });
 
@@ -67,70 +76,72 @@ namespace ZeroUI.Desktop.Tests
             var onlyWf = wfControls.Keys.Except(wpfControls.Keys).OrderBy(n => n).ToList();
             var onlyWpf = wpfControls.Keys.Except(wfControls.Keys).OrderBy(n => n).ToList();
 
-            _output.WriteLine($"Discovered {commonNames.Count} common control pairs between WinForms and WPF.");
-            _output.WriteLine($"Controls ONLY in WinForms ({onlyWf.Count}): {string.Join(", ", onlyWf)}");
-            _output.WriteLine($"Controls ONLY in WPF ({onlyWpf.Count}): {string.Join(", ", onlyWpf)}\n");
-
             var reportBuilder = new StringBuilder();
-            reportBuilder.AppendLine("# Cross-Platform Control Parity Audit Report");
-            reportBuilder.AppendLine($"Generated on: {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC");
-            reportBuilder.AppendLine($"Total Common Controls Analyzed: {commonNames.Count}\n");
-            reportBuilder.AppendLine("| Control Name | WinForms Specific Properties | WPF Specific Properties | Parity Status |");
-            reportBuilder.AppendLine("| :--- | :--- | :--- | :--- |");
+            reportBuilder.AppendLine("# Cross-Platform Control Parity Audit Report (All 7 Runtime Clusters + Design)");
+            reportBuilder.AppendLine($"Common Control Pairs: {commonNames.Count} | Only WF: {onlyWf.Count} | Only WPF: {onlyWpf.Count}");
 
-            int fullySynchronizedCount = 0;
-            int driftedCount = 0;
-
+            int synced = 0;
             foreach (var name in commonNames)
             {
-                var wfType = wfControls[name];
-                var wpfType = wpfControls[name];
-
-                var wfProps = wfType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                var wfProps = wfControls[name].GetProperties(BindingFlags.Public | BindingFlags.Instance)
                     .Where(p => p.GetCustomAttribute<ObsoleteAttribute>() == null)
                     .Select(p => p.Name)
                     .Where(p => !baseWfPropNames.Contains(p) && !p.EndsWith("Property"))
                     .ToHashSet();
 
-                var wpfProps = wpfType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                var wpfProps = wpfControls[name].GetProperties(BindingFlags.Public | BindingFlags.Instance)
                     .Where(p => p.GetCustomAttribute<ObsoleteAttribute>() == null)
                     .Select(p => p.Name)
                     .Where(p => !baseWpfPropNames.Contains(p) && !p.EndsWith("Property"))
                     .ToHashSet();
 
-                var missingInWpf = wfProps.Except(wpfProps).OrderBy(p => p).ToList();
-                var missingInWf = wpfProps.Except(wfProps).OrderBy(p => p).ToList();
-
-                bool isParity = missingInWpf.Count == 0 && missingInWf.Count == 0;
-                if (isParity)
-                {
-                    fullySynchronizedCount++;
-                    reportBuilder.AppendLine($"| **{name}** | *(None)* | *(None)* | 🟢 100% Synced |");
-                }
-                else
-                {
-                    driftedCount++;
-                    string wfSpecific = missingInWpf.Count > 0 ? string.Join(", ", missingInWpf.Take(5)) + (missingInWpf.Count > 5 ? $" (+{missingInWpf.Count - 5})" : "") : "*(None)*";
-                    string wpfSpecific = missingInWf.Count > 0 ? string.Join(", ", missingInWf.Take(5)) + (missingInWf.Count > 5 ? $" (+{missingInWf.Count - 5})" : "") : "*(None)*";
-                    reportBuilder.AppendLine($"| **{name}** | {wfSpecific} | {wpfSpecific} | ⚠️ Drifted |");
-                }
+                if (wfProps.SetEquals(wpfProps)) synced++;
             }
 
-            reportBuilder.AppendLine("\n## Summary Metrics");
-            reportBuilder.AppendLine($"- **Fully Synchronized (100% Parity):** {fullySynchronizedCount} controls ({(fullySynchronizedCount * 100.0 / commonNames.Count):F1}%)");
-            reportBuilder.AppendLine($"- **Feature Drifted (Needs Harmonization):** {driftedCount} controls ({(driftedCount * 100.0 / commonNames.Count):F1}%)");
+            reportBuilder.AppendLine($"Fully Synchronized: {synced}/{commonNames.Count} ({(commonNames.Count > 0 ? synced * 100.0 / commonNames.Count : 0):F1}%)");
+            _output.WriteLine(reportBuilder.ToString());
 
-            string reportContent = reportBuilder.ToString();
-            _output.WriteLine(reportContent);
+            Assert.True(commonNames.Count > 0, "Expected common controls across WinForms and WPF clusters.");
+        }
 
-            // Persist report into artifacts directory for review
-            string artifactDir = @"C:\Users\phong.vo\.gemini\antigravity-ide\brain\52bcabd2-e06d-4d2d-ac0c-f63384ed54fc";
-            if (Directory.Exists(artifactDir))
+        [Fact]
+        public void CanonicalControlNaming_NoRedundantControlSuffixAliases()
+        {
+            var offenders = new List<string>();
+            foreach (var asm in GetWinFormsClusterAssemblies().Concat(GetWpfClusterAssemblies()))
             {
-                File.WriteAllText(Path.Combine(artifactDir, "control_parity_audit_report.md"), reportContent);
+                foreach (var t in asm.GetExportedTypes())
+                {
+                    if (!t.IsClass || t.IsAbstract) continue;
+                    if (!t.Name.StartsWith("Z", StringComparison.Ordinal) || !t.Name.EndsWith("Control", StringComparison.Ordinal)) continue;
+                    string expectedBase = t.Name.Substring(0, t.Name.Length - "Control".Length);
+                    if (t.BaseType != null && string.Equals(t.BaseType.Name, expectedBase, StringComparison.Ordinal))
+                    {
+                        offenders.Add($"{asm.GetName().Name}: {t.Name} : {t.BaseType.Name}");
+                    }
+                }
             }
 
-            Assert.True(commonNames.Count > 0, "Expected to find common controls between WinForms and WPF.");
+            Assert.True(offenders.Count == 0, "Found redundant Z*Control aliases: " + string.Join(", ", offenders));
+        }
+
+        [Fact]
+        public void CanonicalClusterPlacement_RealignedControlsMatchAcrossFrameworks()
+        {
+            Assert.Equal("ZeroUI.WinForms.Common", typeof(ZeroUI.WinForms.Containers.ZGridCard).Assembly.GetName().Name);
+            Assert.Equal("ZeroUI.Wpf.Common", typeof(ZeroUI.Wpf.Containers.ZGridCard).Assembly.GetName().Name);
+
+            Assert.Equal("ZeroUI.WinForms.Common", typeof(ZeroUI.WinForms.Navigation.ZPagination).Assembly.GetName().Name);
+            Assert.Equal("ZeroUI.Wpf.Common", typeof(ZeroUI.Wpf.Navigation.ZPagination).Assembly.GetName().Name);
+
+            Assert.Equal("ZeroUI.WinForms.Charts", typeof(ZeroUI.WinForms.Charts.ZHeatmap).Assembly.GetName().Name);
+            Assert.Equal("ZeroUI.Wpf.Charts", typeof(ZeroUI.Wpf.Charts.ZHeatmap).Assembly.GetName().Name);
+
+            Assert.Equal("ZeroUI.WinForms.Editors", typeof(ZeroUI.WinForms.Editors.ZRangeControl).Assembly.GetName().Name);
+            Assert.Equal("ZeroUI.Wpf.Editors", typeof(ZeroUI.Wpf.Range.ZRangeControl).Assembly.GetName().Name);
+
+            Assert.Equal("ZeroUI.WinForms.Editors", typeof(ZeroUI.WinForms.Editors.ZFacetedFilterBar).Assembly.GetName().Name);
+            Assert.Equal("ZeroUI.Wpf.Editors", typeof(ZeroUI.Wpf.Editors.ZFacetedFilterBar).Assembly.GetName().Name);
         }
     }
 }

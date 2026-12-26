@@ -14,6 +14,7 @@
         xmlns:feed="clr-namespace:ZeroUI.Wpf.Feedback;assembly=ZeroUI.Wpf.Common"
         xmlns:overlay="clr-namespace:ZeroUI.Wpf.Overlays;assembly=ZeroUI.Wpf.Common"
         xmlns:layout="clr-namespace:ZeroUI.Wpf.Layout;assembly=ZeroUI.Wpf.Common"
+        xmlns:cont="clr-namespace:ZeroUI.Wpf.Containers;assembly=ZeroUI.Wpf.Common"
         xmlns:report="clr-namespace:ZeroUI.Wpf.Reporting;assembly=ZeroUI.Wpf.Documents"
         xmlns:pivot="clr-namespace:ZeroUI.Wpf.PivotGrid;assembly=ZeroUI.Wpf.Data"
         xmlns:range="clr-namespace:ZeroUI.Wpf.Range;assembly=ZeroUI.Wpf.Editors"
@@ -390,22 +391,22 @@
                                     </Border>
 
                                     <!-- Row 1: SLD & BESS Rack -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Single-Line Diagram (IEC 61850 SLD)" SubtitleText="High/Medium Voltage Substation Topology &amp; Flow" Margin="0,0,8,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Single-Line Diagram (IEC 61850 SLD)" SubtitleText="High/Medium Voltage Substation Topology &amp; Flow" Margin="0,0,8,12">
                                         <energy:ZSingleLineDiagram Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="BESS Rack Monitor" SubtitleText="Grid-Scale Battery Energy Storage Rack &amp; Cell Telemetry" Margin="8,0,0,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="BESS Rack Monitor" SubtitleText="Grid-Scale Battery Energy Storage Rack &amp; Cell Telemetry" Margin="8,0,0,12">
                                         <energy:ZBessRackMonitor Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Row 2: Switchgear & Solar PV Matrix -->
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Switchgear Faceplate" SubtitleText="Vacuum Circuit Breaker (VCB) &amp; Protection Relay" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Switchgear Faceplate" SubtitleText="Vacuum Circuit Breaker (VCB) &amp; Protection Relay" Margin="0,0,8,0">
                                         <energy:ZSwitchgearFaceplate Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Solar PV Matrix" SubtitleText="String Inverter Health, DC/AC Watts &amp; Solar Irradiance" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Solar PV Matrix" SubtitleText="String Inverter Health, DC/AC Watts &amp; Solar Irradiance" Margin="8,0,0,0">
                                         <energy:ZSolarPvMatrix Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -431,9 +432,9 @@
                                     </Border>
 
                                     <!-- Left Column: Distillation Column -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Fractionation Distillation Column" SubtitleText="Tray Hydraulics, Thermal Gradient, Reflux &amp; Reboiler" Margin="0,0,12,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Fractionation Distillation Column" SubtitleText="Tray Hydraulics, Thermal Gradient, Reflux &amp; Reboiler" Margin="0,0,12,0">
                                         <petro:ZDistillationColumn Height="660" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Right Column: ESD Matrix & PIG Monitor -->
                                     <Grid Grid.Row="1" Grid.Column="1">
@@ -442,13 +443,13 @@
                                             <RowDefinition Height="*" />
                                         </Grid.RowDefinitions>
 
-                                        <ind:ZGridCard Grid.Row="0" HeaderText="Emergency Shutdown (ESD) Cause &amp; Effect Matrix" SubtitleText="IEC 61508 / IEC 61511 Safety Instrumented System (SIS) SIL 1-4" Margin="0,0,0,12">
+                                        <cont:ZGridCard Grid.Row="0" HeaderText="Emergency Shutdown (ESD) Cause &amp; Effect Matrix" SubtitleText="IEC 61508 / IEC 61511 Safety Instrumented System (SIS) SIL 1-4" Margin="0,0,0,12">
                                             <petro:ZEsdMatrix Height="300" Margin="0,6,0,0" />
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
 
-                                        <ind:ZGridCard Grid.Row="1" HeaderText="Pipeline PIG Tracker &amp; Defect Inspection" SubtitleText="Inline Inspection (ILI) Ultrasonic Wall Loss, Geometry &amp; Acoustic Telemetry">
+                                        <cont:ZGridCard Grid.Row="1" HeaderText="Pipeline PIG Tracker &amp; Defect Inspection" SubtitleText="Inline Inspection (ILI) Ultrasonic Wall Loss, Geometry &amp; Acoustic Telemetry">
                                             <petro:ZPipelinePigMonitor Height="300" Margin="0,6,0,0" />
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
                                     </Grid>
                                 </Grid>
                             </ScrollViewer>
@@ -475,21 +476,21 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="ISA-88 SFC Batch Procedure Tracker" SubtitleText="Recipe Step Transition &amp; Phase Execution" Margin="0,0,8,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="ISA-88 SFC Batch Procedure Tracker" SubtitleText="Recipe Step Transition &amp; Phase Execution" Margin="0,0,8,12">
                                         <proc:ZSfcBatchTracker Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Bioreactor Vessel Visualizer" SubtitleText="Agitation Impeller, DO2 / pH / Temperature Sensors" Margin="8,0,0,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Bioreactor Vessel Visualizer" SubtitleText="Agitation Impeller, DO2 / pH / Temperature Sensors" Margin="8,0,0,12">
                                         <proc:ZBioreactorVessel Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="CIP / SIP Clean-in-Place Validation" SubtitleText="Multi-Circuit Chemical Wash &amp; Sterilization Matrix" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="CIP / SIP Clean-in-Place Validation" SubtitleText="Multi-Circuit Chemical Wash &amp; Sterilization Matrix" Margin="0,0,8,0">
                                         <proc:ZCipValidationMatrix Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Cleanroom Environmental HUD" SubtitleText="ISO 14644-1 Class 5-8 Particle Count &amp; Differential Pressure" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Cleanroom Environmental HUD" SubtitleText="ISO 14644-1 Class 5-8 Particle Count &amp; Differential Pressure" Margin="8,0,0,0">
                                         <proc:ZCleanroomEnvHud Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -516,18 +517,18 @@
                                     </Border>
 
                                     <!-- Top: Clarifier Basin -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.ColumnSpan="2" HeaderText="Primary / Secondary Clarifier Basin" SubtitleText="Sludge Blanket Level, Torq Scraper Arm &amp; Effluent Weir" Margin="0,0,0,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.ColumnSpan="2" HeaderText="Primary / Secondary Clarifier Basin" SubtitleText="Sludge Blanket Level, Torq Scraper Arm &amp; Effluent Weir" Margin="0,0,0,12">
                                         <water:ZClarifierBasin Height="300" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Bottom: Chemical Skid & Hydraulic Gradient -->
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Chemical Dosing Skid" SubtitleText="Multi-Chemical Metering Pump Skid &amp; Tank Levels" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Chemical Dosing Skid" SubtitleText="Multi-Chemical Metering Pump Skid &amp; Tank Levels" Margin="0,0,8,0">
                                         <water:ZChemicalDosingSkid Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Hydraulic Grade Line (HGL)" SubtitleText="Gravity Head, Friction Losses &amp; Booster Station Pressures" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="Hydraulic Grade Line (HGL)" SubtitleText="Gravity Head, Friction Losses &amp; Booster Station Pressures" Margin="8,0,0,0">
                                         <water:ZHydraulicGradientChart Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -554,18 +555,18 @@
                                     </Border>
 
                                     <!-- Top: AHU Schematic -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.ColumnSpan="2" HeaderText="Air Handling Unit (AHU) Mechanical Schematic" SubtitleText="Supply/Return Fans, Mixed Air Dampers, Heating/Cooling Coils, Filter ΔP" Margin="0,0,0,12">
+                                    <cont:ZGridCard Grid.Row="1" Grid.ColumnSpan="2" HeaderText="Air Handling Unit (AHU) Mechanical Schematic" SubtitleText="Supply/Return Fans, Mixed Air Dampers, Heating/Cooling Coils, Filter ΔP" Margin="0,0,0,12">
                                         <bms:ZAhuSchematic Height="300" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Bottom: Chiller Plant & Zone Scheduler -->
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Central Chiller Plant" SubtitleText="Evaporator/Condenser Loops, Cooling Towers &amp; COP kW/Ton" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="0" HeaderText="Central Chiller Plant" SubtitleText="Evaporator/Condenser Loops, Cooling Towers &amp; COP kW/Ton" Margin="0,0,8,0">
                                         <bms:ZChillerPlant Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="7-Day Multi-Zone Scheduler" SubtitleText="Occupied / Unoccupied Thermal Setpoints &amp; Night Setback" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Row="2" Grid.Column="1" HeaderText="7-Day Multi-Zone Scheduler" SubtitleText="Occupied / Unoccupied Thermal Setpoints &amp; Night Setback" Margin="8,0,0,0">
                                         <bms:ZZoneScheduler Height="320" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -591,17 +592,17 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="96 / 384 Microplate Reader" SubtitleText="Absorbance Heatmap &amp; Well Spectral Readout" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="96 / 384 Microplate Reader" SubtitleText="Absorbance Heatmap &amp; Well Spectral Readout" Margin="0,0,8,0">
                                         <life:ZMicroplateReader Height="650" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Refrigerated Centrifuge" SubtitleText="RCF G-Force, Vacuum Rotor &amp; Imbalance Vector" Margin="4,0,4,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Refrigerated Centrifuge" SubtitleText="RCF G-Force, Vacuum Rotor &amp; Imbalance Vector" Margin="4,0,4,0">
                                         <life:ZCentrifugeMonitor Height="650" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="2" HeaderText="Ultra-Low Cold Chain (-80°C)" SubtitleText="Vaccine Freezer Vaults &amp; Dry-Ice Shippers" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="2" HeaderText="Ultra-Low Cold Chain (-80°C)" SubtitleText="Vaccine Freezer Vaults &amp; Dry-Ice Shippers" Margin="8,0,0,0">
                                         <life:ZColdChainTracker Height="650" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -626,9 +627,9 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Automated Storage &amp; Retrieval (ASRS)" SubtitleText="High-Bay Dual-Mast Crane &amp; Shuttle Telemetry" Margin="0,0,12,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Automated Storage &amp; Retrieval (ASRS)" SubtitleText="High-Bay Dual-Mast Crane &amp; Shuttle Telemetry" Margin="0,0,12,0">
                                         <log:ZAsrsCraneVisualizer Height="650" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <Grid Grid.Row="1" Grid.Column="1">
                                         <Grid.RowDefinitions>
@@ -636,13 +637,13 @@
                                             <RowDefinition Height="*" />
                                         </Grid.RowDefinitions>
 
-                                        <ind:ZGridCard Grid.Row="0" HeaderText="Autonomous Guided Vehicle (AGV) Fleet" SubtitleText="LiDAR SLAM Map, Obstacle Avoidance &amp; Waypoint Routing" Margin="0,0,0,12">
+                                        <cont:ZGridCard Grid.Row="0" HeaderText="Autonomous Guided Vehicle (AGV) Fleet" SubtitleText="LiDAR SLAM Map, Obstacle Avoidance &amp; Waypoint Routing" Margin="0,0,0,12">
                                             <log:ZAgvFleetCanvas Height="300" Margin="0,6,0,0" />
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
 
-                                        <ind:ZGridCard Grid.Row="1" HeaderText="High-Speed Conveyor Merge Matrix" SubtitleText="Photo-Eye Sensors, Sorting Diverters &amp; Singulation Control">
+                                        <cont:ZGridCard Grid.Row="1" HeaderText="High-Speed Conveyor Merge Matrix" SubtitleText="Photo-Eye Sensors, Sorting Diverters &amp; Singulation Control">
                                             <log:ZConveyorMergeMatrix Height="290" Margin="0,6,0,0" />
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
                                     </Grid>
                                 </Grid>
                             </ScrollViewer>
@@ -682,12 +683,12 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Instrument 1: Radial Speedometer -->
-                                    <ind:ZGridCard Grid.Column="0" HeaderText="Motor RPM Telemetry" SubtitleText="Spindle vector tachometer" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Column="0" HeaderText="Motor RPM Telemetry" SubtitleText="Spindle vector tachometer" Margin="0,0,10,0">
                                         <ind:ZRadialGauge x:Name="SpindleGauge" Margin="0,8,0,0" Minimum="0" Maximum="3000" Value="1840" Unit="RPM" WarningThreshold="2200" DangerThreshold="2700" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Instrument 2: Linear Gauges -->
-                                    <ind:ZGridCard Grid.Column="1" HeaderText="Hydraulic Levels" SubtitleText="Tank pressure &amp; coolant" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Column="1" HeaderText="Hydraulic Levels" SubtitleText="Tank pressure &amp; coolant" Margin="0,0,10,0">
                                         <Grid Margin="0,10,0,0">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -696,10 +697,10 @@
                                             <ind:ZLinearGauge x:Name="PressureGauge" Grid.Column="0" Minimum="0" Maximum="200" Value="145" Unit="Bar" IsHorizontal="False" HorizontalAlignment="Center" Width="80" />
                                             <ind:ZLinearGauge x:Name="CoolantGauge" Grid.Column="1" Minimum="0" Maximum="100" Value="68" Unit="°C" IsHorizontal="False" HorizontalAlignment="Center" Width="80" />
                                         </Grid>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Instrument 3: 7-Segment Displays -->
-                                    <ind:ZGridCard Grid.Column="2" HeaderText="Assembly Cycle &amp; Takt" SubtitleText="Active takt timing countdown" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Column="2" HeaderText="Assembly Cycle &amp; Takt" SubtitleText="Active takt timing countdown" Margin="0,0,10,0">
                                         <StackPanel Margin="0,14,0,0" VerticalAlignment="Center">
                                             <TextBlock Text="CURRENT TAKT TIME" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource ZeroUI.TextMuted}" Margin="0,0,0,4" />
                                             <ind:ZSevenSegment x:Name="TaktTimerDisplay" Value="04:25" SegmentColor="#A6E3A1" Margin="0,0,0,16" />
@@ -707,12 +708,12 @@
                                             <TextBlock Text="COMPLETED UNITS TODAY" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource ZeroUI.TextMuted}" Margin="0,0,0,4" />
                                             <ind:ZSevenSegment x:Name="CycleCounterDisplay" Value="1842" SegmentColor="#818CF8" />
                                         </StackPanel>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Instrument 4: Andon Stack Tower -->
-                                    <ind:ZGridCard Grid.Column="3" HeaderText="Andon Tower" SubtitleText="Factory alarm stack">
+                                    <cont:ZGridCard Grid.Column="3" HeaderText="Andon Tower" SubtitleText="Factory alarm stack">
                                         <ind:ZLedTower x:Name="AndonTower" GreenOn="True" YellowOn="False" RedBlink="False" Margin="0,10,0,0" HorizontalAlignment="Center" Width="70" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </Grid>
                         </TabItem>
@@ -741,14 +742,14 @@
                                 </Border>
 
                                 <!-- Interactive Plant Mimic Canvas -->
-                                <ind:ZGridCard Grid.Row="1" HeaderText="Interactive Plant Mimic Canvas (ZeroPlantMimicCanvas)" SubtitleText="Zero-allocation DrawingContext vector mimic with OSHA LOTO safety padlocks and interlock badges" Margin="0,0,0,10">
+                                <cont:ZGridCard Grid.Row="1" HeaderText="Interactive Plant Mimic Canvas (ZeroPlantMimicCanvas)" SubtitleText="Zero-allocation DrawingContext vector mimic with OSHA LOTO safety padlocks and interlock badges" Margin="0,0,0,10">
                                     <ind:ZPlantMimicCanvas x:Name="PlantCanvas" Margin="0,4,0,0" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
 
                                 <!-- Industrial Multi-Segment Piping Flow Network -->
-                                <ind:ZGridCard Grid.Row="2" HeaderText="Continuous Polyline Fluid Piping &amp; Recirculation Header (PolylinePipeFlow)" SubtitleText="Subpixel animated fluid dynamics with automated elbow transitions, pulsation chevrons, and flange collars">
+                                <cont:ZGridCard Grid.Row="2" HeaderText="Continuous Polyline Fluid Piping &amp; Recirculation Header (PolylinePipeFlow)" SubtitleText="Subpixel animated fluid dynamics with automated elbow transitions, pulsation chevrons, and flange collars">
                                     <ind:ZPolylinePipeFlow x:Name="RecircPipeFlow" Margin="0,4,0,0" PipeDiameter="16" FlowVelocity="2.5" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
@@ -828,7 +829,7 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Left Column: SIL 3 Machine Safety & Light Curtain -->
-                                    <ind:ZGridCard Grid.Column="0" HeaderText="Machine Safety &amp; Optical Curtain (SIL 3 / PLe)" SubtitleText="Dual-channel E-Stop mushroom button with twisting latch and Type 4 optical barrier" Margin="0,0,8,0">
+                                    <cont:ZGridCard Grid.Column="0" HeaderText="Machine Safety &amp; Optical Curtain (SIL 3 / PLe)" SubtitleText="Dual-channel E-Stop mushroom button with twisting latch and Type 4 optical barrier" Margin="0,0,8,0">
                                         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
                                             <StackPanel Margin="8">
                                                 <TextBlock Text="EMERGENCY STOP (TWIST-TO-RESET)" FontSize="11" FontWeight="Bold" Foreground="#EF4444" Margin="0,0,0,6" />
@@ -869,10 +870,10 @@
                                                 </Grid>
                                             </StackPanel>
                                         </ScrollViewer>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Right Column: Edgewise Meters & MultiState LEDs & Alarm Grid -->
-                                    <ind:ZGridCard Grid.Column="1" HeaderText="DIN 43700 Edgewise Indicators &amp; Pilot LEDs" SubtitleText="Vertical/horizontal process indicators and ISA-18.2 multi-state telemetry status" Margin="8,0,0,0">
+                                    <cont:ZGridCard Grid.Column="1" HeaderText="DIN 43700 Edgewise Indicators &amp; Pilot LEDs" SubtitleText="Vertical/horizontal process indicators and ISA-18.2 multi-state telemetry status" Margin="8,0,0,0">
                                         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
                                             <StackPanel Margin="8">
                                                 <TextBlock Text="DIN 43700 EDGEWISE METERS (VERTICAL &amp; HORIZONTAL)" FontSize="11" FontWeight="Bold" Foreground="#3B82F6" Margin="0,0,0,8" />
@@ -906,7 +907,7 @@
                                                 <Button x:Name="BtnWpfCycleLed" Click="BtnWpfCycleLed_Click" Content="💡 Cycle LED Pilot States" Background="{DynamicResource ZeroUI.BgCard}" Foreground="{DynamicResource ZeroUI.TextPrimary}" Height="30" Padding="12,0,12,0" HorizontalAlignment="Left" Cursor="Hand" />
                                             </StackPanel>
                                         </ScrollViewer>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </Grid>
                         </TabItem>
@@ -955,7 +956,7 @@
                                             </Grid.ColumnDefinitions>
 
                                             <!-- Left: Touch HMI & Virtual Keyboard -->
-                                            <ind:ZGridCard Grid.Column="0" HeaderText="Touch-Screen HMI &amp; On-Screen Keyboards" SubtitleText="Automatic popup on focus + standalone embedded virtual keyboard">
+                                            <cont:ZGridCard Grid.Column="0" HeaderText="Touch-Screen HMI &amp; On-Screen Keyboards" SubtitleText="Automatic popup on focus + standalone embedded virtual keyboard">
                                                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
                                                     <StackPanel>
                                                         <TextBlock Text="Numeric Setpoint / PIN Code:" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,4" />
@@ -971,10 +972,10 @@
                                                         </Border>
                                                     </StackPanel>
                                                 </ScrollViewer>
-                                            </ind:ZGridCard>
+                                            </cont:ZGridCard>
 
                                             <!-- Right: Declarative RBAC Actions -->
-                                            <ind:ZGridCard Grid.Column="2" HeaderText="Declarative RBAC Dynamic Control Authorization" SubtitleText="ZAuthorize attached properties dynamically enable/disable elements">
+                                            <cont:ZGridCard Grid.Column="2" HeaderText="Declarative RBAC Dynamic Control Authorization" SubtitleText="ZAuthorize attached properties dynamically enable/disable elements">
                                                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
                                                     <StackPanel>
                                                         <TextBlock Text="🔒 Requires Role: 'Administrator'" FontStyle="Italic" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,4" />
@@ -990,7 +991,7 @@
                                                         <Button x:Name="BtnWpfExportAction" auth:ZAuthorize.RequiredPermission="Audit.Export" Click="BtnWpfExportAction_Click" Content="💾 Export Regulatory Compliance Audit (Admin/Supervisor)" Background="#A855F7" Foreground="White" FontWeight="Bold" Height="42" Cursor="Hand" />
                                                     </StackPanel>
                                                 </ScrollViewer>
-                                            </ind:ZGridCard>
+                                            </cont:ZGridCard>
                                         </Grid>
                                     </TabItem>
 
@@ -1002,12 +1003,12 @@
                                                 <ColumnDefinition Width="14" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <ind:ZGridCard Grid.Column="0" HeaderText="Role-to-Permission Access Matrix (ZRoleMatrix)" SubtitleText="Interactive tri-state matrix assigning permissions across roles">
+                                            <cont:ZGridCard Grid.Column="0" HeaderText="Role-to-Permission Access Matrix (ZRoleMatrix)" SubtitleText="Interactive tri-state matrix assigning permissions across roles">
                                                 <sec:ZRoleMatrix x:Name="WpfRoleMatrix" Margin="8" />
-                                            </ind:ZGridCard>
-                                            <ind:ZGridCard Grid.Column="2" HeaderText="Industrial Operator Accounts (ZUserManager)" SubtitleText="Manage operator credentials, PINs, and RFID badge card hardware assignments">
+                                            </cont:ZGridCard>
+                                            <cont:ZGridCard Grid.Column="2" HeaderText="Industrial Operator Accounts (ZUserManager)" SubtitleText="Manage operator credentials, PINs, and RFID badge card hardware assignments">
                                                 <sec:ZUserManager x:Name="WpfUserManager" Margin="8" />
-                                            </ind:ZGridCard>
+                                            </cont:ZGridCard>
                                         </Grid>
                                     </TabItem>
 
@@ -1049,7 +1050,7 @@
 
                                 <net:ZDeviceRack x:Name="DemoDeviceRack" Grid.Column="0" Height="680" ShowThermalOverlay="True" />
 
-                                <ind:ZGridCard Grid.Column="1" Margin="16,0,0,0" HeaderText="Physical 19&quot; Server Rack Specifications" SubtitleText="EIA-310 Standard 42U Datacenter Enclosure with Real-Time Thermal Gradient">
+                                <cont:ZGridCard Grid.Column="1" Margin="16,0,0,0" HeaderText="Physical 19&quot; Server Rack Specifications" SubtitleText="EIA-310 Standard 42U Datacenter Enclosure with Real-Time Thermal Gradient">
                                     <StackPanel Margin="0,10,0,0">
                                         <TextBlock Text="• EIA-310 Standard: 42U Vertical mounting rails with precision 1/2U pitch" FontSize="13" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,0,0,8" />
                                         <TextBlock Text="• Dynamic Thermal Gradient: 18.0°C cold-aisle bottom intake to 42.5°C hot-aisle exhaust" FontSize="13" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,0,0,8" />
@@ -1057,7 +1058,7 @@
                                         <TextBlock Text="• Weight &amp; Center of Gravity: Dynamic ballast calculation with floor load limits" FontSize="13" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,0,0,8" />
                                         <TextBlock Text="• Interactive Selection: Click any blade, server, switch, or UPS to view asset metadata" FontSize="13" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,0,0,8" />
                                     </StackPanel>
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
@@ -1065,12 +1066,12 @@
                         <TabItem Header="🔌 48-Port Enterprise Switch">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel Margin="16">
-                                    <ind:ZGridCard HeaderText="48-Port Enterprise Managed Switch Faceplate" SubtitleText="Hardware 1U rackmount faceplate with dual-row RJ45 matrix, SFP+ 10G optical ports, and 60 FPS LED blinking" Margin="0,0,0,16">
+                                    <cont:ZGridCard HeaderText="48-Port Enterprise Managed Switch Faceplate" SubtitleText="Hardware 1U rackmount faceplate with dual-row RJ45 matrix, SFP+ 10G optical ports, and 60 FPS LED blinking" Margin="0,0,0,16">
                                         <net:ZSwitchFaceplate x:Name="DemoSwitchFaceplate" Height="190" Margin="0,6,0,0" />
-                                    </ind:ZGridCard>
-                                    <ind:ZGridCard HeaderText="Port Telemetry &amp; Link State Details" SubtitleText="Real-time physical layer inspection">
+                                    </cont:ZGridCard>
+                                    <cont:ZGridCard HeaderText="Port Telemetry &amp; Link State Details" SubtitleText="Real-time physical layer inspection">
                                         <TextBlock Text="• Ports 1-48: 10/100/1000BASE-T RJ45 with 802.3at PoE+ (up to 30W/port, 740W PoE budget)&#x0a;• Ports 49-52: 10G SFP+ Optical Uplink Cages with DDM (Digital Diagnostic Monitoring)&#x0a;• LEDs: Synchronized 60 FPS Link/Speed (Amber/Green) and Activity (flashing) driven by ZeroAnimationClock" FontSize="13" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,8,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </StackPanel>
                             </ScrollViewer>
                         </TabItem>
@@ -1078,36 +1079,36 @@
                         <!-- Sub-Tab 4.3: Network Topology Canvas -->
                         <TabItem Header="🌐 Network Topology Canvas">
                             <Grid Margin="16">
-                                <ind:ZGridCard HeaderText="Dynamic Vector Network Topology Canvas" SubtitleText="Sugiyama layered layout with animated packet pulse waves, pan/zoom canvas, and node dragging">
+                                <cont:ZGridCard HeaderText="Dynamic Vector Network Topology Canvas" SubtitleText="Sugiyama layered layout with animated packet pulse waves, pan/zoom canvas, and node dragging">
                                     <net:ZNetworkTopology x:Name="DemoNetworkTopology" Height="650" Margin="0,6,0,0" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
                         <!-- Sub-Tab 4.4: Device Chassis & SFP DDM -->
                         <TabItem Header="⚙️ Device Chassis &amp; SFP DDM">
                             <Grid Margin="16">
-                                <ind:ZGridCard HeaderText="Core Network Device Chassis &amp; Optical Telemetry" SubtitleText="Dual redundant hot-swap power supplies, dynamic fan tachometer RPM, and SFP optical power (dBm)">
+                                <cont:ZGridCard HeaderText="Core Network Device Chassis &amp; Optical Telemetry" SubtitleText="Dual redundant hot-swap power supplies, dynamic fan tachometer RPM, and SFP optical power (dBm)">
                                     <net:ZDeviceFaceplate x:Name="DemoDeviceFaceplate" Height="420" Margin="0,6,0,0" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
                         <!-- Sub-Tab 4.5: IP Subnet Matrix (/24 IPAM) -->
                         <TabItem Header="🗺️ IP Subnet Matrix (/24 IPAM)">
                             <Grid Margin="16">
-                                <ind:ZGridCard HeaderText="/24 Enterprise IPv4 Address Management (IPAM) Matrix" SubtitleText="256-cell interactive subnet grid: Ping RTT latency, gateway, DHCP, DNS, and industrial PLC reservations">
+                                <cont:ZGridCard HeaderText="/24 Enterprise IPv4 Address Management (IPAM) Matrix" SubtitleText="256-cell interactive subnet grid: Ping RTT latency, gateway, DHCP, DNS, and industrial PLC reservations">
                                     <net:ZIpMatrix x:Name="DemoIpMatrix" Height="650" Margin="0,6,0,0" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
                         <!-- Sub-Tab 4.6: Fieldbus Daisy-Chain Monitor -->
                         <TabItem Header="⚡ Fieldbus Daisy-Chain Monitor">
                             <Grid Margin="16">
-                                <ind:ZGridCard HeaderText="Industrial Fieldbus Daisy-Chain &amp; Physical Layer Monitor" SubtitleText="RS-485 / Profibus / Modbus RTU daisy-chain line inspection, termination resistors, and cable break localization">
+                                <cont:ZGridCard HeaderText="Industrial Fieldbus Daisy-Chain &amp; Physical Layer Monitor" SubtitleText="RS-485 / Profibus / Modbus RTU daisy-chain line inspection, termination resistors, and cable break localization">
                                     <net:ZFieldbusMonitor x:Name="DemoFieldbusMonitor" Height="460" Margin="0,6,0,0" />
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
                     </TabControl>
@@ -1141,24 +1142,24 @@
                                         <ColumnDefinition Width="1*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <ind:ZHeatmap x:Name="MesHeatmap" Grid.Column="0" Margin="0,0,12,0" />
+                                    <chart:ZHeatmap x:Name="MesHeatmap" Grid.Column="0" Margin="0,0,12,0" />
 
                                     <!-- Factory KPI Summary Cards -->
                                     <StackPanel Grid.Column="1">
-                                        <ind:ZGridCard HeaderText="Line Overall Equipment Effectiveness (OEE)" SubtitleText="Daily computed performance ratio" Margin="0,0,0,12">
+                                        <cont:ZGridCard HeaderText="Line Overall Equipment Effectiveness (OEE)" SubtitleText="Daily computed performance ratio" Margin="0,0,0,12">
                                             <StackPanel>
                                                 <TextBlock Text="92.8%" FontSize="28" FontWeight="Bold" Foreground="#A6E3A1" Margin="0,4,0,8" />
                                                 <TextBlock Text="Availability: 96.2% | Quality: 99.1% | Speed: 97.4%" FontSize="11.5" Foreground="{DynamicResource ZeroUI.TextSecondary}" />
                                             </StackPanel>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
 
-                                        <ind:ZGridCard HeaderText="Active Production Orders" SubtitleText="Shift 1 Work-In-Progress">
+                                        <cont:ZGridCard HeaderText="Active Production Orders" SubtitleText="Shift 1 Work-In-Progress">
                                             <StackPanel>
                                                 <TextBlock Text="48 Batches / 12 Lines" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource ZeroUI.PrimaryAccent}" Margin="0,4,0,8" />
                                                 <edit:ZProgressBar Value="72" Margin="0,0,0,6" />
                                                 <TextBlock Text="Target quota: 15,000 units (Current: 10,800 units)" FontSize="11.5" Foreground="{DynamicResource ZeroUI.TextSecondary}" />
                                             </StackPanel>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
                                     </StackPanel>
                                 </Grid>
 
@@ -1237,24 +1238,24 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Chart 1: Bar Chart -->
-                                    <ind:ZGridCard Grid.Row="0" Grid.Column="0" HeaderText="Monthly Sales vs Target" SubtitleText="FY2026 Monthly throughput (USD x1000)" Margin="0,0,10,10">
+                                    <cont:ZGridCard Grid.Row="0" Grid.Column="0" HeaderText="Monthly Sales vs Target" SubtitleText="FY2026 Monthly throughput (USD x1000)" Margin="0,0,10,10">
                                         <chart:ZChart x:Name="BarChart" ChartType="Column" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 2: Spline Area Chart -->
-                                    <ind:ZGridCard Grid.Row="0" Grid.Column="1" HeaderText="Server CPU &amp; Load Timeline" SubtitleText="24-Hour continuous vector spline with Catmull-Rom smoothing" Margin="0,0,0,10">
+                                    <cont:ZGridCard Grid.Row="0" Grid.Column="1" HeaderText="Server CPU &amp; Load Timeline" SubtitleText="24-Hour continuous vector spline with Catmull-Rom smoothing" Margin="0,0,0,10">
                                         <chart:ZChart x:Name="AreaChart" ChartType="SplineArea" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 3: Candlestick OHLC Chart -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Component Price Trend (OHLC)" SubtitleText="Daily trading range &amp; volume analysis" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Component Price Trend (OHLC)" SubtitleText="Daily trading range &amp; volume analysis" Margin="0,0,10,0">
                                         <chart:ZChart x:Name="CandleChart" ChartType="Candlestick" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 4: Donut KPI Chart -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Quality Yield Breakdown" SubtitleText="Inspection defect distribution" Margin="0,0,0,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Quality Yield Breakdown" SubtitleText="Inspection defect distribution" Margin="0,0,0,0">
                                         <chart:ZChart x:Name="DonutChart" ChartType="Donut" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </Grid>
                         </TabItem>
@@ -1628,24 +1629,24 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Chart 1: Histogram Chart -->
-                                    <ind:ZGridCard Grid.Row="0" Grid.Column="0" HeaderText="Continuous Distribution &amp; Gaussian Fit" SubtitleText="Sturges frequency bins with Gaussian normal curve overlay" Margin="0,0,10,10">
+                                    <cont:ZGridCard Grid.Row="0" Grid.Column="0" HeaderText="Continuous Distribution &amp; Gaussian Fit" SubtitleText="Sturges frequency bins with Gaussian normal curve overlay" Margin="0,0,10,10">
                                         <chart:ZHistogramChart x:Name="DemoHistogramChart" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 2: Scatter & Bubble Chart -->
-                                    <ind:ZGridCard Grid.Row="0" Grid.Column="1" HeaderText="Bivariate Correlation &amp; Regression" SubtitleText="Cartesian points, bubble magnitudes &amp; OLS trendline (y = mx + b)" Margin="0,0,0,10">
+                                    <cont:ZGridCard Grid.Row="0" Grid.Column="1" HeaderText="Bivariate Correlation &amp; Regression" SubtitleText="Cartesian points, bubble magnitudes &amp; OLS trendline (y = mx + b)" Margin="0,0,0,10">
                                         <chart:ZScatterChart x:Name="DemoScatterChart" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 3: Sunburst Chart -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Hierarchical Radial Partition (Sunburst)" SubtitleText="Multi-tiered 360° annular sectors with polar hit-testing" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="0" HeaderText="Hierarchical Radial Partition (Sunburst)" SubtitleText="Multi-tiered 360° annular sectors with polar hit-testing" Margin="0,0,10,0">
                                         <chart:ZSunburstChart x:Name="DemoSunburstChart" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Chart 4: Lollipop Chart -->
-                                    <ind:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Category Benchmark Ranking (Lollipop)" SubtitleText="High-density thin stems &amp; circular dot markers" Margin="0,0,0,0">
+                                    <cont:ZGridCard Grid.Row="1" Grid.Column="1" HeaderText="Category Benchmark Ranking (Lollipop)" SubtitleText="High-density thin stems &amp; circular dot markers" Margin="0,0,0,0">
                                         <chart:ZLollipopChart x:Name="DemoLollipopChart" Margin="0,4,0,0" />
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </Grid>
                         </TabItem>
@@ -1989,7 +1990,7 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Column 1: Visual Query Builder (ZeroFilterControl) -->
-                                    <ind:ZGridCard Grid.Column="0" HeaderText="Visual Query Builder (ZeroFilterControl &amp; FilterCriteria)" SubtitleText="Hierarchical Boolean Criteria Tree (And / Or) with instant SQL WHERE compilation" Margin="0,0,12,0">
+                                    <cont:ZGridCard Grid.Column="0" HeaderText="Visual Query Builder (ZeroFilterControl &amp; FilterCriteria)" SubtitleText="Hierarchical Boolean Criteria Tree (And / Or) with instant SQL WHERE compilation" Margin="0,0,12,0">
                                         <StackPanel Margin="0,8,0,0">
                                             <Border BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Padding="4" MinHeight="220" Background="{DynamicResource ZeroUI.BgInput}">
                                                 <grid:ZFilterControl x:Name="DemoFilterControl" />
@@ -2005,10 +2006,10 @@
                                                 <Button x:Name="BtnResetFilter" Click="BtnResetFilter_Click" Content="🔄 Reset Filter Criteria" Height="28" Padding="12,0,12,0" Cursor="Hand" />
                                             </WrapPanel>
                                         </StackPanel>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Column 2: Advanced Enterprise Form Editors -->
-                                    <ind:ZGridCard Grid.Column="1" HeaderText="Advanced Enterprise Form Editors" SubtitleText="ZeroGridLookup, ZeroCheckedComboBox, ZeroTokenEdit &amp; ZeroColorPicker">
+                                    <cont:ZGridCard Grid.Column="1" HeaderText="Advanced Enterprise Form Editors" SubtitleText="ZeroGridLookup, ZeroCheckedComboBox, ZeroTokenEdit &amp; ZeroColorPicker">
                                         <StackPanel Margin="0,8,0,0">
                                             <!-- 1. ZeroGridLookup -->
                                             <TextBlock Text="Material &amp; Asset Lookup (Embedded Virtual DataGrid + Quick-Create Footer)" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,4" />
@@ -2030,7 +2031,7 @@
                                             <TextBlock Text="Status Marker &amp; Palette Swatch Selector" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,4" />
                                             <edit:ZColorPicker x:Name="DemoColorPicker" Height="34" Margin="0,0,0,4" />
                                         </StackPanel>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -2053,30 +2054,30 @@
                                         </Grid.ColumnDefinitions>
 
                                         <!-- 1. Guided Process Wizard (ZeroWizard) -->
-                                        <ind:ZGridCard Grid.Column="0" HeaderText="Process Workflow Sequence (ZeroWizard)" SubtitleText="Multi-step guided manufacturing order wizard with page validation" Margin="0,0,10,0">
+                                        <cont:ZGridCard Grid.Column="0" HeaderText="Process Workflow Sequence (ZeroWizard)" SubtitleText="Multi-step guided manufacturing order wizard with page validation" Margin="0,0,10,0">
                                             <Border Height="340" BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Background="{DynamicResource ZeroUI.BgInput}">
                                                 <nav:ZWizard x:Name="DemoInlineWizard" />
                                             </Border>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
 
                                         <!-- 2. Statistical BoxPlot SPC Chart (ZeroBoxPlotChart) -->
-                                        <ind:ZGridCard Grid.Column="1" HeaderText="Six Sigma SPC Quality Inspection (ZeroBoxPlotChart)" SubtitleText="Five-number summaries (Min, Q1, Median, Q3, Max), Outliers &amp; USL/LSL lines" Margin="0,0,10,0">
+                                        <cont:ZGridCard Grid.Column="1" HeaderText="Six Sigma SPC Quality Inspection (ZeroBoxPlotChart)" SubtitleText="Five-number summaries (Min, Q1, Median, Q3, Max), Outliers &amp; USL/LSL lines" Margin="0,0,10,0">
                                             <Border Height="340" BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Background="{DynamicResource ZeroUI.BgInput}">
                                                 <chart:ZBoxPlotChart x:Name="DemoBoxPlot" />
                                             </Border>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
 
                                         <!-- 3. Document Print Previewer (ZeroPrintPreview) -->
-                                        <ind:ZGridCard Grid.Column="2" HeaderText="Vector Document Print Preview (ZeroPrintPreview)" SubtitleText="Integrated paper canvas with drop shadow, zoom (25%–500%) &amp; print dispatch">
+                                        <cont:ZGridCard Grid.Column="2" HeaderText="Vector Document Print Preview (ZeroPrintPreview)" SubtitleText="Integrated paper canvas with drop shadow, zoom (25%–500%) &amp; print dispatch">
                                             <Border Height="340" BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6">
                                                 <report:ZDocumentPreview x:Name="DemoPrintPreview" />
                                             </Border>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
                                     </Grid>
 
                                     <!-- Row 1: Visual Timeline & Range Selector -->
                                     <Grid Grid.Row="1" Margin="0,0,0,16">
-                                        <ind:ZGridCard HeaderText="Visual Timeline &amp; Range Selector (RangeControl / DateTimeRangeSlider)" SubtitleText="Interactive thumb sliding, span panning, mouse wheel zoom, ruler scale, and distribution histogram/area graph with full toggle options">
+                                        <cont:ZGridCard HeaderText="Visual Timeline &amp; Range Selector (RangeControl / DateTimeRangeSlider)" SubtitleText="Interactive thumb sliding, span panning, mouse wheel zoom, ruler scale, and distribution histogram/area graph with full toggle options">
                                             <StackPanel Margin="0,8,0,0">
                                                 <!-- Interactive RangeControl Component -->
                                                 <Border BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Background="{DynamicResource ZeroUI.BgInput}" Padding="6">
@@ -2114,7 +2115,7 @@
                                                     </StackPanel>
                                                 </WrapPanel>
                                             </StackPanel>
-                                        </ind:ZGridCard>
+                                        </cont:ZGridCard>
                                     </Grid>
                                 </Grid>
                             </ScrollViewer>
@@ -2130,7 +2131,7 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Shimmer Skeleton -->
-                                    <ind:ZGridCard Grid.Column="0" HeaderText="60 FPS Shimmer Loading Placeholder (ZeroSkeleton)" SubtitleText="Hardware-accelerated linear gradient shimmer during async data fetching" Margin="0,0,10,0">
+                                    <cont:ZGridCard Grid.Column="0" HeaderText="60 FPS Shimmer Loading Placeholder (ZeroSkeleton)" SubtitleText="Hardware-accelerated linear gradient shimmer during async data fetching" Margin="0,0,10,0">
                                         <StackPanel Margin="0,10,0,0">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                                 <feed:ZSkeleton Shape="Circle" Width="48" Height="48" Margin="0,0,14,0" />
@@ -2143,10 +2144,10 @@
                                             <feed:ZSkeleton Shape="Rectangle" Width="380" Height="20" CornerRadius="4" Margin="0,0,0,8" />
                                             <feed:ZSkeleton Shape="Rectangle" Width="320" Height="20" CornerRadius="4" />
                                         </StackPanel>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
 
                                     <!-- Toast Notifications & Modal Dialog Trigger -->
-                                    <ind:ZGridCard Grid.Column="1" HeaderText="Non-Intrusive Overlays (ZeroToast &amp; ZeroModal)" SubtitleText="Floating auto-dismiss toast notification stack and backdrop-dimming modal dialog">
+                                    <cont:ZGridCard Grid.Column="1" HeaderText="Non-Intrusive Overlays (ZeroToast &amp; ZeroModal)" SubtitleText="Floating auto-dismiss toast notification stack and backdrop-dimming modal dialog">
                                         <StackPanel Margin="0,10,0,0">
                                             <TextBlock Text="Trigger Instant Toast Notifications (Stacked at Bottom-Right):" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,8" />
                                             <WrapPanel Margin="0,0,0,14">
@@ -2170,7 +2171,7 @@
                                                 <Button x:Name="BtnShowModalConfirm" Click="BtnShowModalConfirm_Click" Content="💬 Show Production Order Modal" Height="32" Padding="16,0,16,0" Cursor="Hand" FontWeight="SemiBold" />
                                             </WrapPanel>
                                         </StackPanel>
-                                    </ind:ZGridCard>
+                                    </cont:ZGridCard>
                                 </Grid>
                             </ScrollViewer>
                         </TabItem>
@@ -2184,18 +2185,18 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Column 0: Vector PDF & CAD Schematic Reader -->
-                                <ind:ZGridCard Grid.Column="0" HeaderText="Vector PDF &amp; CAD Schematic Reader (PdfViewerControl)" SubtitleText="Vector CAD schematics, SOP work instructions, multi-level zoom (25%–400%), search &amp; print" Margin="0,0,8,0">
+                                <cont:ZGridCard Grid.Column="0" HeaderText="Vector PDF &amp; CAD Schematic Reader (PdfViewerControl)" SubtitleText="Vector CAD schematics, SOP work instructions, multi-level zoom (25%–400%), search &amp; print" Margin="0,0,8,0">
                                     <Border BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Background="{DynamicResource ZeroUI.BgInput}">
                                         <report:ZPdfViewer x:Name="DemoPdfViewer" />
                                     </Border>
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
 
                                 <!-- Column 1: Vector Spreadsheet & Formula Engine -->
-                                <ind:ZGridCard Grid.Column="1" HeaderText="Vector Spreadsheet &amp; Formula Engine (SpreadsheetControl)" SubtitleText="Sparse matrix, interactive Formula Bar, live =SUM/AVERAGE/IF calculations, column/row resizing dividers &amp; BOM costing" Margin="8,0,0,0">
+                                <cont:ZGridCard Grid.Column="1" HeaderText="Vector Spreadsheet &amp; Formula Engine (SpreadsheetControl)" SubtitleText="Sparse matrix, interactive Formula Bar, live =SUM/AVERAGE/IF calculations, column/row resizing dividers &amp; BOM costing" Margin="8,0,0,0">
                                     <Border BorderThickness="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="6" Background="{DynamicResource ZeroUI.BgInput}">
                                         <report:ZSpreadsheet x:Name="DemoSpreadsheet" />
                                     </Border>
-                                </ind:ZGridCard>
+                                </cont:ZGridCard>
                             </Grid>
                         </TabItem>
 
