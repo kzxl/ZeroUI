@@ -488,27 +488,7 @@ namespace ZeroUI.WinForms.Warehouse
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeScan"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroBarcodeScanControl is deprecated and will be removed in 5 release cycles. Please migrate to ZBarcodeScan instead.")]
-    [ToolboxItem(false)]
-    public class ZeroBarcodeScanControl : ZBarcodeScan
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeScan"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BarcodeScanControl is deprecated and will be removed in 5 release cycles. Please migrate to ZBarcodeScan instead.")]
-    [ToolboxItem(false)]
-    public class BarcodeScanControl : ZBarcodeScan
-    {
-    }
-
-    #endregion
+#endregion
 }

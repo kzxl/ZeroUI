@@ -546,15 +546,5 @@ namespace ZeroUI.WinForms.Navigation
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PaginationControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPagination instead.")]
-    [ToolboxItem(false)]
-    public class PaginationControl : ZPagination
-    {
-    }
-
-    #endregion
+#endregion
 }

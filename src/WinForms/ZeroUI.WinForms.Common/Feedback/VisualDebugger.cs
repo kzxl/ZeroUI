@@ -471,11 +471,4 @@ namespace ZeroUI.WinForms.Feedback
         #endregion
     }
 
-    [Obsolete("Use VisualDebugger instead.")]
-    [ToolboxItem(false)]
-    public class ZeroVisualDebugger : VisualDebugger
-    {
-        public ZeroVisualDebugger() : base() { }
-        public ZeroVisualDebugger(IContainer container) : base(container) { }
-    }
 }

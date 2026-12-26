@@ -10,13 +10,13 @@ using ZeroUI.WinForms.Feedback;
 using ZeroUI.WinForms.Industrial;
 using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.Theme;
-using Card = ZeroUI.WinForms.Containers.Card;
+using Card = ZeroUI.WinForms.Containers.ZCard;
 
 namespace ZeroUI.Samples.WinformDemo.Forms
 {
     public sealed partial class MainForm
     {
-        private void InitializeScadaSafetyCluster(ZeroTabPage page)
+        private void InitializeScadaSafetyCluster(TabPageEx page)
         {
             var colors = ZeroTheme.Colors;
             page.BackColor = colors.Background;
@@ -30,7 +30,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Top Alert Banner
-            var banner = new ZeroUI.WinForms.Feedback.AlertBanner
+            var banner = new ZeroUI.WinForms.Feedback.ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 62,
@@ -114,7 +114,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 TagLabel = "PERMISSIVE"
             };
 
-            var btnTripEStop = new SimpleButton
+            var btnTripEStop = new ZButton
             {
                 Text = "🚨 Trip E-Stop",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -123,7 +123,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnResetEStop = new SimpleButton
+            var btnResetEStop = new ZButton
             {
                 Text = "🔄 Reset E-Stop",
                 ButtonStyle = ZeroButtonStyle.Success,
@@ -175,7 +175,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Location = new Point(185, 242)
             };
 
-            var btnBreakBeam = new SimpleButton
+            var btnBreakBeam = new ZButton
             {
                 Text = "✋ Break Beam",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -184,7 +184,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnClearBeam = new SimpleButton
+            var btnClearBeam = new ZButton
             {
                 Text = "✔ Clear Field",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -264,7 +264,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             annunciator.AddAlarm("Line1.Alarm.PlcWatchdog", "SAFETY PLC WATCHDOG", IsaAlarmSeverity.High);
 
             // Annunciator Simulation Quick Toolbar
-            var btnSimHighPress = new SimpleButton
+            var btnSimHighPress = new ZButton
             {
                 Text = "+ High Press",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -273,7 +273,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnSimPumpTrip = new SimpleButton
+            var btnSimPumpTrip = new ZButton
             {
                 Text = "+ Pump Trip",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -282,7 +282,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnSimLowLevel = new SimpleButton
+            var btnSimLowLevel = new ZButton
             {
                 Text = "+ Low Level",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -291,7 +291,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnSimClearFaults = new SimpleButton
+            var btnSimClearFaults = new ZButton
             {
                 Text = "✔ Clear Faults",
                 ButtonStyle = ZeroButtonStyle.Success,
@@ -322,7 +322,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var ledCurtain = new ZMultiStateLed { Location = new Point(146, 304), Size = new Size(60, 72), State = MultiStateLedState.Normal, Label = "CURTAIN" };
             var ledInterlock = new ZMultiStateLed { Location = new Point(212, 304), Size = new Size(60, 72), State = MultiStateLedState.Normal, Label = "INTERLOCK" };
 
-            var btnLampTest = new SimpleButton
+            var btnLampTest = new ZButton
             {
                 Text = "💡 Lamp Test",
                 ButtonStyle = ZeroButtonStyle.Ghost,
@@ -345,7 +345,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 LowAlarmThreshold = 20
             };
 
-            var btnSpikePress = new SimpleButton
+            var btnSpikePress = new ZButton
             {
                 Text = "📈 Spike 92 bar",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -354,7 +354,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Cursor = Cursors.Hand
             };
 
-            var btnNormPress = new SimpleButton
+            var btnNormPress = new ZButton
             {
                 Text = "📉 Norm 65 bar",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -512,7 +512,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ScadaAlarmEngine.ClearAlarm("PUMP_TRIP");
                 ScadaAlarmEngine.ClearAlarm("LUBE_LOW");
                 UpdateSystemSafetyLed();
-                ZeroUI.WinForms.Overlays.ZeroToast.Info(this, "Cleared non-safety active fault triggers. Press RESET on panel to clear annunciator tiles.");
+                ZeroUI.WinForms.Overlays.ZToastNotification.Info(this, "Cleared non-safety active fault triggers. Press RESET on panel to clear annunciator tiles.");
             };
 
             // Lamp Test Sequence

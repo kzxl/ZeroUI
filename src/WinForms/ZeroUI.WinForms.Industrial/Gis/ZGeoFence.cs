@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 namespace ZeroUI.WinForms.Industrial.Gis
 {
     /// <summary>
@@ -14,7 +13,7 @@ namespace ZeroUI.WinForms.Industrial.Gis
     /// </summary>
     public class ZGeoFence : ControlBase
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Drawing.Color FillColor { get; set; } public System.Drawing.Color BorderColor { get; set; } public event EventHandler PolygonChanged;
+        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Drawing.Color FillColor { get; set; } public System.Drawing.Color BorderColor { get; set; } public event EventHandler PolygonChanged; protected virtual void OnPolygonChanged(EventArgs e) => PolygonChanged?.Invoke(this, e);
 
         public ZGeoFence()
         {
@@ -39,6 +38,4 @@ namespace ZeroUI.WinForms.Industrial.Gis
         }
     }
 
-    [Obsolete("Use ZGeoFence instead.")]
-    public class ZeroGeoFence : ZGeoFence { }
 }

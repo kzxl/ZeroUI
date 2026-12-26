@@ -19,20 +19,20 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 {
     public sealed partial class MainForm
     {
-        private ZeroTabControl _subTabsIndustrial = null!;
+        private TabControlEx _subTabsIndustrial = null!;
 
-        private void InitializeIndustrialVerticals(ZeroTabPage clusterTab)
+        private void InitializeIndustrialVerticals(TabPageEx clusterTab)
         {
-            _subTabsIndustrial = new ZeroTabControl
+            _subTabsIndustrial = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
             // 1. Energy & Smart Grid
-            var tabEnergy = new ZeroTabPage("Energy & Smart Grid", "⚡");
+            var tabEnergy = new TabPageEx("Energy & Smart Grid", "⚡");
             var pnlEnergy = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitEnergy = new SplitContainer
             {
@@ -40,22 +40,22 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Orientation = Orientation.Vertical,
                 SplitterDistance = 540
             };
-            var sld = new SingleLineDiagram { Dock = DockStyle.Fill };
+            var sld = new ZSingleLineDiagram { Dock = DockStyle.Fill };
             splitEnergy.Panel1.Controls.Add(sld);
 
-            var tabsEnergyRight = new ZeroTabControl
+            var tabsEnergyRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabSwitchgear = new ZeroTabPage("Switchgear Faceplate", "⚡");
-            tabSwitchgear.Controls.Add(new SwitchgearFaceplate { Dock = DockStyle.Fill });
-            var tabBess = new ZeroTabPage("BESS 16-Cell Rack", "🔋");
-            tabBess.Controls.Add(new BessRackMonitor { Dock = DockStyle.Fill });
-            var tabSolar = new ZeroTabPage("Solar PV 16-String", "☀️");
-            tabSolar.Controls.Add(new SolarPvMatrix { Dock = DockStyle.Fill });
+            var tabSwitchgear = new TabPageEx("Switchgear Faceplate", "⚡");
+            tabSwitchgear.Controls.Add(new ZSwitchgearFaceplate { Dock = DockStyle.Fill });
+            var tabBess = new TabPageEx("BESS 16-Cell Rack", "🔋");
+            tabBess.Controls.Add(new ZBessRackMonitor { Dock = DockStyle.Fill });
+            var tabSolar = new TabPageEx("Solar PV 16-String", "☀️");
+            tabSolar.Controls.Add(new ZSolarPvMatrix { Dock = DockStyle.Fill });
 
             tabsEnergyRight.AddTab(tabSwitchgear);
             tabsEnergyRight.AddTab(tabBess);
@@ -65,7 +65,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabEnergy.Controls.Add(pnlEnergy);
 
             // 2. Oil & Gas / Petrochemical
-            var tabPetro = new ZeroTabPage("Oil & Gas / Petrochem", "🛢️");
+            var tabPetro = new TabPageEx("Oil & Gas / Petrochem", "🛢️");
             var pnlPetro = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitPetro = new SplitContainer
             {
@@ -75,16 +75,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             splitPetro.Panel1.Controls.Add(new ZDistillationColumn { Dock = DockStyle.Fill });
 
-            var tabsPetroRight = new ZeroTabControl
+            var tabsPetroRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabEsd = new ZeroTabPage("SIS Cause & Effect Matrix", "🚨");
+            var tabEsd = new TabPageEx("SIS Cause & Effect Matrix", "🚨");
             tabEsd.Controls.Add(new ZEsdMatrix { Dock = DockStyle.Fill });
-            var tabPig = new ZeroTabPage("Pipeline PIG Tracking", "🔍");
+            var tabPig = new TabPageEx("Pipeline PIG Tracking", "🔍");
             tabPig.Controls.Add(new ZPipelinePigMonitor { Dock = DockStyle.Fill });
 
             tabsPetroRight.AddTab(tabEsd);
@@ -94,7 +94,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabPetro.Controls.Add(pnlPetro);
 
             // 3. Pharma & Biotech ISA-88
-            var tabPharma = new ZeroTabPage("Pharma & Biotech (ISA-88)", "💊");
+            var tabPharma = new TabPageEx("Pharma & Biotech (ISA-88)", "💊");
             var pnlPharma = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitPharma = new SplitContainer
             {
@@ -102,31 +102,31 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Orientation = Orientation.Vertical,
                 SplitterDistance = 540
             };
-            var tabsPharmaLeft = new ZeroTabControl
+            var tabsPharmaLeft = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabBioreactor = new ZeroTabPage("Sanitary Bioreactor Vessel", "🔬");
+            var tabBioreactor = new TabPageEx("Sanitary Bioreactor Vessel", "🔬");
             tabBioreactor.Controls.Add(new ZBioreactorVessel { Dock = DockStyle.Fill });
-            var tabCleanroom = new ZeroTabPage("ISO Cleanroom Cascade", "🛡️");
+            var tabCleanroom = new TabPageEx("ISO Cleanroom Cascade", "🛡️");
             tabCleanroom.Controls.Add(new ZCleanroomEnvHud { Dock = DockStyle.Fill });
             tabsPharmaLeft.AddTab(tabBioreactor);
             tabsPharmaLeft.AddTab(tabCleanroom);
             splitPharma.Panel1.Controls.Add(tabsPharmaLeft);
 
-            var tabsPharmaRight = new ZeroTabControl
+            var tabsPharmaRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabSfc = new ZeroTabPage("ISA-88 Batch SFC Tracker", "📋");
+            var tabSfc = new TabPageEx("ISA-88 Batch SFC Tracker", "📋");
             tabSfc.Controls.Add(new ZSfcBatchTracker { Dock = DockStyle.Fill });
-            var tabCip = new ZeroTabPage("CIP/SIP 4 TACT Matrix", "🧼");
+            var tabCip = new TabPageEx("CIP/SIP 4 TACT Matrix", "🧼");
             tabCip.Controls.Add(new ZCipValidationMatrix { Dock = DockStyle.Fill });
             tabsPharmaRight.AddTab(tabSfc);
             tabsPharmaRight.AddTab(tabCip);
@@ -136,7 +136,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabPharma.Controls.Add(pnlPharma);
 
             // 4. Water & Wastewater Treatment
-            var tabWater = new ZeroTabPage("Water & Wastewater", "💧");
+            var tabWater = new TabPageEx("Water & Wastewater", "💧");
             var pnlWater = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitWater = new SplitContainer
             {
@@ -159,7 +159,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabWater.Controls.Add(pnlWater);
 
             // 5. BMS & HVAC
-            var tabBms = new ZeroTabPage("BMS & HVAC Automation", "🏢");
+            var tabBms = new TabPageEx("BMS & HVAC Automation", "🏢");
             var pnlBms = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitBms = new SplitContainer
             {
@@ -167,19 +167,19 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Orientation = Orientation.Vertical,
                 SplitterDistance = 540
             };
-            splitBms.Panel1.Controls.Add(new AhuSchematic { Dock = DockStyle.Fill });
+            splitBms.Panel1.Controls.Add(new ZAhuSchematic { Dock = DockStyle.Fill });
 
-            var tabsBmsRight = new ZeroTabControl
+            var tabsBmsRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabChiller = new ZeroTabPage("Chiller Plant COP", "❄️");
-            tabChiller.Controls.Add(new ChillerPlant { Dock = DockStyle.Fill });
-            var tabZone = new ZeroTabPage("7-Day Zone Scheduler", "📅");
-            tabZone.Controls.Add(new ZoneScheduler { Dock = DockStyle.Fill });
+            var tabChiller = new TabPageEx("Chiller Plant COP", "❄️");
+            tabChiller.Controls.Add(new ZChillerPlant { Dock = DockStyle.Fill });
+            var tabZone = new TabPageEx("7-Day Zone Scheduler", "📅");
+            tabZone.Controls.Add(new ZZoneScheduler { Dock = DockStyle.Fill });
             tabsBmsRight.AddTab(tabChiller);
             tabsBmsRight.AddTab(tabZone);
             splitBms.Panel2.Controls.Add(tabsBmsRight);
@@ -188,7 +188,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabBms.Controls.Add(pnlBms);
 
             // 6. Life Sciences & Lab Automation
-            var tabLife = new ZeroTabPage("Life Sciences & Lab", "🔬");
+            var tabLife = new TabPageEx("Life Sciences & Lab", "🔬");
             var pnlLife = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitLife = new SplitContainer
             {
@@ -198,16 +198,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             splitLife.Panel1.Controls.Add(new ZMicroplateReader { Dock = DockStyle.Fill });
 
-            var tabsLifeRight = new ZeroTabControl
+            var tabsLifeRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabCentrifuge = new ZeroTabPage("Centrifuge RCF Monitor", "🌀");
+            var tabCentrifuge = new TabPageEx("Centrifuge RCF Monitor", "🌀");
             tabCentrifuge.Controls.Add(new ZCentrifugeMonitor { Dock = DockStyle.Fill });
-            var tabCold = new ZeroTabPage("-80°C Cold Chain MKT", "🧊");
+            var tabCold = new TabPageEx("-80°C Cold Chain MKT", "🧊");
             tabCold.Controls.Add(new ZColdChainTracker { Dock = DockStyle.Fill });
             tabsLifeRight.AddTab(tabCentrifuge);
             tabsLifeRight.AddTab(tabCold);
@@ -217,7 +217,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabLife.Controls.Add(pnlLife);
 
             // 7. Intralogistics & Robotics
-            var tabLogistics = new ZeroTabPage("Robotics & Logistics", "🤖");
+            var tabLogistics = new TabPageEx("Robotics & Logistics", "🤖");
             var pnlLogistics = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var splitLogistics = new SplitContainer
             {
@@ -227,16 +227,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             splitLogistics.Panel1.Controls.Add(new ZAgvFleetCanvas { Dock = DockStyle.Fill });
 
-            var tabsLogisticsRight = new ZeroTabControl
+            var tabsLogisticsRight = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 30,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
-            var tabAsrs = new ZeroTabPage("ASRS Stacker Crane", "🏗️");
+            var tabAsrs = new TabPageEx("ASRS Stacker Crane", "🏗️");
             tabAsrs.Controls.Add(new ZAsrsCraneVisualizer { Dock = DockStyle.Fill });
-            var tabConveyor = new ZeroTabPage("Conveyor High-Speed Sorter", "📦");
+            var tabConveyor = new TabPageEx("Conveyor High-Speed Sorter", "📦");
             tabConveyor.Controls.Add(new ZConveyorMergeMatrix { Dock = DockStyle.Fill });
             tabsLogisticsRight.AddTab(tabAsrs);
             tabsLogisticsRight.AddTab(tabConveyor);
@@ -246,7 +246,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabLogistics.Controls.Add(pnlLogistics);
 
             // 8. Production Scheduling Gantt & Dispatch (MES)
-            var tabGantt = new ZeroTabPage("MES Gantt Schedule", "📅");
+            var tabGantt = new TabPageEx("MES Gantt Schedule", "📅");
             var pnlGantt = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
             var gantt = new ZGantt
             {

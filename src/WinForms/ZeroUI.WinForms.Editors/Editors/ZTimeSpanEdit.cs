@@ -372,15 +372,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeSpanEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TimeSpanEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeSpanEdit instead.")]
-    [ToolboxItem(false)]
-    public class TimeSpanEdit : ZTimeSpanEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

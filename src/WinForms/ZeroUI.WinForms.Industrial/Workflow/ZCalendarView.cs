@@ -18,7 +18,9 @@ namespace ZeroUI.WinForms.Workflow
         public bool ShowWeekNumbers { get; set; }
 
         public event EventHandler? DateClicked;
+        protected virtual void OnDateClicked(EventArgs e) => DateClicked?.Invoke(this, e);
         public event EventHandler? EventClicked;
+        protected virtual void OnEventClicked(EventArgs e) => EventClicked?.Invoke(this, e);
 
         public ZCalendarView()
         {
@@ -41,14 +43,6 @@ namespace ZeroUI.WinForms.Workflow
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("CalendarView is deprecated and will be removed in 5 release cycles. Please migrate to ZCalendarView instead.")]
-    [ToolboxItem(false)]
-    public class CalendarView : ZCalendarView { }
-
-    [Obsolete("ZeroCalendarView is deprecated. Please use ZCalendarView instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCalendarView : ZCalendarView { }
 }

@@ -61,25 +61,5 @@ namespace ZeroUI.WinForms.Containers
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHardwareCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HardwareCard is deprecated and will be removed in 5 release cycles. Please migrate to ZHardwareCard instead.")]
-    [ToolboxItem(false)]
-    public class HardwareCard : ZHardwareCard
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHardwareCard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroHardwareCard is deprecated. Please use ZHardwareCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroHardwareCard : ZHardwareCard
-    {
-    }
-
-    #endregion
+#endregion
 }

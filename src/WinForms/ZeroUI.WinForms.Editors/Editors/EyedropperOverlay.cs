@@ -232,14 +232,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="EyedropperOverlay"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroEyedropperOverlay is deprecated. Use EyedropperOverlay instead.")]
-    internal sealed class ZeroEyedropperOverlay : EyedropperOverlay
-    {
-        public ZeroEyedropperOverlay(Action<Color> onColorSelected, Action onCancelled)
-            : base(onColorSelected, onCancelled) { }
-    }
 }

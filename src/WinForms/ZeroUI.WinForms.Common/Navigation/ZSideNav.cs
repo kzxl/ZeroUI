@@ -570,27 +570,7 @@ namespace ZeroUI.WinForms.Navigation
         private void OnThemeChanged(object? sender, EventArgs e) => Invalidate();
     }
 
-    [Obsolete("Use SideNavItem instead.")]
-    public class ZeroSideNavItem : SideNavItem
-    {
-        public ZeroSideNavItem() : base() { }
-        public ZeroSideNavItem(string id, string title, string icon, string category = "", int badgeCount = 0, Control? view = null)
-            : base(id, title, icon, category, badgeCount, view) { }
-    }
-
-    [Obsolete("Use SideNavEventArgs instead.")]
-    public class ZeroSideNavEventArgs : SideNavEventArgs
-    {
-        public ZeroSideNavEventArgs(SideNavItem item, int index) : base(item, index) { }
-    }
-
-    [Obsolete("ZeroSideNav is deprecated and will be removed in 5 release cycles. Please migrate to ZSideNav instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSideNav : ZSideNav
-    {
-    }
-
-    /// <summary>
+/// <summary>
     /// Alias for <see cref="ZSideNav"/> for 100% cross-platform parity with WPF SideNav.
     /// </summary>
     [ToolboxItem(true)]
@@ -600,15 +580,5 @@ namespace ZeroUI.WinForms.Navigation
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSideNav"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SideNavControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSideNav instead.")]
-    [ToolboxItem(false)]
-    public class SideNavControl : ZSideNav
-    {
-    }
-
-    #endregion
+#endregion
 }

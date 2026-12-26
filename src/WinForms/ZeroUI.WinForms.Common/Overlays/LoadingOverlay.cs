@@ -428,21 +428,4 @@ namespace ZeroUI.WinForms.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="LoadingOverlay"/>.
-    /// </summary>
-    [Obsolete("Use LoadingOverlay instead.")]
-    public static class ZeroLoadingOverlay
-    {
-        public static LoadingOverlayHandle Show(
-            Control targetControl,
-            string caption = "Loading...",
-            string description = "Please wait...",
-            bool canCancel = false,
-            Action? onCancel = null)
-            => LoadingOverlay.Show(targetControl, caption, description, canCancel, onCancel);
-
-        public static void Hide(Control targetControl)
-            => LoadingOverlay.Hide(targetControl);
-    }
 }

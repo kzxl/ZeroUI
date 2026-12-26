@@ -472,15 +472,5 @@ namespace ZeroUI.WinForms.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceRack"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DeviceRack is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceRack instead.")]
-    [ToolboxItem(false)]
-    public class DeviceRack : ZDeviceRack
-    {
-    }
-
-    #endregion
+#endregion
 }

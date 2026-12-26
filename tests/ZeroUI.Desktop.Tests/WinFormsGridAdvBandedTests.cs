@@ -19,7 +19,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.RowHeight = 26;
                 Assert.Equal(1, grid.BandRowCount);
                 Assert.Equal(26, grid.GetRecordHeight());
@@ -39,7 +39,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.RowHeight = 20;
                 grid.BandRowCount = 3;
 
@@ -59,7 +59,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.RowHeight = 24;
                 grid.BandRowCount = 3;
 
@@ -79,7 +79,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.RowHeight = 26;
                 grid.BandRowCount = 2;
                 grid.Columns.Add(new ZeroColumn("Code", "Code", 80));

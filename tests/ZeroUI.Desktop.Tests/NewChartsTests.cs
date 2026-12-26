@@ -13,7 +13,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void TreemapChart_InitializationAndDataLayout_ComputesValidTiles()
         {
-            using (var chart = new TreemapChart())
+            using (var chart = new ZTreemapChart())
             {
                 chart.Size = new Size(600, 400);
                 chart.AddItem("Equities", 500, Color.Blue, "Assets");
@@ -37,7 +37,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void SankeyChart_NodesAndLinks_CalculatesFlowsSuccessfully()
         {
-            using (var chart = new SankeyChart())
+            using (var chart = new ZSankeyChart())
             {
                 chart.Size = new Size(700, 450);
                 chart.AddNode("Solar", Color.Gold, 0);
@@ -68,7 +68,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void BulletChart_KPIThresholdsAndActualTarget_RendersAccurately()
         {
-            using (var chart = new BulletChart())
+            using (var chart = new ZBulletChart())
             {
                 chart.Size = new Size(600, 300);
                 chart.LoadSampleData();
@@ -91,7 +91,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void ParetoChart_8020Analysis_IdentifiesVitalFewAccurately()
         {
-            using (var chart = new ParetoChart())
+            using (var chart = new ZParetoChart())
             {
                 chart.Size = new Size(650, 350);
                 chart.CutoffPercentage = 80.0;

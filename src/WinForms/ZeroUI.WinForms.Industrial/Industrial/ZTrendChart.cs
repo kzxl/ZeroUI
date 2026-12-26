@@ -9,7 +9,6 @@ using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Theme;
 using ZeroGraphics.Core.Data;
 
-
 namespace ZeroUI.WinForms.Industrial
 {
     public class TrendChannel
@@ -431,27 +430,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrendChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroTrendChart is deprecated and will be removed in 5 release cycles. Please migrate to ZTrendChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTrendChart : ZTrendChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrendChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TrendChart is deprecated and will be removed in 5 release cycles. Please migrate to ZTrendChart instead.")]
-    [ToolboxItem(false)]
-    public class TrendChart : ZTrendChart
-    {
-    }
-
-    #endregion
+#endregion
 }

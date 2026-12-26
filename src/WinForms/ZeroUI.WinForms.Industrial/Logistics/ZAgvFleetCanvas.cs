@@ -314,15 +314,5 @@ namespace ZeroUI.WinForms.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAgvFleetCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AgvFleetCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZAgvFleetCanvas instead.")]
-    [ToolboxItem(false)]
-    public class AgvFleetCanvas : ZAgvFleetCanvas
-    {
-    }
-
-    #endregion
+#endregion
 }

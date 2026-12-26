@@ -341,15 +341,5 @@ namespace ZeroUI.WinForms.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAsrsCraneVisualizer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AsrsCraneVisualizer is deprecated and will be removed in 5 release cycles. Please migrate to ZAsrsCraneVisualizer instead.")]
-    [ToolboxItem(false)]
-    public class AsrsCraneVisualizer : ZAsrsCraneVisualizer
-    {
-    }
-
-    #endregion
+#endregion
 }

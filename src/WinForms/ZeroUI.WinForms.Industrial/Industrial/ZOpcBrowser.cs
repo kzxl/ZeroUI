@@ -13,17 +13,11 @@ namespace ZeroUI.WinForms.Industrial
         public OpcNode SelectedTag { get; set; }
         public bool ShowNodeType { get; set; }
         public event EventHandler TagSelected;
+        protected virtual void OnTagSelected(EventArgs e) => TagSelected?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroOpcBrowser is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroOpcBrowser : ZOpcBrowser { }
-
-    [Obsolete("OpcBrowser is deprecated.")]
-    [ToolboxItem(false)]
-    public class OpcBrowser : ZOpcBrowser { }
 }

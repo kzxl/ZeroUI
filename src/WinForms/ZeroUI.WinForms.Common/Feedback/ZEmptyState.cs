@@ -215,7 +215,4 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    [Obsolete("ZeroEmptyState is deprecated and will be removed in 5 release cycles. Please migrate to ZEmptyState instead.")]
-    [ToolboxItem(false)]
-    public class ZeroEmptyState : ZEmptyState { }
 }

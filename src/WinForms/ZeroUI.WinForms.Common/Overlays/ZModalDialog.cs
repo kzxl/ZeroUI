@@ -1,6 +1,5 @@
 using System;
 
-
 using System.ComponentModel;using ZeroUI.WinForms.Icons;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -491,29 +490,7 @@ namespace ZeroUI.WinForms.Overlays
 
     #region Backward Compatibility Shims
 
-    /// <summary>
-    /// Legacy shim for ModalDialog.
-    /// </summary>
-    [Obsolete("ModalDialog is deprecated and will be removed in 5 release cycles. Please migrate to ZModalDialog instead.")]
-    [ToolboxItem(false)]
-    public class ModalDialog : ZModalDialog
-    {
-        public ModalDialog(
-            string title,
-            Control contentControl,
-            Action? onOk = null,
-            Action? onCancel = null,
-            string okText = "OK",
-            string cancelText = "Cancel",
-            bool showCancel = true,
-            int cardWidth = 520,
-            int cardHeight = 340)
-            : base(title, contentControl, onOk, onCancel, okText, cancelText, showCancel, cardWidth, cardHeight)
-        {
-        }
-    }
-
-    /// <summary>
+/// <summary>
     /// Canonical Z-prefixed short alias for <see cref="ZModalDialog"/>.
     /// </summary>
     [ToolboxItem(false)]
@@ -534,27 +511,5 @@ namespace ZeroUI.WinForms.Overlays
         }
     }
 
-    /// <summary>
-    /// Deprecated ZeroModal shim.
-    /// </summary>
-    [Obsolete("ZeroModal is deprecated and will be removed in 5 release cycles. Please migrate to ZModalDialog instead.")]
-    [ToolboxItem(false)]
-    public class ZeroModal : ZModalDialog
-    {
-        public ZeroModal(
-            string title,
-            Control contentControl,
-            Action? onOk = null,
-            Action? onCancel = null,
-            string okText = "OK",
-            string cancelText = "Cancel",
-            bool showCancel = true,
-            int cardWidth = 520,
-            int cardHeight = 340)
-            : base(title, contentControl, onOk, onCancel, okText, cancelText, showCancel, cardWidth, cardHeight)
-        {
-        }
-    }
-
-    #endregion
+#endregion
 }

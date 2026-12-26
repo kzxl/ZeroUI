@@ -516,8 +516,7 @@ namespace ZeroUI.WinForms.Workflow
             set { _showTitle = value; Invalidate(); }
         }
 
-
-        public void InvalidateRouteCache()
+public void InvalidateRouteCache()
         {
             _routeCache.Clear();
         }
@@ -3344,25 +3343,7 @@ namespace ZeroUI.WinForms.Workflow
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZProcessMap"/>.
-    /// </summary>
-    [Obsolete("ZeroProcessMap is deprecated and will be removed in 5 release cycles. Please migrate to ZProcessMap instead.")]
-    public class ZeroProcessMap : ZProcessMap
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZProcessMap"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ProcessMap is deprecated and will be removed in 5 release cycles. Please migrate to ZProcessMap instead.")]
-    [ToolboxItem(false)]
-    public class ProcessMap : ZProcessMap
-    {
-    }
-
-    #endregion
+#endregion
 }

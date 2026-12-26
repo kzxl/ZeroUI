@@ -231,15 +231,5 @@ namespace ZeroUI.WinForms.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCleanroomEnvHud"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CleanroomEnvHud is deprecated and will be removed in 5 release cycles. Please migrate to ZCleanroomEnvHud instead.")]
-    [ToolboxItem(false)]
-    public class CleanroomEnvHud : ZCleanroomEnvHud
-    {
-    }
-
-    #endregion
+#endregion
 }

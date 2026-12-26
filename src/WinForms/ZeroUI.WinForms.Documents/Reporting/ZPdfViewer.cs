@@ -952,15 +952,5 @@ namespace ZeroUI.WinForms.Reporting
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPdfViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PdfViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfViewer instead.")]
-    [ToolboxItem(false)]
-    public class PdfViewerControl : ZPdfViewer
-    {
-    }
-
-    #endregion
+#endregion
 }

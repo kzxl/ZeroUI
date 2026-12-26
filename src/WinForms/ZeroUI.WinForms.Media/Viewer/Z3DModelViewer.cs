@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Windows.Forms;
 using ZeroUI.WinForms.Theme;
 
-
 namespace ZeroUI.WinForms.Media
 {
     [ToolboxItem(true)]
@@ -21,9 +20,7 @@ namespace ZeroUI.WinForms.Media
         public bool ShowWireframe { get; set; }
         public Color BackgroundColor { get; set; }
 
-        
-
-        public Z3DModelViewer()
+public Z3DModelViewer()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             ZeroTheme.ThemeChanged += OnThemeChanged;
@@ -44,14 +41,6 @@ namespace ZeroUI.WinForms.Media
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("ThreeDModelViewer is deprecated and will be removed in 5 release cycles. Please migrate to Z3DModelViewer instead.")]
-    [ToolboxItem(false)]
-    public class ThreeDModelViewer : Z3DModelViewer { }
-
-    [Obsolete("Zero3DModelViewer is deprecated. Please use Z3DModelViewer instead.")]
-    [ToolboxItem(false)]
-    public class Zero3DModelViewer : Z3DModelViewer { }
 }

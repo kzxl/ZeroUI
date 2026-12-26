@@ -344,27 +344,7 @@ namespace ZeroUI.WinForms.Industrial
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSevenSegment"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroSevenSegment is deprecated and will be removed in 5 release cycles. Please migrate to ZSevenSegment instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSevenSegment : ZSevenSegment
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSevenSegment"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SevenSegment is deprecated and will be removed in 5 release cycles. Please migrate to ZSevenSegment instead.")]
-    [ToolboxItem(false)]
-    public class SevenSegment : ZSevenSegment
-    {
-    }
-
-    #endregion
+#endregion
 }

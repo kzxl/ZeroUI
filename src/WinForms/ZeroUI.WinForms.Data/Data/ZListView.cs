@@ -99,8 +99,7 @@ namespace ZeroUI.WinForms.Data
             Invalidate();
         }
 
-
-        public void AddLogs(IEnumerable<LogEntry> batch)
+public void AddLogs(IEnumerable<LogEntry> batch)
         {
             _entries.AddRange(batch);
             UpdateScrollBars();
@@ -257,8 +256,7 @@ namespace ZeroUI.WinForms.Data
                     bool isSelected = (i == _selectedIndex);
                     uint rowBg = isSelected ? 0x00E0D0B0u : ((i % 2 == 1) ? 0x00FAFAFAu : 0x00FFFFFFu);
 
-
-                    // Row Background
+// Row Background
                     _dibSection.FillRectangle(0, rowY, width, _itemHeight, rowBg);
 
                     var entry = _entries[i];
@@ -313,23 +311,7 @@ namespace ZeroUI.WinForms.Data
         }
     }
 
-    [Obsolete("ZeroListView is deprecated and will be removed in 5 release cycles. Please migrate to ZListView instead.")]
-    [ToolboxItem(false)]
-    public class ZeroListView : ZListView
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZListView"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ListViewControl is deprecated and will be removed in 5 release cycles. Please migrate to ZListView instead.")]
-    [ToolboxItem(false)]
-    public class ListViewControl : ZListView
-    {
-    }
-
-    #endregion
+#endregion
 }

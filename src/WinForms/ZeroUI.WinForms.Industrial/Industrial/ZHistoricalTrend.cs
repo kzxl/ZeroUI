@@ -13,17 +13,11 @@ namespace ZeroUI.WinForms.Industrial
         public DateTime EndTime { get; set; }
         public System.Collections.Generic.List<TrendPen> Pens { get; set; } = new System.Collections.Generic.List<TrendPen>();
         public event EventHandler TimeRangeChanged;
+        protected virtual void OnTimeRangeChanged(EventArgs e) => TimeRangeChanged?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroHistoricalTrend is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroHistoricalTrend : ZHistoricalTrend { }
-
-    [Obsolete("HistoricalTrend is deprecated.")]
-    [ToolboxItem(false)]
-    public class HistoricalTrend : ZHistoricalTrend { }
 }

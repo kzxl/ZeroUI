@@ -222,27 +222,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialSensor"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroIndustrialSensor is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialSensor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroIndustrialSensor : ZIndustrialSensor
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialSensor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialSensor is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialSensor instead.")]
-    [ToolboxItem(false)]
-    public class IndustrialSensor : ZIndustrialSensor
-    {
-    }
-
-    #endregion
+#endregion
 }

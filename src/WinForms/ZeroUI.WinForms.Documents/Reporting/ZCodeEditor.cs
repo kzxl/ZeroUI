@@ -215,11 +215,4 @@ namespace ZeroUI.WinForms.Documents
         }
     }
 
-    [Obsolete("CodeEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZCodeEditor instead.")]
-    [ToolboxItem(false)]
-    public class CodeEditor : ZCodeEditor { }
-
-    [Obsolete("ZeroCodeEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZCodeEditor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCodeEditor : ZCodeEditor { }
 }

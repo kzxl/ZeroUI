@@ -322,35 +322,7 @@ namespace ZeroUI.WinForms.Layout
         }
     }
 
-    [Obsolete("Use ScrollBarOrientation instead.")]
-    public enum ZeroScrollOrientation
-    {
-        Vertical = ScrollBarOrientation.Vertical,
-        Horizontal = ScrollBarOrientation.Horizontal
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("Use ScrollBarControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroScrollBar : ZScrollBar
-    {
-        public new ZeroScrollOrientation Orientation
-        {
-            get => (ZeroScrollOrientation)base.Orientation;
-            set => base.Orientation = (ScrollBarOrientation)value;
-        }
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZScrollBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ScrollBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZScrollBar instead.")]
-    [ToolboxItem(false)]
-    public class ScrollBarControl : ZScrollBar
-    {
-    }
-
-    #endregion
+#endregion
 }

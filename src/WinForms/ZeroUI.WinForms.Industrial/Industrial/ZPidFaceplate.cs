@@ -219,27 +219,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFaceplate"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPidFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFaceplate instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPidFaceplate : ZPidFaceplate
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PidFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFaceplate instead.")]
-    [ToolboxItem(false)]
-    public class PidFaceplate : ZPidFaceplate
-    {
-    }
-
-    #endregion
+#endregion
 }

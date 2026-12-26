@@ -77,8 +77,7 @@ namespace ZeroUI.WinForms.Industrial
             }
         }
 
-
-        [Category("Appearance")]
+[Category("Appearance")]
         [DefaultValue(ZeroStatusType.Running)]
         public ZeroStatusType Status
         {
@@ -187,27 +186,7 @@ namespace ZeroUI.WinForms.Industrial
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatusBadge"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroStatusBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZStatusBadge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroStatusBadge : ZStatusBadge
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatusBadge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StatusBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZStatusBadge instead.")]
-    [ToolboxItem(false)]
-    public class StatusBadge : ZStatusBadge
-    {
-    }
-
-    #endregion
+#endregion
 }

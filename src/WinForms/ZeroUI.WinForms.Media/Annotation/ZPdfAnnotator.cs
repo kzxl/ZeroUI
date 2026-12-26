@@ -18,6 +18,7 @@ namespace ZeroUI.WinForms.Media
         public PdfAnnotationMode AnnotationMode { get; set; }
 
         public event EventHandler? AnnotationAdded;
+        protected virtual void OnAnnotationAdded(EventArgs e) => AnnotationAdded?.Invoke(this, e);
 
         public ZPdfAnnotator()
         {
@@ -40,14 +41,6 @@ namespace ZeroUI.WinForms.Media
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("PdfAnnotator is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfAnnotator instead.")]
-    [ToolboxItem(false)]
-    public class PdfAnnotator : ZPdfAnnotator { }
-
-    [Obsolete("ZeroPdfAnnotator is deprecated. Please use ZPdfAnnotator instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPdfAnnotator : ZPdfAnnotator { }
 }

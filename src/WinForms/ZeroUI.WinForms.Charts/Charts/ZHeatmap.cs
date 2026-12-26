@@ -603,27 +603,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHeatmap"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroHeatmap is deprecated and will be removed in 5 release cycles. Please migrate to ZHeatmap instead.")]
-    [ToolboxItem(false)]
-    public class ZeroHeatmap : ZHeatmap
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHeatmap"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Heatmap is deprecated and will be removed in 5 release cycles. Please migrate to ZHeatmap instead.")]
-    [ToolboxItem(false)]
-    public class Heatmap : ZHeatmap
-    {
-    }
-
-    #endregion
+#endregion
 }

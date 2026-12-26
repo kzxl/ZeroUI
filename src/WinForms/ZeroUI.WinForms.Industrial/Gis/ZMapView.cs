@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 namespace ZeroUI.WinForms.Industrial.Gis
 {
     /// <summary>
@@ -14,7 +13,7 @@ namespace ZeroUI.WinForms.Industrial.Gis
     /// </summary>
     public class ZMapView : ControlBase
     {
-        public double CenterLat { get; set; } public double CenterLon { get; set; } public double ZoomLevel { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.MapMarker> Markers { get; set; } public bool ShowGrid { get; set; } public event EventHandler MarkerClicked; public event EventHandler MapClicked;
+        public double CenterLat { get; set; } public double CenterLon { get; set; } public double ZoomLevel { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.MapMarker> Markers { get; set; } public bool ShowGrid { get; set; } public event EventHandler MarkerClicked; protected virtual void OnMarkerClicked(EventArgs e) => MarkerClicked?.Invoke(this, e); public event EventHandler MapClicked; protected virtual void OnMapClicked(EventArgs e) => MapClicked?.Invoke(this, e);
 
         public ZMapView()
         {
@@ -39,6 +38,4 @@ namespace ZeroUI.WinForms.Industrial.Gis
         }
     }
 
-    [Obsolete("Use ZMapView instead.")]
-    public class ZeroMapView : ZMapView { }
 }

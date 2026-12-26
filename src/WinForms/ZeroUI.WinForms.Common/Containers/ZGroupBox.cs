@@ -497,25 +497,7 @@ namespace ZeroUI.WinForms.Containers
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZGroupBox"/>.
-    /// </summary>
-    [Obsolete("GroupControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGroupBox instead.")]
-    public class GroupControl : ZGroupBox { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZGroupBox"/>.
-    /// </summary>
-    [Obsolete("ZeroGroupControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGroupBox instead.")]
-    public class ZeroGroupControl : ZGroupBox { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZGroupBox"/>.
-    /// </summary>
-    [Obsolete("ZeroGroupBox is deprecated and will be removed in 5 release cycles. Please migrate to ZGroupBox instead.")]
-    public class ZeroGroupBox : ZGroupBox { }
-
-    /// <summary>
+/// <summary>
     /// Convenience alias for <see cref="ZGroupBox"/>.
     /// </summary>
     public class ZGroupControl : ZGroupBox { }

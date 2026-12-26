@@ -202,27 +202,7 @@ namespace ZeroUI.WinForms.Reporting
 
 }
 
-    /// <summary>
-    /// Legacy alias for DocumentPreviewControl.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPrintPreview is deprecated and will be removed in 5 release cycles. Please migrate to ZDocumentPreview instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPrintPreview : ZDocumentPreview
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDocumentPreview"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DocumentPreviewControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDocumentPreview instead.")]
-    [ToolboxItem(false)]
-    public class DocumentPreviewControl : ZDocumentPreview
-    {
-    }
-
-    #endregion
+#endregion
 }

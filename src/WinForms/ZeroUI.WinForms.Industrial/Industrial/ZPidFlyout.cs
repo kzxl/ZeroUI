@@ -154,8 +154,7 @@ namespace ZeroUI.WinForms.Industrial
             ZeroTagEngine.UnregisterBindable(this);
         }
 
-
-        public void OnAnimationFrame(double deltaSeconds, long frameCount)
+public void OnAnimationFrame(double deltaSeconds, long frameCount)
         {
             if (!Visible || IsDisposed) return;
 
@@ -218,8 +217,7 @@ namespace ZeroUI.WinForms.Industrial
                 return;
             }
 
-
-            // Mode switching
+// Mode switching
             if (_btnAutoRect.Contains(e.Location)) { _mode = ZeroPidMode.Auto; Invalidate(); }
             else if (_btnManRect.Contains(e.Location)) { _mode = ZeroPidMode.Manual; Invalidate(); }
             else if (_btnCasRect.Contains(e.Location)) { _mode = ZeroPidMode.Cascade; Invalidate(); }
@@ -534,27 +532,7 @@ namespace ZeroUI.WinForms.Industrial
 
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFlyout"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPidFlyout is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFlyout instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPidFlyout : ZPidFlyout
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFlyout"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PidFlyout is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFlyout instead.")]
-    [ToolboxItem(false)]
-    public class PidFlyout : ZPidFlyout
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -497,15 +497,5 @@ namespace ZeroUI.WinForms.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEmergencyStop"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EmergencyStopControl is deprecated and will be removed in 5 release cycles. Please migrate to ZEmergencyStop instead.")]
-    [ToolboxItem(false)]
-    public class EmergencyStopControl : ZEmergencyStop
-    {
-    }
-
-    #endregion
+#endregion
 }

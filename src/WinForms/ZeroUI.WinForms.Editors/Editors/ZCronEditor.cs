@@ -259,11 +259,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    [Obsolete("CronEditor is deprecated. Use ZCronEditor instead.")]
-    [ToolboxItem(false)]
-    public class CronEditor : ZCronEditor { }
-
-    [Obsolete("ZeroCronEditor is deprecated. Use ZCronEditor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCronEditor : ZCronEditor { }
 }

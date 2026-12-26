@@ -470,26 +470,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZTimeEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroTimePicker is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTimePicker : ZTimeEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TimeEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeEdit instead.")]
-    [ToolboxItem(false)]
-    public class TimeEdit : ZTimeEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

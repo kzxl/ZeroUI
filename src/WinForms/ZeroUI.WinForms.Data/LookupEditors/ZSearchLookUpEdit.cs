@@ -1117,15 +1117,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SearchLookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchLookUpEdit instead.")]
-    [ToolboxItem(false)]
-    public class SearchLookUpEdit : ZSearchLookUpEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

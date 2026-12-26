@@ -351,24 +351,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ZMemoEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroMemoEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZMemoEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroMemoEdit : ZMemoEdit { }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMemoEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MemoEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZMemoEdit instead.")]
-    [ToolboxItem(false)]
-    public class MemoEdit : ZMemoEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

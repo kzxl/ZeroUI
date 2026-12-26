@@ -250,36 +250,6 @@ namespace ZeroUI.WinForms.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeScannerBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BarcodeScannerBox is deprecated and will be removed in 5 release cycles. Please migrate to ZBarcodeScannerBox instead.")]
-    [ToolboxItem(false)]
-    public class BarcodeScannerBox : ZBarcodeScannerBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeScannerBox"/>.
-    /// </summary>
-    [Obsolete("BarcodeBox in ZeroUI.WinForms.Industrial is deprecated. Use ZBarcodeScannerBox instead.")]
-    [ToolboxItem(false)]
-    public class BarcodeBox : ZBarcodeScannerBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeScannerBox"/>.
-    /// </summary>
-    [Obsolete("ZeroBarcodeBox is deprecated. Please use ZBarcodeScannerBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroBarcodeBox : ZBarcodeScannerBox
-    {
-    }
-
-    #endregion
-
-
+#endregion
 
 }

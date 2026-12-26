@@ -430,15 +430,5 @@ namespace ZeroUI.WinForms.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZNetworkTopology"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("NetworkTopology is deprecated and will be removed in 5 release cycles. Please migrate to ZNetworkTopology instead.")]
-    [ToolboxItem(false)]
-    public class NetworkTopology : ZNetworkTopology
-    {
-    }
-
-    #endregion
+#endregion
 }

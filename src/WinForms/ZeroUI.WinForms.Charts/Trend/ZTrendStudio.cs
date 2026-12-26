@@ -409,15 +409,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrendStudio"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TrendStudio is deprecated and will be removed in 5 release cycles. Please migrate to ZTrendStudio instead.")]
-    [ToolboxItem(false)]
-    public class TrendStudio : ZTrendStudio
-    {
-    }
-
-    #endregion
+#endregion
 }

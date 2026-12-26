@@ -354,17 +354,7 @@ namespace ZeroUI.WinForms.DataGrid
 
 }
 
-    /// <summary>
-    /// Legacy alias for FilterControl.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroFilterControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFilterControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroFilterControl : ZFilterControl
-    {
-    }
-
-    internal sealed class FilterOperatorDisplayItem
+internal sealed class FilterOperatorDisplayItem
     {
         public FilterComparisonOperator Operator { get; }
         public FilterOperatorDisplayItem(FilterComparisonOperator op) => Operator = op;
@@ -373,15 +363,5 @@ namespace ZeroUI.WinForms.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFilterControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FilterControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFilterControl instead.")]
-    [ToolboxItem(false)]
-    public class FilterControl : ZFilterControl
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -421,13 +421,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims
 
-    [Obsolete("JsonEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZJsonEditor instead.")]
-    [ToolboxItem(false)]
-    public class JsonEditor : ZJsonEditor { }
-
-    [Obsolete("ZeroJsonEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZJsonEditor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroJsonEditor : ZJsonEditor { }
-
-    #endregion
+#endregion
 }

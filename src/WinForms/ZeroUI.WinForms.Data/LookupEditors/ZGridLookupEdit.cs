@@ -486,27 +486,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for GridLookupEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGridLookup is deprecated and will be removed in 5 release cycles. Please migrate to ZGridLookupEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGridLookup : ZGridLookupEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridLookupEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridLookupEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZGridLookupEdit instead.")]
-    [ToolboxItem(false)]
-    public class GridLookupEdit : ZGridLookupEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -208,39 +208,7 @@ namespace ZeroUI.WinForms.Containers
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="DescriptionItem"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDescriptionItem is deprecated. Please use DescriptionItem instead.")]
-    public class ZeroDescriptionItem : DescriptionItem
-    {
-        public ZeroDescriptionItem() : base() { }
-        public ZeroDescriptionItem(string label, string value, Color? valueColor = null, bool isHighlighted = false)
-            : base(label, value, valueColor, isHighlighted) { }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDescriptions"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDescriptions is deprecated and will be removed in 5 release cycles. Please migrate to ZDescriptions instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDescriptions : ZDescriptions
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDescriptions"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Descriptions is deprecated and will be removed in 5 release cycles. Please migrate to ZDescriptions instead.")]
-    [ToolboxItem(false)]
-    public class Descriptions : ZDescriptions
-    {
-    }
-
-    #endregion
+#endregion
 }

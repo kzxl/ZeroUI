@@ -757,16 +757,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Backward-compatible alias for RangeControl.
-    /// </summary>
-    [Obsolete("ZeroRangeControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRangeControl : ZRangeControl
-    {
-    }
-
-    /// <summary>
+/// <summary>
     /// Semantic alias specialized for temporal date and time interval sliding.
     /// </summary>
     public class DateTimeRangeSlider : ZRangeControl
@@ -780,15 +771,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRangeControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RangeControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeControl instead.")]
-    [ToolboxItem(false)]
-    public class RangeControl : ZRangeControl
-    {
-    }
-
-    #endregion
+#endregion
 }

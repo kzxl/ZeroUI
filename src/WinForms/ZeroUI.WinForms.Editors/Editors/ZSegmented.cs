@@ -222,26 +222,7 @@ namespace ZeroUI.WinForms.Editors
             ZeroUIConfig.CreateRoundedRectangleF(rect, radius);
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSegmented"/>.
-    /// </summary>
-    [Obsolete("ZeroSegmented is deprecated and will be removed in 5 release cycles. Please migrate to ZSegmented instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSegmented : ZSegmented
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSegmented"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SegmentedControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSegmented instead.")]
-    [ToolboxItem(false)]
-    public class SegmentedControl : ZSegmented
-    {
-    }
-
-    #endregion
+#endregion
 }

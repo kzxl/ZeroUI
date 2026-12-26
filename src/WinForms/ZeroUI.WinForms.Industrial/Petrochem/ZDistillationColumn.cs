@@ -430,15 +430,5 @@ namespace ZeroUI.WinForms.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDistillationColumn"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DistillationColumn is deprecated and will be removed in 5 release cycles. Please migrate to ZDistillationColumn instead.")]
-    [ToolboxItem(false)]
-    public class DistillationColumn : ZDistillationColumn
-    {
-    }
-
-    #endregion
+#endregion
 }

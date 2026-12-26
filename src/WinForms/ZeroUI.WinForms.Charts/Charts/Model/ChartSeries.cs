@@ -57,16 +57,4 @@ namespace ZeroUI.WinForms.Charts.Model
         public void Clear() => Points.Clear();
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ChartSeries"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroChartSeries is deprecated. Please use ChartSeries instead.")]
-    public class ZeroChartSeries : ChartSeries
-    {
-        public ZeroChartSeries() : base() { }
-        public ZeroChartSeries(string name, Color color) : base(name, color) { }
-        public ZeroChartSeries(string name, Color color, IEnumerable<double> values, IEnumerable<string>? labels = null)
-            : base(name, color, values, labels) { }
-    }
 }

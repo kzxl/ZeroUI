@@ -20,11 +20,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroPowerQualityMeter is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroPowerQualityMeter : ZPowerQualityMeter { }
-
-    [Obsolete("PowerQualityMeter is deprecated.")]
-    [ToolboxItem(false)]
-    public class PowerQualityMeter : ZPowerQualityMeter { }
 }

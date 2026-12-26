@@ -13,10 +13,5 @@ namespace ZeroUI.WinForms.Charts
         public double[] Values { get; set; } public string ChartType { get; set; } public bool HighlightMin { get; set; } public bool HighlightMax { get; set; }
     }
 
-    [Obsolete("ZeroMiniChart is deprecated and will be removed in 5 release cycles. Please migrate to ZMiniChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroMiniChart : ZMiniChart
-    {
-    }
 }
 

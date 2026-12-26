@@ -355,27 +355,7 @@ namespace ZeroUI.WinForms.Workflow
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZKanbanBoard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroKanbanBoard is deprecated and will be removed in 5 release cycles. Please migrate to ZKanbanBoard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroKanbanBoard : ZKanbanBoard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZKanbanBoard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("KanbanBoard is deprecated and will be removed in 5 release cycles. Please migrate to ZKanbanBoard instead.")]
-    [ToolboxItem(false)]
-    public class KanbanBoard : ZKanbanBoard
-    {
-    }
-
-    #endregion
+#endregion
 }

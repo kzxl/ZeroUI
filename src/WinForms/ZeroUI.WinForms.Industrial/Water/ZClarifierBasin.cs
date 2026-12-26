@@ -386,15 +386,5 @@ namespace ZeroUI.WinForms.Water
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZClarifierBasin"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ClarifierBasin is deprecated and will be removed in 5 release cycles. Please migrate to ZClarifierBasin instead.")]
-    [ToolboxItem(false)]
-    public class ClarifierBasin : ZClarifierBasin
-    {
-    }
-
-    #endregion
+#endregion
 }

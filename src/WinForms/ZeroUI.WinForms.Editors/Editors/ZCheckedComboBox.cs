@@ -797,27 +797,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for CheckedComboBoxEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroCheckedComboBox is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckedComboBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCheckedComboBox : ZCheckedComboBox
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCheckedComboBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CheckedComboBoxEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckedComboBox instead.")]
-    [ToolboxItem(false)]
-    public class CheckedComboBoxEdit : ZCheckedComboBox
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -12,7 +12,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var colName = tree.AddColumn("Item", "Item", 120);
                 var colPrice = tree.AddColumn("Price", "Price", 100);
                 var colQty = tree.AddColumn("Qty", "Qty", 80);
@@ -50,7 +50,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var colName = tree.AddColumn("Task", "Task", 140);
                 var colCost = tree.AddColumn("Cost", "Cost", 100);
                 colCost.RollupMode = TreeListRollupMode.ChildSum;
@@ -92,7 +92,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var colName = tree.AddColumn("Task", "Task", 140);
                 var colCost = tree.AddColumn("Cost", "Cost", 100);
                 colCost.RollupMode = TreeListRollupMode.ChildSum;
@@ -150,7 +150,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var colName = tree.AddColumn("Name", "Name", 120);
                 tree.AllowDragDrop = true;
 

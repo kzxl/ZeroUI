@@ -73,37 +73,4 @@ namespace ZeroUI.WinForms.DataGrid
         }
     }
 
-    /// <summary>
-    /// Legacy alias for GridExporter.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGridExporter is deprecated. Please use GridExporter instead.")]
-    public static class ZeroGridExporter
-    {
-        public static Task<int> ExportToXlsxAsync(
-            IZeroVirtualSource dataSource,
-            ZGrid grid,
-            string filePath,
-            string sheetName = "Sheet1",
-            IProgress<int>? progress = null,
-            CancellationToken cancellationToken = default) =>
-            GridExporter.ExportToXlsxAsync(dataSource, grid, filePath, sheetName, progress, cancellationToken);
-
-        public static Task<int> ExportToCsvAsync(
-            IZeroVirtualSource dataSource,
-            ZGrid grid,
-            string filePath,
-            IProgress<int>? progress = null,
-            CancellationToken cancellationToken = default) =>
-            GridExporter.ExportToCsvAsync(dataSource, grid, filePath, progress, cancellationToken);
-
-        public static Task<int> ExportToPdfAsync(
-            IZeroVirtualSource dataSource,
-            ZGrid grid,
-            string filePath,
-            string? title = "ZeroUI DataGrid Export",
-            IProgress<int>? progress = null,
-            CancellationToken cancellationToken = default) =>
-            GridExporter.ExportToPdfAsync(dataSource, grid, filePath, title, progress, cancellationToken);
-    }
 }

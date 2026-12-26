@@ -355,16 +355,16 @@ namespace ZeroUI.Samples.WinformDemo
         {
             try
             {
-                Console.WriteLine("⚡ Running ZeroDatePicker Multi-Tier Zoom (Days <-> Months <-> Years) Tests...");
+                Console.WriteLine("⚡ Running ZDateEdit Multi-Tier Zoom (Days <-> Months <-> Years) Tests...");
 
-                var picker = new ZeroDatePicker();
+                var picker = new ZDateEdit();
                 picker.CreateControl();
 
                 // Open popup via reflection to access internal control
-                var showCalendarMethod = typeof(ZeroDatePicker).GetMethod("ShowCalendarPopup", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var showCalendarMethod = typeof(ZDateEdit).GetMethod("ShowCalendarPopup", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 showCalendarMethod?.Invoke(picker, null);
 
-                var calField = typeof(ZeroDatePicker).GetField("_calendarControl", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var calField = typeof(ZDateEdit).GetField("_calendarControl", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 var calControl = calField?.GetValue(picker) as Control;
                 if (calControl == null) throw new InvalidOperationException("Failed to access popup calendar control.");
 
@@ -541,13 +541,13 @@ namespace ZeroUI.Samples.WinformDemo
 
         private static void CaptureDatePickerComposite(string path)
         {
-            var picker = new ZeroDatePicker();
+            var picker = new ZDateEdit();
             picker.CreateControl();
 
-            var showCalendarMethod = typeof(ZeroDatePicker).GetMethod("ShowCalendarPopup", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var showCalendarMethod = typeof(ZDateEdit).GetMethod("ShowCalendarPopup", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             showCalendarMethod?.Invoke(picker, null);
 
-            var calField = typeof(ZeroDatePicker).GetField("_calendarControl", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var calField = typeof(ZDateEdit).GetField("_calendarControl", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var calControl = calField?.GetValue(picker) as Control;
             if (calControl == null) return;
             calControl.CreateControl();
@@ -568,7 +568,7 @@ namespace ZeroUI.Samples.WinformDemo
                 using var titleBrush = new SolidBrush(Color.FromArgb(15, 23, 42));
                 using var capBrush = new SolidBrush(Color.FromArgb(79, 70, 229));
 
-                g.DrawString("⚡ ZeroDatePicker — Multi-Tier Zoom Navigation (Days ↔ Months ↔ Years)", titleFont, titleBrush, 20, 14);
+                g.DrawString("⚡ ZDateEdit — Multi-Tier Zoom Navigation (Days ↔ Months ↔ Years)", titleFont, titleBrush, 20, 14);
 
                 // Tier 1: Days View
                 using (var bmp1 = new Bitmap(singleW, singleH))
@@ -672,7 +672,7 @@ namespace ZeroUI.Samples.WinformDemo
                 gauge.Dispose();
 
                 // 5. ZeroGauge (Circular OEE dial)
-                var dial = new ZeroGauge { Size = new Size(160, 160), Value = 92.4f, Title = "OEE Rate", Suffix = "%" };
+                var dial = new ZCircularGauge { Size = new Size(160, 160), Value = 92.4f, Title = "OEE Rate", Suffix = "%" };
                 dial.CreateControl();
                 using (var bmp = new Bitmap(160, 160))
                 {
@@ -716,12 +716,12 @@ namespace ZeroUI.Samples.WinformDemo
                 g.DrawString("⚡ ZeroUI — Business Analytics, BI & Management Chart Suite", titleFont, titleBrush, 20, 14);
 
                 // 1. Grouped Column Chart (Revenue vs Target)
-                var colChart = new ZeroBarChart
+                var colChart = new ZBarChart
                 {
                     Size = new Size(420, 270),
                     ValuePrefix = "$",
                     ValueSuffix = "k",
-                    LegendPosition = ZeroChartLegendPosition.Top
+                    LegendPosition = ChartLegendPosition.Top
                 };
                 colChart.CreateControl();
                 string[] qMonths = new[] { "Q1", "Q2", "Q3", "Q4" };
@@ -736,14 +736,14 @@ namespace ZeroUI.Samples.WinformDemo
                 colChart.Dispose();
 
                 // 2. Donut Breakdown Chart with center KPI
-                var donutChart = new ZeroPieChart
+                var donutChart = new ZPieChart
                 {
                     Size = new Size(280, 270),
                     IsDonut = true,
                     CenterTitle = "Total Cost",
                     CenterValue = "$1.25M",
                     ValuePrefix = "$",
-                    LegendPosition = ZeroChartLegendPosition.None
+                    LegendPosition = ChartLegendPosition.None
                 };
                 donutChart.CreateControl();
                 donutChart.AddSlice("Materials", 540000, Color.FromArgb(129, 140, 248));
@@ -760,13 +760,13 @@ namespace ZeroUI.Samples.WinformDemo
                 donutChart.Dispose();
 
                 // 3. Spline Area Trend Chart
-                var splineChart = new ZeroLineChart
+                var splineChart = new ZLineChart
                 {
                     Size = new Size(300, 270),
                     IsCurved = true,
                     IsArea = true,
                     ValueSuffix = "k",
-                    LegendPosition = ZeroChartLegendPosition.Top
+                    LegendPosition = ChartLegendPosition.Top
                 };
                 splineChart.CreateControl();
                 string[] wks = new[] { "W1", "W2", "W3", "W4", "W5", "W6" };
@@ -935,7 +935,7 @@ namespace ZeroUI.Samples.WinformDemo
                 digital.Dispose();
 
                 // 12. ZeroGauge
-                var dial = new ZeroGauge { Size = new Size(150, 130), Title = "VESSEL PRESS", Suffix = " PSI", Value = 64.2f };
+                var dial = new ZCircularGauge { Size = new Size(150, 130), Title = "VESSEL PRESS", Suffix = " PSI", Value = 64.2f };
                 dial.CreateControl();
                 using (var bmp = new Bitmap(150, 130))
                 {
@@ -1001,7 +1001,7 @@ namespace ZeroUI.Samples.WinformDemo
         {
             foreach (Control c in parent.Controls)
             {
-                if (c is ZeroTabControl tc)
+                if (c is ZeroUI.WinForms.Navigation.TabControlEx tc)
                 {
                     for (int s = 0; s < tc.TabPages.Count; s++)
                     {
@@ -1149,7 +1149,7 @@ namespace ZeroUI.Samples.WinformDemo
                         else if (f == 355)
                         {
                             form.SelectSubTabByIndex(7, 0); // Component Catalog - Core Controls
-                            Console.WriteLine("   -> [23.7s] 18. UI Component Catalog: DatePicker Zoom, TokenEdit, Sliders");
+                            Console.WriteLine("   -> [23.7s] 18. UI Component Catalog: DatePicker Zoom, ZTokenEdit, Sliders");
                         }
                         else if (f == 375)
                         {
@@ -1159,7 +1159,7 @@ namespace ZeroUI.Samples.WinformDemo
                         else if (f == 395)
                         {
                             form.SelectSubTabByIndex(7, 3); // Data Hierarchy BOM
-                            Console.WriteLine("   -> [26.3s] 20. Data Hierarchy & Multi-Level BOM TreeList");
+                            Console.WriteLine("   -> [26.3s] 20. Data Hierarchy & Multi-Level BOM ZTreeList");
                         }
                         else if (f == 415)
                         {

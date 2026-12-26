@@ -326,27 +326,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialValve"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroIndustrialValve is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialValve instead.")]
-    [ToolboxItem(false)]
-    public class ZeroIndustrialValve : ZIndustrialValve
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialValve"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialValve is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialValve instead.")]
-    [ToolboxItem(false)]
-    public class IndustrialValve : ZIndustrialValve
-    {
-    }
-
-    #endregion
+#endregion
 }

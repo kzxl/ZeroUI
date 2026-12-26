@@ -54,6 +54,7 @@ namespace ZeroUI.WinForms.Documents
         private bool _isToggleHovered = false;
 
         public event EventHandler? LinkClicked;
+        protected virtual void OnLinkClicked(EventArgs e) => LinkClicked?.Invoke(this, e);
         public event EventHandler? MarkdownChanged;
 
         [Browsable(false)]
@@ -420,11 +421,4 @@ namespace ZeroUI.WinForms.Documents
         }
     }
 
-    [Obsolete("MarkdownViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZMarkdownViewer instead.")]
-    [ToolboxItem(false)]
-    public class MarkdownViewer : ZMarkdownViewer { }
-
-    [Obsolete("ZeroMarkdownViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZMarkdownViewer instead.")]
-    [ToolboxItem(false)]
-    public class ZeroMarkdownViewer : ZMarkdownViewer { }
 }

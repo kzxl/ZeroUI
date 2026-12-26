@@ -206,8 +206,7 @@ namespace ZeroUI.WinForms.Editors
                 DropDownClosed?.Invoke(this, EventArgs.Empty);
             };
 
-            
-        }
+}
 
         #region Properties
 
@@ -798,15 +797,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreeListLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TreeListLookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeListLookUpEdit instead.")]
-    [ToolboxItem(false)]
-    public class TreeListLookUpEdit : ZTreeListLookUpEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

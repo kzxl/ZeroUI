@@ -293,27 +293,7 @@ namespace ZeroUI.WinForms.Warehouse
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZInventoryCard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroInventoryCard is deprecated and will be removed in 5 release cycles. Please migrate to ZInventoryCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroInventoryCard : ZInventoryCard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZInventoryCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("InventoryCard is deprecated and will be removed in 5 release cycles. Please migrate to ZInventoryCard instead.")]
-    [ToolboxItem(false)]
-    public class InventoryCard : ZInventoryCard
-    {
-    }
-
-    #endregion
+#endregion
 }

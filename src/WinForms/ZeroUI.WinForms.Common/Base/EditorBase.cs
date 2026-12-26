@@ -407,12 +407,5 @@ namespace ZeroUI.WinForms.Base
         #endregion
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="EditorBase{TValue}"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use EditorBase<TValue> instead.")]
-    public abstract class ZeroEditorBase<TValue> : EditorBase<TValue>
-    {
-    }
 }
 

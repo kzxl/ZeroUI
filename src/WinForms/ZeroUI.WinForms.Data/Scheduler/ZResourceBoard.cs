@@ -18,6 +18,7 @@ namespace ZeroUI.WinForms.Scheduler
         public bool ShowConflicts { get; set; }
 
         public event EventHandler? SlotClicked;
+        protected virtual void OnSlotClicked(EventArgs e) => SlotClicked?.Invoke(this, e);
 
         public ZResourceBoard()
         {
@@ -40,14 +41,6 @@ namespace ZeroUI.WinForms.Scheduler
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("ResourceBoard is deprecated and will be removed in 5 release cycles. Please migrate to ZResourceBoard instead.")]
-    [ToolboxItem(false)]
-    public class ResourceBoard : ZResourceBoard { }
-
-    [Obsolete("ZeroResourceBoard is deprecated. Please use ZResourceBoard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroResourceBoard : ZResourceBoard { }
 }

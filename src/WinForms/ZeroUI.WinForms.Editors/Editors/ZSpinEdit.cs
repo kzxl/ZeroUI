@@ -526,27 +526,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for SpinEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroNumericBox is deprecated and will be removed in 5 release cycles. Please migrate to ZSpinEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroNumericBox : ZSpinEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpinEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SpinEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSpinEdit instead.")]
-    [ToolboxItem(false)]
-    public class SpinEdit : ZSpinEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

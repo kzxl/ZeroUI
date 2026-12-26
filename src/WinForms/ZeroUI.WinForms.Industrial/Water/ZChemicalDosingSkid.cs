@@ -405,15 +405,5 @@ namespace ZeroUI.WinForms.Water
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChemicalDosingSkid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChemicalDosingSkid is deprecated and will be removed in 5 release cycles. Please migrate to ZChemicalDosingSkid instead.")]
-    [ToolboxItem(false)]
-    public class ChemicalDosingSkid : ZChemicalDosingSkid
-    {
-    }
-
-    #endregion
+#endregion
 }

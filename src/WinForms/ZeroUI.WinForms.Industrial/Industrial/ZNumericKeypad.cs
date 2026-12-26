@@ -1,6 +1,5 @@
 using System;
 
-
 using System.ComponentModel;using ZeroUI.WinForms.Icons;using System.Drawing;
 using System.Windows.Forms;
 using ZeroUI.WinForms.Theme;
@@ -191,33 +190,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZNumericKeypad"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroNumericKeypad is deprecated and will be removed in 5 release cycles. Please migrate to ZNumericKeypad instead.")]
-    [ToolboxItem(false)]
-    public class ZeroNumericKeypad : ZNumericKeypad
-    {
-        public ZeroNumericKeypad(string title, double initialValue, double minLimit = 0, double maxLimit = 100, string unit = "")
-            : base(title, initialValue, minLimit, maxLimit, unit)
-        {
-        }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZNumericKeypad"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("NumericKeypad is deprecated and will be removed in 5 release cycles. Please migrate to ZNumericKeypad instead.")]
-    [ToolboxItem(false)]
-    public class NumericKeypad : ZNumericKeypad
-    {
-        public NumericKeypad(string title, double initialValue, double minLimit = 0, double maxLimit = 100, string unit = "")
-            : base(title, initialValue, minLimit, maxLimit, unit) { }
-    }
-
-    #endregion
+#endregion
 }

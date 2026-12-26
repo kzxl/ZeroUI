@@ -388,27 +388,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCandlestickChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroCandlestickChart is deprecated and will be removed in 5 release cycles. Please migrate to ZCandlestickChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCandlestickChart : ZCandlestickChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCandlestickChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CandlestickChart is deprecated and will be removed in 5 release cycles. Please migrate to ZCandlestickChart instead.")]
-    [ToolboxItem(false)]
-    public class CandlestickChart : ZCandlestickChart
-    {
-    }
-
-    #endregion
+#endregion
 }

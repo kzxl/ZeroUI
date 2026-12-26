@@ -18,9 +18,7 @@ namespace ZeroUI.WinForms.Compliance
         public bool ShowDiff { get; set; }
         public int MaxEntries { get; set; }
 
-        
-
-        public ZAuditTrail()
+public ZAuditTrail()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             ZeroTheme.ThemeChanged += OnThemeChanged;
@@ -41,14 +39,6 @@ namespace ZeroUI.WinForms.Compliance
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("AuditTrail is deprecated and will be removed in 5 release cycles. Please migrate to ZAuditTrail instead.")]
-    [ToolboxItem(false)]
-    public class AuditTrail : ZAuditTrail { }
-
-    [Obsolete("ZeroAuditTrail is deprecated. Please use ZAuditTrail instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAuditTrail : ZAuditTrail { }
 }

@@ -312,27 +312,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadialGauge"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroRadialGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZRadialGauge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRadialGauge : ZRadialGauge
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadialGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadialGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZRadialGauge instead.")]
-    [ToolboxItem(false)]
-    public class RadialGauge : ZRadialGauge
-    {
-    }
-
-    #endregion
+#endregion
 }

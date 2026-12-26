@@ -416,15 +416,5 @@ namespace ZeroUI.WinForms.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIpMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IpMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZIpMatrix instead.")]
-    [ToolboxItem(false)]
-    public class IpMatrix : ZIpMatrix
-    {
-    }
-
-    #endregion
+#endregion
 }

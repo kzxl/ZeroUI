@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Windows.Forms;
 using ZeroUI.WinForms.Theme;
 
-
 namespace ZeroUI.WinForms.Media
 {
     [ToolboxItem(true)]
@@ -17,9 +16,7 @@ namespace ZeroUI.WinForms.Media
         public bool IsPlaying { get; set; }
         public bool ShowControls { get; set; }
 
-        
-
-        public ZLiveCamera()
+public ZLiveCamera()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             ZeroTheme.ThemeChanged += OnThemeChanged;
@@ -45,11 +42,4 @@ namespace ZeroUI.WinForms.Media
         public void TakeSnapshot() { }
     }
 
-    [Obsolete("LiveCamera is deprecated and will be removed in 5 release cycles. Please migrate to ZLiveCamera instead.")]
-    [ToolboxItem(false)]
-    public class LiveCamera : ZLiveCamera { }
-
-    [Obsolete("ZeroLiveCamera is deprecated. Please use ZLiveCamera instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLiveCamera : ZLiveCamera { }
 }

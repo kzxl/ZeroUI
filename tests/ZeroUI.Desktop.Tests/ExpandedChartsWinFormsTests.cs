@@ -12,7 +12,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void HistogramChart_WinForms_RendersIntoBitmapWithoutCrashing()
         {
-            using (var chart = new HistogramChart())
+            using (var chart = new ZHistogramChart())
             {
                 chart.Size = new Size(500, 300);
                 chart.SetData(new double[] { 12, 15, 18, 22, 25, 27, 30, 31, 35, 40, 42, 45, 50, 52, 60 });
@@ -32,7 +32,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void ScatterChart_WinForms_RendersPointsAndRegressionWithoutCrashing()
         {
-            using (var chart = new ScatterChart())
+            using (var chart = new ZScatterChart())
             {
                 chart.Size = new Size(550, 350);
                 var s = new ScatterSeries("Alpha");
@@ -57,7 +57,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void SunburstChart_WinForms_RendersHierarchyWithoutCrashing()
         {
-            using (var chart = new SunburstChart())
+            using (var chart = new ZSunburstChart())
             {
                 chart.Size = new Size(450, 450);
                 var root = new SunburstNode("Global", 0);
@@ -84,7 +84,7 @@ namespace ZeroUI.Desktop.Tests
         [Fact]
         public void LollipopChart_WinForms_RendersHorizontalAndVerticalWithoutCrashing()
         {
-            using (var chart = new LollipopChart())
+            using (var chart = new ZLollipopChart())
             {
                 chart.Size = new Size(500, 320);
                 chart.Items.Add(new LollipopItem("Product A", 45));

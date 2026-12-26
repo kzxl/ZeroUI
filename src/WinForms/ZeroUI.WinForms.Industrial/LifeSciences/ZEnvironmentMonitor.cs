@@ -20,11 +20,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroEnvironmentMonitor is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroEnvironmentMonitor : ZEnvironmentMonitor { }
-
-    [Obsolete("EnvironmentMonitor is deprecated.")]
-    [ToolboxItem(false)]
-    public class EnvironmentMonitor : ZEnvironmentMonitor { }
 }

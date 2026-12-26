@@ -56,7 +56,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var tasks = CreateSampleTasks();
 
                 tree.SetDataSource(tasks, nameof(TaskItem.TaskId), nameof(TaskItem.ParentId));
@@ -87,7 +87,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var dt = CreateSampleDataTable();
 
                 tree.SetDataSource(dt, "PartId", "ParentPartId");
@@ -116,7 +116,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var node1 = new ZTreeNode("Node 1");
                 var node2 = new ZTreeNode("Node 2");
                 var node3 = new ZTreeNode("Node 3");
@@ -157,7 +157,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var tree = new TreeList();
+                using var tree = new ZTreeList();
                 var rootNode = new ZTreeNode("Lazy Root")
                 {
                     IsLazyLoadable = true,

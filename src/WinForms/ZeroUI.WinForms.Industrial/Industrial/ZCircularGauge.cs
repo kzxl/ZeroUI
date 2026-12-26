@@ -169,37 +169,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCircularGauge"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGauge is deprecated. Please use CircularGauge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGauge : CircularGauge
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCircularGauge"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroCircularGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZCircularGauge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCircularGauge : ZCircularGauge
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCircularGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CircularGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZCircularGauge instead.")]
-    [ToolboxItem(false)]
-    public class CircularGauge : ZCircularGauge
-    {
-    }
-
-    #endregion
+#endregion
 }

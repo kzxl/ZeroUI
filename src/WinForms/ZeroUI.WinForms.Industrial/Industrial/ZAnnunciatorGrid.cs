@@ -475,27 +475,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAnnunciatorGrid"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroAnnunciatorGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAnnunciatorGrid instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAnnunciatorGrid : ZAnnunciatorGrid
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAnnunciatorGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AnnunciatorGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAnnunciatorGrid instead.")]
-    [ToolboxItem(false)]
-    public class AnnunciatorGrid : ZAnnunciatorGrid
-    {
-    }
-
-    #endregion
+#endregion
 }

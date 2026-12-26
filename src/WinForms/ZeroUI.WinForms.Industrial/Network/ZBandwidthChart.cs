@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroBandwidthChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroBandwidthChart : ZBandwidthChart { }
-
-    [Obsolete("BandwidthChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class BandwidthChart : ZBandwidthChart { }
 }

@@ -255,27 +255,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialHeater"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroIndustrialHeater is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialHeater instead.")]
-    [ToolboxItem(false)]
-    public class ZeroIndustrialHeater : ZIndustrialHeater
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialHeater"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialHeater is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialHeater instead.")]
-    [ToolboxItem(false)]
-    public class IndustrialHeater : ZIndustrialHeater
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -348,56 +348,7 @@ namespace ZeroUI.WinForms.Navigation
 
 }
 
-    /// <summary>
-    /// Legacy alias for WizardControl.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroWizard is deprecated and will be removed in 5 release cycles. Please migrate to ZWizard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroWizard : ZWizard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("ZeroWizardPage is deprecated and will be removed in 5 release cycles. Please migrate to ZWizardPage instead.")]
-    [ToolboxItem(false)]
-    public class ZeroWizardPage : ZWizardPage
-    {
-        public ZeroWizardPage() : base() { }
-        public ZeroWizardPage(string title, string subtitle = "", string icon = "📋") : base(title, subtitle, icon) { }
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWizardPage"/>.
-    /// </summary>
-    [Obsolete("WizardPage is deprecated and will be removed in 5 release cycles. Please migrate to ZWizardPage instead.")]
-    [ToolboxItem(false)]
-    public class WizardPage : ZWizardPage
-    {
-        public WizardPage() : base() { }
-        public WizardPage(string title, string subtitle = "", string icon = "📋") : base(title, subtitle, icon) { }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWizardPageValidatingEventArgs"/>.
-    /// </summary>
-    [Obsolete("WizardPageValidatingEventArgs is deprecated and will be removed in 5 release cycles. Please migrate to ZWizardPageValidatingEventArgs instead.")]
-    [ToolboxItem(false)]
-    public class WizardPageValidatingEventArgs : ZWizardPageValidatingEventArgs
-    {
-        public WizardPageValidatingEventArgs(int pageIndex, ZWizardPage page) : base(pageIndex, page) { }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWizard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("WizardControl is deprecated and will be removed in 5 release cycles. Please migrate to ZWizard instead.")]
-    [ToolboxItem(false)]
-    public class WizardControl : ZWizard
-    {
-    }
-
-    #endregion
+#endregion
 }

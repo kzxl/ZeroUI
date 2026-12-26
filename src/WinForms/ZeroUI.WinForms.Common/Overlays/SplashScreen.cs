@@ -898,28 +898,5 @@ namespace ZeroUI.WinForms.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="SplashScreen"/>.
-    /// </summary>
-    [Obsolete("Use SplashScreen instead.")]
-    public static class ZeroSplashScreen
-    {
-        public static bool IsShowing => SplashScreen.IsShowing;
-
-        public static void Show(
-            string appTitle = "ZeroUI Application",
-            string subtitle = "High-Performance Enterprise Suite",
-            string initialStatus = "Initializing...")
-            => SplashScreen.Show(appTitle, subtitle, initialStatus);
-
-        public static void Show(SplashScreenOptions options)
-            => SplashScreen.Show(options);
-
-        public static void SetStatus(string status, int? progressPercentage = null)
-            => SplashScreen.SetStatus(status, progressPercentage);
-
-        public static void Close(int delayMs = 150)
-            => SplashScreen.Close(delayMs);
-    }
 }
 

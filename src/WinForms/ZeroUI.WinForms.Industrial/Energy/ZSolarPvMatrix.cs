@@ -191,15 +191,5 @@ namespace ZeroUI.WinForms.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSolarPvMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SolarPvMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZSolarPvMatrix instead.")]
-    [ToolboxItem(false)]
-    public class SolarPvMatrix : ZSolarPvMatrix
-    {
-    }
-
-    #endregion
+#endregion
 }

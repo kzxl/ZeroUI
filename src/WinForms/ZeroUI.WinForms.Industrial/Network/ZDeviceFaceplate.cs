@@ -333,15 +333,5 @@ namespace ZeroUI.WinForms.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DeviceFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceFaceplate instead.")]
-    [ToolboxItem(false)]
-    public class DeviceFaceplate : ZDeviceFaceplate
-    {
-    }
-
-    #endregion
+#endregion
 }

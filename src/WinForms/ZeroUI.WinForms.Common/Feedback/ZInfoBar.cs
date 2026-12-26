@@ -44,15 +44,5 @@ namespace ZeroUI.WinForms.Feedback
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZInfoBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("InfoBar is deprecated and will be removed in 5 release cycles. Please migrate to ZInfoBar instead.")]
-    [ToolboxItem(false)]
-    public class InfoBar : ZInfoBar
-    {
-    }
-
-    #endregion
+#endregion
 }

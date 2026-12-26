@@ -406,15 +406,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZScatterChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ScatterChart is deprecated and will be removed in 5 release cycles. Please migrate to ZScatterChart instead.")]
-    [ToolboxItem(false)]
-    public class ScatterChart : ZScatterChart
-    {
-    }
-
-    #endregion
+#endregion
 }

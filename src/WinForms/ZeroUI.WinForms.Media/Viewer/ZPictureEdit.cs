@@ -200,7 +200,7 @@ namespace ZeroUI.WinForms.Media
             if (_image == null) return;
             var previewPanel = new LightboxViewerPanel(_image);
             IWin32Window parentWindow = (IWin32Window?)FindForm() ?? this;
-            ModalDialog.Show(
+            ZModalDialog.Show(
                 parentWindow,
                 $"Image Preview ({_image.Width} x {_image.Height} px)",
                 previewPanel,
@@ -412,7 +412,7 @@ namespace ZeroUI.WinForms.Media
                     try
                     {
                         Clipboard.SetImage(_image);
-                        if (FindForm() is Form f) ToastNotification.Success(f, "Image copied to clipboard!");
+                        if (FindForm() is Form f) ZToastNotification.Success(f, "Image copied to clipboard!");
                     }
                     catch { }
                 });
@@ -432,11 +432,11 @@ namespace ZeroUI.WinForms.Media
                                       sfd.FileName.EndsWith(".bmp", StringComparison.OrdinalIgnoreCase) ? System.Drawing.Imaging.ImageFormat.Bmp :
                                       System.Drawing.Imaging.ImageFormat.Png;
                             _image.Save(sfd.FileName, fmt);
-                            if (FindForm() is Form f) ToastNotification.Success(f, "Image saved successfully!");
+                            if (FindForm() is Form f) ZToastNotification.Success(f, "Image saved successfully!");
                         }
                         catch (Exception ex)
                         {
-                            if (FindForm() is Form f) ToastNotification.Error(f, $"Failed to save: {ex.Message}");
+                            if (FindForm() is Form f) ZToastNotification.Error(f, $"Failed to save: {ex.Message}");
                         }
                     }
                 });
@@ -601,29 +601,5 @@ namespace ZeroUI.WinForms.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ZPictureEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroImage is deprecated and will be removed in 5 release cycles. Please migrate to ZPictureEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroImage : ZPictureEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPictureEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PictureEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZPictureEdit instead.")]
-    [ToolboxItem(false)]
-    public class PictureEdit : ZPictureEdit
-    {
-    }
-
-    /// <summary>
-    /// Backward-compatible alias for <see cref="ZPictureEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroPictureEdit is deprecated. Use ZPictureEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPictureEdit : ZPictureEdit { }
-
-    #endregion
+#endregion
 }

@@ -329,15 +329,5 @@ namespace ZeroUI.WinForms.Bms
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZZoneScheduler"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZoneScheduler is deprecated and will be removed in 5 release cycles. Please migrate to ZZoneScheduler instead.")]
-    [ToolboxItem(false)]
-    public class ZoneScheduler : ZZoneScheduler
-    {
-    }
-
-    #endregion
+#endregion
 }

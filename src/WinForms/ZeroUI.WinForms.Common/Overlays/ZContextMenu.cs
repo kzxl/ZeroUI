@@ -455,36 +455,5 @@ namespace ZeroUI.WinForms.Overlays
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZContextMenu"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ContextMenuControl is deprecated and will be removed in 5 release cycles. Please migrate to ZContextMenu instead.")]
-    [ToolboxItem(false)]
-    public class ContextMenuControl : ZContextMenu
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZContextMenu"/>.
-    /// </summary>
-    [Obsolete("ZeroContextMenu is deprecated. Please use ZContextMenu instead.")]
-    [ToolboxItem(false)]
-    public class ZeroContextMenu : ZContextMenu
-    {
-    }
-
-    [Obsolete("Use MenuItemControl instead.")]
-    public class ZeroMenuItem : MenuItemControl
-    {
-        public ZeroMenuItem() : base() { }
-        public ZeroMenuItem(string text, Action? onClick) : base(text, onClick) { }
-    }
-
-    [Obsolete("Use ContextMenuRenderer instead.")]
-    public class ZeroContextMenuRenderer : ContextMenuRenderer
-    {
-    }
-
-    #endregion
+#endregion
 }

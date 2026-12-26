@@ -204,27 +204,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFlowIndicator"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroFlowIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowIndicator instead.")]
-    [ToolboxItem(false)]
-    public class ZeroFlowIndicator : ZFlowIndicator
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFlowIndicator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FlowIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowIndicator instead.")]
-    [ToolboxItem(false)]
-    public class FlowIndicator : ZFlowIndicator
-    {
-    }
-
-    #endregion
+#endregion
 }

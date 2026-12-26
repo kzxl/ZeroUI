@@ -477,27 +477,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZWarehouseRack"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroWarehouseRack is deprecated and will be removed in 5 release cycles. Please migrate to ZWarehouseRack instead.")]
-    [ToolboxItem(false)]
-    public class ZeroWarehouseRack : ZWarehouseRack
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWarehouseRack"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("WarehouseRack is deprecated and will be removed in 5 release cycles. Please migrate to ZWarehouseRack instead.")]
-    [ToolboxItem(false)]
-    public class WarehouseRack : ZWarehouseRack
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -12,6 +12,7 @@ namespace ZeroUI.WinForms.Industrial
         public int MaxRows { get; set; }
         public bool AutoScroll { get; set; }
         public event EventHandler RowAdded;
+        protected virtual void OnRowAdded(EventArgs e) => RowAdded?.Invoke(this, e);
         public void AddRow(object[] data) {}
         public void Clear() {}
         protected override void OnPaint(PaintEventArgs e)
@@ -20,11 +21,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroDataLogger is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroDataLogger : ZDataLogger { }
-
-    [Obsolete("DataLogger is deprecated.")]
-    [ToolboxItem(false)]
-    public class DataLogger : ZDataLogger { }
 }

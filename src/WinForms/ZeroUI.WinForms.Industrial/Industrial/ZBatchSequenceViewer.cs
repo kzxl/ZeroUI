@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroBatchSequenceViewer is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroBatchSequenceViewer : ZBatchSequenceViewer { }
-
-    [Obsolete("BatchSequenceViewer is deprecated.")]
-    [ToolboxItem(false)]
-    public class BatchSequenceViewer : ZBatchSequenceViewer { }
 }

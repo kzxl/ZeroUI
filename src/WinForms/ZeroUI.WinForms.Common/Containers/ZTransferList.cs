@@ -300,7 +300,4 @@ namespace ZeroUI.WinForms.Containers
         }
     }
 
-    [Obsolete("ZeroTransferList is deprecated and will be removed in 5 release cycles. Please migrate to ZTransferList instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTransferList : ZTransferList { }
 }

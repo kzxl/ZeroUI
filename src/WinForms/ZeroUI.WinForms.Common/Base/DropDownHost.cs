@@ -127,12 +127,5 @@ namespace ZeroUI.WinForms.Base
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="DropDownHost"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use DropDownHost instead.")]
-    public class ZeroDropDownHost : DropDownHost
-    {
-    }
 }
 

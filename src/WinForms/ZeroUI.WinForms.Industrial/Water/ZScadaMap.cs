@@ -14,17 +14,11 @@ namespace ZeroUI.WinForms.Industrial
         public System.Collections.Generic.List<MapStation> Stations { get; set; } = new System.Collections.Generic.List<MapStation>();
         public System.Collections.Generic.List<PipelineSegment> Pipelines { get; set; } = new System.Collections.Generic.List<PipelineSegment>();
         public event EventHandler StationClicked;
+        protected virtual void OnStationClicked(EventArgs e) => StationClicked?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroScadaMap is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroScadaMap : ZScadaMap { }
-
-    [Obsolete("ScadaMap is deprecated.")]
-    [ToolboxItem(false)]
-    public class ScadaMap : ZScadaMap { }
 }

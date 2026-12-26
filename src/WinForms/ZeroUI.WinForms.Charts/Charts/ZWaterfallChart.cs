@@ -329,27 +329,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZWaterfallChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroWaterfallChart is deprecated and will be removed in 5 release cycles. Please migrate to ZWaterfallChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroWaterfallChart : ZWaterfallChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWaterfallChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("WaterfallChart is deprecated and will be removed in 5 release cycles. Please migrate to ZWaterfallChart instead.")]
-    [ToolboxItem(false)]
-    public class WaterfallChart : ZWaterfallChart
-    {
-    }
-
-    #endregion
+#endregion
 }

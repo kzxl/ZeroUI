@@ -17,7 +17,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private readonly Panel _container;
         private readonly Panel _header;
         private readonly Label _lblTitle;
-        private ZeroGridControl? _grid;
+        private ZGrid? _grid;
 
         private float _currentDpiScale = 1.0f;
         private int _baseWidth = 270;
@@ -127,7 +127,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             BuildOptionsUI();
         }
 
-        public void BindGrid(ZeroGridControl grid)
+        public void BindGrid(ZGrid grid)
         {
             _grid = grid;
             SyncFromGrid();
@@ -302,7 +302,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     }
                     else if (pForm != null)
                     {
-                        ZeroToast.Success(pForm, "Grid layout saved successfully to memory.");
+                        ZToastNotification.Success(pForm, "Grid layout saved successfully to memory.");
                     }
                     else
                     {
@@ -323,7 +323,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     }
                     else if (pForm != null)
                     {
-                        ZeroToast.Info(pForm, "Grid layout restored from memory.");
+                        ZToastNotification.Info(pForm, "Grid layout restored from memory.");
                     }
                     else
                     {
@@ -339,7 +339,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     }
                     else if (pForm != null)
                     {
-                        ZeroToast.Warning(pForm, "No saved layout found. Please save a layout first.");
+                        ZToastNotification.Warning(pForm, "No saved layout found. Please save a layout first.");
                     }
                     else
                     {

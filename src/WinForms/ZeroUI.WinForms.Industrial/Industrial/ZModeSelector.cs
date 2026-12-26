@@ -223,27 +223,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZModeSelector"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroModeSelector is deprecated and will be removed in 5 release cycles. Please migrate to ZModeSelector instead.")]
-    [ToolboxItem(false)]
-    public class ZeroModeSelector : ZModeSelector
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZModeSelector"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ModeSelector is deprecated and will be removed in 5 release cycles. Please migrate to ZModeSelector instead.")]
-    [ToolboxItem(false)]
-    public class ModeSelector : ZModeSelector
-    {
-    }
-
-    #endregion
+#endregion
 }

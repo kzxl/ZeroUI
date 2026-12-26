@@ -73,8 +73,7 @@ namespace ZeroUI.WinForms.Industrial
                 }
             };
 
-
-            if (!ZeroDesignHelper.IsInDesignMode(this))
+if (!ZeroDesignHelper.IsInDesignMode(this))
             {
                 _tickTimer.Start();
                 _isRunning = true;
@@ -148,8 +147,7 @@ namespace ZeroUI.WinForms.Industrial
             Invalidate();
         }
 
-
-        public void CompleteUnit()
+public void CompleteUnit()
         {
             _completedUnits++;
             // Update rolling average cycle time
@@ -250,27 +248,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTaktTimer"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroTaktTimer is deprecated and will be removed in 5 release cycles. Please migrate to ZTaktTimer instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTaktTimer : ZTaktTimer
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTaktTimer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TaktTimer is deprecated and will be removed in 5 release cycles. Please migrate to ZTaktTimer instead.")]
-    [ToolboxItem(false)]
-    public class TaktTimer : ZTaktTimer
-    {
-    }
-
-    #endregion
+#endregion
 }

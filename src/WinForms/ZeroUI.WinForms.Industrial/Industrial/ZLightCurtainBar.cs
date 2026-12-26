@@ -518,15 +518,5 @@ namespace ZeroUI.WinForms.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLightCurtainBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LightCurtainBar is deprecated and will be removed in 5 release cycles. Please migrate to ZLightCurtainBar instead.")]
-    [ToolboxItem(false)]
-    public class LightCurtainBar : ZLightCurtainBar
-    {
-    }
-
-    #endregion
+#endregion
 }

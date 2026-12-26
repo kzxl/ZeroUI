@@ -442,17 +442,5 @@ namespace ZeroUI.WinForms.Layout
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("ZeroSplitterPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZSplitterPanel instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSplitterPanel : ZSplitterPanel
-    {
-    }
-
-    [Obsolete("ZeroSplitContainer is deprecated and will be removed in 5 release cycles. Please migrate to ZSplitContainer instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSplitContainer : ZSplitContainer
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -10,7 +10,7 @@ using ZeroUI.WinForms.DataGrid;
 using ZeroUI.WinForms.Industrial;
 using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.Theme;
-using Card = ZeroUI.WinForms.Containers.Card;
+using Card = ZeroUI.WinForms.Containers.ZCard;
 
 namespace ZeroUI.Desktop.Tests
 {
@@ -46,7 +46,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 Assert.Equal(26, grid.RowHeight);
                 Assert.Equal(28, grid.HeaderHeight);
 
@@ -67,7 +67,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.ApplyDpiScaling(2.0f);
 
                 // Compact density: 24 base * 2.0 = 48
@@ -105,7 +105,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var toolbar = new ToolbarControl
+                using var toolbar = new ZToolBar
                 {
                     Height = 44,
                     ItemHeight = 32
@@ -124,7 +124,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var searchBar = new GridSearchBar();
+                using var searchBar = new ZGridSearchBar();
                 Assert.Equal(48, searchBar.Height);
 
                 searchBar.ApplyDpiScaling(2.0f);
@@ -153,7 +153,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var btn = new CommandButton();
+                using var btn = new ZCommandButton();
                 Assert.Equal(160, btn.Width);
                 Assert.Equal(48, btn.Height);
 
@@ -171,7 +171,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var sp = new SetpointInput();
+                using var sp = new ZSetpointInput();
                 Assert.Equal(150, sp.Width);
                 Assert.Equal(60, sp.Height);
 
@@ -191,9 +191,9 @@ namespace ZeroUI.Desktop.Tests
                 using var form = new BaseForm();
                 var card = new Card();
                 var tab = new TabControlEx { Orientation = TabOrientation.Vertical, TabWidth = 140, TabHeight = 42 };
-                var toolbar = new ToolbarControl { Height = 44, ItemHeight = 32 };
-                var cmdBtn = new CommandButton();
-                var sp = new SetpointInput();
+                var toolbar = new ZToolBar { Height = 44, ItemHeight = 32 };
+                var cmdBtn = new ZCommandButton();
+                var sp = new ZSetpointInput();
 
                 card.Controls.Add(cmdBtn);
                 card.Controls.Add(sp);

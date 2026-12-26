@@ -123,8 +123,7 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
-
-        [Category("Appearance")]
+[Category("Appearance")]
         [DefaultValue("ON")]
         public string? CheckedText
         {
@@ -140,8 +139,7 @@ namespace ZeroUI.WinForms.Editors
             set { _uncheckedText = value; Invalidate(); }
         }
 
-
-        [Category("Appearance")]
+[Category("Appearance")]
         public Color CheckedColor
         {
             get => _customCheckedColor ? _checkedColor : CurrentPalette.Primary;
@@ -285,26 +283,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZToggleSwitch"/>.
-    /// </summary>
-    [Obsolete("ZeroSwitch is deprecated and will be removed in 5 release cycles. Please migrate to ZToggleSwitch instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSwitch : ZToggleSwitch
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZToggleSwitch"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ToggleSwitch is deprecated and will be removed in 5 release cycles. Please migrate to ZToggleSwitch instead.")]
-    [ToolboxItem(false)]
-    public class ToggleSwitch : ZToggleSwitch
-    {
-    }
-
-    #endregion
+#endregion
 }

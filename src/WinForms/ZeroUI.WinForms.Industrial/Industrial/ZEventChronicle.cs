@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroEventChronicle is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroEventChronicle : ZEventChronicle { }
-
-    [Obsolete("EventChronicle is deprecated.")]
-    [ToolboxItem(false)]
-    public class EventChronicle : ZEventChronicle { }
 }

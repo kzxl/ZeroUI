@@ -130,7 +130,7 @@ namespace ZeroUI.Desktop.Tests
                 Assert.IsAssignableFrom<ZeroUI.Wpf.Overlays.ZTour>(wpfLegacyTour);
 
                 var form = new System.Windows.Forms.Form();
-                var wfLegacyTour = new ZeroUI.WinForms.Overlays.ZeroTour(form);
+                var wfLegacyTour = new ZeroUI.WinForms.Overlays.ZTour(form);
                 Assert.NotNull(wfLegacyTour);
                 Assert.IsAssignableFrom<ZeroUI.WinForms.Overlays.ZTour>(wfLegacyTour);
 #pragma warning restore CS0618

@@ -331,15 +331,5 @@ namespace ZeroUI.WinForms.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBioreactorVessel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BioreactorVessel is deprecated and will be removed in 5 release cycles. Please migrate to ZBioreactorVessel instead.")]
-    [ToolboxItem(false)]
-    public class BioreactorVessel : ZBioreactorVessel
-    {
-    }
-
-    #endregion
+#endregion
 }

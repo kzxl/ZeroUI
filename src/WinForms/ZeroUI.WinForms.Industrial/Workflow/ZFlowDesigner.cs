@@ -18,8 +18,11 @@ namespace ZeroUI.WinForms.Workflow
         public bool AllowEdit { get; set; }
 
         public event EventHandler? NodeAdded;
+        protected virtual void OnNodeAdded(EventArgs e) => NodeAdded?.Invoke(this, e);
         public event EventHandler? EdgeAdded;
+        protected virtual void OnEdgeAdded(EventArgs e) => EdgeAdded?.Invoke(this, e);
         public event EventHandler? SelectionChanged;
+        protected virtual void OnSelectionChanged(EventArgs e) => SelectionChanged?.Invoke(this, e);
 
         public ZFlowDesigner()
         {
@@ -42,14 +45,6 @@ namespace ZeroUI.WinForms.Workflow
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("FlowDesigner is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowDesigner instead.")]
-    [ToolboxItem(false)]
-    public class FlowDesigner : ZFlowDesigner { }
-
-    [Obsolete("ZeroFlowDesigner is deprecated. Please use ZFlowDesigner instead.")]
-    [ToolboxItem(false)]
-    public class ZeroFlowDesigner : ZFlowDesigner { }
 }

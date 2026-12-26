@@ -13,7 +13,7 @@ namespace ZeroUI.Desktop.Tests
             StaTestRunner.Run(() =>
             {
                 var form = new Form { Width = 400, Height = 300 };
-                var combo = new ComboBoxEdit
+                var combo = new ZComboBox
                 {
                     Width = 200,
                     Height = 36,

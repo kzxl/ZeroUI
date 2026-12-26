@@ -324,27 +324,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for BoxPlotChart.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroBoxPlotChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBoxPlotChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroBoxPlotChart : ZBoxPlotChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBoxPlotChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BoxPlotChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBoxPlotChart instead.")]
-    [ToolboxItem(false)]
-    public class BoxPlotChart : ZBoxPlotChart
-    {
-    }
-
-    #endregion
+#endregion
 }

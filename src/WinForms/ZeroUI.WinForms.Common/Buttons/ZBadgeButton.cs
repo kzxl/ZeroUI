@@ -374,15 +374,5 @@ namespace ZeroUI.WinForms.Buttons
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBadgeButton"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BadgeButton is deprecated and will be removed in 5 release cycles. Please migrate to ZBadgeButton instead.")]
-    [ToolboxItem(false)]
-    public class BadgeButton : ZBadgeButton
-    {
-    }
-
-    #endregion
+#endregion
 }

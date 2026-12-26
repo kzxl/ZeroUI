@@ -328,9 +328,4 @@ namespace ZeroUI.WinForms.Navigation
         }
     }
 
-    [Obsolete("ZeroTreeView is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeView instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTreeView : ZTreeView
-    {
-    }
 }

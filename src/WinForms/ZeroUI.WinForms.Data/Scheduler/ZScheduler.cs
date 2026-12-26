@@ -176,7 +176,4 @@ namespace ZeroUI.WinForms.Data
         }
     }
 
-    [Obsolete("Use ZScheduler instead")]
-    [ToolboxItem(false)]
-    public class ZeroSchedulerControl : ZScheduler { }
 }

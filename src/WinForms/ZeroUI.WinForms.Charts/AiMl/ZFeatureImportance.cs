@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 using ZeroUI.WinForms.Theme;
 namespace ZeroUI.WinForms.Charts.AiMl
 {
@@ -34,7 +33,5 @@ namespace ZeroUI.WinForms.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZFeatureImportance instead.")]
-    public class ZeroFeatureImportance : ZFeatureImportance { }
 }
 

@@ -17,6 +17,7 @@ namespace ZeroUI.WinForms.Workflow
         public TimeSpan TimeRange { get; set; }
 
         public event EventHandler? AllocationClicked;
+        protected virtual void OnAllocationClicked(EventArgs e) => AllocationClicked?.Invoke(this, e);
 
         public ZResourceTimeline()
         {
@@ -39,14 +40,6 @@ namespace ZeroUI.WinForms.Workflow
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("ResourceTimeline is deprecated and will be removed in 5 release cycles. Please migrate to ZResourceTimeline instead.")]
-    [ToolboxItem(false)]
-    public class ResourceTimeline : ZResourceTimeline { }
-
-    [Obsolete("ZeroResourceTimeline is deprecated. Please use ZResourceTimeline instead.")]
-    [ToolboxItem(false)]
-    public class ZeroResourceTimeline : ZResourceTimeline { }
 }

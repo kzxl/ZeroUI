@@ -498,15 +498,5 @@ namespace ZeroUI.WinForms.Containers
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDiffViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DiffViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDiffViewer instead.")]
-    [ToolboxItem(false)]
-    public class DiffViewerControl : ZDiffViewer
-    {
-    }
-
-    #endregion
+#endregion
 }

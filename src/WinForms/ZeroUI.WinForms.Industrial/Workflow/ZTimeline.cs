@@ -186,54 +186,7 @@ namespace ZeroUI.WinForms.Workflow
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="TimelineStatus"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroTimelineStatus is deprecated. Please use TimelineStatus instead.")]
-    public enum ZeroTimelineStatus
-    {
-        Completed = TimelineStatus.Completed,
-        InProgress = TimelineStatus.InProgress,
-        Pending = TimelineStatus.Pending,
-        Error = TimelineStatus.Error
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="TimelineItem"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroTimelineItem is deprecated. Please use TimelineItem instead.")]
-    public class ZeroTimelineItem : TimelineItem
-    {
-        public ZeroTimelineItem() : base() { }
-        public ZeroTimelineItem(string title, string timestamp, string? description = null, ZeroTimelineStatus status = ZeroTimelineStatus.Completed)
-            : base(title, timestamp, description, (TimelineStatus)status) { }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeline"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroTimeline is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeline instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTimeline : ZTimeline
-    {
-        public void Add(string title, string timestamp, string? description = null, ZeroTimelineStatus status = ZeroTimelineStatus.Completed)
-            => base.Add(title, timestamp, description, (TimelineStatus)status);
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeline"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Timeline is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeline instead.")]
-    [ToolboxItem(false)]
-    public class Timeline : ZTimeline
-    {
-    }
-
-    #endregion
+#endregion
 }

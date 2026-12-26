@@ -150,8 +150,7 @@ namespace ZeroUI.WinForms.LifeSciences
             }
         }
 
-
-        private void DrawRibbonCanvas(Graphics g, Rectangle rect, ColdChainTelemetry tele, ZeroThemePalette theme)
+private void DrawRibbonCanvas(Graphics g, Rectangle rect, ColdChainTelemetry tele, ZeroThemePalette theme)
         {
             using (var cardBrush = new SolidBrush(Color.FromArgb(8, theme.TextPrimary)))
             using (var borderPen = new Pen(theme.Border, 1f))
@@ -258,15 +257,5 @@ namespace ZeroUI.WinForms.LifeSciences
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZColdChainTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColdChainTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZColdChainTracker instead.")]
-    [ToolboxItem(false)]
-    public class ColdChainTracker : ZColdChainTracker
-    {
-    }
-
-    #endregion
+#endregion
 }

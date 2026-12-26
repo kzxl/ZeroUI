@@ -367,27 +367,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadarChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroRadarChart is deprecated and will be removed in 5 release cycles. Please migrate to ZRadarChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRadarChart : ZRadarChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadarChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadarChart is deprecated and will be removed in 5 release cycles. Please migrate to ZRadarChart instead.")]
-    [ToolboxItem(false)]
-    public class RadarChart : ZRadarChart
-    {
-    }
-
-    #endregion
+#endregion
 }

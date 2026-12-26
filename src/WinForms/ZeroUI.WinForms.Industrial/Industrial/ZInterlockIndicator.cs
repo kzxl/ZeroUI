@@ -193,27 +193,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZInterlockIndicator"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroInterlockIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZInterlockIndicator instead.")]
-    [ToolboxItem(false)]
-    public class ZeroInterlockIndicator : ZInterlockIndicator
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZInterlockIndicator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("InterlockIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZInterlockIndicator instead.")]
-    [ToolboxItem(false)]
-    public class InterlockIndicator : ZInterlockIndicator
-    {
-    }
-
-    #endregion
+#endregion
 }

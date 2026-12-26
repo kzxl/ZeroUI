@@ -17,11 +17,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroProtocolDecoder is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroProtocolDecoder : ZProtocolDecoder { }
-
-    [Obsolete("ProtocolDecoder is deprecated.")]
-    [ToolboxItem(false)]
-    public class ProtocolDecoder : ZProtocolDecoder { }
 }

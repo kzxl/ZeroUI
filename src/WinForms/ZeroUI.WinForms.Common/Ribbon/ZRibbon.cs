@@ -1338,15 +1338,5 @@ namespace ZeroUI.WinForms.Ribbon
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRibbon"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RibbonControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRibbon instead.")]
-    [ToolboxItem(false)]
-    public class RibbonControl : ZRibbon
-    {
-    }
-
-    #endregion
+#endregion
 }

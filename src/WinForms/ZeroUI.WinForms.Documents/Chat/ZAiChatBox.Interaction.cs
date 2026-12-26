@@ -108,17 +108,5 @@ namespace ZeroUI.WinForms.Documents
 
     #region Backward Compatibility Shims
 
-    [Obsolete("AiChatBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    [ToolboxItem(false)]
-    public class AiChatBox : ZAiChatBox { }
-
-    [Obsolete("ZeroAiChatBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAiChatBox : ZAiChatBox { }
-
-    [Obsolete("ZCopilotBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    [ToolboxItem(false)]
-    public class ZCopilotBox : ZAiChatBox { }
-
-    #endregion
+#endregion
 }

@@ -296,15 +296,5 @@ namespace ZeroUI.WinForms.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSfcBatchTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SfcBatchTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZSfcBatchTracker instead.")]
-    [ToolboxItem(false)]
-    public class SfcBatchTracker : ZSfcBatchTracker
-    {
-    }
-
-    #endregion
+#endregion
 }

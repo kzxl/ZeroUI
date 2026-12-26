@@ -177,27 +177,7 @@ namespace ZeroUI.WinForms.Industrial
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for LinearGauge.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroLinearGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZLinearGauge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLinearGauge : ZLinearGauge
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLinearGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LinearGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZLinearGauge instead.")]
-    [ToolboxItem(false)]
-    public class LinearGauge : ZLinearGauge
-    {
-    }
-
-    #endregion
+#endregion
 }

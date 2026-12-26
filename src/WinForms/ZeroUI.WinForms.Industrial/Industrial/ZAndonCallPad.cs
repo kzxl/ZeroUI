@@ -52,8 +52,7 @@ namespace ZeroUI.WinForms.Industrial
             public Rectangle Bounds;
         }
 
-
-        private readonly CallTile[] _tiles;
+private readonly CallTile[] _tiles;
         private readonly Timer _slaTimer;
         private bool _blinkPhase = false;
         private int _hoveredIndex = -1;
@@ -69,8 +68,7 @@ namespace ZeroUI.WinForms.Industrial
                 ControlStyles.ResizeRedraw |
                 ControlStyles.SupportsTransparentBackColor, true);
 
-
-            Size = new Size(360, 90);
+Size = new Size(360, 90);
             BackColor = Color.Transparent;
             Font = new Font("Segoe UI", 9f);
 
@@ -259,27 +257,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAndonCallPad"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroAndonCallPad is deprecated and will be removed in 5 release cycles. Please migrate to ZAndonCallPad instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAndonCallPad : ZAndonCallPad
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAndonCallPad"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AndonCallPad is deprecated and will be removed in 5 release cycles. Please migrate to ZAndonCallPad instead.")]
-    [ToolboxItem(false)]
-    public class AndonCallPad : ZAndonCallPad
-    {
-    }
-
-    #endregion
+#endregion
 }

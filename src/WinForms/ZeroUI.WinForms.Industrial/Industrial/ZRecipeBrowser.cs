@@ -12,17 +12,11 @@ namespace ZeroUI.WinForms.Industrial
     {        public System.Collections.Generic.List<Recipe> Recipes { get; set; } = new System.Collections.Generic.List<Recipe>();
         public Recipe SelectedRecipe { get; set; }
         public event EventHandler RecipeSelected;
+        protected virtual void OnRecipeSelected(EventArgs e) => RecipeSelected?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroRecipeBrowser is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroRecipeBrowser : ZRecipeBrowser { }
-
-    [Obsolete("RecipeBrowser is deprecated.")]
-    [ToolboxItem(false)]
-    public class RecipeBrowser : ZRecipeBrowser { }
 }

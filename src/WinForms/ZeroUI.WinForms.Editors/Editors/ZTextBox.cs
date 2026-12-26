@@ -590,25 +590,5 @@ namespace ZeroUI.WinForms.Editors
     /// </summary>
     public class ZTextEdit : ZTextBox { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTextBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TextEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTextBox instead.")]
-    [ToolboxItem(false)]
-    public class TextEdit : ZTextBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTextBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTextBox is deprecated and will be removed in 5 release cycles. Please migrate to ZTextBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTextBox : ZTextBox
-    {
-    }
-
-    #endregion
+#endregion
 }

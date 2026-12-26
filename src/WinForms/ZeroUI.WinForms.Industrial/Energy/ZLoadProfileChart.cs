@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroLoadProfileChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroLoadProfileChart : ZLoadProfileChart { }
-
-    [Obsolete("LoadProfileChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class LoadProfileChart : ZLoadProfileChart { }
 }

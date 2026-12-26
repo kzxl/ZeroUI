@@ -349,11 +349,4 @@ namespace ZeroUI.WinForms.Data
         }
     }
 
-    [Obsolete("VirtualGrid is deprecated. Use ZVirtualGrid instead.")]
-    [ToolboxItem(false)]
-    public class VirtualGrid : ZVirtualGrid { }
-
-    [Obsolete("ZeroVirtualGrid is deprecated. Use ZVirtualGrid instead.")]
-    [ToolboxItem(false)]
-    public class ZeroVirtualGrid : ZVirtualGrid { }
 }

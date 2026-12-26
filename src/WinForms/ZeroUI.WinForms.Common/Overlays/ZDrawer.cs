@@ -432,16 +432,7 @@ namespace ZeroUI.WinForms.Overlays
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDrawer"/>.
-    /// </summary>
-    [Obsolete("Use DrawerControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDrawer : DrawerControl
-    {
-    }
-
-    /// <summary>
+/// <summary>
     /// Standard alias for <see cref="ZDrawer"/>.
     /// </summary>
     public class Drawer : ZDrawer
@@ -467,15 +458,5 @@ namespace ZeroUI.WinForms.Overlays
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDrawer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DrawerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDrawer instead.")]
-    [ToolboxItem(false)]
-    public class DrawerControl : ZDrawer
-    {
-    }
-
-    #endregion
+#endregion
 }

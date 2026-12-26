@@ -296,7 +296,4 @@ namespace ZeroUI.WinForms.Charts
         }
     }
 
-    [Obsolete("ZeroGaugeChart is deprecated. Use ZGaugeChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGaugeChart : ZGaugeChart { }
 }

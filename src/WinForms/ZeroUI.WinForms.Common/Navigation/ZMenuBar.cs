@@ -112,31 +112,7 @@ namespace ZeroUI.WinForms.Navigation
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZMenuBar"/>.
-    /// </summary>
-    [Obsolete("MenuBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZMenuBar instead.")]
-    public class MenuBarControl : ZMenuBar { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZMenuBar"/>.
-    /// </summary>
-    [Obsolete("ZeroMenuBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZMenuBar instead.")]
-    public class ZeroMenuBarControl : ZMenuBar { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZMenuBar"/>.
-    /// </summary>
-    [Obsolete("ZeroMenuBar is deprecated and will be removed in 5 release cycles. Please migrate to ZMenuBar instead.")]
-    public class ZeroMenuBar : ZMenuBar { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZMenuBar"/>.
-    /// </summary>
-    [Obsolete("ZeroMenuStrip is deprecated and will be removed in 5 release cycles. Please migrate to ZMenuBar instead.")]
-    public class ZeroMenuStrip : ZMenuBar { }
-
-    /// <summary>
+/// <summary>
     /// Convenience alias for <see cref="ZMenuBar"/>.
     /// </summary>
     public class ZMenuStrip : ZMenuBar { }

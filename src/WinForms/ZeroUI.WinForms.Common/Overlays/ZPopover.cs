@@ -21,9 +21,4 @@ namespace ZeroUI.WinForms.Overlays
         }
     }
 
-    [Obsolete("ZeroPopover is deprecated and will be removed in 5 release cycles. Please migrate to ZPopover instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPopover : ZPopover
-    {
-    }
 }

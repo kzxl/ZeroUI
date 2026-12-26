@@ -322,8 +322,7 @@ namespace ZeroUI.WinForms.Containers
             AdjustHeightToContent();
         }
 
-
-        protected override void OnResize(EventArgs eventargs)
+protected override void OnResize(EventArgs eventargs)
         {
             base.OnResize(eventargs);
             UpdateContentLayout();
@@ -639,27 +638,7 @@ namespace ZeroUI.WinForms.Containers
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroCard is deprecated and will be removed in 5 release cycles. Please migrate to ZCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCard : ZCard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Card is deprecated and will be removed in 5 release cycles. Please migrate to ZCard instead.")]
-    [ToolboxItem(false)]
-    public class Card : ZCard
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -169,26 +169,7 @@ namespace ZeroUI.WinForms.Editors
             ZeroUIConfig.CreateRoundedRectangle(rect, radius);
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZTagControl"/>.
-    /// </summary>
-    [Obsolete("ZeroTag is deprecated and will be removed in 5 release cycles. Please migrate to ZTagControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTag : ZTagControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTagControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TagControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTagControl instead.")]
-    [ToolboxItem(false)]
-    public class TagControl : ZTagControl
-    {
-    }
-
-    #endregion
+#endregion
 }

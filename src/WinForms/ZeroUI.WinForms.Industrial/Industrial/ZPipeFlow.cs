@@ -23,8 +23,7 @@ namespace ZeroUI.WinForms.Industrial
         FourWayCross
     }
 
-
-    /// <summary>
+/// <summary>
     /// High-performance industrial vector piping component with subpixel animated fluid flow pulses.
     /// Implements IScadaBindable for real-time SCADA telemetry synchronization.
     /// </summary>
@@ -112,8 +111,7 @@ namespace ZeroUI.WinForms.Industrial
             set { _pipeDiameter = Math.Max(8, Math.Min(60, value)); Invalidate(); }
         }
 
-
-        public ZPipeFlow()
+public ZPipeFlow()
         {
             SetStyle(
                 ControlStyles.UserPaint |
@@ -395,27 +393,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPipeFlow"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPipeFlow is deprecated and will be removed in 5 release cycles. Please migrate to ZPipeFlow instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPipeFlow : ZPipeFlow
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPipeFlow"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PipeFlow is deprecated and will be removed in 5 release cycles. Please migrate to ZPipeFlow instead.")]
-    [ToolboxItem(false)]
-    public class PipeFlow : ZPipeFlow
-    {
-    }
-
-    #endregion
+#endregion
 }

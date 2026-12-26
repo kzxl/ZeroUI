@@ -1281,15 +1281,5 @@ namespace ZeroUI.WinForms.Reporting
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpreadsheet"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SpreadsheetControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSpreadsheet instead.")]
-    [ToolboxItem(false)]
-    public class SpreadsheetControl : ZSpreadsheet
-    {
-    }
-
-    #endregion
+#endregion
 }

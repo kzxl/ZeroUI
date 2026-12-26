@@ -672,25 +672,5 @@ namespace ZeroUI.WinForms.Editors
     /// </summary>
     public class ZComboBoxEdit : ZComboBox { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZComboBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ComboBoxEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZComboBox instead.")]
-    [ToolboxItem(false)]
-    public class ComboBoxEdit : ZComboBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZComboBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroComboBox is deprecated and will be removed in 5 release cycles. Please migrate to ZComboBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroComboBox : ZComboBox
-    {
-    }
-
-    #endregion
+#endregion
 }

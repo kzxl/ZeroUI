@@ -263,21 +263,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceBadgeRenderer"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDeviceBadgeRenderer is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceBadgeRenderer instead.")]
-    public static class ZeroDeviceBadgeRenderer
-    {
-        public static void DrawBadges(
-            Graphics g,
-            Rectangle bounds,
-            DeviceStatusFlags flags,
-            bool isDark,
-            ContentAlignment alignment = ContentAlignment.TopRight)
-        {
-            ZDeviceBadgeRenderer.DrawBadges(g, bounds, flags, isDark, alignment);
-        }
-    }
 }

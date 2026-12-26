@@ -176,9 +176,4 @@ namespace ZeroUI.WinForms.Docking
         }
     }
 
-    [Obsolete("Use DockGuideHUD instead.")]
-    internal class ZeroDockGuideHUD : DockGuideHUD
-    {
-        public ZeroDockGuideHUD(DockManager manager) : base(manager) { }
-    }
 }

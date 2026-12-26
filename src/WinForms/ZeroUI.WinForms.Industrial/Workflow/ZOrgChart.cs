@@ -18,6 +18,7 @@ namespace ZeroUI.WinForms.Workflow
         public int NodeSpacing { get; set; }
 
         public event EventHandler? NodeClicked;
+        protected virtual void OnNodeClicked(EventArgs e) => NodeClicked?.Invoke(this, e);
 
         public ZOrgChart()
         {
@@ -40,14 +41,6 @@ namespace ZeroUI.WinForms.Workflow
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("OrgChart is deprecated and will be removed in 5 release cycles. Please migrate to ZOrgChart instead.")]
-    [ToolboxItem(false)]
-    public class OrgChart : ZOrgChart { }
-
-    [Obsolete("ZeroOrgChart is deprecated. Please use ZOrgChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroOrgChart : ZOrgChart { }
 }

@@ -220,25 +220,5 @@ namespace ZeroUI.WinForms.Rendering.Optimizer
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZOptimizedPanel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("OptimizedPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZOptimizedPanel instead.")]
-    [ToolboxItem(false)]
-    public class OptimizedPanel : ZOptimizedPanel
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZOptimizedPanel"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroOptimizedPanel is deprecated. Please use ZOptimizedPanel instead.")]
-    [ToolboxItem(false)]
-    public class ZeroOptimizedPanel : ZOptimizedPanel
-    {
-    }
-
-    #endregion
+#endregion
 }

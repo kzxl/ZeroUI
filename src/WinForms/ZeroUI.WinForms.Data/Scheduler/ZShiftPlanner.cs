@@ -18,6 +18,7 @@ namespace ZeroUI.WinForms.Scheduler
         public TimeSpan DateRange { get; set; }
 
         public event EventHandler? ShiftChanged;
+        protected virtual void OnShiftChanged(EventArgs e) => ShiftChanged?.Invoke(this, e);
 
         public ZShiftPlanner()
         {
@@ -40,14 +41,6 @@ namespace ZeroUI.WinForms.Scheduler
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("ShiftPlanner is deprecated and will be removed in 5 release cycles. Please migrate to ZShiftPlanner instead.")]
-    [ToolboxItem(false)]
-    public class ShiftPlanner : ZShiftPlanner { }
-
-    [Obsolete("ZeroShiftPlanner is deprecated. Please use ZShiftPlanner instead.")]
-    [ToolboxItem(false)]
-    public class ZeroShiftPlanner : ZShiftPlanner { }
 }

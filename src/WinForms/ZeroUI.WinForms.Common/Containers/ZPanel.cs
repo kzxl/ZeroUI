@@ -34,26 +34,7 @@ namespace ZeroUI.WinForms.Containers
 
     #region Backward Compatibility Enums (5-Release Deprecation)
 
-    [Obsolete("ZeroPanelBorderStyle is deprecated and will be removed in 5 release cycles. Use PanelBorderStyle instead.")]
-    public enum ZeroPanelBorderStyle
-    {
-        None = 0,
-        Solid = 1,
-        Dotted = 2,
-        Dashed = 3
-    }
-
-    [Obsolete("ZeroPanelType is deprecated and will be removed in 5 release cycles. Use PanelType instead.")]
-    public enum ZeroPanelType
-    {
-        Surface = 0,
-        Card = 1,
-        Header = 2,
-        Transparent = 3,
-        Custom = 4
-    }
-
-    #endregion
+#endregion
 
     /// <summary>
     /// Modern theme-aware container panel with customizable border styles, rounded corners,
@@ -350,25 +331,7 @@ namespace ZeroUI.WinForms.Containers
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZPanel"/>.
-    /// </summary>
-    [Obsolete("PanelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPanel instead.")]
-    public class PanelControl : ZPanel { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZPanel"/>.
-    /// </summary>
-    [Obsolete("ZeroPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZPanel instead.")]
-    public class ZeroPanel : ZPanel { }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZPanel"/>.
-    /// </summary>
-    [Obsolete("ZeroPanelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPanel instead.")]
-    public class ZeroPanelControl : ZPanel { }
-
-    /// <summary>
+/// <summary>
     /// Convenience alias for <see cref="ZPanel"/>.
     /// </summary>
     public class ZPanelControl : ZPanel { }

@@ -381,23 +381,7 @@ namespace ZeroUI.WinForms.Layout
         }
     }
 
-    [Obsolete("Use TablePanel instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTablePanel : ZTablePanel
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTablePanel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TablePanel is deprecated and will be removed in 5 release cycles. Please migrate to ZTablePanel instead.")]
-    [ToolboxItem(false)]
-    public class TablePanel : ZTablePanel
-    {
-    }
-
-    #endregion
+#endregion
 }

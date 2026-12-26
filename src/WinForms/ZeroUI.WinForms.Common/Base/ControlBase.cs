@@ -260,12 +260,5 @@ namespace ZeroUI.WinForms.Base
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ControlBase"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use ControlBase instead.")]
-    public abstract class ZeroControlBase : ControlBase
-    {
-    }
 }
 

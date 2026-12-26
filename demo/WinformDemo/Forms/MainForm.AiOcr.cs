@@ -12,8 +12,8 @@ using ZeroUI.WinForms.Feedback;
 using ZeroUI.WinForms.Media;
 using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.Theme;
-using ZeroTabPage = ZeroUI.WinForms.Navigation.ZeroTabPage;
-using ZeroTabControl = ZeroUI.WinForms.Navigation.ZeroTabControl;
+using ZeroTabPage = ZeroUI.WinForms.Navigation.TabPageEx;
+using ZeroTabControl = ZeroUI.WinForms.Navigation.TabControlEx;
 
 namespace ZeroUI.Samples.WinformDemo.Forms
 {
@@ -37,7 +37,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private TrackBar? _tbDeskewThreshold;
         private CheckBox? _chkDeskewBinarize;
 
-        private void InitializeAiOcrCluster(ZeroTabPage page)
+        private void InitializeAiOcrCluster(TabPageEx page)
         {
             var colors = ZeroTheme.Colors;
             page.BackColor = colors.Background;
@@ -50,7 +50,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Alert Banner
-            var banner = new AlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 64,
@@ -64,16 +64,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             mainContainer.Controls.Add(spacerBanner);
 
             // 2. Tabbed Sub-Workspace
-            var subTabs = new ZeroTabControl
+            var subTabs = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
-            var tabAiChat = new ZeroTabPage("AI Assistant (ZeroCopilot)", "🤖", p => BuildAiChatTab(p));
-            var tabOcrVision = new ZeroTabPage("OCR Vision & Document Deskew", "🔍", p => BuildOcrVisionTab(p));
+            var tabAiChat = new TabPageEx("AI Assistant (ZeroCopilot)", "🤖", p => BuildAiChatTab(p));
+            var tabOcrVision = new TabPageEx("OCR Vision & Document Deskew", "🔍", p => BuildOcrVisionTab(p));
 
             subTabs.AddTab(tabAiChat);
             subTabs.AddTab(tabOcrVision);
@@ -84,7 +84,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
         #region AI Chat Tab
 
-        private void BuildAiChatTab(ZeroTabPage page)
+        private void BuildAiChatTab(TabPageEx page)
         {
             var colors = ZeroTheme.Colors;
             page.BackColor = colors.Background;
@@ -423,7 +423,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
         #region OCR Vision & Deskew Tab
 
-        private void BuildOcrVisionTab(ZeroTabPage page)
+        private void BuildOcrVisionTab(TabPageEx page)
         {
             var colors = ZeroTheme.Colors;
             page.BackColor = colors.Background;

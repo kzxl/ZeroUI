@@ -989,22 +989,7 @@ namespace ZeroUI.WinForms.Navigation
 
 }
 
-    [Obsolete("Use TabStyle instead.")]
-    public enum ZeroTabStyle
-    {
-        Underline = TabStyle.Underline,
-        Pill = TabStyle.Pill,
-        Card = TabStyle.Card
-    }
-
-    [Obsolete("Use TabOrientation instead.")]
-    public enum ZeroTabOrientation
-    {
-        Horizontal = TabOrientation.Horizontal,
-        Vertical = TabOrientation.Vertical
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern anti-aliased flat TabControl and container for ZeroUI.
     /// Canonical drop-in replacement for standard <see cref="System.Windows.Forms.TabControl"/>.
     /// </summary>
@@ -1031,30 +1016,5 @@ namespace ZeroUI.WinForms.Navigation
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("ZeroTabPage is deprecated and will be removed in 5 release cycles. Please migrate to ZTabPage instead.")]
-    public class ZeroTabPage : TabPageEx
-    {
-        public ZeroTabPage() : base() { }
-        public ZeroTabPage(string title, string icon = "") : base(title, icon) { }
-        public ZeroTabPage(string title, string icon, Action<ZeroTabPage> lazyInitializer) : base(title, icon, p => lazyInitializer((ZeroTabPage)p)) { }
-    }
-
-    [Obsolete("ZeroTabControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTabControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTabControl : TabControlEx
-    {
-        public new ZeroTabStyle TabStyle
-        {
-            get => (ZeroTabStyle)base.TabStyle;
-            set => base.TabStyle = (TabStyle)value;
-        }
-
-        public new ZeroTabOrientation Orientation
-        {
-            get => (ZeroTabOrientation)base.Orientation;
-            set => base.Orientation = (TabOrientation)value;
-        }
-    }
-
-    #endregion
+#endregion
 }

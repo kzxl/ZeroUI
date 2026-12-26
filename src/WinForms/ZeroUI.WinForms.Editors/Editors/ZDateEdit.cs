@@ -983,27 +983,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for DateEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDatePicker is deprecated and will be removed in 5 release cycles. Please migrate to ZDateEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDatePicker : ZDateEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DateEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZDateEdit instead.")]
-    [ToolboxItem(false)]
-    public class DateEdit : ZDateEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

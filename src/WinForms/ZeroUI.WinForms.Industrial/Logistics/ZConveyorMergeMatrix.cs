@@ -298,15 +298,5 @@ namespace ZeroUI.WinForms.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZConveyorMergeMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ConveyorMergeMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZConveyorMergeMatrix instead.")]
-    [ToolboxItem(false)]
-    public class ConveyorMergeMatrix : ZConveyorMergeMatrix
-    {
-    }
-
-    #endregion
+#endregion
 }

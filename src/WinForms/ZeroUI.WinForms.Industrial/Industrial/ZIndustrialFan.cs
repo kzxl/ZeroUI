@@ -223,27 +223,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialFan"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroIndustrialFan is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialFan instead.")]
-    [ToolboxItem(false)]
-    public class ZeroIndustrialFan : ZIndustrialFan
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialFan"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialFan is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialFan instead.")]
-    [ToolboxItem(false)]
-    public class IndustrialFan : ZIndustrialFan
-    {
-    }
-
-    #endregion
+#endregion
 }

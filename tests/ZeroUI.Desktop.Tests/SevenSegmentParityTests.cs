@@ -4,7 +4,7 @@ using System.Reflection;
 using Xunit;
 using ZeroUI.Core.Industrial;
 using WpfSevenSegment = ZeroUI.Wpf.Industrial.SevenSegment;
-using WinFormsSevenSegment = ZeroUI.WinForms.Industrial.SevenSegment;
+using WinFormsSevenSegment = ZeroUI.WinForms.Industrial.ZSevenSegment;
 
 namespace ZeroUI.Desktop.Tests
 {
@@ -39,8 +39,8 @@ namespace ZeroUI.Desktop.Tests
 
             foreach (var prop in expectedProperties)
             {
-                Assert.True(wfProps.Contains(prop), $"WinForms SevenSegment must expose property '{prop}'.");
-                Assert.True(wpfProps.Contains(prop), $"WPF SevenSegment must expose property '{prop}'.");
+                Assert.True(wfProps.Contains(prop), $"WinForms ZSevenSegment must expose property '{prop}'.");
+                Assert.True(wpfProps.Contains(prop), $"WPF ZSevenSegment must expose property '{prop}'.");
             }
         }
 

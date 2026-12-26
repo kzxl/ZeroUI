@@ -38,7 +38,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 Assert.NotNull(grid.Columns);
                 Assert.Empty(grid.Columns);
                 Assert.Null(grid.DataSource);
@@ -53,7 +53,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.Columns.Add(new ZeroColumn("SkuId", "ID", 60));
                 grid.Columns.Add(new ZeroColumn("SkuCode", "Code", 120));
                 grid.Columns.Add(new ZeroColumn("UnitPrice", "Price", 90));
@@ -74,7 +74,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.Columns.Add(new ZeroColumn("Col1", "Col 1", 100));
                 grid.Columns.Add(new ZeroColumn("Col2", "Col 2", 150));
 
@@ -93,7 +93,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.SelectionMode = ZeroGridSelectionMode.MultiRow;
                 var col1 = new ZeroColumn("Col1", "Col 1", 100);
                 col1.Summary = SummaryType.Sum;
@@ -140,7 +140,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.Columns.Add(new ZeroColumn("SkuId", "ID", 60));
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 110));
 
@@ -164,7 +164,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 grid.Columns.Add(new ZeroColumn("SkuId", "ID", 60));
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 110));
 
@@ -190,7 +190,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 var dt = new System.Data.DataTable();
                 dt.Columns.Add("Code", typeof(string));
                 dt.Columns.Add("Qty", typeof(int));
@@ -211,7 +211,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl();
+                using var grid = new ZGrid();
                 var df = new ZeroData.Core.DataFrame();
                 df.AddColumn(new ZeroData.Core.DataColumn<string>("Machine", new[] { "CNC-01", "CNC-02", "Laser-01" }));
                 df.AddColumn(new ZeroData.Core.DataColumn<double>("Temp", new[] { 65.5, 72.1, 44.0 }));

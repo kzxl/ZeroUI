@@ -259,15 +259,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrendPenTable"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TrendPenTable is deprecated and will be removed in 5 release cycles. Please migrate to ZTrendPenTable instead.")]
-    [ToolboxItem(false)]
-    public class TrendPenTable : ZTrendPenTable
-    {
-    }
-
-    #endregion
+#endregion
 }

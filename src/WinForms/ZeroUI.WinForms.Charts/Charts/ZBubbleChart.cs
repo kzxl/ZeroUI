@@ -288,7 +288,4 @@ namespace ZeroUI.WinForms.Charts
         }
     }
 
-    [Obsolete("ZeroBubbleChart is deprecated. Use ZBubbleChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroBubbleChart : ZBubbleChart { }
 }

@@ -112,11 +112,7 @@ namespace ZeroUI.WinForms.Editors
             set { if (_textBox != null) _textBox.Text = value ?? string.Empty; }
         }
 
-
-
-
-
-        private void TextBox_TextChanged(object? sender, EventArgs e)
+private void TextBox_TextChanged(object? sender, EventArgs e)
         {
             _debounceTimer.Stop();
             _debounceTimer.Start();
@@ -251,26 +247,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSearchControl"/>.
-    /// </summary>
-    [Obsolete("ZeroSearchBox is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSearchBox : ZSearchControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SearchControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchControl instead.")]
-    [ToolboxItem(false)]
-    public class SearchControl : ZSearchControl
-    {
-    }
-
-    #endregion
+#endregion
 }

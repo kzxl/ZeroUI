@@ -98,7 +98,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var studio = new TrendStudio();
+                using var studio = new ZTrendStudio();
                 Assert.NotNull(studio.Plot);
                 Assert.NotNull(studio.PenTable);
 

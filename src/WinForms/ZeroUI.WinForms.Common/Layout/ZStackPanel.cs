@@ -305,23 +305,7 @@ namespace ZeroUI.WinForms.Layout
         }
     }
 
-    [Obsolete("Use StackPanel instead.")]
-    [ToolboxItem(false)]
-    public class ZeroStackPanel : ZStackPanel
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStackPanel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StackPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZStackPanel instead.")]
-    [ToolboxItem(false)]
-    public class StackPanel : ZStackPanel
-    {
-    }
-
-    #endregion
+#endregion
 }

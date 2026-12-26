@@ -17,11 +17,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroBatchRecord is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroBatchRecord : ZBatchRecord { }
-
-    [Obsolete("BatchRecord is deprecated.")]
-    [ToolboxItem(false)]
-    public class BatchRecord : ZBatchRecord { }
 }

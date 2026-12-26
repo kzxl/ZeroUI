@@ -81,8 +81,7 @@ namespace ZeroUI.WinForms.Industrial
             }
         }
 
-
-        [Category("Andon Lights")]
+[Category("Andon Lights")]
         [DefaultValue(LedState.Off)]
         public LedState RedLight
         {
@@ -247,27 +246,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLedTower"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroLedTower is deprecated and will be removed in 5 release cycles. Please migrate to ZLedTower instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLedTower : ZLedTower
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLedTower"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LedTower is deprecated and will be removed in 5 release cycles. Please migrate to ZLedTower instead.")]
-    [ToolboxItem(false)]
-    public class LedTower : ZLedTower
-    {
-    }
-
-    #endregion
+#endregion
 }

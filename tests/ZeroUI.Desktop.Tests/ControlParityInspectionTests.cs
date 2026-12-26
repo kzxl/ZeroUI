@@ -26,11 +26,11 @@ namespace ZeroUI.Desktop.Tests
             var winformsAssemblies = new[]
             {
                 typeof(ZeroUI.WinForms.Base.ControlBase).Assembly,
-                typeof(ZeroUI.WinForms.Editors.TextEdit).Assembly,
-                typeof(ZeroUI.WinForms.DataGrid.GridControl).Assembly,
-                typeof(ZeroUI.WinForms.Charts.ChartControl).Assembly,
-                typeof(ZeroUI.WinForms.Industrial.LinearGauge).Assembly,
-                typeof(ZeroUI.WinForms.Reporting.PdfViewerControl).Assembly
+                typeof(ZeroUI.WinForms.Editors.ZTextBox).Assembly,
+                typeof(ZeroUI.WinForms.DataGrid.ZGrid).Assembly,
+                typeof(ZeroUI.WinForms.Charts.ZChart).Assembly,
+                typeof(ZeroUI.WinForms.Industrial.ZLinearGauge).Assembly,
+                typeof(ZeroUI.WinForms.Reporting.ZPdfViewer).Assembly
             };
             var wpfAssemblies = new[]
             {

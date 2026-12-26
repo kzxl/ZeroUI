@@ -1395,31 +1395,8 @@ namespace ZeroUI.WinForms.Data
     /// Legacy alias for TreeList.
     /// Preserved for 100% backward compatibility.
     /// </summary>
-    
-    [Obsolete("ZeroTreeNode is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeNode instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTreeNode : ZTreeNode
-    {
-        public ZeroTreeNode() { }
-        public ZeroTreeNode(string text, string icon = "", string subText = "") : base(text, icon, subText) { }
-    }
-    [Obsolete("ZeroTreeList is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeList instead.")]
-    [ToolboxItem(false)]
-    public class ZeroTreeList : ZTreeList
-    {
-    }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreeList"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TreeList is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeList instead.")]
-    [ToolboxItem(false)]
-    public class TreeList : ZTreeList
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -1,6 +1,6 @@
 using System.Drawing;
 using Xunit;
-using WfLabel = ZeroUI.WinForms.Editors.LabelControl;
+using WfLabel = ZeroUI.WinForms.Editors.ZLabel;
 using WpfLabel = ZeroUI.Wpf.Editors.LabelControl;
 
 namespace ZeroUI.Desktop.Tests
@@ -11,7 +11,7 @@ namespace ZeroUI.Desktop.Tests
         public void WinForms_LabelControl_DefaultsToAutoEllipsisTrue()
         {
             using var label = new WfLabel();
-            Assert.True(label.AutoEllipsis, "AutoEllipsis should default to true on WinForms LabelControl.");
+            Assert.True(label.AutoEllipsis, "AutoEllipsis should default to true on WinForms ZLabel.");
             Assert.True(label.ShowTooltipWhenTruncated, "ShowTooltipWhenTruncated should default to true.");
             Assert.Equal(ContentAlignment.MiddleLeft, label.TextAlign);
         }
@@ -30,7 +30,7 @@ namespace ZeroUI.Desktop.Tests
             using var g = Graphics.FromImage(bmp);
             label.InvokePaint(g, label.ClientRectangle);
 
-            Assert.True(label.IsTextTruncated, "LabelControl should detect text truncation when text exceeds width.");
+            Assert.True(label.IsTextTruncated, "ZLabel should detect text truncation when text exceeds width.");
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace ZeroUI.Desktop.Tests
             StaTestRunner.Run(() =>
             {
                 var label = new WpfLabel();
-                Assert.True(label.AutoEllipsis, "AutoEllipsis should default to true on WPF LabelControl.");
+                Assert.True(label.AutoEllipsis, "AutoEllipsis should default to true on WPF ZLabel.");
                 Assert.Equal(System.Windows.TextTrimming.CharacterEllipsis, label.TextTrimming);
                 Assert.True(label.ShowTooltipWhenTruncated, "ShowTooltipWhenTruncated should default to true.");
             });

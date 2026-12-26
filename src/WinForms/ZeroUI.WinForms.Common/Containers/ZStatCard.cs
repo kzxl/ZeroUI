@@ -53,8 +53,7 @@ namespace ZeroUI.WinForms.Containers
             set { _title = value; Invalidate(); }
         }
 
-
-        [Category("Data")]
+[Category("Data")]
         [DefaultValue("0")]
         public string Value
         {
@@ -166,26 +165,7 @@ namespace ZeroUI.WinForms.Containers
             ZeroUIConfig.CreateRoundedRectangle(rect, radius);
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZStatCard"/>.
-    /// </summary>
-    [Obsolete("ZeroStatistic is deprecated. Use StatisticCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroStatistic : StatisticCard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StatisticCard is deprecated and will be removed in 5 release cycles. Please migrate to ZStatCard instead.")]
-    [ToolboxItem(false)]
-    public class StatisticCard : ZStatCard
-    {
-    }
-
-    #endregion
+#endregion
 }

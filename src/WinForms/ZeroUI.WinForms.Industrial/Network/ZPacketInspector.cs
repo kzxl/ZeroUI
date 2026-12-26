@@ -19,11 +19,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroPacketInspector is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroPacketInspector : ZPacketInspector { }
-
-    [Obsolete("PacketInspector is deprecated.")]
-    [ToolboxItem(false)]
-    public class PacketInspector : ZPacketInspector { }
 }

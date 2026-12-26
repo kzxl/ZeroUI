@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroFlareTower is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroFlareTower : ZFlareTower { }
-
-    [Obsolete("FlareTower is deprecated.")]
-    [ToolboxItem(false)]
-    public class FlareTower : ZFlareTower { }
 }

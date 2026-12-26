@@ -39,20 +39,20 @@ using ZeroUI.WinForms.Overlays;
 using ZeroUI.WinForms.Reporting;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Workflow;
-using ZeroCard = ZeroUI.WinForms.Containers.ZeroCard;
-using ZeroGridCard = ZeroUI.WinForms.Containers.ZeroGridCard;
-using ZeroDescriptions = ZeroUI.WinForms.Containers.ZeroDescriptions;
-using ZeroDescriptionItem = ZeroUI.WinForms.Containers.ZeroDescriptionItem;
-using ZeroTabControl = ZeroUI.WinForms.Navigation.ZeroTabControl;
-using ZeroTabPage = ZeroUI.WinForms.Navigation.ZeroTabPage;
-using ZeroToolbar = ZeroUI.WinForms.Navigation.ZeroToolbar;
-using ZeroSteps = ZeroUI.WinForms.Workflow.ZeroSteps;
-using ZeroStepItem = ZeroUI.WinForms.Workflow.ZeroStepItem;
-using ZeroStepStatus = ZeroUI.WinForms.Workflow.ZeroStepStatus;
-using ZeroStepGlyph = ZeroUI.WinForms.Workflow.ZeroStepGlyph;
-using ZeroListView = ZeroUI.WinForms.Data.ZeroListView;
+using ZeroCard = ZeroUI.WinForms.Containers.ZCard;
+using ZeroGridCard = ZeroUI.WinForms.Containers.ZGridCard;
+using ZeroDescriptions = ZeroUI.WinForms.Containers.ZDescriptions;
+using ZeroDescriptionItem = ZeroUI.WinForms.Containers.DescriptionItem;
+using ZeroTabControl = ZeroUI.WinForms.Navigation.TabControlEx;
+using ZeroTabPage = ZeroUI.WinForms.Navigation.TabPageEx;
+using ZeroToolbar = ZeroUI.WinForms.Navigation.ZToolBar;
+using ZeroSteps = ZeroUI.WinForms.Workflow.ZStepsControl;
+using ZeroStepItem = ZeroUI.WinForms.Workflow.StepsControlItem;
+using ZeroStepStatus = ZeroUI.WinForms.Workflow.StepsControlStatus;
+using ZeroStepGlyph = ZeroUI.WinForms.Workflow.StepsControlGlyph;
+using ZeroListView = ZeroUI.WinForms.Data.ZListView;
 using TreeNode = ZeroUI.WinForms.Data.ZTreeNode;
-using BarcodeBox = ZeroUI.WinForms.Editors.BarcodeBox;
+using BarcodeBox = ZeroUI.WinForms.Editors.ZBarcodeBox;
 using TabPageEx = ZeroUI.WinForms.Navigation.TabPageEx;
 using System.Drawing.Printing;
 using ZeroUI.WinForms.Warehouse;
@@ -89,63 +89,63 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private Panel _hudPanel = null!;
 
         // Vertical Master Navigation & Modular Feature Clusters
-        private ZeroTabControl _mainNav = null!;
-        private ZeroTabPage _clusterBenchmark = null!;
-        private ZeroTabPage _clusterIndustrial = null!;
-        private ZeroTabPage _clusterMes = null!;
-        private ZeroTabPage _clusterWarehouse = null!;
-        private ZeroTabPage _clusterScada = null!;
-        private ZeroTabPage _clusterAnalytics = null!;
-        private ZeroTabPage _clusterComponents = null!;
-        private ZeroTabPage _clusterScadaSynoptic = null!;
-        private ZeroTabPage _clusterNetwork = null!;
-        private ZeroTabPage _tabScadaClosedLoop = null!;
-        private ZeroTabPage _tabScadaPid = null!;
-        private ZeroTabPage _tabScadaAlarms = null!;
-        private ZeroTabPage _tabScadaTags = null!;
-        private ZeroTabPage _tabScadaOverview = null!;
-        private ZeroTabPage _tabIndustrialRuntime = null!;
-        private ZeroTabPage _tabScadaSafety = null!;
-        private ZeroTabPage _tabSecuritySuite = null!;
-        private ZeroTabPage _clusterAiOcr = null!;
+        private TabControlEx _mainNav = null!;
+        private TabPageEx _clusterBenchmark = null!;
+        private TabPageEx _clusterIndustrial = null!;
+        private TabPageEx _clusterMes = null!;
+        private TabPageEx _clusterWarehouse = null!;
+        private TabPageEx _clusterScada = null!;
+        private TabPageEx _clusterAnalytics = null!;
+        private TabPageEx _clusterComponents = null!;
+        private TabPageEx _clusterScadaSynoptic = null!;
+        private TabPageEx _clusterNetwork = null!;
+        private TabPageEx _tabScadaClosedLoop = null!;
+        private TabPageEx _tabScadaPid = null!;
+        private TabPageEx _tabScadaAlarms = null!;
+        private TabPageEx _tabScadaTags = null!;
+        private TabPageEx _tabScadaOverview = null!;
+        private TabPageEx _tabIndustrialRuntime = null!;
+        private TabPageEx _tabScadaSafety = null!;
+        private TabPageEx _tabSecuritySuite = null!;
+        private TabPageEx _clusterAiOcr = null!;
 
         // Sub-tabs
-        private ZeroTabControl _subTabsBenchmark = null!;
-        private ZeroTabPage _tabZero = null!;
-        private ZeroTabPage _tabDgv = null!;
+        private TabControlEx _subTabsBenchmark = null!;
+        private TabPageEx _tabZero = null!;
+        private TabPageEx _tabDgv = null!;
 
-        private ZeroTabControl _subTabsWarehouse = null!;
-        private ZeroTabPage _tabWhBarcode = null!;
-        private ZeroTabPage _tabWhLot = null!;
-        private ZeroTabPage _tabWhRacks = null!;
+        private TabControlEx _subTabsWarehouse = null!;
+        private TabPageEx _tabWhBarcode = null!;
+        private TabPageEx _tabWhLot = null!;
+        private TabPageEx _tabWhRacks = null!;
 
-        private ZeroTabPage _tabControls = null!;
-        private ZeroTabPage _tabMes = null!;
-        private ZeroTabPage _tabProcessCards = null!;
-        private ZeroTabPage _tabScada = null!;
-        private ZeroTabPage _tabWms = null!;
-        private ZeroTabPage _tabAdvanced = null!;
-        private ZeroTabPage _tabCommercial = null!;
-        private ZeroTabPage _tabOfficeDocs = null!;
-        private ZeroTabPage _tabCharts = null!;
-        private ZeroTabPage _tabLayout = null!;
-        private ZeroTabPage _tabMasterDetail = null!;
-        private ZeroTabPage _tabPivot = null!;
-        private ZeroTabPage _tabDesignRAD = null!;
+        private TabPageEx _tabControls = null!;
+        private TabPageEx _tabMes = null!;
+        private TabPageEx _tabProcessCards = null!;
+        private TabPageEx _tabScada = null!;
+        private TabPageEx _tabWms = null!;
+        private TabPageEx _tabAdvanced = null!;
+        private TabPageEx _tabCommercial = null!;
+        private TabPageEx _tabOfficeDocs = null!;
+        private TabPageEx _tabCharts = null!;
+        private TabPageEx _tabLayout = null!;
+        private TabPageEx _tabMasterDetail = null!;
+        private TabPageEx _tabPivot = null!;
+        private TabPageEx _tabDesignRAD = null!;
 
-        private ZeroGridControl _zeroGrid = null!;
+        private ZGrid _zeroGrid = null!;
         private DataGridView _dgv = null!;
 
-        private ZeroGridSearchBar _searchBar = null!;
-        private ZeroGridPagination _pagination = null!;
-        private ZeroToolbar _mainToolbar = null!;
-        private ZeroToolbarButton _btnThemeToggle = null!;
-        private ZeroToolbarDropdown _btnSkinsDropdown = null!;
-        private ZeroDrawer _drawer = null!;
-        private ZeroDescriptions _descDrawer = null!;
-        private ZeroSteps _mesSteps = null!;
+        private ZGridSearchBar _searchBar = null!;
+        private ZGridPagination _pagination = null!;
+        private ZToolBar _mainToolbar = null!;
+        private ToolbarButton _btnThemeToggle = null!;
+        private ToolbarDropdown _btnSkinsDropdown = null!;
+        private ZDrawer _drawer = null!;
+        private ZDescriptions _descDrawer = null!;
+        private ZStepsControl _mesSteps = null!;
 
-        private ZeroListView _showcaseLog = null!;
+        private ZListView _showcaseLog = null!;
         private System.Windows.Forms.Timer? _logGenTimer;
         private System.Windows.Forms.Timer? _scadaSimTimer;
         private System.Windows.Forms.Timer? _closedLoopTimer;
@@ -159,10 +159,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private Label _lblFeatureTitle = null!;
         private Label _lblFeatureDescription = null!;
         private string _activeFeatureCode = "";
-        private ZeroTabControl _subTabsComponents = null!;
-        private ZeroTabControl _subTabsScada = null!;
-        private ZeroTabControl _subTabsMes = null!;
-        private ZeroTabControl _subTabsNetwork = null!;
+        private TabControlEx _subTabsComponents = null!;
+        private TabControlEx _subTabsScada = null!;
+        private TabControlEx _subTabsMes = null!;
+        private TabControlEx _subTabsNetwork = null!;
 
         // Top Action Controls
         private Label _lblTitle = null!;
@@ -381,7 +381,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
                 ForeColor = Color.FromArgb(170, 180, 195),
-                Text = "ZeroUI GridControl achieves zero-allocation high-frequency scrolling over 10,000,000 records."
+                Text = "ZeroUI ZGrid achieves zero-allocation high-frequency scrolling over 10,000,000 records."
             };
 
             descTextContainer.Controls.Add(_lblFeatureDescription);
@@ -391,7 +391,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _bottomDescriptionBar.Controls.Add(_hudPanel);
 
             // 2.5. ZeroToolbar (Modern DevExpress Enterprise Action Bar)
-            _mainToolbar = new ZeroToolbar
+            _mainToolbar = new ZToolBar
             {
                 Dock = DockStyle.Top,
                 Height = 42,
@@ -420,16 +420,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var btnNew = _mainToolbar.AddButton("New Order", "➕", (s, e) =>
             {
                 var formPanel = new Panel { Dock = DockStyle.Fill };
-                var desc = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 32 };
+                var desc = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 32 };
                 desc.Add("Order Code", "ORD-2026-9081");
                 desc.Add("Target Product", "B1030 MAX (Rev 2.0)");
                 desc.Add("Quantity", "10,000 units");
                 desc.Add("Due Date", DateTime.Today.AddDays(7).ToString("yyyy-MM-dd"));
                 formPanel.Controls.Add(desc);
 
-                ZeroModal.Show(this, "Create Production Order", formPanel, onOk: () =>
+                ZModalDialog.Show(this, "Create Production Order", formPanel, onOk: () =>
                 {
-                    ZeroToast.Success(this, "Work Order ORD-2026-9081 created successfully!");
+                    ZToastNotification.Success(this, "Work Order ORD-2026-9081 created successfully!");
                 });
             });
             btnNew.IsPrimary = true;
@@ -444,24 +444,24 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _mainToolbar.AddButton("Refresh", "🔄", (s, e) =>
             {
                 LoadDataset(100_000);
-                ZeroToast.Info(this, "Dataset refreshed successfully.");
+                ZToastNotification.Info(this, "Dataset refreshed successfully.");
             });
 
             _mainToolbar.AddSeparator();
 
             _mainToolbar.AddDropdown("Views", "👁", (s, e) =>
             {
-                ZeroToast.Info(this, "Views: Standard Grid, Pivot Analysis, Production Line View");
+                ZToastNotification.Info(this, "Views: Standard Grid, Pivot Analysis, Production Line View");
             });
 
             _mainToolbar.AddDropdown("Tools", "🛠", (s, e) =>
             {
-                ZeroToast.Info(this, "Diagnostic Tools: GC Zero-Alloc Profiler, Memory DC Monitor");
+                ZToastNotification.Info(this, "Diagnostic Tools: GC Zero-Alloc Profiler, Memory DC Monitor");
             });
 
             var btnAlerts = _mainToolbar.AddButton("Alerts", "🔔", (s, e) =>
             {
-                ZeroToast.Warning(this, "Active Alert: SMT Feeder BOA472 low stock warning.");
+                ZToastNotification.Warning(this, "Active Alert: SMT Feeder BOA472 low stock warning.");
             });
             btnAlerts.BadgeCount = 3;
 
@@ -469,7 +469,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             _mainToolbar.AddDropdown("Grid Options", "⚙", (s, e) =>
             {
-                var menu = new ContextMenuControl();
+                var menu = new ZContextMenu();
                 menu.AddSearch("Filter grid options...", text =>
                 {
                     if (!string.IsNullOrEmpty(text))
@@ -497,23 +497,23 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 menu.AddAction("Best Fit Columns", () =>
                 {
                     _zeroGrid.BestFitColumns();
-                    ZeroToast.Info(this, "Auto-sized all columns to fit content (Best Fit).");
+                    ZToastNotification.Info(this, "Auto-sized all columns to fit content (Best Fit).");
                 }, IconKey.AutoLayout);
                 menu.AddAction("Save Column Layout (JSON)", () =>
                 {
                     _savedGridLayout = _zeroGrid.SaveLayoutToJson();
-                    ZeroToast.Success(this, "Saved column layout to JSON.");
+                    ZToastNotification.Success(this, "Saved column layout to JSON.");
                 }, IconKey.Save);
                 menu.AddAction("Restore Column Layout (JSON)", () =>
                 {
                     if (!string.IsNullOrEmpty(_savedGridLayout))
                     {
                         _zeroGrid.RestoreLayoutFromJson(_savedGridLayout);
-                        ZeroToast.Success(this, "Restored column layout from JSON.");
+                        ZToastNotification.Success(this, "Restored column layout from JSON.");
                     }
                     else
                     {
-                        ZeroToast.Warning(this, "No saved layout found. Save layout first.");
+                        ZToastNotification.Warning(this, "No saved layout found. Save layout first.");
                     }
                 }, IconKey.Refresh);
 
@@ -543,14 +543,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             _mainToolbar.AddButton("Corners: Rounded", "📐", (s, e) =>
             {
-                var btn = s as ZeroToolbarButton;
+                var btn = s as ToolbarButton;
                 ZeroUIConfig.ToggleRoundedCornersAnimated(this, () =>
                 {
                     if (btn != null)
                     {
                         btn.Text = ZeroUIConfig.RoundedCorners ? "Corners: Rounded" : "Corners: Sharp";
                     }
-                    ZeroToast.Info(this, $"Global corner style changed: {(ZeroUIConfig.RoundedCorners ? "Rounded (6px)" : "Sharp (0px)")}");
+                    ZToastNotification.Info(this, $"Global corner style changed: {(ZeroUIConfig.RoundedCorners ? "Rounded (6px)" : "Sharp (0px)")}");
                 });
             });
 
@@ -566,17 +566,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             _mainToolbar.AddButton("Help", "❓", (s, e) =>
             {
-                ZeroToast.Info(this, "Repository: https://github.com/kzxl/ZeroUI");
+                ZToastNotification.Info(this, "Repository: https://github.com/kzxl/ZeroUI");
             });
 
             // 3. Setup Side Drawer
-            _drawer = new ZeroDrawer
+            _drawer = new ZDrawer
             {
                 Title = "Material & Lot Specification",
                 Subtitle = "Deep inspection for selected inventory entity",
                 DrawerWidth = 420
             };
-            _descDrawer = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 32 };
+            _descDrawer = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 32 };
             _descDrawer.Add("Part Number", "BOA437-SMT-V2");
             _descDrawer.Add("Category", "Microcontroller / Active");
             _descDrawer.Add("Standard Cost", "$14.20");
@@ -587,59 +587,59 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _drawer.ContentPanel.Controls.Add(_descDrawer);
 
             // 4. Vertical Master Navigation (Modular Feature Clusters)
-            _mainNav = new ZeroTabControl
+            _mainNav = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Vertical,
+                Orientation = TabOrientation.Vertical,
                 TabWidth = 260,
                 TabHeight = 46,
-                TabStyle = ZeroTabStyle.Underline,
+                TabStyle = TabStyle.Underline,
                 ShowHeader = false
             };
 
             // Cluster 1: Core Benchmarks
-            _clusterBenchmark = new ZeroTabPage("Core Benchmarks", "⚡");
-            _subTabsBenchmark = new ZeroTabControl
+            _clusterBenchmark = new TabPageEx("Core Benchmarks", "⚡");
+            _subTabsBenchmark = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
-            _tabZero = new ZeroTabPage("ZeroGrid (1M Rows)", "⚡");
-            _tabDgv = new ZeroTabPage("Standard DataGridView (Virtual)", "🐢");
+            _tabZero = new TabPageEx("ZeroGrid (1M Rows)", "⚡");
+            _tabDgv = new TabPageEx("Standard DataGridView (Virtual)", "🐢");
             _subTabsBenchmark.AddTab(_tabZero);
             _subTabsBenchmark.AddTab(_tabDgv);
             _clusterBenchmark.Controls.Add(_subTabsBenchmark);
 
             // Cluster 2: MES Production (Lazy)
-            _clusterMes = new ZeroTabPage("MES & Smart Factory", "🏭", page => InitializeMesCluster(page)) { BadgeCount = 3 };
+            _clusterMes = new TabPageEx("MES & Smart Factory", "🏭", page => InitializeMesCluster(page)) { BadgeCount = 3 };
 
             // Cluster 3: Warehouse & Logistics Suite (Lazy)
-            _clusterWarehouse = new ZeroTabPage("Warehouse & Logistics", "📦", page => InitializeWarehouseCluster(page)) { BadgeCount = 4 };
+            _clusterWarehouse = new TabPageEx("Warehouse & Logistics", "📦", page => InitializeWarehouseCluster(page)) { BadgeCount = 4 };
 
             // Cluster 4: SCADA & Telemetry (Lazy)
-            _clusterScada = new ZeroTabPage("SCADA & Telemetry", "🔬", _ => InitializeScadaHub());
+            _clusterScada = new TabPageEx("SCADA & Telemetry", "🔬", _ => InitializeScadaHub());
             _tabScada = _clusterScada;
 
             // Cluster 5: Analytics & Charts (Lazy)
-            _clusterAnalytics = new ZeroTabPage("Analytics & Charts", "📊", _ => InitializeChartsDashboard());
+            _clusterAnalytics = new TabPageEx("Analytics & Charts", "📊", _ => InitializeChartsDashboard());
             _tabCharts = _clusterAnalytics;
 
             // Cluster 6: UI Component Catalog (Lazy)
-            _clusterComponents = new ZeroTabPage("UI Component Catalog", "🎨", page => InitializeComponentsCluster(page));
+            _clusterComponents = new TabPageEx("UI Component Catalog", "🎨", page => InitializeComponentsCluster(page));
 
             // Cluster 7: SCADA Process & P&ID Synoptic (Phased Real-Time Automation - Lazy)
-            _clusterScadaSynoptic = new ZeroTabPage("SCADA Process & P&ID", "🏭", page => InitializeScadaSynopticCluster(page));
+            _clusterScadaSynoptic = new TabPageEx("SCADA Process & P&ID", "🏭", page => InitializeScadaSynopticCluster(page));
 
             // Cluster 8: Network & IT/OT Infrastructure (Phase 12 Suite - Lazy)
-            _clusterNetwork = new ZeroTabPage("Network & Infrastructure", "🌐", page => InitializeNetworkInfrastructure(page)) { BadgeCount = 6 };
+            _clusterNetwork = new TabPageEx("Network & Infrastructure", "🌐", page => InitializeNetworkInfrastructure(page)) { BadgeCount = 6 };
 
             // Cluster 9: Industrial Domain Verticals (Phases 13, 15, 16, 17 - Lazy)
-            _clusterIndustrial = new ZeroTabPage("Industrial Verticals", "🏭", page => InitializeIndustrialVerticals(page)) { BadgeCount = 7 };
+            _clusterIndustrial = new TabPageEx("Industrial Verticals", "🏭", page => InitializeIndustrialVerticals(page)) { BadgeCount = 7 };
 
             // Cluster 10: AI Assistant & Computer Vision Studio (Phase 8 Suite - Lazy)
-            _clusterAiOcr = new ZeroTabPage("AI & Vision Studio", "🤖", page => InitializeAiOcrCluster(page)) { BadgeCount = 2 };
+            _clusterAiOcr = new TabPageEx("AI & Vision Studio", "🤖", page => InitializeAiOcrCluster(page)) { BadgeCount = 2 };
 
             // Build benchmark views (active suite at startup)
             InitializeZeroGrid();
@@ -883,7 +883,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         {
             foreach (Control c in parent.Controls)
             {
-                if (c is ZeroTabControl tc && index >= 0 && index < tc.TabPages.Count)
+                if (c is TabControlEx tc && index >= 0 && index < tc.TabPages.Count)
                 {
                     tc.SelectedIndex = index;
                     return true;
@@ -896,7 +896,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
         private void ShowSkinGalleryMenu()
         {
-            var menu = new ZeroContextMenu();
+            var menu = new ZContextMenu();
             var curSkin = ZeroSkinManager.CurrentSkin;
 
             foreach (var sk in ZeroSkinManager.AvailableSkins)
@@ -922,7 +922,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 menu.AddAction(label, () =>
                 {
                     ZeroSkinManager.ApplySkin(target);
-                    ZeroToast.Info(this, $"Applied Skin: {target.DisplayName} ({(target.IsDark ? "Dark" : "Light")})");
+                    ZToastNotification.Info(this, $"Applied Skin: {target.DisplayName} ({(target.IsDark ? "Dark" : "Light")})");
                 }, icon: icon);
             }
 
@@ -1008,11 +1008,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (c == _topPanel || c == _hudPanel || c == _mainToolbar) continue;
 
-                if (c is ZeroTabPage tabPage)
+                if (c is TabPageEx tabPage)
                 {
                     tabPage.BackColor = colors.Background;
                 }
-                else if (c is ZeroCard card)
+                else if (c is ZCard card)
                 {
                     card.BackColor = colors.CardBackground;
                 }
@@ -1032,7 +1032,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     }
                 }
 
-                if (c.HasChildren && !(c is ZeroGridControl) && !(c is ZeroToolbar) && !(c is ZeroTreeList))
+                if (c.HasChildren && !(c is ZGrid) && !(c is ZToolBar) && !(c is ZTreeList))
                 {
                     ApplyRecursiveTheme(c, colors);
                 }
@@ -1072,30 +1072,30 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
         }
 
-        private void InitializeMesCluster(ZeroTabPage cluster)
+        private void InitializeMesCluster(TabPageEx cluster)
         {
-            _subTabsMes = new ZeroTabControl
+            _subTabsMes = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
-            _tabMes = new ZeroTabPage("Live Production Dashboard", "🏭", _ => InitializeMesDashboard());
-            _tabProcessCards = new ZeroTabPage("MOP & Work Order Cards", "📋", p => InitializeProcessCards(p));
+            _tabMes = new TabPageEx("Live Production Dashboard", "🏭", _ => InitializeMesDashboard());
+            _tabProcessCards = new TabPageEx("MOP & Work Order Cards", "📋", p => InitializeProcessCards(p));
             _subTabsMes.AddTab(_tabMes);
             _subTabsMes.AddTab(_tabProcessCards);
             cluster.Controls.Add(_subTabsMes);
         }
 
-        private void InitializeWarehouseCluster(ZeroTabPage cluster)
+        private void InitializeWarehouseCluster(TabPageEx cluster)
         {
-            _subTabsWarehouse = new ZeroTabControl
+            _subTabsWarehouse = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
             void InitWhWorkstation()
             {
@@ -1104,9 +1104,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 if (_tabWhLot != null) _tabWhLot.IsInitialized = true;
                 InitializeWarehouseWorkstation();
             }
-            _tabWhBarcode = new ZeroTabPage("Receiving & Barcode Station", "🔍", _ => InitWhWorkstation());
-            _tabWhLot = new ZeroTabPage("FIFO/FEFO Lot Allocation", "📋", _ => InitWhWorkstation());
-            _tabWhRacks = new ZeroTabPage("Storage Racks & Tanks", "🏢", _ => InitializeWmsCenter());
+            _tabWhBarcode = new TabPageEx("Receiving & Barcode Station", "🔍", _ => InitWhWorkstation());
+            _tabWhLot = new TabPageEx("FIFO/FEFO Lot Allocation", "📋", _ => InitWhWorkstation());
+            _tabWhRacks = new TabPageEx("Storage Racks & Tanks", "🏢", _ => InitializeWmsCenter());
             _tabWms = _tabWhRacks;
             _subTabsWarehouse.AddTab(_tabWhBarcode);
             _subTabsWarehouse.AddTab(_tabWhLot);
@@ -1114,23 +1114,23 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cluster.Controls.Add(_subTabsWarehouse);
         }
 
-        private void InitializeComponentsCluster(ZeroTabPage cluster)
+        private void InitializeComponentsCluster(TabPageEx cluster)
         {
-            _subTabsComponents = new ZeroTabControl
+            _subTabsComponents = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
-            _tabControls = new ZeroTabPage("Core Controls", "🎛️", _ => InitializeComponentsShowcase());
-            _tabCommercial = new ZeroTabPage("Commercial Suite", "🏢", _ => InitializeCommercialSuite());
-            _tabOfficeDocs = new ZeroTabPage("Office & Docs", "📄", p => InitializeOfficeDocsSuite(p));
-            _tabAdvanced = new ZeroTabPage("Data Hierarchy & Inspector", "🌳", _ => InitializeAdvancedSuite());
-            _tabPivot = new ZeroTabPage("Pivot Grid", "📊", p => InitializePivotGridShowcase(p));
-            _tabLayout = new ZeroTabPage("Layout & Workspaces", "📐", p => InitializeLayoutShowcase(p));
-            _tabMasterDetail = new ZeroTabPage("Master-Detail LookUp", "📑", p => InitializeMasterDetailDemo(p));
-            _tabDesignRAD = new ZeroTabPage("Visual Designers & RAD", "🛠️", p => InitializeDesignerRadDemo(p));
+            _tabControls = new TabPageEx("Core Controls", "🎛️", _ => InitializeComponentsShowcase());
+            _tabCommercial = new TabPageEx("Commercial Suite", "🏢", _ => InitializeCommercialSuite());
+            _tabOfficeDocs = new TabPageEx("Office & Docs", "📄", p => InitializeOfficeDocsSuite(p));
+            _tabAdvanced = new TabPageEx("Data Hierarchy & Inspector", "🌳", _ => InitializeAdvancedSuite());
+            _tabPivot = new TabPageEx("Pivot Grid", "📊", p => InitializePivotGridShowcase(p));
+            _tabLayout = new TabPageEx("Layout & Workspaces", "📐", p => InitializeLayoutShowcase(p));
+            _tabMasterDetail = new TabPageEx("Master-Detail LookUp", "📑", p => InitializeMasterDetailDemo(p));
+            _tabDesignRAD = new TabPageEx("Visual Designers & RAD", "🛠️", p => InitializeDesignerRadDemo(p));
             _subTabsComponents.AddTab(_tabControls);
             _subTabsComponents.AddTab(_tabCommercial);
             _subTabsComponents.AddTab(_tabOfficeDocs);
@@ -1142,23 +1142,23 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cluster.Controls.Add(_subTabsComponents);
         }
 
-        private void InitializeScadaSynopticCluster(ZeroTabPage cluster)
+        private void InitializeScadaSynopticCluster(TabPageEx cluster)
         {
-            _subTabsScada = new ZeroTabControl
+            _subTabsScada = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
-            _tabScadaClosedLoop = new ZeroTabPage("Closed-Loop Batch Process", "🔄", p => InitializeScadaClosedLoopProcess(p));
-            _tabScadaPid = new ZeroTabPage("Phase 1: P&ID Process Flow", "🔄", p => InitializeScadaProcessFlow(p));
-            _tabScadaAlarms = new ZeroTabPage("Phase 2: ISA-18.2 Alarms & PID", "🚨", p => InitializeScadaAlarmsAndPid(p));
-            _tabScadaTags = new ZeroTabPage("Phase 3: Real-Time Tag Engine", "⚡", p => InitializeScadaTagEngineMonitor(p));
-            _tabScadaOverview = new ZeroTabPage("Phase 4: Plant Overview & HMI", "🎛️", p => InitializeScadaHmiOverview(p));
-            _tabIndustrialRuntime = new ZeroTabPage("Phase 5: Industrial Edge Runtime", "⚙️", p => InitializeIndustrialRuntimeOverview(p));
-            _tabScadaSafety = new ZeroTabPage("Phase 6: Safety & Annunciators", "🚨", p => InitializeScadaSafetyCluster(p));
-            _tabSecuritySuite = new ZeroTabPage("Phase 7: Security & Users", "🛡️", p => InitializeSecuritySuiteCluster(p));
+            _tabScadaClosedLoop = new TabPageEx("Closed-Loop Batch Process", "🔄", p => InitializeScadaClosedLoopProcess(p));
+            _tabScadaPid = new TabPageEx("Phase 1: P&ID Process Flow", "🔄", p => InitializeScadaProcessFlow(p));
+            _tabScadaAlarms = new TabPageEx("Phase 2: ISA-18.2 Alarms & PID", "🚨", p => InitializeScadaAlarmsAndPid(p));
+            _tabScadaTags = new TabPageEx("Phase 3: Real-Time Tag Engine", "⚡", p => InitializeScadaTagEngineMonitor(p));
+            _tabScadaOverview = new TabPageEx("Phase 4: Plant Overview & HMI", "🎛️", p => InitializeScadaHmiOverview(p));
+            _tabIndustrialRuntime = new TabPageEx("Phase 5: Industrial Edge Runtime", "⚙️", p => InitializeIndustrialRuntimeOverview(p));
+            _tabScadaSafety = new TabPageEx("Phase 6: Safety & Annunciators", "🚨", p => InitializeScadaSafetyCluster(p));
+            _tabSecuritySuite = new TabPageEx("Phase 7: Security & Users", "🛡️", p => InitializeSecuritySuiteCluster(p));
             _subTabsScada.AddTab(_tabScadaClosedLoop);
             _subTabsScada.AddTab(_tabScadaPid);
             _subTabsScada.AddTab(_tabScadaAlarms);
@@ -1172,7 +1172,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
         private void InitializeZeroGrid()
         {
-            _zeroGrid = new ZeroGridControl
+            _zeroGrid = new ZGrid
             {
                 Dock = DockStyle.Fill,
                 HeaderHeight = 32,
@@ -1213,11 +1213,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 _lblStatus.Text = $"Data: {_zeroGrid.RowCount:N0} rows (Sorted in {elapsed.TotalMilliseconds:F1} ms)";
             };
 
-            _searchBar = new ZeroGridSearchBar();
+            _searchBar = new ZGridSearchBar();
             _searchBar.AttachToGrid(_zeroGrid);
             _searchBar.ExportClicked += HandleExportCsv;
 
-            _pagination = new ZeroGridPagination();
+            _pagination = new ZGridPagination();
             _pagination.PageChanged += (s, e) =>
             {
                 _zeroGrid.ScrollToRow(_pagination.PageStartRow);
@@ -1579,11 +1579,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
                 try
                 {
-                    int count = await ZeroGridExporter.ExportToCsvAsync(_zeroGrid.DataSource, _zeroGrid, sfd.FileName);
+                    int count = await GridExporter.ExportToCsvAsync(_zeroGrid.DataSource, _zeroGrid, sfd.FileName);
                     sw.Stop();
 
                     double rowsPerSec = count / Math.Max(0.001, sw.Elapsed.TotalSeconds);
-                    ZeroToast.Success(this, $"Exported {count:N0} rows successfully ({sw.ElapsedMilliseconds} ms)");
+                    ZToastNotification.Success(this, $"Exported {count:N0} rows successfully ({sw.ElapsedMilliseconds} ms)");
                     MessageBox.Show(
                         $"✅ Successfully exported {count:N0} rows to file:\n{sfd.FileName}\n\nTime elapsed: {sw.ElapsedMilliseconds} ms ({rowsPerSec:N0} rows/sec)",
                         "Export Successful",
@@ -1628,16 +1628,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Location = new Point(16, 16)
             };
             int btnY = 48;
-            var btnPrimary = new ZeroButton { Text = "Primary Action", ButtonStyle = ZeroButtonStyle.Primary, Location = new Point(16, btnY), Size = new Size(130, 36) };
-            var btnSuccess = new ZeroButton { Text = "Success", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(156, btnY), Size = new Size(120, 36) };
-            var btnDanger = new ZeroButton { Text = "Delete / Danger", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(286, btnY), Size = new Size(130, 36) };
+            var btnPrimary = new ZButton { Text = "Primary Action", ButtonStyle = ZeroButtonStyle.Primary, Location = new Point(16, btnY), Size = new Size(130, 36) };
+            var btnSuccess = new ZButton { Text = "Success", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(156, btnY), Size = new Size(120, 36) };
+            var btnDanger = new ZButton { Text = "Delete / Danger", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(286, btnY), Size = new Size(130, 36) };
             leftPanel.Controls.Add(btnPrimary);
             leftPanel.Controls.Add(btnSuccess);
             leftPanel.Controls.Add(btnDanger);
 
             btnY += 46;
-            var btnSecondary = new ZeroButton { Text = "Secondary", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(16, btnY), Size = new Size(130, 36) };
-            var btnBadge = new ZeroButton { Text = "Notifications", ButtonStyle = ZeroButtonStyle.Primary, BadgeText = "9+", Location = new Point(156, btnY), Size = new Size(140, 36) };
+            var btnSecondary = new ZButton { Text = "Secondary", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(16, btnY), Size = new Size(130, 36) };
+            var btnBadge = new ZButton { Text = "Notifications", ButtonStyle = ZeroButtonStyle.Primary, BadgeText = "9+", Location = new Point(156, btnY), Size = new Size(140, 36) };
             leftPanel.Controls.Add(btnSecondary);
             leftPanel.Controls.Add(btnBadge);
 
@@ -1657,14 +1657,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var lblDeterminate = new Label { Text = "Determinate Progress (78%):", AutoSize = true, Location = new Point(16, progY), Font = new Font("Segoe UI", 9f), ForeColor = colors.TextSecondary };
             leftPanel.Controls.Add(lblDeterminate);
             progY += 22;
-            var prog1 = new ZeroProgressBar { Location = new Point(16, progY), Size = new Size(390, 24), Value = 78, ProgressColor = Color.FromArgb(16, 185, 129) };
+            var prog1 = new ZProgressBar { Location = new Point(16, progY), Size = new Size(390, 24), Value = 78, ProgressColor = Color.FromArgb(16, 185, 129) };
             leftPanel.Controls.Add(prog1);
 
             progY += 34;
             var lblIndeterminate = new Label { Text = "Indeterminate Progress (Marquee 60 FPS):", AutoSize = true, Location = new Point(16, progY), Font = new Font("Segoe UI", 9f), ForeColor = colors.TextSecondary };
             leftPanel.Controls.Add(lblIndeterminate);
             progY += 22;
-            var prog2 = new ZeroProgressBar { Location = new Point(16, progY), Size = new Size(390, 24), IsIndeterminate = true, ProgressColor = Color.FromArgb(79, 70, 229) };
+            var prog2 = new ZProgressBar { Location = new Point(16, progY), Size = new Size(390, 24), IsIndeterminate = true, ProgressColor = Color.FromArgb(79, 70, 229) };
             leftPanel.Controls.Add(prog2);
 
             // Section 3: Search Box
@@ -1680,7 +1680,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblSearchTitle);
 
             searchY += 30;
-            var searchDemo = new ZeroSearchBox { Location = new Point(16, searchY), Width = 390, PlaceholderText = "🔍 Enter keywords to test..." };
+            var searchDemo = new ZSearchControl { Location = new Point(16, searchY), Width = 390, PlaceholderText = "🔍 Enter keywords to test..." };
             leftPanel.Controls.Add(searchDemo);
 
             // Section 4: ZeroSwitch & ZeroTag
@@ -1696,11 +1696,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblTagTitle);
 
             tagY += 30;
-            var swDemo = new ZeroSwitch { Location = new Point(16, tagY), Checked = true };
-            var tag1 = new ZeroTag { Location = new Point(78, tagY), Size = new Size(72, 26), TagType = TagType.Success, Text = "Active" };
-            var tag2 = new ZeroTag { Location = new Point(156, tagY), Size = new Size(80, 26), TagType = TagType.Processing, Text = "Processing" };
-            var tag3 = new ZeroTag { Location = new Point(242, tagY), Size = new Size(72, 26), TagType = TagType.Warning, Text = "Warning" };
-            var tag4 = new ZeroTag { Location = new Point(320, tagY), Size = new Size(60, 26), TagType = TagType.Error, Text = "Error" };
+            var swDemo = new ZToggleSwitch { Location = new Point(16, tagY), Checked = true };
+            var tag1 = new ZTagControl { Location = new Point(78, tagY), Size = new Size(72, 26), TagType = TagType.Success, Text = "Active" };
+            var tag2 = new ZTagControl { Location = new Point(156, tagY), Size = new Size(80, 26), TagType = TagType.Processing, Text = "Processing" };
+            var tag3 = new ZTagControl { Location = new Point(242, tagY), Size = new Size(72, 26), TagType = TagType.Warning, Text = "Warning" };
+            var tag4 = new ZTagControl { Location = new Point(320, tagY), Size = new Size(60, 26), TagType = TagType.Error, Text = "Error" };
             swDemo.CheckedChanged += (s, e) =>
             {
                 tag1.TagType = swDemo.Checked ? TagType.Success : TagType.Default;
@@ -1725,7 +1725,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblSegTitle);
 
             segY += 30;
-            var segDemo = new ZeroSegmented
+            var segDemo = new ZSegmented
             {
                 Location = new Point(16, segY),
                 Width = 390,
@@ -1733,7 +1733,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             segDemo.SelectedIndexChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Selected view: {segDemo.SelectedItem}");
+                ZToastNotification.Info(this, $"Selected view: {segDemo.SelectedItem}");
             };
             leftPanel.Controls.Add(segDemo);
 
@@ -1750,7 +1750,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblStatTitle);
 
             statY += 30;
-            var stat1 = new ZeroStatistic
+            var stat1 = new ZStatCard
             {
                 Location = new Point(16, statY),
                 Size = new Size(190, 95),
@@ -1760,7 +1760,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Trend = TrendDirection.Up,
                 TrendText = "+12.4% vs last month"
             };
-            var stat2 = new ZeroStatistic
+            var stat2 = new ZStatCard
             {
                 Location = new Point(216, statY),
                 Size = new Size(190, 95),
@@ -1787,17 +1787,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblToastTitle);
 
             toastY += 30;
-            var btnToastSuccess = new ZeroButton { Text = "Success", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(16, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
-            btnToastSuccess.Click += (s, e) => ZeroToast.Success(this, "10 million rows synchronized into RAM successfully!");
+            var btnToastSuccess = new ZButton { Text = "Success", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(16, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
+            btnToastSuccess.Click += (s, e) => ZToastNotification.Success(this, "10 million rows synchronized into RAM successfully!");
 
-            var btnToastWarn = new ZeroButton { Text = "Warning", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(118, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
-            btnToastWarn.Click += (s, e) => ZeroToast.Warning(this, "System detected rapid memory bandwidth consumption.");
+            var btnToastWarn = new ZButton { Text = "Warning", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(118, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
+            btnToastWarn.Click += (s, e) => ZToastNotification.Warning(this, "System detected rapid memory bandwidth consumption.");
 
-            var btnToastError = new ZeroButton { Text = "Error", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(220, toastY), Size = new Size(90, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
-            btnToastError.Click += (s, e) => ZeroToast.Error(this, "Database server connection timeout!");
+            var btnToastError = new ZButton { Text = "Error", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(220, toastY), Size = new Size(90, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
+            btnToastError.Click += (s, e) => ZToastNotification.Error(this, "Database server connection timeout!");
 
-            var btnToastAlarm = new ZeroButton { Text = "⚡ Alarm", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(317, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
-            btnToastAlarm.Click += (s, e) => ZeroToast.Alarm(this, "Critical: High-temperature limit exceeded on Reactor RX-401 (94.8°C)!");
+            var btnToastAlarm = new ZButton { Text = "⚡ Alarm", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(317, toastY), Size = new Size(95, 30), Font = new Font("Segoe UI", 8.5f, FontStyle.Bold) };
+            btnToastAlarm.Click += (s, e) => ZToastNotification.Alarm(this, "Critical: High-temperature limit exceeded on Reactor RX-401 (94.8°C)!");
 
             leftPanel.Controls.Add(btnToastSuccess);
             leftPanel.Controls.Add(btnToastWarn);
@@ -1826,26 +1826,26 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ZeroNotificationDeliveryMode.SystemOnly,
                 ZeroNotificationDeliveryMode.Dual
             });
-            cmbDeliveryMode.SelectedItem = ZeroToastStackManager.DeliveryMode;
+            cmbDeliveryMode.SelectedItem = ToastStackManager.DeliveryMode;
             cmbDeliveryMode.SelectedIndexChanged += (s, e) =>
             {
                 if (cmbDeliveryMode.SelectedItem is ZeroNotificationDeliveryMode mode)
                 {
-                    ZeroToastStackManager.DeliveryMode = mode;
-                    ZeroToast.Info(this, $"Delivery mode: {mode}");
+                    ToastStackManager.DeliveryMode = mode;
+                    ZToastNotification.Info(this, $"Delivery mode: {mode}");
                 }
             };
 
-            var chkRouteAlarms = new ZeroCheckBox
+            var chkRouteAlarms = new ZCheckBox
             {
                 Location = new Point(200, toastY + 2),
                 Size = new Size(210, 24),
                 Text = "Route Alarms to OS",
-                Checked = ZeroToastStackManager.RouteAlarmsToSystem
+                Checked = ToastStackManager.RouteAlarmsToSystem
             };
             chkRouteAlarms.CheckedChanged += (s, e) =>
             {
-                ZeroToastStackManager.RouteAlarmsToSystem = chkRouteAlarms.Checked;
+                ToastStackManager.RouteAlarmsToSystem = chkRouteAlarms.Checked;
             };
 
             leftPanel.Controls.Add(lblDeliveryMode);
@@ -1853,7 +1853,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(chkRouteAlarms);
 
             toastY += 34;
-            var btnWindowsToast = new ZeroButton
+            var btnWindowsToast = new ZButton
             {
                 Text = "🔔 Test Windows OS Notification",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -1866,8 +1866,8 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 WindowsNotificationBridge.ShowNotification(
                     "ZeroUI Industrial Alert",
                     "Reactor RX-401 pressure threshold exceeded (4.8 Bar). Click to inspect.",
-                    ZeroToastType.Alarm,
-                    onClick: () => ZeroToast.Info(this, "Application focused via Windows Action Center notification.")
+                    ToastType.Alarm,
+                    onClick: () => ZToastNotification.Info(this, "Application focused via Windows Action Center notification.")
                 );
             };
 
@@ -1896,7 +1896,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblTxtTitle);
 
             txtY += 30;
-            var txtRegular = new ZeroTextBox
+            var txtRegular = new ZTextBox
             {
                 Location = new Point(16, txtY),
                 Size = new Size(390, 32),
@@ -1906,7 +1906,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(txtRegular);
 
             txtY += 40;
-            var txtPassword = new ZeroTextBox
+            var txtPassword = new ZTextBox
             {
                 Location = new Point(16, txtY),
                 Size = new Size(390, 32),
@@ -1929,14 +1929,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblChkTitle);
 
             chkY += 30;
-            var chk1 = new ZeroCheckBox
+            var chk1 = new ZCheckBox
             {
                 Location = new Point(16, chkY),
                 Size = new Size(180, 24),
                 Text = "Enable Notifications",
                 Checked = true
             };
-            var chk2 = new ZeroCheckBox
+            var chk2 = new ZCheckBox
             {
                 Location = new Point(210, chkY),
                 Size = new Size(180, 24),
@@ -1944,8 +1944,8 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ThreeState = true,
                 CheckState = CheckState.Indeterminate
             };
-            chk1.CheckedChanged += (s, e) => ZeroToast.Info(this, $"Notifications: {chk1.Checked}");
-            chk2.CheckStateChanged += (s, e) => ZeroToast.Info(this, $"Filter state: {chk2.CheckState}");
+            chk1.CheckedChanged += (s, e) => ZToastNotification.Info(this, $"Notifications: {chk1.Checked}");
+            chk2.CheckStateChanged += (s, e) => ZToastNotification.Info(this, $"Filter state: {chk2.CheckState}");
 
             leftPanel.Controls.Add(chk1);
             leftPanel.Controls.Add(chk2);
@@ -1966,13 +1966,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var lblDate = new Label { Text = "Direct Keyboard Date Entry (yyyy-MM-dd):", AutoSize = true, Location = new Point(16, dtY), Font = new Font("Segoe UI", 9f), ForeColor = colors.TextSecondary };
             leftPanel.Controls.Add(lblDate);
             dtY += 22;
-            var datePicker = new ZeroDatePicker
+            var datePicker = new ZDateEdit
             {
                 Location = new Point(16, dtY),
                 Size = new Size(185, 32),
                 Value = DateTime.Today
             };
-            var numBox = new ZeroNumericBox
+            var numBox = new ZSpinEdit
             {
                 Location = new Point(210, dtY),
                 Size = new Size(185, 32),
@@ -2000,7 +2000,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblInputPrompt);
             errY += 22;
 
-            var txtValidate = new ZeroTextBox
+            var txtValidate = new ZTextBox
             {
                 Location = new Point(16, errY),
                 Size = new Size(260, 32),
@@ -2012,7 +2012,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 .Must(text => text != null && text.StartsWith("ORD-", StringComparison.OrdinalIgnoreCase), "Order code must start with 'ORD-'!", ValidationSeverity.Warning)
                 .Length(7, 12, "Order code must be 7 to 12 characters");
 
-            var errorProvider = new ZeroErrorProvider();
+            var errorProvider = new ValidationProvider();
             errorProvider.SetResult(txtValidate, orderCodeValidator.Validate(txtValidate.Text));
 
             txtValidate.TextChanged += (s, e) =>
@@ -2021,7 +2021,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 errorProvider.SetResult(txtValidate, res);
             };
 
-            var btnCheckValid = new ZeroButton
+            var btnCheckValid = new ZButton
             {
                 Text = "Validate",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -2032,11 +2032,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (errorProvider.HasErrors)
                 {
-                    ZeroToast.Warning(this, errorProvider.GetError(txtValidate) ?? "Validation failed");
+                    ZToastNotification.Warning(this, errorProvider.GetError(txtValidate) ?? "Validation failed");
                 }
                 else
                 {
-                    ZeroToast.Success(this, "All input validation passed successfully!");
+                    ZToastNotification.Success(this, "All input validation passed successfully!");
                 }
             };
             leftPanel.Controls.Add(txtValidate);
@@ -2066,7 +2066,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             radioGroup.SelectedIndexChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Shipping mode: {radioGroup.SelectedItem}");
+                ZToastNotification.Info(this, $"Shipping mode: {radioGroup.SelectedItem}");
             };
             leftPanel.Controls.Add(radioGroup);
 
@@ -2083,7 +2083,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblComboTitle);
 
             comboY += 30;
-            var cmbOptions = new ZeroComboBox
+            var cmbOptions = new ZComboBox
             {
                 Location = new Point(16, comboY),
                 Size = new Size(390, 34),
@@ -2100,7 +2100,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cmbOptions.SelectedIndex = 0;
             cmbOptions.SelectedIndexChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Selected Plant: {cmbOptions.SelectedItem}");
+                ZToastNotification.Info(this, $"Selected Plant: {cmbOptions.SelectedItem}");
             };
             leftPanel.Controls.Add(cmbOptions);
 
@@ -2141,7 +2141,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblSliderTitle);
 
             sliderY += 30;
-            var sliderDemo = new ZeroSlider
+            var sliderDemo = new ZTrackBar
             {
                 Location = new Point(16, sliderY),
                 Size = new Size(390, 36),
@@ -2169,14 +2169,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblTimeTitle);
 
             timeY += 30;
-            var timePicker1 = new ZeroTimePicker
+            var timePicker1 = new ZTimeEdit
             {
                 Location = new Point(16, timeY),
                 Size = new Size(185, 34),
                 Value = new TimeSpan(8, 0, 0),
                 ShowSeconds = true
             };
-            var timePicker2 = new ZeroTimePicker
+            var timePicker2 = new ZTimeEdit
             {
                 Location = new Point(210, timeY),
                 Size = new Size(185, 34),
@@ -2185,11 +2185,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             timePicker1.ValueChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Shift Start: {timePicker1.Value:hh\\:mm\\:ss}");
+                ZToastNotification.Info(this, $"Shift Start: {timePicker1.Value:hh\\:mm\\:ss}");
             };
             timePicker2.ValueChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Shift End: {timePicker2.Value:hh\\:mm}");
+                ZToastNotification.Info(this, $"Shift End: {timePicker2.Value:hh\\:mm}");
             };
             leftPanel.Controls.Add(timePicker1);
             leftPanel.Controls.Add(timePicker2);
@@ -2211,14 +2211,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             leftPanel.Controls.Add(lblIpPrompt);
             maskY += 20;
 
-            var txtIp = new ZeroMaskedTextBox
+            var txtIp = new ZMaskBox
             {
                 Location = new Point(16, maskY),
                 Size = new Size(185, 32),
                 Mask = "000.000.000.000",
                 Text = "192.168.001.100"
             };
-            var txtLot = new ZeroMaskedTextBox
+            var txtLot = new ZMaskBox
             {
                 Location = new Point(210, maskY),
                 Size = new Size(185, 32),
@@ -2251,7 +2251,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             topLogBar.Controls.Add(lblLogTitle);
 
-            var btnAdd1000 = new ZeroButton
+            var btnAdd1000 = new ZButton
             {
                 Text = "+1,000 Logs",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -2272,7 +2272,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             topLogBar.Controls.Add(btnAdd1000);
 
-            var btnClearLogs = new ZeroButton
+            var btnClearLogs = new ZButton
             {
                 Text = "Clear Logs",
                 ButtonStyle = ZeroButtonStyle.Ghost,
@@ -2285,7 +2285,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnClearLogs.Click += (s, e) => _showcaseLog.Clear();
             topLogBar.Controls.Add(btnClearLogs);
 
-            _showcaseLog = new ZeroListView { Dock = DockStyle.Fill };
+            _showcaseLog = new ZListView { Dock = DockStyle.Fill };
             _showcaseLog.AddLog(LogSeverity.Info, "ZeroUI system initialized successfully.");
             _showcaseLog.AddLog(LogSeverity.Success, "Connected to Win32 DIBSection Memory DC (32bpp).");
             _showcaseLog.AddLog(LogSeverity.Warning, "High-throughput streaming engine allocated.");
@@ -2332,12 +2332,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 if (e.Kind == EditorButtonKind.Copy)
                 {
                     try { Clipboard.SetText(btnEdit.Text); } catch { }
-                    ZeroToast.Success(this, "Copied file path to clipboard!");
+                    ZToastNotification.Success(this, "Copied file path to clipboard!");
                 }
                 else if (e.Kind == EditorButtonKind.Clear)
                 {
                     btnEdit.Text = "";
-                    ZeroToast.Info(this, "Cleared file path.");
+                    ZToastNotification.Info(this, "Cleared file path.");
                 }
             };
             midPanel.Controls.Add(btnEdit);
@@ -2364,7 +2364,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             calcEdit.ValueChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Calculator value: {calcEdit.Value:C2}");
+                ZToastNotification.Info(this, $"Calculator value: {calcEdit.Value:C2}");
             };
 
             // Section 20: ColorPickEdit (Dropdown Color Swatch & Palette)
@@ -2376,7 +2376,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             colorPick.ColorChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Selected color: #{colorPick.SelectedColor.R:X2}{colorPick.SelectedColor.G:X2}{colorPick.SelectedColor.B:X2}");
+                ZToastNotification.Info(this, $"Selected color: #{colorPick.SelectedColor.R:X2}{colorPick.SelectedColor.G:X2}{colorPick.SelectedColor.B:X2}");
             };
             midPanel.Controls.Add(calcEdit);
             midPanel.Controls.Add(colorPick);
@@ -2402,7 +2402,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             ratingCtrl.ValueChanged += (s, e) =>
             {
-                ZeroToast.Success(this, $"Quality rating: {ratingCtrl.Value:0.0} / 5.0 Stars");
+                ZToastNotification.Success(this, $"Quality rating: {ratingCtrl.Value:0.0} / 5.0 Stars");
             };
             midPanel.Controls.Add(ratingCtrl);
 
@@ -2452,7 +2452,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             timeSpanEdit.ValueChanged += (s, val) =>
             {
-                ZeroToast.Info(this, $"Cycle duration: {val:hh\\:mm\\:ss}");
+                ZToastNotification.Info(this, $"Cycle duration: {val:hh\\:mm\\:ss}");
             };
 
             var ipEdit = new ZIPAddressEdit
@@ -2463,7 +2463,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             ipEdit.EditValueChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"PLC IP Address: {ipEdit.Text}");
+                ZToastNotification.Info(this, $"PLC IP Address: {ipEdit.Text}");
             };
             midPanel.Controls.Add(timeSpanEdit);
             midPanel.Controls.Add(ipEdit);
@@ -2490,7 +2490,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             linkEdit.HyperlinkClick += (s, e) =>
             {
-                ZeroToast.Info(this, $"Navigating to: {linkEdit.TargetUrl}");
+                ZToastNotification.Info(this, $"Navigating to: {linkEdit.TargetUrl}");
             };
             midPanel.Controls.Add(linkEdit);
 
@@ -2605,7 +2605,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // ALERT BANNER: Line Notification
-            var alertBanner = new ZeroAlertBanner
+            var alertBanner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 44,
@@ -2628,7 +2628,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             rowToolbar.Controls.Add(statusBadge);
 
-            var barcodeBox = new ZeroBarcodeBox
+            var barcodeBox = new ZBarcodeScannerBox
             {
                 Location = new Point(175, 4),
                 Width = 280,
@@ -2636,16 +2636,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             rowToolbar.Controls.Add(barcodeBox);
 
-            var mesDatePicker = new ZeroDatePicker
+            var mesDatePicker = new ZDateEdit
             {
                 Location = new Point(465, 4),
                 Width = 145,
                 Value = DateTime.Today
             };
-            mesDatePicker.ValueChanged += (s, e) => ZeroToast.Info(this, $"Filter date set to: {mesDatePicker.Value:yyyy-MM-dd}");
+            mesDatePicker.ValueChanged += (s, e) => ZToastNotification.Info(this, $"Filter date set to: {mesDatePicker.Value:yyyy-MM-dd}");
             rowToolbar.Controls.Add(mesDatePicker);
 
-            var btnSimulateScan = new ZeroButton
+            var btnSimulateScan = new ZButton
             {
                 Text = "⚡ Simulate PLC (+5 Assy, +4 QC, +3 Inward)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -2660,7 +2660,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row1 = new Panel { Dock = DockStyle.Top, Height = 210, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 1A: Board Info (Left Fill)
-            var cardBoard = new ZeroCard
+            var cardBoard = new ZCard
             {
                 StepNumber = 1,
                 BadgeColor = Color.FromArgb(22, 119, 255),
@@ -2669,9 +2669,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ActionText = "Dispatch Info: By Status",
                 Dock = DockStyle.Fill
             };
-            cardBoard.ActionClicked += (s, e) => ZeroToast.Info(this, "Opening dispatch breakdown by status...");
+            cardBoard.ActionClicked += (s, e) => ZToastNotification.Info(this, "Opening dispatch breakdown by status...");
 
-            var gridBoard = new ZeroGridControl
+            var gridBoard = new ZGrid
             {
                 Dock = DockStyle.Fill,
                 Density = GridDensity.Compact,
@@ -2689,7 +2689,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitR1A = new Panel { Dock = DockStyle.Right, Width = 10, BackColor = Color.Transparent };
 
             // Card 1B: Shell Info
-            var cardShell = new ZeroCard
+            var cardShell = new ZCard
             {
                 StepNumber = 2,
                 BadgeColor = Color.FromArgb(124, 58, 237),
@@ -2697,7 +2697,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Dock = DockStyle.Right,
                 Width = 230
             };
-            var descShell = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 26 };
+            var descShell = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 26 };
             descShell.Add("Material Request", "Production Schedule", Color.FromArgb(107, 114, 128));
             descShell.Add("Ticket ID", "(Not Created)", Color.FromArgb(156, 163, 175));
             descShell.Add("Status", "--", Color.FromArgb(156, 163, 175));
@@ -2707,14 +2707,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitR1B = new Panel { Dock = DockStyle.Right, Width = 10, BackColor = Color.Transparent };
 
             // Card 1C: OEE Gauge Meter
-            var cardGauge = new ZeroCard
+            var cardGauge = new ZCard
             {
                 StepNumber = null,
                 Title = "Line OEE Index",
                 Dock = DockStyle.Right,
                 Width = 145
             };
-            var gaugeOee = new ZeroGauge
+            var gaugeOee = new ZCircularGauge
             {
                 Dock = DockStyle.Fill,
                 Value = 88.5f,
@@ -2733,7 +2733,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row2 = new Panel { Dock = DockStyle.Top, Height = 125, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
 
-            var cardSteps = new ZeroCard
+            var cardSteps = new ZCard
             {
                 StepNumber = 3,
                 BadgeColor = Color.FromArgb(22, 119, 255),
@@ -2741,17 +2741,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Dock = DockStyle.Fill
             };
 
-            _mesSteps = new ZeroSteps { Dock = DockStyle.Fill };
+            _mesSteps = new ZStepsControl { Dock = DockStyle.Fill };
             _mesSteps.SetSteps(new[]
             {
-                new ZeroStepItem { Key = "ASSY", Title = "Assembly Line", Quantity = 0, Timestamp = "--", Status = ZeroStepStatus.InProgress, Glyph = ZeroStepGlyph.Gear },
-                new ZeroStepItem { Key = "QC", Title = "QC Inspection", Quantity = 0, Timestamp = "--", Status = ZeroStepStatus.Completed, Glyph = ZeroStepGlyph.Checkmark },
-                new ZeroStepItem { Key = "WH", Title = "Finished Goods Inward", Quantity = 0, Timestamp = "--", Status = ZeroStepStatus.Waiting, Glyph = ZeroStepGlyph.Warehouse }
+                new StepsControlItem { Key = "ASSY", Title = "Assembly Line", Quantity = 0, Timestamp = "--", Status = StepsControlStatus.InProgress, Glyph = StepsControlGlyph.Gear },
+                new StepsControlItem { Key = "QC", Title = "QC Inspection", Quantity = 0, Timestamp = "--", Status = StepsControlStatus.Completed, Glyph = StepsControlGlyph.Checkmark },
+                new StepsControlItem { Key = "WH", Title = "Finished Goods Inward", Quantity = 0, Timestamp = "--", Status = StepsControlStatus.Waiting, Glyph = StepsControlGlyph.Warehouse }
             });
 
             _mesSteps.StepClicked += (s, e) =>
             {
-                ZeroToast.Info(this, $"Selected Stage: {e.Step.Title} | Current Qty: {e.Step.Quantity:N0}");
+                ZToastNotification.Info(this, $"Selected Stage: {e.Step.Title} | Current Qty: {e.Step.Quantity:N0}");
             };
 
             cardSteps.ContentPanel.Controls.Add(_mesSteps);
@@ -2761,7 +2761,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row3 = new Panel { Dock = DockStyle.Top, Height = 180, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 3A: Summary
-            var cardSummary = new ZeroCard
+            var cardSummary = new ZCard
             {
                 StepNumber = 4,
                 BadgeColor = Color.FromArgb(22, 119, 255),
@@ -2769,7 +2769,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Dock = DockStyle.Left,
                 Width = 340
             };
-            var descSummary = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
+            var descSummary = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
             descSummary.Add("Target / Actual Inward", "100 / 0", Color.FromArgb(17, 24, 39));
             descSummary.Add("Delayed", "No", Color.FromArgb(22, 163, 74), isHighlighted: true);
             descSummary.Add("Root Cause", "--", Color.FromArgb(107, 114, 128));
@@ -2778,14 +2778,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitR3A = new Panel { Dock = DockStyle.Left, Width = 10, BackColor = Color.Transparent };
 
             // Card 3B: Product Specifications
-            var cardProduct = new ZeroCard
+            var cardProduct = new ZCard
             {
                 StepNumber = null,
                 Title = "Product Specifications",
                 Dock = DockStyle.Left,
                 Width = 320
             };
-            var descProduct = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
+            var descProduct = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
             descProduct.Add("Part Number", "1030MAX001", Color.FromArgb(17, 24, 39));
             descProduct.Add("Model Name", "B1030 MAX", Color.FromArgb(17, 24, 39));
             descProduct.Add("BOM / Partlist", "026MC02RP2.0", Color.FromArgb(79, 70, 229));
@@ -2794,7 +2794,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitR3B = new Panel { Dock = DockStyle.Left, Width = 10, BackColor = Color.Transparent };
 
             // Card 3C: Vertical Lot Tracking Timeline
-            var cardTimeline = new ZeroCard
+            var cardTimeline = new ZCard
             {
                 StepNumber = null,
                 Title = "Lot Genealogy & Traceability",
@@ -2835,7 +2835,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 timeline.Add($"Barcode {barcode}", now, "Station scan verified", TimelineStatus.Completed);
                 if (segOutput != null) segOutput.Value = (1420 + simWh).ToString("D6");
                 if (gaugePressure != null) gaugePressure.Value = 72.5f + (simWh % 12);
-                ZeroToast.Success(this, $"Scanned: {barcode} | Assembly: {simAssy}, Inward: {simWh}");
+                ZToastNotification.Success(this, $"Scanned: {barcode} | Assembly: {simAssy}, Inward: {simWh}");
             }
 
             barcodeBox.BarcodeScanned += (s, e) => ProcessScan(e.Barcode);
@@ -2855,7 +2855,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 timeline.Add("PLC Signal Batch", now, $"Batch sync completed (+{simWh} units)", TimelineStatus.Completed);
                 if (segOutput != null) segOutput.Value = (1420 + simWh).ToString("D6");
                 if (gaugePressure != null) gaugePressure.Value = 72.5f + (simWh % 12);
-                ZeroToast.Success(this, $"PLC Signal: Assembly: {simAssy}, QC: {simQc}, Inward: {simWh}");
+                ZToastNotification.Success(this, $"PLC Signal: Assembly: {simAssy}, QC: {simQc}, Inward: {simWh}");
             };
 
 
@@ -2863,7 +2863,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row4 = new Panel { Dock = DockStyle.Top, Height = 175, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 4A: Andon Signal Tower Light
-            var cardAndon = new ZeroCard
+            var cardAndon = new ZCard
             {
                 StepNumber = null,
                 Title = "Andon Tower Light (SCADA Signal)",
@@ -2882,7 +2882,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             cardAndon.ContentPanel.Controls.Add(andonTower);
 
-            var btnAndonRun = new ZeroButton
+            var btnAndonRun = new ZButton
             {
                 Text = "▶ Running",
                 ButtonStyle = ZeroButtonStyle.Success,
@@ -2894,11 +2894,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 andonTower.SetStatus(running: true, warning: false, alarm: false);
                 statusBadge.Status = ZeroStatusType.Running;
                 statusBadge.Text = "Line 01: Running";
-                ZeroToast.Success(this, "SCADA: Production line switched to RUNNING (Green light on)");
+                ZToastNotification.Success(this, "SCADA: Production line switched to RUNNING (Green light on)");
             };
             cardAndon.ContentPanel.Controls.Add(btnAndonRun);
 
-            var btnAndonWarn = new ZeroButton
+            var btnAndonWarn = new ZButton
             {
                 Text = "⚠ Warning",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -2910,11 +2910,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 andonTower.SetStatus(running: false, warning: true, alarm: false);
                 statusBadge.Status = ZeroStatusType.Idle;
                 statusBadge.Text = "Line 01: Low Feeder Alert";
-                ZeroToast.Warning(this, "SCADA: SMT Feeder low stock alert (Amber light on)");
+                ZToastNotification.Warning(this, "SCADA: SMT Feeder low stock alert (Amber light on)");
             };
             cardAndon.ContentPanel.Controls.Add(btnAndonWarn);
 
-            var btnAndonAlarm = new ZeroButton
+            var btnAndonAlarm = new ZButton
             {
                 Text = "⛔ E-Stop Alarm",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -2926,14 +2926,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 andonTower.SetStatus(running: false, warning: false, alarm: true);
                 statusBadge.Status = ZeroStatusType.Alarm;
                 statusBadge.Text = "Line 01: EMERGENCY STOP";
-                ZeroToast.Error(this, "SCADA: Emergency Stop E-STOP triggered! Red light blinking 2Hz!");
+                ZToastNotification.Error(this, "SCADA: Emergency Stop E-STOP triggered! Red light blinking 2Hz!");
             };
             cardAndon.ContentPanel.Controls.Add(btnAndonAlarm);
 
             var splitR4A = new Panel { Dock = DockStyle.Left, Width = 10, BackColor = Color.Transparent };
 
             // Card 4B: Industrial 7-Segment Digital Readouts
-            var cardLed = new ZeroCard
+            var cardLed = new ZCard
             {
                 StepNumber = null,
                 Title = "7-Segment Industrial LED (Takt & Output)",
@@ -2968,7 +2968,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Interactive options toolbar to demo advanced LED options
-            var btnCycleColor = new ZeroButton
+            var btnCycleColor = new ZButton
             {
                 Text = "🎨 LED Color",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -2989,10 +2989,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 colorIndex = (colorIndex + 1) % presets.Length;
                 segOutput.ColorPreset = presets[colorIndex];
-                ZeroToast.Info(this, $"LED Display: Switched theme {presets[colorIndex]}");
+                ZToastNotification.Info(this, $"LED Display: Switched theme {presets[colorIndex]}");
             };
 
-            var btnToggleSlant = new ZeroButton
+            var btnToggleSlant = new ZButton
             {
                 Text = "📐 Slanted 7°",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3006,18 +3006,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     segTakt.SlantAngle = 0f;
                     segOutput.SlantAngle = 0f;
                     btnToggleSlant.Text = "📐 Vertical 0°";
-                    ZeroToast.Info(this, "LED Display: Switched to 0° vertical mode");
+                    ZToastNotification.Info(this, "LED Display: Switched to 0° vertical mode");
                 }
                 else
                 {
                     segTakt.SlantAngle = 7f;
                     segOutput.SlantAngle = 7f;
                     btnToggleSlant.Text = "📐 Slanted 7°";
-                    ZeroToast.Info(this, "LED Display: Switched to 7° italic mode");
+                    ZToastNotification.Info(this, "LED Display: Switched to 7° italic mode");
                 }
             };
 
-            var btnCycleMsg = new ZeroButton
+            var btnCycleMsg = new ZButton
             {
                 Text = "⚡ SCADA Text",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3041,7 +3041,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 segOutput.Value = sample.Item1;
                 segOutput.ColorPreset = sample.Item2;
                 segOutput.Blink = sample.Item3;
-                ZeroToast.Success(this, $"LED Display: {sample.Item1}");
+                ZToastNotification.Success(this, $"LED Display: {sample.Item1}");
             };
 
             cardLed.ContentPanel.Controls.Add(lblTakt);
@@ -3055,7 +3055,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitR4B = new Panel { Dock = DockStyle.Left, Width = 10, BackColor = Color.Transparent };
 
             // Card 4C: Linear Gauges (Hydraulic Pressure & Oven Temp)
-            var cardSensors = new ZeroCard
+            var cardSensors = new ZCard
             {
                 StepNumber = null,
                 Title = "Hydraulic Pressure & Temperature (SCADA Telemetry)",
@@ -3118,7 +3118,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _tabMes.Controls.Add(mainContainer);
         }
 
-        private void InitializeProcessCards(ZeroTabPage parentTab)
+        private void InitializeProcessCards(TabPageEx parentTab)
         {
             var mainContainer = new Panel
             {
@@ -3128,18 +3128,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "📋 Manufacturing Execution System (MES) & MOP Process Cards",
-                Message = "All-in-one Single HWND Step Process Cards: ZeroGridCard (Partlist & Stock Availability Grid) and ZeroWorkflowCard (Production Line Workflow Pipeline).",
+                Message = "All-in-one Single HWND Step Process Cards: ZGridCard (Partlist & Stock Availability Grid) and ZWorkflowCard (Production Line Workflow Pipeline).",
                 Height = 62
             };
             var bannerSpacer = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // Card 1: ZeroGridCard (Step 1: Board Information)
-            var cardGrid = new ZeroGridCard
+            var cardGrid = new ZGridCard
             {
                 Dock = DockStyle.Top,
                 Height = 250,
@@ -3164,7 +3164,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             cardGrid.FooterClicked += (s, e) =>
             {
-                ZeroToast.Info(this, "Opening material dispatch details by work order status!");
+                ZToastNotification.Info(this, "Opening material dispatch details by work order status!");
             };
 
             var spacerCards = new Panel { Dock = DockStyle.Top, Height = 14, BackColor = Color.Transparent };
@@ -3188,7 +3188,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             cardWorkflow.StageClicked += (s, ev) =>
             {
-                ZeroToast.Success(this, $"Selected Stage: {ev.Stage.Title} (Qty: {ev.Stage.Quantity:N0})");
+                ZToastNotification.Success(this, $"Selected Stage: {ev.Stage.Title} (Qty: {ev.Stage.Quantity:N0})");
             };
 
             mainContainer.Controls.Add(cardWorkflow);
@@ -3217,7 +3217,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 0. Alert / Status Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -3231,10 +3231,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row1 = new Panel { Dock = DockStyle.Top, Height = 220, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 1A: Trend Chart
-            var cardTrend = new ZeroCard
+            var cardTrend = new ZCard
             {
                 StepNumber = null,
-                Title = "Real-Time Sensor Oscilloscope (60 FPS Zero-Alloc)",
+                Title = "Real-Time Sensor ZOscilloscope (60 FPS Zero-Alloc)",
                 Dock = DockStyle.Left,
                 Width = 560
             };
@@ -3249,14 +3249,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardTrend.ContentPanel.Controls.Add(trendChart);
 
             var trendToolbar = new Panel { Dock = DockStyle.Bottom, Height = 32, BackColor = Color.FromArgb(15, 23, 42), Padding = new Padding(6, 4, 6, 4) };
-            var btnSpike = new ZeroButton
+            var btnSpike = new ZButton
             {
                 Text = "⚡ Inject Pressure Spike",
                 ButtonStyle = ZeroButtonStyle.Danger,
                 Dock = DockStyle.Left,
                 Width = 200
             };
-            var btnPauseTrend = new ZeroButton
+            var btnPauseTrend = new ZButton
             {
                 Text = "⏸ Pause/Resume Stream",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3270,7 +3270,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split1 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 1B: Takt Timer
-            var cardTakt = new ZeroCard
+            var cardTakt = new ZCard
             {
                 StepNumber = null,
                 Title = "Lean Takt Cycle Pacing (Assembly Line)",
@@ -3288,7 +3288,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardTakt.ContentPanel.Controls.Add(taktTimer);
 
             var taktControls = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 20, 10, 10) };
-            var btnCompleteUnit = new ZeroButton
+            var btnCompleteUnit = new ZButton
             {
                 Text = "✅ Complete Unit (+1 Output)",
                 ButtonStyle = ZeroButtonStyle.Success,
@@ -3296,7 +3296,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Height = 36
             };
             var taktSpacer1 = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
-            var btnResetTakt = new ZeroButton
+            var btnResetTakt = new ZButton
             {
                 Text = "🔄 Reset Takt Cycle",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3316,7 +3316,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row2 = new Panel { Dock = DockStyle.Top, Height = 220, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 2A: Defect Matrix
-            var cardDefect = new ZeroCard
+            var cardDefect = new ZCard
             {
                 StepNumber = null,
                 Title = "AOI Optical Inspection Matrix (Array 3x6)",
@@ -3332,14 +3332,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardDefect.ContentPanel.Controls.Add(defectMatrix);
 
             var defectToolbar = new Panel { Dock = DockStyle.Bottom, Height = 32, BackColor = Color.FromArgb(15, 23, 42), Padding = new Padding(6, 4, 6, 4) };
-            var btnSimDefect = new ZeroButton
+            var btnSimDefect = new ZButton
             {
                 Text = "🔍 Simulate SMT Defect",
                 ButtonStyle = ZeroButtonStyle.Danger,
                 Dock = DockStyle.Left,
                 Width = 200
             };
-            var btnClearPass = new ZeroButton
+            var btnClearPass = new ZButton
             {
                 Text = "✅ All Pass",
                 ButtonStyle = ZeroButtonStyle.Success,
@@ -3353,7 +3353,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split2 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 2B: PLC I/O Monitor
-            var cardPlc = new ZeroCard
+            var cardPlc = new ZCard
             {
                 StepNumber = null,
                 Title = "PLC I/O Bit Monitor (Click DO to Force)",
@@ -3377,7 +3377,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row3 = new Panel { Dock = DockStyle.Top, Height = 200, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 3A: Andon Call Pad
-            var cardAndon = new ZeroCard
+            var cardAndon = new ZCard
             {
                 StepNumber = null,
                 Title = "Shopfloor SLA Andon Touch Pad",
@@ -3394,14 +3394,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split3 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 3B: Station Event Journal
-            var cardLog = new ZeroCard
+            var cardLog = new ZCard
             {
                 StepNumber = null,
                 Title = "SCADA Station Audit Journal (Real-Time)",
                 Dock = DockStyle.Fill
             };
 
-            var scadaLog = new ZeroListView
+            var scadaLog = new ZListView
             {
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 9f)
@@ -3426,13 +3426,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             taktTimer.TaktOverdue += (s, e) =>
             {
                 scadaLog.AddLog(DateTime.Now, LogSeverity.Warning, "Takt Timer: TAKT OVERDUE WARNING (>25s)!");
-                ZeroToast.Warning(this, "⚠ Warning: Assembly line exceeding target Takt Time!");
+                ZToastNotification.Warning(this, "⚠ Warning: Assembly line exceeding target Takt Time!");
             };
 
             btnCompleteUnit.Click += (s, e) =>
             {
                 taktTimer.CompleteUnit();
-                ZeroToast.Success(this, $"Confirmed completion of Unit #{taktTimer.CompletedUnits}!");
+                ZToastNotification.Success(this, $"Confirmed completion of Unit #{taktTimer.CompletedUnits}!");
             };
 
             btnResetTakt.Click += (s, e) =>
@@ -3448,16 +3448,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 var sev = slot.Status == DefectStatus.Fail ? LogSeverity.Error : (slot.Status == DefectStatus.Warning ? LogSeverity.Warning : LogSeverity.Success);
                 scadaLog.AddLog(DateTime.Now, sev, msg);
                 if (slot.Status == DefectStatus.Fail)
-                    ZeroToast.Error(this, $"Defect detected at {slot.Code}: {slot.DefectDetail}");
+                    ZToastNotification.Error(this, $"Defect detected at {slot.Code}: {slot.DefectDetail}");
                 else
-                    ZeroToast.Info(this, $"Detail {slot.Code}: {slot.DefectDetail}");
+                    ZToastNotification.Info(this, $"Detail {slot.Code}: {slot.DefectDetail}");
             };
 
             btnSimDefect.Click += (s, e) =>
             {
                 defectMatrix.SetSlotStatus(2, 1, DefectStatus.Fail, "Tombstone Capacitor C18");
                 scadaLog.AddLog(DateTime.Now, LogSeverity.Error, "AOI Inspection: Visual defect detected at position U14 (Tombstone C18)!");
-                ZeroToast.Error(this, "AOI: Tombstone component defect detected at U14!");
+                ZToastNotification.Error(this, "AOI: Tombstone component defect detected at U14!");
             };
 
             btnClearPass.Click += (s, e) =>
@@ -3466,14 +3466,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     for (int c = 0; c < defectMatrix.Columns; c++)
                         defectMatrix.SetSlotStatus(r, c, DefectStatus.Pass, "OK");
                 scadaLog.AddLog(DateTime.Now, LogSeverity.Success, "AOI Inspection: All panel positions passed 100%.");
-                ZeroToast.Success(this, "AOI Panel: 100% Passed!");
+                ZToastNotification.Success(this, "AOI Panel: 100% Passed!");
             };
 
             plcMonitor.OutputCoilChanged += (s, e) =>
             {
                 string state = e.NewState ? "HIGH (1)" : "LOW (0)";
                 scadaLog.AddLog(DateTime.Now, LogSeverity.Info, $"PLC Coil: Force output DO_{e.BitIndex:D2} to {state}.");
-                ZeroToast.Info(this, $"PLC DO_{e.BitIndex:D2} = {(e.NewState ? 1 : 0)}");
+                ZToastNotification.Info(this, $"PLC DO_{e.BitIndex:D2} = {(e.NewState ? 1 : 0)}");
             };
 
             andonPad.CallTriggered += (s, e) =>
@@ -3481,12 +3481,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 if (e.IsActive)
                 {
                     scadaLog.AddLog(DateTime.Now, LogSeverity.Warning, $"ANDON CALL: Urgent request [{e.CallType}] dispatched at station!");
-                    ZeroToast.Warning(this, $"🚨 ANDON: Call signal dispatched for [{e.CallType}]!");
+                    ZToastNotification.Warning(this, $"🚨 ANDON: Call signal dispatched for [{e.CallType}]!");
                 }
                 else
                 {
                     scadaLog.AddLog(DateTime.Now, LogSeverity.Success, $"ANDON CALL: Request [{e.CallType}] cleared and acknowledged.");
-                    ZeroToast.Success(this, $"Andon: Cleared request [{e.CallType}].");
+                    ZToastNotification.Success(this, $"Andon: Cleared request [{e.CallType}].");
                 }
             };
 
@@ -3501,7 +3501,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 trendChart.AddPoint(0, 94.2f);
                 scadaLog.AddLog(DateTime.Now, LogSeverity.Error, "SCADA Sensor: Pressure exceeded USL safety threshold (94.2 Bar > 85.0 Bar)!");
-                ZeroToast.Error(this, "⚠ Hydraulic clamp overpressure: 94.2 Bar!");
+                ZToastNotification.Error(this, "⚠ Hydraulic clamp overpressure: 94.2 Bar!");
             };
 
 
@@ -3559,7 +3559,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 0. Alert Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Success,
@@ -3573,7 +3573,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row1 = new Panel { Dock = DockStyle.Top, Height = 310, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 1A: Warehouse Rack
-            var cardRack = new ZeroCard
+            var cardRack = new ZCard
             {
                 StepNumber = null,
                 Title = "SMT Reel Storage Rack — Row A (Bay 01..05 x Level 01..04)",
@@ -3591,14 +3591,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardRack.ContentPanel.Controls.Add(rack);
 
             var rackToolbar = new Panel { Dock = DockStyle.Bottom, Height = 36, BackColor = Color.FromArgb(15, 23, 42), Padding = new Padding(6, 4, 6, 4) };
-            var btnAddReel = new ZeroButton
+            var btnAddReel = new ZButton
             {
                 Text = "📦 Add SMT Reel to Bin A-02-03",
                 ButtonStyle = ZeroButtonStyle.Success,
                 Dock = DockStyle.Left,
                 Width = 230
             };
-            var btnLockQc = new ZeroButton
+            var btnLockQc = new ZButton
             {
                 Text = "🔒 Lock Batch (QC Hold)",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -3612,7 +3612,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split1 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 1B: Industrial 3D Tank
-            var cardTank = new ZeroCard
+            var cardTank = new ZCard
             {
                 StepNumber = null,
                 Title = "Solvent Storage Tank TK-01 (10,000L)",
@@ -3630,7 +3630,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             var tankControls = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 30, 10, 10) };
-            var btnPumpIn = new ZeroButton
+            var btnPumpIn = new ZButton
             {
                 Text = "🔼 Pump In (+1,000L)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -3638,7 +3638,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Height = 36
             };
             var tankSpacer1 = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
-            var btnDrainOut = new ZeroButton
+            var btnDrainOut = new ZButton
             {
                 Text = "🔽 Drain Out (-1,000L)",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3661,7 +3661,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row2 = new Panel { Dock = DockStyle.Top, Height = 280, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 2A: SPC Chart
-            var cardSpc = new ZeroCard
+            var cardSpc = new ZCard
             {
                 StepNumber = null,
                 Title = "SPC X-Bar Statistical Process Control (CNC Tolerance)",
@@ -3680,14 +3680,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardSpc.ContentPanel.Controls.Add(spcChart);
 
             var spcToolbar = new Panel { Dock = DockStyle.Bottom, Height = 32, BackColor = Color.FromArgb(15, 23, 42), Padding = new Padding(6, 4, 6, 4) };
-            var btnAddSample = new ZeroButton
+            var btnAddSample = new ZButton
             {
                 Text = "📏 Measure Sample (Add Subgroup)",
                 ButtonStyle = ZeroButtonStyle.Success,
                 Dock = DockStyle.Left,
                 Width = 200
             };
-            var btnSpikeSpc = new ZeroButton
+            var btnSpikeSpc = new ZButton
             {
                 Text = "⚠ Simulate 3-Sigma Outlier",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -3701,7 +3701,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split2 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 2B: Kanban Board
-            var cardKanban = new ZeroCard
+            var cardKanban = new ZCard
             {
                 StepNumber = null,
                 Title = "Electronic Kanban Dispatching Board — SMT Line (WIP Limit)",
@@ -3724,41 +3724,41 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 var b = e.Bin;
                 string info = $"Location {b.BinCode}: {b.Status} | SKU: {(string.IsNullOrEmpty(b.Sku) ? "(Empty)" : b.Sku)} | Qty: {b.CurrentQty:N0} PCS | Lot: {b.LotNumber}";
                 if (b.Status == BinOccupancyStatus.Quarantine)
-                    ZeroToast.Error(this, $"[QC HOLD WARNING] {info}");
+                    ZToastNotification.Error(this, $"[QC HOLD WARNING] {info}");
                 else if (b.Status == BinOccupancyStatus.Full)
-                    ZeroToast.Success(this, $"[BIN OCCUPIED] {info}");
+                    ZToastNotification.Success(this, $"[BIN OCCUPIED] {info}");
                 else
-                    ZeroToast.Info(this, $"[BIN DETAILS] {info}");
+                    ZToastNotification.Info(this, $"[BIN DETAILS] {info}");
             };
 
             btnAddReel.Click += (s, e) =>
             {
                 rack.SetBin(3, 2, BinOccupancyStatus.Full, "IC-MCU-STM32", "STM32F407VGT6", "LOT-20260903-NEW", 2000);
-                ZeroToast.Success(this, "Added 2,000 PCS STM32 to bin A-02-03!");
+                ZToastNotification.Success(this, "Added 2,000 PCS STM32 to bin A-02-03!");
             };
 
             btnLockQc.Click += (s, e) =>
             {
                 rack.SetBin(2, 4, BinOccupancyStatus.Quarantine, "SMD-CAP-0805", "Ceramic Cap 10uF", "LOT-20260815-HOLD", 800);
-                ZeroToast.Error(this, "Quarantined bin A-04-02 for QA reinspection!");
+                ZToastNotification.Error(this, "Quarantined bin A-04-02 for QA reinspection!");
             };
 
             btnPumpIn.Click += (s, e) =>
             {
                 tank.CurrentLevelLiters = Math.Min(tank.CapacityLiters, tank.CurrentLevelLiters + 1000f);
                 if (tank.AlarmState == TankAlarmState.HighOverflow)
-                    ZeroToast.Error(this, $"OVERFLOW ALARM: Tank level reached {tank.Percentage:F1}% (>90%)!");
+                    ZToastNotification.Error(this, $"OVERFLOW ALARM: Tank level reached {tank.Percentage:F1}% (>90%)!");
                 else
-                    ZeroToast.Success(this, $"Pump In successful: {tank.CurrentLevelLiters:N0} L ({tank.Percentage:F1}%)");
+                    ZToastNotification.Success(this, $"Pump In successful: {tank.CurrentLevelLiters:N0} L ({tank.Percentage:F1}%)");
             };
 
             btnDrainOut.Click += (s, e) =>
             {
                 tank.CurrentLevelLiters = Math.Max(0f, tank.CurrentLevelLiters - 1000f);
                 if (tank.AlarmState == TankAlarmState.LowLevel)
-                    ZeroToast.Warning(this, $"LOW LEVEL ALARM: Tank level down to {tank.Percentage:F1}% (<15%)!");
+                    ZToastNotification.Warning(this, $"LOW LEVEL ALARM: Tank level down to {tank.Percentage:F1}% (<15%)!");
                 else
-                    ZeroToast.Info(this, $"Drain Out successful: {tank.CurrentLevelLiters:N0} L ({tank.Percentage:F1}%)");
+                    ZToastNotification.Info(this, $"Drain Out successful: {tank.CurrentLevelLiters:N0} L ({tank.Percentage:F1}%)");
             };
 
             var rand = new Random();
@@ -3766,20 +3766,20 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 float val = 12.000f + (float)(rand.NextDouble() * 0.010 - 0.005);
                 spcChart.AddSample(val);
-                ZeroToast.Success(this, $"Measured new sample: {val:F3} mm (In Control)");
+                ZToastNotification.Success(this, $"Measured new sample: {val:F3} mm (In Control)");
             };
 
             btnSpikeSpc.Click += (s, e) =>
             {
                 float spike = 12.028f;
                 spcChart.AddSample(spike, "CNC Tool Drift");
-                ZeroToast.Error(this, $"SPC ALARM: Sample {spike:F3} mm breached Upper Control Limit (UCL: {spcChart.UCL:F3} mm)!");
+                ZToastNotification.Error(this, $"SPC ALARM: Sample {spike:F3} mm breached Upper Control Limit (UCL: {spcChart.UCL:F3} mm)!");
             };
 
             kanban.CardClicked += (s, e) =>
             {
                 kanban.MoveCardNext(e.Card);
-                ZeroToast.Info(this, $"Kanban: Work Order {e.Card.OrderNo} ({e.Card.ProductName}) dispatched to next stage!");
+                ZToastNotification.Info(this, $"Kanban: Work Order {e.Card.OrderNo} ({e.Card.ProductName}) dispatched to next stage!");
             };
 
             // Assemble top-to-bottom layout
@@ -3807,7 +3807,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerWh = new ZeroAlertBanner
+            var bannerWh = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -3820,7 +3820,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // Row 1: Barcode Scan Control + Inventory Card
             var row1 = new Panel { Dock = DockStyle.Top, Height = 200, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 12) };
 
-            var scanControl = new ZeroBarcodeScanControl
+            var scanControl = new ZBarcodeScan
             {
                 Dock = DockStyle.Left,
                 Width = 440
@@ -3866,7 +3866,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 });
                 timeline.Populate(trace);
 
-                ZeroToast.Success(this, $"Scanned {inventoryCard.ProductCode}: +{result.Quantity:N0} pcs (Lot: {result.LotNumber})");
+                ZToastNotification.Success(this, $"Scanned {inventoryCard.ProductCode}: +{result.Quantity:N0} pcs (Lot: {result.LotNumber})");
             };
 
             panelBarcode.Controls.Add(row2);
@@ -3890,7 +3890,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerLot = new ZeroAlertBanner
+            var bannerLot = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Warning,
@@ -3908,7 +3908,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             var lotActions = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = Color.Transparent, Padding = new Padding(0, 10, 0, 0) };
-            var btnConfirmAlloc = new ZeroButton
+            var btnConfirmAlloc = new ZButton
             {
                 Text = "✓ Confirm Lot Allocation",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -3920,10 +3920,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 var selected = lotSelector.CollectSelectedLots();
                 decimal total = 0;
                 foreach (var l in selected) total += l.AllocatedQuantity;
-                ZeroToast.Success(this, $"Confirmed allocation of {total:N0} units across {selected.Count} batches!");
+                ZToastNotification.Success(this, $"Confirmed allocation of {total:N0} units across {selected.Count} batches!");
             };
 
-            var btnResetAlloc = new ZeroButton
+            var btnResetAlloc = new ZButton
             {
                 Text = "🔄 Reset Allocation",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -3933,7 +3933,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnResetAlloc.Click += (s, e) =>
             {
                 lotSelector.AutoAllocate(800, LotAllocationStrategy.FIFO);
-                ZeroToast.Info(this, "Reset lot allocation to default FIFO.");
+                ZToastNotification.Info(this, "Reset lot allocation to default FIFO.");
             };
 
             var splitLot = new Panel { Dock = DockStyle.Left, Width = 10, BackColor = Color.Transparent };
@@ -3965,12 +3965,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Top Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Success,
                 Title = "🏢 ENTERPRISE COMMERCIAL CONTROL SUITE (100% HARDWARE ACCELERATED)",
-                Message = "ZeroUI features 8 commercial-grade controls with Zero external dependencies: Visual Query Builder (ZeroFilterControl), Embedded GridLookup (ZeroGridLookup), Multi-Select CheckedComboBox (ZeroCheckedComboBox), Tag/Chip Editor (ZTokenEdit), Color Swatch Picker (ZeroColorPicker), Sequential Workflow Wizard (ZeroWizard), Six Sigma Outlier SPC Chart (ZeroBoxPlotChart), Vector Print Preview (ZeroPrintPreview), 60 FPS Shimmer Loading (ZeroSkeleton), and Non-Intrusive Overlays (ZeroToast & ZeroModal)."
+                Message = "ZeroUI features 8 commercial-grade controls with Zero external dependencies: Visual Query Builder (ZFilterControl), Embedded GridLookup (ZGridLookupEdit), Multi-Select CheckedComboBox (ZCheckedComboBox), Tag/Chip Editor (ZTokenEdit), Color Swatch Picker (ZColorPicker), Sequential Workflow Wizard (ZWizard), Six Sigma Outlier SPC Chart (ZBoxPlotChart), Vector Print Preview (ZDocumentPreview), 60 FPS Shimmer Loading (ZSkeleton), and Non-Intrusive Overlays (ZToastNotification & ZModalDialog)."
             };
 
             var bannerSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
@@ -3979,15 +3979,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sec1 = new Panel { Dock = DockStyle.Top, Height = 440, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Left Card: ZeroFilterControl
-            var cardFilter = new ZeroCard
+            var cardFilter = new ZCard
             {
                 Dock = DockStyle.Left,
                 Width = 560,
-                Title = "Visual Query Builder (ZeroFilterControl)",
+                Title = "Visual Query Builder (ZFilterControl)",
                 Subtitle = "Hierarchical AND/OR expression tree generator"
             };
 
-            var filterControl = new ZeroFilterControl
+            var filterControl = new ZFilterControl
             {
                 Dock = DockStyle.Fill
             };
@@ -4008,7 +4008,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 TextAlign = ContentAlignment.MiddleLeft,
                 Text = "SQL WHERE: " + filterControl.RootGroup.ToSqlWhere()
             };
-            var btnApplyFilter = new ZeroButton
+            var btnApplyFilter = new ZButton
             {
                 Dock = DockStyle.Right,
                 Width = 130,
@@ -4019,9 +4019,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 string sql = filterControl.RootGroup.ToSqlWhere();
                 lblSqlResult.Text = "SQL WHERE: " + sql;
-                ZeroToast.Info(this, "Compiled SQL: " + sql);
+                ZToastNotification.Info(this, "Compiled SQL: " + sql);
             };
-            var btnResetFilter = new ZeroButton
+            var btnResetFilter = new ZButton
             {
                 Dock = DockStyle.Right,
                 Width = 90,
@@ -4034,7 +4034,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 filterControl.RootGroup.AddCondition("Status", FilterComparisonOperator.Equals, "Active");
                 filterControl.RebuildTreeUI();
                 lblSqlResult.Text = "SQL WHERE: " + filterControl.RootGroup.ToSqlWhere();
-                ZeroToast.Info(this, "Filter criteria reset to default.");
+                ZToastNotification.Info(this, "Filter criteria reset to default.");
             };
             var filterSpacer = new Panel { Dock = DockStyle.Right, Width = 8, BackColor = Color.Transparent };
 
@@ -4049,18 +4049,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitSec1 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Right Card: Enterprise Form Editors
-            var cardEditors = new ZeroCard
+            var cardEditors = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Enterprise Form Editors",
-                Subtitle = "GridLookup, CheckedComboBox, TokenEdit, and ColorPicker"
+                Subtitle = "GridLookup, CheckedComboBox, ZTokenEdit, and ColorPicker"
             };
 
             var pnlEditors = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 8, 12, 8), AutoScroll = false };
 
             // Editor 1: GridLookupEdit with Quick-Create Footer
-            var lblGridLookup = new Label { Text = "Multi-Column GridLookup (GridLookupEdit with +Add New):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 8) };
-            var gridLookup = new GridLookupEdit
+            var lblGridLookup = new Label { Text = "Multi-Column GridLookup (ZGridLookupEdit with +Add New):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 8) };
+            var gridLookup = new ZGridLookupEdit
             {
                 Location = new Point(8, 28),
                 Width = 480,
@@ -4087,20 +4087,20 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             gridLookup.SetDataSource(lookupSampleItems);
             gridLookup.ProcessNewValue += (s, e) =>
             {
-                ZeroToast.Success(this, $"Quick Add requested for new material: {e.DisplayText}");
+                ZToastNotification.Success(this, $"Quick Add requested for new material: {e.DisplayText}");
                 e.Handled = true;
             };
             gridLookup.SelectionChanged += (s, e) =>
             {
                 if (!string.IsNullOrEmpty(gridLookup.SelectedText))
                 {
-                    ZeroToast.Success(this, $"GridLookup selected: {gridLookup.SelectedText}");
+                    ZToastNotification.Success(this, $"GridLookup selected: {gridLookup.SelectedText}");
                 }
             };
 
             // Editor 2: SearchLookUpEdit with Multi-Select & Tokens
-            var lblSearchLookup = new Label { Text = "High-Capacity Search Lookup (SearchLookUpEdit with Multi-Select):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 70) };
-            var searchLookup = new SearchLookUpEdit
+            var lblSearchLookup = new Label { Text = "High-Capacity Search Lookup (ZSearchLookUpEdit with Multi-Select):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 70) };
+            var searchLookup = new ZSearchLookUpEdit
             {
                 Location = new Point(8, 90),
                 Width = 480,
@@ -4115,13 +4115,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (searchLookup.SelectedValues.Count > 0)
                 {
-                    ZeroToast.Info(this, $"SearchLookUp: {searchLookup.SelectedValues.Count} items selected.");
+                    ZToastNotification.Info(this, $"SearchLookUp: {searchLookup.SelectedValues.Count} items selected.");
                 }
             };
 
             // Editor 3: CheckedComboBoxEdit with Token badges
-            var lblCheckedCombo = new Label { Text = "Multi-Select CheckedComboBox (CheckedComboBoxEdit with Token badges):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 132) };
-            var checkedCombo = new CheckedComboBoxEdit
+            var lblCheckedCombo = new Label { Text = "Multi-Select CheckedComboBox (ZCheckedComboBox with Token badges):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 132) };
+            var checkedCombo = new ZCheckedComboBox
             {
                 Location = new Point(8, 152),
                 Width = 480,
@@ -4129,15 +4129,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Placeholder = "Select manufacturing processes...",
                 DisplayMode = CheckedComboDisplayMode.Tokens
             };
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("SMT", "SMT Surface Mount Line 01", true));
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("THT", "Through-Hole Soldering Wave", false));
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("AOI", "AOI Automated Optical Inspection", true));
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("XRAY", "3D X-Ray Inspection (BGA)", false));
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("ICT", "In-Circuit Testing (ICT Fluke)", false));
-            checkedCombo.Items.Add(new CheckedComboBoxEdit.CheckedItem("BURN", "48h Thermal Burn-In Chamber", false));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("SMT", "SMT Surface Mount Line 01", true));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("THT", "Through-Hole Soldering Wave", false));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("AOI", "AOI Automated Optical Inspection", true));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("XRAY", "3D X-Ray Inspection (BGA)", false));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("ICT", "In-Circuit Testing (ICT Fluke)", false));
+            checkedCombo.Items.Add(new ZCheckedComboBox.CheckedItem("BURN", "48h Thermal Burn-In Chamber", false));
             checkedCombo.ItemCheck += (s, e) =>
             {
-                ZeroToast.Info(this, $"Process {(e.NewValue ? "enabled" : "disabled")}: {e.Item}");
+                ZToastNotification.Info(this, $"Process {(e.NewValue ? "enabled" : "disabled")}: {e.Item}");
             };
 
             // Editor 4: TokenEdit with Auto-Complete
@@ -4154,12 +4154,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tokenEdit.AddToken("RoHS-3");
             tokenEdit.AddToken("AEC-Q200");
             tokenEdit.AddToken("Class-3 Medical");
-            tokenEdit.TokenAdded += (s, e) => ZeroToast.Success(this, $"Added tag: {e.Token}");
-            tokenEdit.TokenRemoved += (s, e) => ZeroToast.Warning(this, $"Removed tag: {e.Token}");
+            tokenEdit.TokenAdded += (s, e) => ZToastNotification.Success(this, $"Added tag: {e.Token}");
+            tokenEdit.TokenRemoved += (s, e) => ZToastNotification.Warning(this, $"Removed tag: {e.Token}");
 
             // Editor 5: ZeroColorPicker
-            var lblColorPicker = new Label { Text = "Color Swatch & Palette Picker (ZeroColorPicker):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 256) };
-            var colorPicker = new ZeroColorPicker
+            var lblColorPicker = new Label { Text = "Color Swatch & Palette Picker (ZColorPicker):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(8, 256) };
+            var colorPicker = new ZColorPicker
             {
                 Location = new Point(8, 276),
                 Width = 220,
@@ -4168,7 +4168,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             colorPicker.ColorChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Theme accent selected: #{colorPicker.SelectedColor.R:X2}{colorPicker.SelectedColor.G:X2}{colorPicker.SelectedColor.B:X2}");
+                ZToastNotification.Info(this, $"Theme accent selected: #{colorPicker.SelectedColor.R:X2}{colorPicker.SelectedColor.G:X2}{colorPicker.SelectedColor.B:X2}");
             };
 
             pnlEditors.Controls.Add(lblGridLookup);
@@ -4191,23 +4191,23 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sec2 = new Panel { Dock = DockStyle.Top, Height = 340, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Left Card: ZeroWizard
-            var cardWizard = new ZeroCard
+            var cardWizard = new ZCard
             {
                 Dock = DockStyle.Left,
                 Width = 560,
-                Title = "Process Workflow Sequence (ZeroWizard)",
+                Title = "Process Workflow Sequence (ZWizard)",
                 Subtitle = "Multi-step guided dispatch sequence with validation"
             };
 
-            var wizard = new ZeroWizard { Dock = DockStyle.Fill };
+            var wizard = new ZWizard { Dock = DockStyle.Fill };
             
             // Wizard Step 1
-            var wPage1 = new ZeroWizardPage("1. Work Order Setup", "Configure order parameters and production cell.", "📋");
+            var wPage1 = new ZWizardPage("1. Work Order Setup", "Configure order parameters and production cell.", "📋");
             var pnlW1 = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 12, 16, 12) };
             var lblW1A = new Label { Text = "Work Order Identifier:", ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 10) };
-            var txtW1Order = new ZeroTextBox { Text = "WO-2026-904", Location = new Point(10, 30), Width = 300, Height = 32 };
+            var txtW1Order = new ZTextBox { Text = "WO-2026-904", Location = new Point(10, 30), Width = 300, Height = 32 };
             var lblW1B = new Label { Text = "Designated Robotic Workcell:", ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 70) };
-            var cmbW1Cell = new ZeroComboBox { Location = new Point(10, 90), Width = 300, Height = 32 };
+            var cmbW1Cell = new ZComboBox { Location = new Point(10, 90), Width = 300, Height = 32 };
             cmbW1Cell.Items.Add("Robotic Cell A (Kuka KR-16)");
             cmbW1Cell.Items.Add("Robotic Cell B (Fanuc M-20iA)");
             cmbW1Cell.Items.Add("AOI Cell #04 (Keyence 3D)");
@@ -4220,9 +4220,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             wPage1.Controls.Add(pnlW1);
 
             // Wizard Step 2
-            var wPage2 = new ZeroWizardPage("2. Statistical Limits", "Define SPC tolerance limits for real-time AOI.", "🔬");
+            var wPage2 = new ZWizardPage("2. Statistical Limits", "Define SPC tolerance limits for real-time AOI.", "🔬");
             var pnlW2 = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 12, 16, 12) };
-            var descW2 = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 2, RowHeight = 28 };
+            var descW2 = new ZDescriptions { Dock = DockStyle.Fill, Columns = 2, RowHeight = 28 };
             descW2.Add("Upper Spec Limit (USL)", "12.080 mm");
             descW2.Add("Target Dimension", "12.000 mm");
             descW2.Add("Lower Spec Limit (LSL)", "11.920 mm");
@@ -4233,9 +4233,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             wPage2.Controls.Add(pnlW2);
 
             // Wizard Step 3
-            var wPage3 = new ZeroWizardPage("3. Authorization & Launch", "Review order dispatch and confirm safety locks.", "🚀");
+            var wPage3 = new ZWizardPage("3. Authorization & Launch", "Review order dispatch and confirm safety locks.", "🚀");
             var pnlW3 = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 12, 16, 12) };
-            var bannerW3 = new ZeroAlertBanner
+            var bannerW3 = new ZAlertBanner
             {
                 Dock = DockStyle.Fill,
                 Severity = ZeroAlertSeverity.Info,
@@ -4250,7 +4250,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             wizard.AddPage(wPage3);
             wizard.Finished += (s, e) =>
             {
-                ZeroToast.Success(this, "Production Order WO-2026-904 successfully launched via Wizard!");
+                ZToastNotification.Success(this, "Production Order WO-2026-904 successfully launched via Wizard!");
             };
 
             cardWizard.ContentPanel.Controls.Add(wizard);
@@ -4258,14 +4258,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitSec2 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Right Card: ZeroBoxPlotChart
-            var cardBoxPlot = new ZeroCard
+            var cardBoxPlot = new ZCard
             {
                 Dock = DockStyle.Fill,
-                Title = "Six Sigma SPC Tolerance Distribution (ZeroBoxPlotChart)",
+                Title = "Six Sigma SPC Tolerance Distribution (ZBoxPlotChart)",
                 Subtitle = "Outlier detection, quartiles (Q1, Med, Q3), and specification limits"
             };
 
-            var boxPlot = new ZeroBoxPlotChart
+            var boxPlot = new ZBoxPlotChart
             {
                 Dock = DockStyle.Fill,
                 ChartTitle = "SPC Tolerance Distribution (Six Sigma)",
@@ -4290,15 +4290,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sec3 = new Panel { Dock = DockStyle.Top, Height = 440, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Left Card: ZeroPrintPreview
-            var cardPrint = new ZeroCard
+            var cardPrint = new ZCard
             {
                 Dock = DockStyle.Left,
                 Width = 560,
-                Title = "Vector Document Print Preview (ZeroPrintPreview)",
+                Title = "Vector Document Print Preview (ZDocumentPreview)",
                 Subtitle = "Interactive zoom, page navigation, and printer spool dispatch"
             };
 
-            var printPreview = new ZeroPrintPreview { Dock = DockStyle.Fill };
+            var printPreview = new ZDocumentPreview { Dock = DockStyle.Fill };
             var printDoc = new PrintDocument();
             printDoc.DocumentName = "Certificate_Of_Analysis_ISO9001";
             printDoc.PrintPage += (s, e) =>
@@ -4353,7 +4353,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitSec3 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Right Card: ZeroSkeleton & Overlays
-            var cardOverlays = new ZeroCard
+            var cardOverlays = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Shimmer Skeleton & Non-Intrusive Overlays",
@@ -4363,12 +4363,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var pnlOverlays = new Panel { Dock = DockStyle.Fill, Padding = new Padding(14), AutoScroll = false };
 
             // Shimmer Skeleton Showcase
-            var lblSkelTitle = new Label { Text = "Animated Shimmer Loading Placeholders (ZeroSkeleton):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 8) };
-            var skelCircle = new ZeroSkeleton { Shape = SkeletonShape.Circle, Size = new Size(48, 48), Location = new Point(10, 32) };
-            var skelLine1 = new ZeroSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(200, 16), Location = new Point(68, 36) };
-            var skelLine2 = new ZeroSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(130, 12), Location = new Point(68, 58) };
-            var skelBlock1 = new ZeroSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(420, 18), Location = new Point(10, 92) };
-            var skelBlock2 = new ZeroSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(360, 18), Location = new Point(10, 118) };
+            var lblSkelTitle = new Label { Text = "Animated Shimmer Loading Placeholders (ZSkeleton):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 8) };
+            var skelCircle = new ZSkeleton { Shape = SkeletonShape.Circle, Size = new Size(48, 48), Location = new Point(10, 32) };
+            var skelLine1 = new ZSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(200, 16), Location = new Point(68, 36) };
+            var skelLine2 = new ZSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(130, 12), Location = new Point(68, 58) };
+            var skelBlock1 = new ZSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(420, 18), Location = new Point(10, 92) };
+            var skelBlock2 = new ZSkeleton { Shape = SkeletonShape.RoundedRectangle, CornerRadius = 4, Size = new Size(360, 18), Location = new Point(10, 118) };
 
             pnlOverlays.Controls.Add(lblSkelTitle);
             pnlOverlays.Controls.Add(skelCircle);
@@ -4378,35 +4378,35 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnlOverlays.Controls.Add(skelBlock2);
 
             // Overlay Action Buttons
-            var lblToastTitle = new Label { Text = "Toast Notifications & Modal Dialog (ZeroToast, ZeroModal):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 150) };
+            var lblToastTitle = new Label { Text = "Toast Notifications & Modal Dialog (ZToastNotification, ZModalDialog):", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ZeroTheme.Colors.TextPrimary, AutoSize = true, Location = new Point(10, 150) };
             pnlOverlays.Controls.Add(lblToastTitle);
 
             var toastFlow = new FlowLayoutPanel { Location = new Point(10, 174), Width = 520, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.Transparent };
             
-            var btnToastSuccess = new ZeroButton { Text = "✔ Success Toast", ButtonStyle = ZeroButtonStyle.Success, Width = 140, Height = 34 };
-            btnToastSuccess.Click += (s, e) => ZeroToast.Success(this, "Production batch #8091 successfully released to shopfloor.");
+            var btnToastSuccess = new ZButton { Text = "✔ Success Toast", ButtonStyle = ZeroButtonStyle.Success, Width = 140, Height = 34 };
+            btnToastSuccess.Click += (s, e) => ZToastNotification.Success(this, "Production batch #8091 successfully released to shopfloor.");
 
-            var btnToastInfo = new ZeroButton { Text = "ℹ Info Toast", ButtonStyle = ZeroButtonStyle.Primary, Width = 120, Height = 34 };
-            btnToastInfo.Click += (s, e) => ZeroToast.Info(this, "PLC connection synchronized at 10 ms cycle (Modbus TCP).");
+            var btnToastInfo = new ZButton { Text = "ℹ Info Toast", ButtonStyle = ZeroButtonStyle.Primary, Width = 120, Height = 34 };
+            btnToastInfo.Click += (s, e) => ZToastNotification.Info(this, "PLC connection synchronized at 10 ms cycle (Modbus TCP).");
 
-            var btnToastWarning = new ZeroButton { Text = "⚠ Warning Toast", ButtonStyle = ZeroButtonStyle.Secondary, Width = 140, Height = 34 };
-            btnToastWarning.Click += (s, e) => ZeroToast.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).");
+            var btnToastWarning = new ZButton { Text = "⚠ Warning Toast", ButtonStyle = ZeroButtonStyle.Secondary, Width = 140, Height = 34 };
+            btnToastWarning.Click += (s, e) => ZToastNotification.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).");
 
-            var btnToastError = new ZeroButton { Text = "✕ Error Toast", ButtonStyle = ZeroButtonStyle.Danger, Width = 120, Height = 34 };
-            btnToastError.Click += (s, e) => ZeroToast.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!");
+            var btnToastError = new ZButton { Text = "✕ Error Toast", ButtonStyle = ZeroButtonStyle.Danger, Width = 120, Height = 34 };
+            btnToastError.Click += (s, e) => ZToastNotification.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!");
 
-            var btnToastAlarm = new ZeroButton { Text = "⚡ Alarm Toast", ButtonStyle = ZeroButtonStyle.Danger, Width = 130, Height = 34 };
-            btnToastAlarm.Click += (s, e) => ZeroToast.Alarm(this, "Critical: Thermal threshold exceeded on Exothermic Reactor RX-401 (94.8°C)!", "SCADA Safety Alarm");
+            var btnToastAlarm = new ZButton { Text = "⚡ Alarm Toast", ButtonStyle = ZeroButtonStyle.Danger, Width = 130, Height = 34 };
+            btnToastAlarm.Click += (s, e) => ZToastNotification.Alarm(this, "Critical: Thermal threshold exceeded on Exothermic Reactor RX-401 (94.8°C)!", "SCADA Safety Alarm");
 
-            var btnModalConfirm = new ZeroButton { Text = "💬 Confirm Modal Dialog", ButtonStyle = ZeroButtonStyle.Primary, Width = 190, Height = 34 };
+            var btnModalConfirm = new ZButton { Text = "💬 Confirm Modal Dialog", ButtonStyle = ZeroButtonStyle.Primary, Width = 190, Height = 34 };
             btnModalConfirm.Click += (s, e) =>
             {
-                ZeroModal.Confirm(
+                ZModalDialog.Confirm(
                     this,
                     "Confirm Batch Release",
                     "Are you sure you want to dispatch Batch WO-2026-904 to Robotic Workcell A? All feeder allocations and safety interlocks have been verified.",
-                    () => ZeroToast.Success(this, "Batch dispatched successfully to manufacturing line!"),
-                    () => ZeroToast.Warning(this, "Dispatch cancelled by operator."),
+                    () => ZToastNotification.Success(this, "Batch dispatched successfully to manufacturing line!"),
+                    () => ZToastNotification.Warning(this, "Dispatch cancelled by operator."),
                     "Release Batch",
                     "Cancel");
             };
@@ -4441,7 +4441,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _tabCommercial.Controls.Add(mainContainer);
         }
 
-        private void InitializeOfficeDocsSuite(ZeroTabPage parent)
+        private void InitializeOfficeDocsSuite(TabPageEx parent)
         {
             var colors = ZeroTheme.Colors;
             parent.BackColor = colors.Background;
@@ -4453,7 +4453,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 BackColor = Color.Transparent
             };
 
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -4464,19 +4464,19 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             var bannerSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
-            var subTabsDocs = new ZeroTabControl
+            var subTabsDocs = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
-            var tabPdf = new ZeroTabPage("Vector PDF & CAD Schematic Reader", "📑");
-            var tabSpreadsheet = new ZeroTabPage("Vector Spreadsheet & Formula Engine", "📊");
+            var tabPdf = new TabPageEx("Vector PDF & CAD Schematic Reader", "📑");
+            var tabSpreadsheet = new TabPageEx("Vector Spreadsheet & Formula Engine", "📊");
 
             // Sub-Tab 1: Vector PDF Document & CAD Schematic Reader
-            var cardPdf = new ZeroCard
+            var cardPdf = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Vector PDF & CAD Schematic Reader (ZPdfViewer)",
@@ -4492,7 +4492,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabPdf.Controls.Add(cardPdf);
 
             // Sub-Tab 2: Vector Spreadsheet & Formula Engine
-            var cardSheet = new ZeroCard
+            var cardSheet = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Vector Spreadsheet & Formula Engine (ZSpreadsheet)",
@@ -4531,12 +4531,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Top Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "🚀 ADVANCED ENTERPRISE COMPONENT SUITE",
-                Message = "ZeroUI features 6 specialized enterprise components: ZeroTreeList (Virtualized multi-level BOM tree), ZeroHeatmap (24h x 7-day density matrix), ZeroLookup (Fast search across 5,000 catalog items), ZeroDateRangePicker (1-click date intervals), ZeroNumericBox (High-precision numeric entry), and ZeroTabControl (Flat zero-flicker tab host)."
+                Message = "ZeroUI features 6 specialized enterprise components: ZTreeList (Virtualized multi-level BOM tree), ZHeatmap (24h x 7-day density matrix), ZLookUpEdit (Fast search across 5,000 catalog items), ZDateRangePicker (1-click date intervals), ZSpinEdit (High-precision numeric entry), and TabControlEx (Flat zero-flicker tab host)."
             };
 
             var bannerSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
@@ -4558,10 +4558,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             dtRange.DateRangeChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Selected date range: {dtRange.StartDate:yyyy-MM-dd} → {dtRange.EndDate:yyyy-MM-dd}");
+                ZToastNotification.Info(this, $"Selected date range: {dtRange.StartDate:yyyy-MM-dd} → {dtRange.EndDate:yyyy-MM-dd}");
             };
 
-            var lookupCatalog = new ZeroLookup
+            var lookupCatalog = new ZLookUpEdit
             {
                 Location = new Point(272, 4),
                 Width = 320,
@@ -4594,11 +4594,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (lookupCatalog.SelectedItem != null)
                 {
-                    ZeroToast.Success(this, $"Selected Item: [{lookupCatalog.SelectedItem.Key}] {lookupCatalog.SelectedItem.DisplayText}");
+                    ZToastNotification.Success(this, $"Selected Item: [{lookupCatalog.SelectedItem.Key}] {lookupCatalog.SelectedItem.DisplayText}");
                 }
             };
 
-            var numBatchSize = new ZeroNumericBox
+            var numBatchSize = new ZSpinEdit
             {
                 Location = new Point(604, 4),
                 Width = 200,
@@ -4611,10 +4611,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             numBatchSize.ValueChanged += (s, e) =>
             {
-                ZeroToast.Info(this, $"Adjusted planned batch size: {numBatchSize.Value:N0} PCS");
+                ZToastNotification.Info(this, $"Adjusted planned batch size: {numBatchSize.Value:N0} PCS");
             };
 
-            var btnFilter = new ZeroButton
+            var btnFilter = new ZButton
             {
                 Location = new Point(816, 4),
                 Size = new Size(130, 36),
@@ -4623,7 +4623,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnFilter.Click += (s, e) =>
             {
-                ZeroToast.Success(this, $"Loaded interval {dtRange.StartDate:dd/MM} - {dtRange.EndDate:dd/MM} for batch size {numBatchSize.Value:N0} PCS!");
+                ZToastNotification.Success(this, $"Loaded interval {dtRange.StartDate:dd/MM} - {dtRange.EndDate:dd/MM} for batch size {numBatchSize.Value:N0} PCS!");
             };
 
             topBar.Controls.Add(btnFilter);
@@ -4649,7 +4649,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 BackColor = Color.Transparent
             };
 
-            var cardBom = new ZeroCard
+            var cardBom = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Multi-Level BOM Tree Structure (ZTreeList)",
@@ -4664,14 +4664,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(4, 4, 4, 4)
             };
 
-            var txtBomSearch = new ZeroSearchBox
+            var txtBomSearch = new ZSearchControl
             {
                 Location = new Point(4, 4),
                 Width = 200,
                 PlaceholderText = "Filter BOM components..."
             };
 
-            var btnExpandAll = new ZeroButton
+            var btnExpandAll = new ZButton
             {
                 Location = new Point(210, 4),
                 Size = new Size(92, 34),
@@ -4679,7 +4679,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ButtonStyle = ZeroButtonStyle.Secondary
             };
 
-            var btnCollapseAll = new ZeroButton
+            var btnCollapseAll = new ZButton
             {
                 Location = new Point(308, 4),
                 Size = new Size(92, 34),
@@ -4687,7 +4687,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 ButtonStyle = ZeroButtonStyle.Secondary
             };
 
-            var btnCheckStats = new ZeroButton
+            var btnCheckStats = new ZButton
             {
                 Location = new Point(406, 4),
                 Size = new Size(98, 34),
@@ -4708,18 +4708,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Setup modern Context Menu for BOM Tree
-            var bomMenu = new ZeroContextMenu();
-            bomMenu.AddAction("Copy Component Code", () => ZeroToast.Info(this, "Component code copied to Clipboard!"), "Ctrl+C", "📋");
-            bomMenu.AddAction("Lookup ERP Inventory", () => ZeroToast.Info(this, "Available stock: 1,420 PCS at SMT Alpha Warehouse"), "F3", "🔍");
-            bomMenu.AddAction("Add Child Component", () => ZeroModal.Prompt(this, "Add Child Component", "Enter component part code:", "RES-0402-10K", val => ZeroToast.Success(this, $"Added {val} to assembly!")), "Ins", "➕");
+            var bomMenu = new ZContextMenu();
+            bomMenu.AddAction("Copy Component Code", () => ZToastNotification.Info(this, "Component code copied to Clipboard!"), "Ctrl+C", "📋");
+            bomMenu.AddAction("Lookup ERP Inventory", () => ZToastNotification.Info(this, "Available stock: 1,420 PCS at SMT Alpha Warehouse"), "F3", "🔍");
+            bomMenu.AddAction("Add Child Component", () => ZModalDialog.Prompt(this, "Add Child Component", "Enter component part code:", "RES-0402-10K", val => ZToastNotification.Success(this, $"Added {val} to assembly!")), "Ins", "➕");
             bomMenu.AddSeparator();
             var subCat = bomMenu.AddSubMenu("Assign Category", "🏷️");
-            subCat.AddSubAction("Active Components (IC / MCU)", () => ZeroToast.Info(this, "Assigned IC category"));
-            subCat.AddSubAction("Passive Components (R / L / C)", () => ZeroToast.Info(this, "Assigned R/L/C category"));
-            subCat.AddSubAction("Mechanical & Metal Enclosures", () => ZeroToast.Info(this, "Assigned Mechanical category"));
+            subCat.AddSubAction("Active Components (IC / MCU)", () => ZToastNotification.Info(this, "Assigned IC category"));
+            subCat.AddSubAction("Passive Components (R / L / C)", () => ZToastNotification.Info(this, "Assigned R/L/C category"));
+            subCat.AddSubAction("Mechanical & Metal Enclosures", () => ZToastNotification.Info(this, "Assigned Mechanical category"));
             bomMenu.AddSeparator();
-            bomMenu.AddCheckable("Pin Priority for Quality Inspection", false, chk => ZeroToast.Info(this, $"Priority inspection {(chk ? "pinned" : "unpinned")}!"), "⭐");
-            bomMenu.AddDangerAction("Remove from BOM", () => ZeroModal.Confirm(this, "Confirm Deletion", "Are you sure you want to remove this item from the production BOM?", () => ZeroToast.Success(this, "Removed component from BOM!")), "Del", "🗑️");
+            bomMenu.AddCheckable("Pin Priority for Quality Inspection", false, chk => ZToastNotification.Info(this, $"Priority inspection {(chk ? "pinned" : "unpinned")}!"), "⭐");
+            bomMenu.AddDangerAction("Remove from BOM", () => ZModalDialog.Confirm(this, "Confirm Deletion", "Are you sure you want to remove this item from the production BOM?", () => ZToastNotification.Success(this, "Removed component from BOM!")), "Del", "🗑️");
 
             treeBom.ContextMenuStrip = bomMenu;
 
@@ -4777,10 +4777,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 int totalChecked = 0;
                 CountCheckedNodes(rootBom, ref totalChecked);
-                ZeroToast.Success(this, $"Selected {totalChecked} BOM items ready for assembly work order dispatch!");
+                ZToastNotification.Success(this, $"Selected {totalChecked} BOM items ready for assembly work order dispatch!");
             };
 
-            var propGrid = new PropertyGridControl
+            var propGrid = new ZPropertyGrid
             {
                 Dock = DockStyle.Fill
             };
@@ -4797,10 +4797,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             );
             propGrid.SelectedObject = defaultInspection;
 
-            var tabSuite = new ZeroTabControl
+            var tabSuite = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                TabStyle = ZeroTabStyle.Underline
+                TabStyle = TabStyle.Underline
             };
             TabPageEx? pagePropGrid = null;
             treeBom.NodeSelected += (s, node) =>
@@ -4826,7 +4826,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 {
                     tabSuite.SelectedTab = pagePropGrid;
                 }
-                ZeroToast.Info(this, $"Inspecting component properties: {code}");
+                ZToastNotification.Info(this, $"Inspecting component properties: {code}");
             };
 
             cardBom.ContentPanel.Controls.Add(treeBom);
@@ -4842,16 +4842,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Card Heatmap
-            var cardHeatmap = new ZeroCard
+            var cardHeatmap = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 310,
-                Title = "SMT Production Heatmap (24 Hours x 7 Days)",
+                Title = "SMT Production ZHeatmap (24 Hours x 7 Days)",
                 Subtitle = "Hourly output capacity distribution with rich tooltips and palette switching",
                 ActionText = "🎨 Change Palette"
             };
 
-            var heatmap = new ZeroHeatmap
+            var heatmap = new ZHeatmap
             {
                 Dock = DockStyle.Fill,
                 ShowValues = true,
@@ -4869,12 +4869,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     _ => HeatmapPaletteMode.Industrial
                 };
                 heatmap.PaletteMode = nextMode;
-                ZeroToast.Info(this, $"Heatmap color palette changed to: {nextMode}");
+                ZToastNotification.Info(this, $"ZHeatmap color palette changed to: {nextMode}");
             };
 
             heatmap.CellClicked += (s, e) =>
             {
-                ZeroToast.Success(this, $"[OUTPUT] {e.RowLabel} at {e.ColumnLabel}: {e.Value:0} PCS/hr");
+                ZToastNotification.Success(this, $"[OUTPUT] {e.RowLabel} at {e.ColumnLabel}: {e.Value:0} PCS/hr");
             };
 
             cardHeatmap.ContentPanel.Controls.Add(heatmap);
@@ -4882,10 +4882,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var heatmapSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // Card ZeroTabControl
-            var cardTabs = new ZeroCard
+            var cardTabs = new ZCard
             {
                 Dock = DockStyle.Fill,
-                Title = "Modern Zero-Flicker Tab Host (ZeroTabControl)",
+                Title = "Modern Zero-Flicker Tab Host (TabControlEx)",
                 Subtitle = "Supports Underline / Pill / Card styles, Notification Badges, and Dark Mode"
             };
 
@@ -4897,7 +4897,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(4, 2, 4, 4)
             };
 
-            var segStyle = new ZeroSegmented
+            var segStyle = new ZSegmented
             {
                 Location = new Point(4, 2),
                 Size = new Size(260, 32),
@@ -4907,7 +4907,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             segStyle.SelectedIndexChanged += (s, e) =>
             {
-                tabSuite.TabStyle = (ZeroTabStyle)segStyle.SelectedIndex;
+                tabSuite.TabStyle = (TabStyle)segStyle.SelectedIndex;
             };
 
             tabTools.Controls.Add(segStyle);
@@ -4940,7 +4940,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var pageOrder = tabSuite.AddTab("Work Order Specs", "📋");
             pageOrder.Padding = new Padding(12);
 
-            var descOrder = new ZeroDescriptions
+            var descOrder = new ZDescriptions
             {
                 Dock = DockStyle.Fill,
                 Columns = 2,
@@ -4958,7 +4958,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var pageAlerts = tabSuite.AddTab("Line Alarms", "🔔", 3);
             pageAlerts.Padding = new Padding(12);
 
-            var alertBox = new ZeroAlertBanner
+            var alertBox = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Warning,
@@ -4982,14 +4982,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var pnlAvatars = new Panel { Size = new Size(520, 68), BackColor = Color.Transparent };
             var lblAvatars = new Label
             {
-                Text = "ZeroImage (Avatars & Status):",
+                Text = "ZPictureEdit (Avatars & Status):",
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
                 ForeColor = ZeroTheme.Colors.TextSecondary,
                 Location = new Point(4, 2),
                 AutoSize = true
             };
 
-            var av1 = new ZeroImage
+            var av1 = new ZPictureEdit
             {
                 Location = new Point(4, 20),
                 Size = new Size(42, 42),
@@ -4998,7 +4998,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Status = AvatarStatus.Online
             };
 
-            var av2 = new ZeroImage
+            var av2 = new ZPictureEdit
             {
                 Location = new Point(56, 20),
                 Size = new Size(42, 42),
@@ -5007,7 +5007,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Status = AvatarStatus.Busy
             };
 
-            var av3 = new ZeroImage
+            var av3 = new ZPictureEdit
             {
                 Location = new Point(108, 20),
                 Size = new Size(42, 42),
@@ -5037,7 +5037,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 }
             }
 
-            var imgPcb = new ZeroImage
+            var imgPcb = new ZPictureEdit
             {
                 Location = new Point(165, 14),
                 Size = new Size(84, 50),
@@ -5068,14 +5068,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var pnlModalBtns = new Panel { Size = new Size(520, 80), BackColor = Color.Transparent };
             var lblModals = new Label
             {
-                Text = "ZeroModal (Alert & Confirmation Popups):",
+                Text = "ZModalDialog (Alert & Confirmation Popups):",
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
                 ForeColor = ZeroTheme.Colors.TextSecondary,
                 Location = new Point(4, 4),
                 AutoSize = true
             };
 
-            var btnSuccess = new ZeroButton
+            var btnSuccess = new ZButton
             {
                 Location = new Point(4, 26),
                 Size = new Size(95, 34),
@@ -5085,10 +5085,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnSuccess.Click += (s, e) =>
             {
-                ZeroModal.Success(this, "Inspection Completed", "Recorded 2,500 IoT Gateway units passing QA inspection standards!");
+                ZModalDialog.Success(this, "Inspection Completed", "Recorded 2,500 IoT Gateway units passing QA inspection standards!");
             };
 
-            var btnWarning = new ZeroButton
+            var btnWarning = new ZButton
             {
                 Location = new Point(105, 26),
                 Size = new Size(95, 34),
@@ -5098,10 +5098,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnWarning.Click += (s, e) =>
             {
-                ZeroModal.Warning(this, "Threshold Warning", "Reflow zone peak temperature exceeded 248.5 °C. Check convection fans!");
+                ZModalDialog.Warning(this, "Threshold Warning", "Reflow zone peak temperature exceeded 248.5 °C. Check convection fans!");
             };
 
-            var btnError = new ZeroButton
+            var btnError = new ZButton
             {
                 Location = new Point(206, 26),
                 Size = new Size(95, 34),
@@ -5111,10 +5111,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnError.Click += (s, e) =>
             {
-                ZeroModal.Error(this, "PLC Communication Failure", "No Modbus TCP response from SMT pick-and-place station after 3 retries!");
+                ZModalDialog.Error(this, "PLC Communication Failure", "No Modbus TCP response from SMT pick-and-place station after 3 retries!");
             };
 
-            var btnConfirm = new ZeroButton
+            var btnConfirm = new ZButton
             {
                 Location = new Point(307, 26),
                 Size = new Size(95, 34),
@@ -5124,16 +5124,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnConfirm.Click += (s, e) =>
             {
-                ZeroModal.Confirm(
+                ZModalDialog.Confirm(
                     this,
                     "Dispatch Confirmation",
                     "Are you sure you want to allocate serial numbers for 500 carton boxes?",
-                    onConfirm: () => ZeroToast.Success(this, "Successfully generated and assigned 500 barcode labels!"),
+                    onConfirm: () => ZToastNotification.Success(this, "Successfully generated and assigned 500 barcode labels!"),
                     confirmText: "Confirm",
                     cancelText: "Cancel");
             };
 
-            var btnPrompt = new ZeroButton
+            var btnPrompt = new ZButton
             {
                 Location = new Point(408, 26),
                 Size = new Size(95, 34),
@@ -5143,12 +5143,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnPrompt.Click += (s, e) =>
             {
-                ZeroModal.Prompt(
+                ZModalDialog.Prompt(
                     this,
                     "Scan Barcode / Enter Serial",
                     "Please scan or input component Serial Number for lookup:",
                     "SN-GW-2026-8801",
-                    val => ZeroToast.Success(this, $"Received Serial Number: {val}"));
+                    val => ZToastNotification.Success(this, $"Received Serial Number: {val}"));
             };
 
             pnlModalBtns.Controls.Add(btnPrompt);
@@ -5192,17 +5192,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _tabAdvanced.Controls.Add(mainContainer);
         }
 
-        private void InitializePivotGridShowcase(ZeroTabPage parent)
+        private void InitializePivotGridShowcase(TabPageEx parent)
         {
             parent.BackColor = ZeroTheme.Colors.Background;
             parent.Padding = new Padding(12);
 
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "📊 MULTIDIMENSIONAL CROSS-TAB OLAP REPORTING (ZPivotGrid)",
-                Message = "ZeroPivotGrid enables instant multidimensional pivot analysis with dynamic RowArea, ColumnArea, and DataArea aggregations (Sum, Average, Count), hierarchical drill-down, and built-in Field Chooser dialog."
+                Message = "ZPivotGrid enables instant multidimensional pivot analysis with dynamic RowArea, ColumnArea, and DataArea aggregations (Sum, Average, Count), hierarchical drill-down, and built-in Field Chooser dialog."
             };
 
             var topToolbar = new Panel
@@ -5221,7 +5221,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 CellHeight = 28
             };
 
-            var btnFieldChooser = new ZeroButton
+            var btnFieldChooser = new ZButton
             {
                 Location = new Point(0, 4),
                 Size = new Size(160, 34),
@@ -5230,16 +5230,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnFieldChooser.Click += (s, e) => pivotGrid.ShowFieldList();
 
-            var btnExport = new ZeroButton
+            var btnExport = new ZButton
             {
                 Location = new Point(170, 4),
                 Size = new Size(140, 34),
                 Text = "📊 Export CSV",
                 ButtonStyle = ZeroButtonStyle.Secondary
             };
-            btnExport.Click += (s, e) => ZeroToast.Success(this, "Cross-tab pivot dataset exported to CSV successfully.");
+            btnExport.Click += (s, e) => ZToastNotification.Success(this, "Cross-tab pivot dataset exported to CSV successfully.");
 
-            var btnResetPivot = new ZeroButton
+            var btnResetPivot = new ZButton
             {
                 Location = new Point(320, 4),
                 Size = new Size(120, 34),
@@ -5273,10 +5273,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 pivotGrid.AddField("DefectCount", PivotArea.DataArea, "Defect Units", PivotSummaryType.Sum);
                 pivotGrid.AddField("YieldRate", PivotArea.DataArea, "Yield %", PivotSummaryType.Average);
                 pivotGrid.RefreshData();
-                ZeroToast.Info(this, "Pivot fields reset to default cross-tab layout.");
+                ZToastNotification.Info(this, "Pivot fields reset to default cross-tab layout.");
             };
 
-            var card = new ZeroCard
+            var card = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Production & Quality Cross-Tab OLAP Matrix",
@@ -5391,7 +5391,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 AutoSize = true
             };
 
-            var num = new ZeroNumericBox
+            var num = new ZSpinEdit
             {
                 Location = new Point(0, 24),
                 Width = 220,
@@ -5447,12 +5447,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             var curSkin = ZeroSkinManager.CurrentSkin;
-            var skinButtons = new List<ZeroButton>();
+            var skinButtons = new List<ZButton>();
             foreach (var sk in ZeroSkinManager.AvailableSkins)
             {
                 var target = sk;
                 bool isCur = string.Equals(sk.Name, curSkin.Name, StringComparison.OrdinalIgnoreCase);
-                var btnSkin = new ZeroButton
+                var btnSkin = new ZButton
                 {
                     Text = sk.DisplayName,
                     Size = new Size(160, 32),
@@ -5489,7 +5489,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnl.Controls.Add(lblCorners);
             curY += 26;
 
-            var segCorners = new ZeroSegmented
+            var segCorners = new ZSegmented
             {
                 Location = new Point(8, curY),
                 Size = new Size(504, 36),
@@ -5519,7 +5519,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             curY += 26;
 
             string[] fonts = new[] { "Segoe UI", "Aptos", "Tahoma", "Consolas" };
-            var segFont = new ZeroSegmented
+            var segFont = new ZSegmented
             {
                 Location = new Point(8, curY),
                 Size = new Size(504, 36),
@@ -5536,16 +5536,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             curY += 46;
 
             // 3. Live Preview Card
-            var pnlPreview = new ZeroCard
+            var pnlPreview = new ZCard
             {
                 Location = new Point(8, curY),
                 Size = new Size(504, 136),
                 Title = "Live Component Preview",
                 Subtitle = "Dynamically updates across all active controls in real time"
             };
-            var previewBtn = new ZeroButton { Location = new Point(14, 14), Size = new Size(130, 36), Text = "Sample Button", ButtonStyle = ZeroButtonStyle.Primary };
-            var previewTag = new ZeroTag { Location = new Point(156, 19), Size = new Size(80, 26), Text = "Active", TagType = TagType.Success };
-            var previewSearch = new ZeroSearchBox { Location = new Point(248, 14), Size = new Size(240, 36), PlaceholderText = "Search preview..." };
+            var previewBtn = new ZButton { Location = new Point(14, 14), Size = new Size(130, 36), Text = "Sample Button", ButtonStyle = ZeroButtonStyle.Primary };
+            var previewTag = new ZTagControl { Location = new Point(156, 19), Size = new Size(80, 26), Text = "Active", TagType = TagType.Success };
+            var previewSearch = new ZSearchControl { Location = new Point(248, 14), Size = new Size(240, 36), PlaceholderText = "Search preview..." };
 
             pnlPreview.ContentPanel.Controls.Add(previewBtn);
             pnlPreview.ContentPanel.Controls.Add(previewTag);
@@ -5589,7 +5589,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 pnlPreview.Invalidate(true);
             };
 
-            ZeroModal.Show(
+            ZModalDialog.Show(
                 this,
                 "ZeroUI Global Settings & Customization",
                 pnl,
@@ -5610,12 +5610,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 0. Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "📊 Business Analytics & Enterprise Charting Subsystem",
-                Message = "Comprehensive ZeroUI Chart Suite (ZeroChart, ZeroBarChart, ZeroLineChart, ZeroPieChart). Subpixel anti-aliasing, zero GC allocations, interactive tooltips, crosshair inspection, and toggleable legends.",
+                Message = "Comprehensive ZeroUI Chart Suite (ZChart, ZBarChart, ZLineChart, ZPieChart). Subpixel anti-aliasing, zero GC allocations, interactive tooltips, crosshair inspection, and toggleable legends.",
                 Height = 62
             };
             var bannerSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
@@ -5624,7 +5624,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row1 = new Panel { Dock = DockStyle.Top, Height = 320, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 1A: Grouped Column Chart
-            var cardBar = new ZeroCard
+            var cardBar = new ZCard
             {
                 StepNumber = null,
                 Title = "Monthly Financial Performance (Revenue vs. Target)",
@@ -5632,12 +5632,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Width = 630
             };
 
-            var barChart = new ZeroBarChart
+            var barChart = new ZBarChart
             {
                 Dock = DockStyle.Fill,
                 ValuePrefix = "$",
                 ValueSuffix = "k",
-                LegendPosition = ZeroChartLegendPosition.Top
+                LegendPosition = ChartLegendPosition.Top
             };
 
             string[] months = new[] { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
@@ -5651,20 +5651,20 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split1 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 1B: Spline Area Chart
-            var cardSpline = new ZeroCard
+            var cardSpline = new ZCard
             {
                 StepNumber = null,
                 Title = "Factory Production Output & Energy Trend",
                 Dock = DockStyle.Fill
             };
 
-            var lineChart = new ZeroLineChart
+            var lineChart = new ZLineChart
             {
                 Dock = DockStyle.Fill,
                 IsCurved = true,
                 IsArea = true,
                 ValueSuffix = " pcs",
-                LegendPosition = ZeroChartLegendPosition.Top
+                LegendPosition = ChartLegendPosition.Top
             };
 
             string[] weeks = new[] { "W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10", "W11", "W12" };
@@ -5683,7 +5683,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var row2 = new Panel { Dock = DockStyle.Top, Height = 320, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card 2A: Donut Chart
-            var cardDonut = new ZeroCard
+            var cardDonut = new ZCard
             {
                 StepNumber = null,
                 Title = "Annual Operating Cost Breakdown (Donut)",
@@ -5691,14 +5691,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Width = 520
             };
 
-            var pieChart = new ZeroPieChart
+            var pieChart = new ZPieChart
             {
                 Dock = DockStyle.Fill,
                 IsDonut = true,
                 CenterTitle = "Total Budget",
                 CenterValue = "$1.245M",
                 ValuePrefix = "$",
-                LegendPosition = ZeroChartLegendPosition.None
+                LegendPosition = ChartLegendPosition.None
             };
 
             pieChart.AddSlice("Direct Raw Materials", 540000, Color.FromArgb(79, 70, 229));
@@ -5711,19 +5711,19 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var split2 = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card 2B: Interactive Stream & Style Controller
-            var cardInteractive = new ZeroCard
+            var cardInteractive = new ZCard
             {
                 StepNumber = null,
                 Title = "Interactive Analytics & Real-Time Dynamic Stream",
                 Dock = DockStyle.Fill
             };
 
-            var dynamicChart = new ZeroChart
+            var dynamicChart = new ZChart
             {
                 Dock = DockStyle.Fill,
-                ChartType = ZeroChartType.Spline,
+                ChartType = ChartType.Spline,
                 ValueSuffix = "%",
-                LegendPosition = ZeroChartLegendPosition.Top,
+                LegendPosition = ChartLegendPosition.Top,
                 CrosshairMode = CrosshairMode.Both,
                 EnableSpcBelts = true,
                 SpcBeltStyle = SpcBeltStyle.TrafficLight
@@ -5734,7 +5734,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             double[] oeeVals = new[] { 88.2, 91.5, 89.0, 94.2, 92.8, 95.1, 93.4, 96.0, 94.7 };
             dynSeries.AddPoints(oeeVals, shifts);
 
-            var rangeControl = new RangeControl
+            var rangeControl = new ZRangeControl
             {
                 Dock = DockStyle.Bottom,
                 Height = 54,
@@ -5744,28 +5744,28 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             var ctrlToolbar = new Panel { Dock = DockStyle.Bottom, Height = 36, BackColor = Color.FromArgb(15, 23, 42), Padding = new Padding(6, 4, 6, 4) };
-            var btnRand = new ZeroButton
+            var btnRand = new ZButton
             {
                 Text = "🎲 Randomize Series",
                 ButtonStyle = ZeroButtonStyle.Primary,
                 Dock = DockStyle.Left,
                 Width = 150
             };
-            var btnToggleType = new ZeroButton
+            var btnToggleType = new ZButton
             {
                 Text = "📊 Switch to Column",
                 ButtonStyle = ZeroButtonStyle.Secondary,
                 Dock = DockStyle.Left,
                 Width = 150
             };
-            var btnAddPoint = new ZeroButton
+            var btnAddPoint = new ZButton
             {
                 Text = "⚡ Add Sample",
                 ButtonStyle = ZeroButtonStyle.Success,
                 Dock = DockStyle.Left,
                 Width = 130
             };
-            var btnToggleSpc = new ZeroButton
+            var btnToggleSpc = new ZButton
             {
                 Text = "🎯 SPC Belts",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -5775,10 +5775,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnToggleSpc.Click += (s, e) =>
             {
                 dynamicChart.EnableSpcBelts = !dynamicChart.EnableSpcBelts;
-                ZeroToast.Info(this, $"SPC Warning Belts: {(dynamicChart.EnableSpcBelts ? "Enabled (UCL, CL, LCL)" : "Disabled")}");
+                ZToastNotification.Info(this, $"SPC Warning Belts: {(dynamicChart.EnableSpcBelts ? "Enabled (UCL, CL, LCL)" : "Disabled")}");
             };
 
-            var btnToggleCrosshair = new ZeroButton
+            var btnToggleCrosshair = new ZButton
             {
                 Text = "➕ Crosshair HUD",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -5794,7 +5794,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     CrosshairMode.HorizontalOnly => CrosshairMode.None,
                     _ => CrosshairMode.Both
                 };
-                ZeroToast.Info(this, $"Crosshair HUD Mode: {dynamicChart.CrosshairMode}");
+                ZToastNotification.Info(this, $"Crosshair HUD Mode: {dynamicChart.CrosshairMode}");
             };
 
             var rnd = new Random();
@@ -5806,14 +5806,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     dynSeries.AddPoint(shifts[i], 80.0 + (rnd.NextDouble() * 18.0));
                 }
                 dynamicChart.Invalidate();
-                ZeroToast.Success(this, "Regenerated random analytics data!");
+                ZToastNotification.Success(this, "Regenerated random analytics data!");
             };
 
             bool isBar = false;
             btnToggleType.Click += (s, e) =>
             {
                 isBar = !isBar;
-                dynamicChart.ChartType = isBar ? ZeroChartType.Column : ZeroChartType.Spline;
+                dynamicChart.ChartType = isBar ? ChartType.Column : ChartType.Spline;
                 btnToggleType.Text = isBar ? "📈 Switch to Spline" : "📊 Switch to Column";
                 dynamicChart.Invalidate();
             };
@@ -5825,7 +5825,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 dynSeries.AddPoint(nextTime, val);
                 if (dynSeries.Points.Count > 12) dynSeries.Points.RemoveAt(0);
                 dynamicChart.Invalidate();
-                ZeroToast.Info(this, $"Pushed telemetry point: {val:F1}% at {nextTime}");
+                ZToastNotification.Info(this, $"Pushed telemetry point: {val:F1}% at {nextTime}");
             };
 
             ctrlToolbar.Controls.Add(btnToggleCrosshair);
@@ -5866,7 +5866,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerRadar = new ZeroAlertBanner
+            var bannerRadar = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -5879,13 +5879,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var rowRadar = new Panel { Dock = DockStyle.Top, Height = 360, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card: Radar Chart
-            var cardRadar = new ZeroCard
+            var cardRadar = new ZCard
             {
                 Title = "Multi-Axis Machine OEE & Performance Benchmark (Spider)",
                 Dock = DockStyle.Left,
                 Width = 540
             };
-            var radarChart = new ZeroRadarChart
+            var radarChart = new ZRadarChart
             {
                 Dock = DockStyle.Fill,
                 MaxValue = 100.0,
@@ -5900,12 +5900,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitRadar = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card: Candlestick Chart
-            var cardCandle = new ZeroCard
+            var cardCandle = new ZCard
             {
                 Title = "Industrial Copper (Cu-99.9%) Daily Price ($/lb) & Trading Volume",
                 Dock = DockStyle.Fill
             };
-            var candleChart = new ZeroCandlestickChart
+            var candleChart = new ZCandlestickChart
             {
                 Dock = DockStyle.Fill,
                 Title = "COMEX Copper Futures (Daily OHLC + Volume)",
@@ -5956,7 +5956,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerBridges = new ZeroAlertBanner
+            var bannerBridges = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Warning,
@@ -5969,13 +5969,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var rowBridges = new Panel { Dock = DockStyle.Top, Height = 360, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
             // Card: Funnel Chart
-            var cardFunnel = new ZeroCard
+            var cardFunnel = new ZCard
             {
                 Title = "Production Yield & Stage Drop-off Conversion (Funnel)",
                 Dock = DockStyle.Left,
                 Width = 540
             };
-            var funnelChart = new ZeroFunnelChart
+            var funnelChart = new ZFunnelChart
             {
                 Dock = DockStyle.Fill,
                 ValueSuffix = " pcs",
@@ -5993,12 +5993,12 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitBridges = new Panel { Dock = DockStyle.Left, Width = 12, BackColor = Color.Transparent };
 
             // Card: Waterfall Chart
-            var cardWaterfall = new ZeroCard
+            var cardWaterfall = new ZCard
             {
                 Title = "Inventory Balance Variance & Stock Flow Reconciliation (Waterfall)",
                 Dock = DockStyle.Fill
             };
-            var waterfallChart = new ZeroWaterfallChart
+            var waterfallChart = new ZWaterfallChart
             {
                 Dock = DockStyle.Fill,
                 ValuePrefix = "",
@@ -6035,7 +6035,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerTrend = new ZeroAlertBanner
+            var bannerTrend = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -6051,7 +6051,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 BackColor = Color.FromArgb(15, 23, 42)
             };
 
-            var studio = new TrendStudio { Dock = DockStyle.Fill };
+            var studio = new ZTrendStudio { Dock = DockStyle.Fill };
 
             // Add 4 realistic industrial telemetry pens
             var penTemp = studio.AddPen("Reactor Temp", "°C", Color.FromArgb(239, 68, 68), TrendYAxisPosition.Left1);
@@ -6127,7 +6127,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(8, 5, 8, 5)
             };
 
-            var btnSpike = new ZeroButton
+            var btnSpike = new ZButton
             {
                 Text = "🔥 Inject Thermal Spike (+35°C)",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -6138,10 +6138,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 curTemp += 35.0;
                 studio.AddAnnotation(DateTime.Now, "Thermal Spike", "Emergency cooling engaged", Color.FromArgb(239, 68, 68), "🔥");
-                ZeroToast.Warning(this, "Thermal Excursion: Reactor Core Temp spiked to " + curTemp.ToString("F1") + "°C!");
+                ZToastNotification.Warning(this, "Thermal Excursion: Reactor Core Temp spiked to " + curTemp.ToString("F1") + "°C!");
             };
 
-            var btnOscillate = new ZeroButton
+            var btnOscillate = new ZButton
             {
                 Text = "🌊 Pressure Oscillation (Test ΔT)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -6154,10 +6154,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 isOscillating = !isOscillating;
                 btnOscillate.Text = isOscillating ? "⏹ Stop Oscillation" : "🌊 Pressure Oscillation (Test ΔT)";
-                ZeroToast.Info(this, isOscillating ? "Pressure 0.5Hz resonance oscillation started!" : "Pressure returned to baseline.");
+                ZToastNotification.Info(this, isOscillating ? "Pressure 0.5Hz resonance oscillation started!" : "Pressure returned to baseline.");
             };
 
-            var btnAddNote = new ZeroButton
+            var btnAddNote = new ZButton
             {
                 Text = "🏷️ Add Event Flag",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -6167,7 +6167,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnAddNote.Click += (s, e) =>
             {
                 studio.AddAnnotation(DateTime.Now, "Operator Marker", "Checkpoint verified", Color.FromArgb(139, 92, 246), "📌");
-                ZeroToast.Success(this, "Event annotation pinned to timeline.");
+                ZToastNotification.Success(this, "Event annotation pinned to timeline.");
             };
 
             simBar.Controls.Add(btnAddNote);
@@ -6242,7 +6242,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerFlow = new ZeroAlertBanner
+            var bannerFlow = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -6265,13 +6265,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tableFlow.RowStyles.Add(new RowStyle(SizeType.Percent, 50f));
 
             // Card 1: Sankey Chart
-            var cardSankey = new ZeroCard
+            var cardSankey = new ZCard
             {
                 Title = "Energy & Process Flow Distribution (Sankey)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0, 0, 6, 6)
             };
-            var sankeyChart = new SankeyChart
+            var sankeyChart = new ZSankeyChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Energy Generation & Consumption Grid Flow",
@@ -6299,13 +6299,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardSankey.ContentPanel.Controls.Add(sankeyChart);
 
             // Card 2: Treemap Chart
-            var cardTreemap = new ZeroCard
+            var cardTreemap = new ZCard
             {
                 Title = "Asset Allocation & Proportional Breakdown (Squarified Treemap)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(6, 0, 0, 6)
             };
-            var treemapChart = new TreemapChart
+            var treemapChart = new ZTreemapChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Corporate Capital & Asset Allocation",
@@ -6322,13 +6322,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardTreemap.ContentPanel.Controls.Add(treemapChart);
 
             // Card 3: Bullet Chart
-            var cardBullet = new ZeroCard
+            var cardBullet = new ZCard
             {
                 Title = "Executive KPI Performance Benchmarks (Stephen Few Bullet Graph)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0, 6, 6, 0)
             };
-            var bulletChart = new BulletChart
+            var bulletChart = new ZBulletChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Executive Operations & Financial Performance",
@@ -6360,13 +6360,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardBullet.ContentPanel.Controls.Add(bulletChart);
 
             // Card 4: Pareto Chart
-            var cardPareto = new ZeroCard
+            var cardPareto = new ZCard
             {
                 Title = "Defect Quality Distribution & 80/20 Vital Few (Pareto)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(6, 6, 0, 0)
             };
-            var paretoChart = new ParetoChart
+            var paretoChart = new ZParetoChart
             {
                 Dock = DockStyle.Fill,
                 Title = "SMT Assembly Line Defect Pareto Analysis",
@@ -6405,7 +6405,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(16)
             };
 
-            var bannerStat = new ZeroAlertBanner
+            var bannerStat = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Severity = ZeroAlertSeverity.Info,
@@ -6428,13 +6428,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tableStat.RowStyles.Add(new RowStyle(SizeType.Percent, 50f));
 
             // Card 1: Histogram Chart
-            var cardHistogram = new ZeroCard
+            var cardHistogram = new ZCard
             {
                 Title = "Continuous Distribution & Gaussian Fit (Histogram)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0, 0, 6, 6)
             };
-            var histogramChart = new HistogramChart
+            var histogramChart = new ZHistogramChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Assembly Tolerance & Variance Distribution (N=300)",
@@ -6449,13 +6449,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardHistogram.ContentPanel.Controls.Add(histogramChart);
 
             // Card 2: Scatter & Bubble Chart
-            var cardScatter = new ZeroCard
+            var cardScatter = new ZCard
             {
                 Title = "Bivariate Correlation & Bubble Regression (Scatter)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(6, 0, 0, 6)
             };
-            var scatterChart = new ScatterChart
+            var scatterChart = new ZScatterChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Torque vs. Yield Tensile Strength Analysis",
@@ -6467,13 +6467,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardScatter.ContentPanel.Controls.Add(scatterChart);
 
             // Card 3: Sunburst Chart
-            var cardSunburst = new ZeroCard
+            var cardSunburst = new ZCard
             {
                 Title = "Hierarchical Multi-Tier Radial Partition (Sunburst)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0, 6, 6, 0)
             };
-            var sunburstChart = new SunburstChart
+            var sunburstChart = new ZSunburstChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Global Supply Chain & Cost Allocation",
@@ -6483,13 +6483,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardSunburst.ContentPanel.Controls.Add(sunburstChart);
 
             // Card 4: Lollipop Chart
-            var cardLollipop = new ZeroCard
+            var cardLollipop = new ZCard
             {
                 Title = "High-Density Category Benchmark Comparison (Lollipop)",
                 Dock = DockStyle.Fill,
                 Margin = new Padding(6, 6, 0, 0)
             };
-            var lollipopChart = new LollipopChart
+            var lollipopChart = new ZLollipopChart
             {
                 Dock = DockStyle.Fill,
                 Title = "Regional Fulfilment Efficiency Ranking",
@@ -6516,30 +6516,30 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tableStat.BringToFront();
 
             // Assemble Modular Sub-tabs
-            var subTabsCharts = new ZeroTabControl
+            var subTabsCharts = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
-            var tabExecOverview = new ZeroTabPage("Executive Overview", "📈");
+            var tabExecOverview = new TabPageEx("Executive Overview", "📈");
             tabExecOverview.Controls.Add(mainContainer);
 
-            var tabTrendStudio = new ZeroTabPage("Industrial Trend Studio", "⚡");
+            var tabTrendStudio = new TabPageEx("Industrial Trend Studio", "⚡");
             tabTrendStudio.Controls.Add(panelTrendStudio);
 
-            var tabRadarDiagnostics = new ZeroTabPage("Radar & Candlestick Analytics", "🎯");
+            var tabRadarDiagnostics = new TabPageEx("Radar & Candlestick Analytics", "🎯");
             tabRadarDiagnostics.Controls.Add(panelRadar);
 
-            var tabBridgesSub = new ZeroTabPage("Funnel & Waterfall Bridges", "📉");
+            var tabBridgesSub = new TabPageEx("Funnel & Waterfall Bridges", "📉");
             tabBridgesSub.Controls.Add(panelBridges);
 
-            var tabFlowQuality = new ZeroTabPage("Flow, Hierarchy & Quality", "📊");
+            var tabFlowQuality = new TabPageEx("Flow, Hierarchy & Quality", "📊");
             tabFlowQuality.Controls.Add(panelFlowQuality);
 
-            var tabStatisticalRelational = new ZeroTabPage("Statistical & Relational Analytics", "🔬");
+            var tabStatisticalRelational = new TabPageEx("Statistical & Relational Analytics", "🔬");
             tabStatisticalRelational.Controls.Add(panelStatistical);
 
             subTabsCharts.AddTab(tabExecOverview);
@@ -6552,10 +6552,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _tabCharts.Controls.Add(subTabsCharts);
         }
 
-        private void InitializeLayoutShowcase(ZeroTabPage parent)
+        private void InitializeLayoutShowcase(TabPageEx parent)
         {
             // Root SplitContainer: Left = ZeroAccordion navigation tree, Right = Layout & Workspace Panels
-            var splitRoot = new ZeroSplitContainer
+            var splitRoot = new ZSplitContainer
             {
                 Dock = DockStyle.Fill,
                 Orientation = Orientation.Vertical,
@@ -6566,7 +6566,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Left Panel: ZeroAccordion (Single-HWND)
-            var accordion = new ZeroAccordion
+            var accordion = new ZAccordion
             {
                 Dock = DockStyle.Fill,
                 ShowSearchBox = true,
@@ -6575,30 +6575,30 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             var grpWh = accordion.AddGroup("Warehouse Operations", "📦", isExpanded: true);
             grpWh.BadgeText = "4 alerts";
-            grpWh.AddItem("Receiving Inspection", "📥", (s, e) => ZeroToast.Info(this, "Navigating to Receiving Inspection..."), "New");
-            grpWh.AddItem("FIFO/FEFO Lot Allocator", "📋", (s, e) => ZeroToast.Info(this, "Navigating to FIFO/FEFO Allocator..."));
-            grpWh.AddItem("Smart Storage Racks", "🏢", (s, e) => ZeroToast.Info(this, "Navigating to Smart Storage Racks..."));
-            grpWh.AddItem("Barcode Workstation", "🔍", (s, e) => ZeroToast.Info(this, "Navigating to Barcode Workstation..."));
+            grpWh.AddItem("Receiving Inspection", "📥", (s, e) => ZToastNotification.Info(this, "Navigating to Receiving Inspection..."), "New");
+            grpWh.AddItem("FIFO/FEFO Lot Allocator", "📋", (s, e) => ZToastNotification.Info(this, "Navigating to FIFO/FEFO Allocator..."));
+            grpWh.AddItem("Smart Storage Racks", "🏢", (s, e) => ZToastNotification.Info(this, "Navigating to Smart Storage Racks..."));
+            grpWh.AddItem("Barcode Workstation", "🔍", (s, e) => ZToastNotification.Info(this, "Navigating to Barcode Workstation..."));
 
             var grpMes = accordion.AddGroup("Production MES", "🏭", isExpanded: true);
             grpMes.BadgeText = "Running";
-            grpMes.AddItem("Live Line Dispatching", "⚡", (s, e) => ZeroToast.Info(this, "Navigating to Live Line Dispatching..."));
-            grpMes.AddItem("Takt Timer & Cycle HUD", "⏱️", (s, e) => ZeroToast.Info(this, "Navigating to Takt Timer HUD..."));
-            grpMes.AddItem("AOI Inspection Defect Matrix", "🎯", (s, e) => ZeroToast.Info(this, "Navigating to AOI Defect Matrix..."), "Critical");
+            grpMes.AddItem("Live Line Dispatching", "⚡", (s, e) => ZToastNotification.Info(this, "Navigating to Live Line Dispatching..."));
+            grpMes.AddItem("Takt Timer & Cycle HUD", "⏱️", (s, e) => ZToastNotification.Info(this, "Navigating to Takt Timer HUD..."));
+            grpMes.AddItem("AOI Inspection Defect Matrix", "🎯", (s, e) => ZToastNotification.Info(this, "Navigating to AOI Defect Matrix..."), "Critical");
 
             var grpQa = accordion.AddGroup("Quality & Analytics", "📊", isExpanded: false);
-            grpQa.AddItem("SPC X-Bar Six Sigma Chart", "📈", (s, e) => ZeroToast.Info(this, "Navigating to SPC Chart..."));
-            grpQa.AddItem("Thermal Line Heatmap", "🔥", (s, e) => ZeroToast.Info(this, "Navigating to Line Heatmap..."));
-            grpQa.AddItem("Lot Traceability Timeline", "⏳", (s, e) => ZeroToast.Info(this, "Navigating to Traceability Timeline..."));
+            grpQa.AddItem("SPC X-Bar Six Sigma Chart", "📈", (s, e) => ZToastNotification.Info(this, "Navigating to SPC Chart..."));
+            grpQa.AddItem("Thermal Line ZHeatmap", "🔥", (s, e) => ZToastNotification.Info(this, "Navigating to Line ZHeatmap..."));
+            grpQa.AddItem("Lot Traceability ZTimeline", "⏳", (s, e) => ZToastNotification.Info(this, "Navigating to Traceability ZTimeline..."));
 
             var grpCfg = accordion.AddGroup("System Administration", "⚙️", isExpanded: false);
-            grpCfg.AddItem("Theme & Visual Skins", "🎨", (s, e) => ZeroToast.Info(this, "Navigating to Theme Settings..."));
-            grpCfg.AddItem("Diagnostic Log Terminal", "💻", (s, e) => ZeroToast.Info(this, "Navigating to Log Terminal..."));
+            grpCfg.AddItem("Theme & Visual Skins", "🎨", (s, e) => ZToastNotification.Info(this, "Navigating to Theme Settings..."));
+            grpCfg.AddItem("Diagnostic Log Terminal", "💻", (s, e) => ZToastNotification.Info(this, "Navigating to Log Terminal..."));
 
             splitRoot.Panel1.Controls.Add(accordion);
 
             // 2. Right Panel: ZeroStackPanel holding TablePanel and Showcase Sections
-            var rightStack = new ZeroStackPanel
+            var rightStack = new ZStackPanel
             {
                 Dock = DockStyle.Fill,
                 Orientation = StackOrientation.Vertical,
@@ -6609,15 +6609,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Section 1: ZeroTablePanel Showcase Card
-            var cardTable = new ZeroCard
+            var cardTable = new ZCard
             {
                 StepNumber = 1,
-                Title = "ZeroTablePanel (Responsive Grid with Zero-Alloc Layout Math)",
+                Title = "ZTablePanel (Responsive Grid with Zero-Alloc Layout Math)",
                 Subtitle = "WPF-style columns & rows (Star %, Pixel, Auto) calculating instant flicker-free layouts",
                 Height = 220
             };
 
-            var tablePanel = new ZeroTablePanel
+            var tablePanel = new ZTablePanel
             {
                 Dock = DockStyle.Fill,
                 ShowGridLines = true,
@@ -6633,31 +6633,31 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tablePanel.Rows.Add(TableRowDefinition.Absolute(38));
 
             // Row 0
-            var btnOrder = new ZeroButton { Text = "Submit Dispatch Order", ButtonStyle = ZeroButtonStyle.Primary, Height = 34 };
-            btnOrder.Click += (s, e) => ZeroToast.Success(this, "Dispatch order submitted via ZeroTablePanel!");
-            var numQty = new ZeroNumericBox { Prefix = "Qty: ", Value = 2500, MinValue = 1, MaxValue = 100000, DecimalPlaces = 0, Height = 34 };
-            var swAuto = new ZeroSwitch { Text = "Auto Lot", Checked = true, Height = 34 };
+            var btnOrder = new ZButton { Text = "Submit Dispatch Order", ButtonStyle = ZeroButtonStyle.Primary, Height = 34 };
+            btnOrder.Click += (s, e) => ZToastNotification.Success(this, "Dispatch order submitted via ZTablePanel!");
+            var numQty = new ZSpinEdit { Prefix = "Qty: ", Value = 2500, MinValue = 1, MaxValue = 100000, DecimalPlaces = 0, Height = 34 };
+            var swAuto = new ZToggleSwitch { Text = "Auto Lot", Checked = true, Height = 34 };
 
             tablePanel.SetCell(btnOrder, 0, 0);
             tablePanel.SetCell(numQty, 0, 1);
             tablePanel.SetCell(swAuto, 0, 2);
 
             // Row 1
-            var txtSearch = new ZeroSearchBox { PlaceholderText = "Filter part SKU or Lot...", Height = 34 };
-            var segMode = new ZeroSegmented { Height = 34, Items = new[] { "FIFO", "FEFO", "LIFO" } };
+            var txtSearch = new ZSearchControl { PlaceholderText = "Filter part SKU or Lot...", Height = 34 };
+            var segMode = new ZSegmented { Height = 34, Items = new[] { "FIFO", "FEFO", "LIFO" } };
             segMode.SelectedIndex = 0;
-            var btnAbort = new ZeroButton { Text = "Emergency Stop", ButtonStyle = ZeroButtonStyle.Danger, Height = 34 };
-            btnAbort.Click += (s, e) => ZeroToast.Warning(this, "Line dispatch operation aborted!");
+            var btnAbort = new ZButton { Text = "Emergency Stop", ButtonStyle = ZeroButtonStyle.Danger, Height = 34 };
+            btnAbort.Click += (s, e) => ZToastNotification.Warning(this, "Line dispatch operation aborted!");
 
             tablePanel.SetCell(txtSearch, 1, 0);
             tablePanel.SetCell(segMode, 1, 1);
             tablePanel.SetCell(btnAbort, 1, 2);
 
             // Row 2 (Spanning 3 columns)
-            var alertBanner = new ZeroAlertBanner
+            var alertBanner = new ZAlertBanner
             {
                 Title = "Zero Allocation Guarantee",
-                Message = "ZeroTablePanel arranges child boundaries purely in memory with 0 handle cascades and 0 GC allocations on resize.",
+                Message = "ZTablePanel arranges child boundaries purely in memory with 0 handle cascades and 0 GC allocations on resize.",
                 Severity = ZeroAlertSeverity.Info,
                 Height = 36
             };
@@ -6667,10 +6667,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             rightStack.Controls.Add(cardTable);
 
             // Section 2: ZeroScrollBar Showcase Card
-            var cardScroll = new ZeroCard
+            var cardScroll = new ZCard
             {
                 StepNumber = 2,
-                Title = "ZeroScrollBar (Flat Anti-Aliased Custom Scrollbar)",
+                Title = "ZScrollBar (Flat Anti-Aliased Custom Scrollbar)",
                 Subtitle = "Replaces Win32 scrollbars with rounded pill geometry and dark/light theme integration",
                 Height = 130
             };
@@ -6685,9 +6685,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 AutoSize = true
             };
 
-            var hScrollBar = new ZeroScrollBar
+            var hScrollBar = new ZScrollBar
             {
-                Orientation = ZeroScrollOrientation.Horizontal,
+                Orientation = ScrollBarOrientation.Horizontal,
                 Location = new Point(12, 42),
                 Size = new Size(460, 14),
                 Minimum = 0,
@@ -6706,16 +6706,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             rightStack.Controls.Add(cardScroll);
 
             // Section 3: ZeroSplashScreen Showcase Card
-            var cardSplash = new ZeroCard
+            var cardSplash = new ZCard
             {
                 StepNumber = 3,
-                Title = "ZeroSplashScreen (Thread-Safe Non-Blocking Splash Manager)",
+                Title = "SplashScreen (Thread-Safe Non-Blocking Splash Manager)",
                 Subtitle = "Runs on independent background STA thread for 60 FPS flicker-free animation during heavy app boot",
                 Height = 120
             };
 
             var splashContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
-            var btnLaunchSplash = new ZeroButton
+            var btnLaunchSplash = new ZButton
             {
                 Text = "🚀 Launch Enterprise Splash Screen Demo",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -6724,7 +6724,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
             btnLaunchSplash.Click += (s, e) =>
             {
-                ZeroSplashScreen.Show(
+                SplashScreen.Show(
                     "MDS MES Smart Factory Suite",
                     "ZeroUI High-Performance Enterprise Edition",
                     "Starting ZeroUI Core Engine...");
@@ -6733,13 +6733,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 worker.DoWork += (ws, we) =>
                 {
                     System.Threading.Thread.Sleep(500);
-                    ZeroSplashScreen.SetStatus("Connecting to MES Database...", 30);
+                    SplashScreen.SetStatus("Connecting to MES Database...", 30);
                     System.Threading.Thread.Sleep(600);
-                    ZeroSplashScreen.SetStatus("Loading cached BOM models & lots...", 70);
+                    SplashScreen.SetStatus("Loading cached BOM models & lots...", 70);
                     System.Threading.Thread.Sleep(600);
-                    ZeroSplashScreen.SetStatus("Initialization complete. Launching workspace...", 100);
+                    SplashScreen.SetStatus("Initialization complete. Launching workspace...", 100);
                     System.Threading.Thread.Sleep(500);
-                    ZeroSplashScreen.Close();
+                    SplashScreen.Close();
                 };
                 worker.RunWorkerAsync();
             };
@@ -6758,10 +6758,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             rightStack.Controls.Add(cardSplash);
 
             // Section 4: ZeroDockManager Layout Persistence Card
-            var cardDock = new ZeroCard
+            var cardDock = new ZCard
             {
                 StepNumber = 4,
-                Title = "ZeroDockManager (Visual Studio-Style Docking & Layout Persistence)",
+                Title = "ZDockManager (Visual Studio-Style Docking & Layout Persistence)",
                 Subtitle = "Diamond HUD docking guide, floating overlays, splitter sizing, and pure JSON Save/Restore layout engine",
                 Height = 360
             };
@@ -6769,9 +6769,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var dockContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(8) };
             var dockToolbar = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Color.Transparent };
 
-            var dockManager = new ZeroDockManager { Dock = DockStyle.Fill };
+            var dockManager = new ZDockManager { Dock = DockStyle.Fill };
 
-            var pnlLeft = new ZeroDockPanel { Title = "Solution Explorer", DockPosition = ZeroDockPosition.Left, PanelKey = "SolutionExplorer", Width = 220 };
+            var pnlLeft = new DockPanelControl { Title = "Solution Explorer", DockPosition = DockPosition.Left, PanelKey = "SolutionExplorer", Width = 220 };
             var treeMock = new TreeView { Dock = DockStyle.Fill, BackColor = ZeroTheme.Colors.Surface, ForeColor = ZeroTheme.Colors.TextPrimary, BorderStyle = BorderStyle.None };
             treeMock.Nodes.Add("📁 ZeroUI.Core");
             treeMock.Nodes.Add("📁 ZeroUI.WinForms");
@@ -6779,7 +6779,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnlLeft.Controls.Add(treeMock);
             dockManager.AddPanel(pnlLeft);
 
-            var pnlDoc = new ZeroDockPanel { Title = "ProcessController.cs", DockPosition = ZeroDockPosition.Document, PanelKey = "CodeEditor" };
+            var pnlDoc = new DockPanelControl { Title = "ProcessController.cs", DockPosition = DockPosition.Document, PanelKey = "ZCodeEditor" };
             var txtCodeMock = new TextBox
             {
                 Dock = DockStyle.Fill,
@@ -6794,8 +6794,8 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnlDoc.Controls.Add(txtCodeMock);
             dockManager.AddPanel(pnlDoc);
 
-            var pnlRight = new ZeroDockPanel { Title = "Properties & Telemetry", DockPosition = ZeroDockPosition.Right, PanelKey = "PropertiesInspector", Width = 220 };
-            var descMock = new ZeroDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
+            var pnlRight = new DockPanelControl { Title = "Properties & Telemetry", DockPosition = DockPosition.Right, PanelKey = "PropertiesInspector", Width = 220 };
+            var descMock = new ZDescriptions { Dock = DockStyle.Fill, Columns = 1, RowHeight = 28 };
             descMock.Add("Engine", "Hardware Accelerated");
             descMock.Add("Allocations", "0 bytes GC Gen0");
             descMock.Add("FPS", "60 Hz VSync");
@@ -6804,7 +6804,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             string? savedDockLayout = null;
 
-            var btnSaveDock = new ZeroButton
+            var btnSaveDock = new ZButton
             {
                 Text = "💾 Save Dock Layout (JSON)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -6814,10 +6814,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnSaveDock.Click += (s, e) =>
             {
                 savedDockLayout = dockManager.SaveLayoutToJson();
-                ZeroToast.Success(this, "Dock layout configuration saved to JSON.", "Layout Persisted");
+                ZToastNotification.Success(this, "Dock layout configuration saved to JSON.", "Layout Persisted");
             };
 
-            var btnRestoreDock = new ZeroButton
+            var btnRestoreDock = new ZButton
             {
                 Text = "📂 Restore Dock Layout (JSON)",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -6829,11 +6829,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 if (!string.IsNullOrEmpty(savedDockLayout))
                 {
                     dockManager.RestoreLayoutFromJson(savedDockLayout);
-                    ZeroToast.Success(this, "Dock layout restored successfully from JSON!", "Layout Restored");
+                    ZToastNotification.Success(this, "Dock layout restored successfully from JSON!", "Layout Restored");
                 }
                 else
                 {
-                    ZeroToast.Warning(this, "No saved layout found. Click 'Save Dock Layout' first.", "No Layout Saved");
+                    ZToastNotification.Warning(this, "No saved layout found. Click 'Save Dock Layout' first.", "No Layout Saved");
                 }
             };
 
@@ -6847,10 +6847,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             rightStack.Controls.Add(cardDock);
 
             // Section 5: Multi-Toast Stacking & Overlay Queue
-            var cardToast = new ZeroCard
+            var cardToast = new ZCard
             {
                 StepNumber = 5,
-                Title = "ZeroToastStackManager (Multi-Toast Stacking & Glide Relocation)",
+                Title = "ToastStackManager (Multi-Toast Stacking & Glide Relocation)",
                 Subtitle = "Non-blocking floating notifications with multi-corner anchor, glide repositioning, FIFO queue, and pause on hover"
             };
 
@@ -6863,26 +6863,26 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 AutoScroll = false
             };
 
-            var btnToastSuccess = new ZeroButton { Text = "✔ Success Toast", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(150, 34) };
-            btnToastSuccess.Click += (s, e) => ZeroToast.Success(this, "Batch #8091 successfully released to shopfloor.", "Production Order");
+            var btnToastSuccess = new ZButton { Text = "✔ Success Toast", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(150, 34) };
+            btnToastSuccess.Click += (s, e) => ZToastNotification.Success(this, "Batch #8091 successfully released to shopfloor.", "Production Order");
 
-            var btnToastInfo = new ZeroButton { Text = "ℹ️ Info Toast", ButtonStyle = ZeroButtonStyle.Primary, Size = new Size(140, 34) };
-            btnToastInfo.Click += (s, e) => ZeroToast.Info(this, "OPC-UA server synchronized at 10 ms cycle.", "Fieldbus Status");
+            var btnToastInfo = new ZButton { Text = "ℹ️ Info Toast", ButtonStyle = ZeroButtonStyle.Primary, Size = new Size(140, 34) };
+            btnToastInfo.Click += (s, e) => ZToastNotification.Info(this, "OPC-UA server synchronized at 10 ms cycle.", "Fieldbus Status");
 
-            var btnToastWarning = new ZeroButton { Text = "⚠ Warning Toast", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(150, 34) };
-            btnToastWarning.Click += (s, e) => ZeroToast.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).", "Thermal Warning");
+            var btnToastWarning = new ZButton { Text = "⚠ Warning Toast", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(150, 34) };
+            btnToastWarning.Click += (s, e) => ZToastNotification.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).", "Thermal Warning");
 
-            var btnToastError = new ZeroButton { Text = "✕ Error Toast", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(140, 34) };
-            btnToastError.Click += (s, e) => ZeroToast.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!", "E-STOP Fault");
+            var btnToastError = new ZButton { Text = "✕ Error Toast", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(140, 34) };
+            btnToastError.Click += (s, e) => ZToastNotification.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!", "E-STOP Fault");
 
-            var btnToastAlarm = new ZeroButton { Text = "⚡ Alarm Toast", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(140, 34) };
-            btnToastAlarm.Click += (s, e) => ZeroToast.Alarm(this, "CRITICAL: Exothermic Reactor RX-401 overpressure surge (94.8 PSI)!", "Safety Alarm");
+            var btnToastAlarm = new ZButton { Text = "⚡ Alarm Toast", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(140, 34) };
+            btnToastAlarm.Click += (s, e) => ZToastNotification.Alarm(this, "CRITICAL: Exothermic Reactor RX-401 overpressure surge (94.8 PSI)!", "Safety Alarm");
 
-            var btnToastClear = new ZeroButton { Text = "🗑 Clear All", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(120, 34) };
+            var btnToastClear = new ZButton { Text = "🗑 Clear All", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(120, 34) };
             btnToastClear.Click += (s, e) =>
             {
-                ZeroToastStackManager.Clear();
-                ZeroToast.Info(this, "All active and queued toast notifications cleared.");
+                ToastStackManager.Clear();
+                ZToastNotification.Info(this, "All active and queued toast notifications cleared.");
             };
 
             toastFlow.Controls.Add(btnToastSuccess);
@@ -6899,27 +6899,27 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             parent.Controls.Add(splitRoot);
         }
 
-        private void InitializeNetworkInfrastructure(ZeroTabPage cluster)
+        private void InitializeNetworkInfrastructure(TabPageEx cluster)
         {
             var colors = ZeroTheme.Colors;
             cluster.BackColor = colors.Background;
 
-            _subTabsNetwork = new ZeroTabControl
+            _subTabsNetwork = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
             // 1. Rack & Switch Faceplate
-            var tabRackSwitch = new ZeroTabPage("19\" Rack & Switch Faceplate", "🗄️");
+            var tabRackSwitch = new TabPageEx("19\" Rack & Switch Faceplate", "🗄️");
             var pnlRackRoot = new Panel { Dock = DockStyle.Fill, BackColor = colors.Background, Padding = new Padding(12) };
             var devRack = new ZDeviceRack { Dock = DockStyle.Left, Width = 340, ShowThermalOverlay = true };
             var pnlSwitchContainer = new Panel { Dock = DockStyle.Fill, BackColor = colors.Background, Padding = new Padding(12, 0, 0, 0) };
             var swFaceplate = new ZSwitchFaceplate { Dock = DockStyle.Top, Height = 170 };
             
-            var cardActions = new ZeroCard
+            var cardActions = new ZCard
             {
                 Dock = DockStyle.Top,
                 StepNumber = 1,
@@ -6936,14 +6936,14 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(8)
             };
             
-            var btnToggleThermal = new ZeroButton { Text = "🌡 Toggle Thermal Gradient", ButtonStyle = ZeroButtonStyle.Primary, Size = new Size(210, 34) };
+            var btnToggleThermal = new ZButton { Text = "🌡 Toggle Thermal Gradient", ButtonStyle = ZeroButtonStyle.Primary, Size = new Size(210, 34) };
             btnToggleThermal.Click += (s, e) =>
             {
                 devRack.ShowThermalOverlay = !devRack.ShowThermalOverlay;
-                ZeroToast.Info(this, $"Thermal Overlay: {(devRack.ShowThermalOverlay ? "Visible (18°C -> 45°C)" : "Hidden")}");
+                ZToastNotification.Info(this, $"Thermal Overlay: {(devRack.ShowThermalOverlay ? "Visible (18°C -> 45°C)" : "Hidden")}");
             };
 
-            var btnAddServer = new ZeroButton { Text = "➕ Install Blade Server (2U)", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(200, 34) };
+            var btnAddServer = new ZButton { Text = "➕ Install Blade Server (2U)", ButtonStyle = ZeroButtonStyle.Secondary, Size = new Size(200, 34) };
             btnAddServer.Click += (s, e) =>
             {
                 if (devRack.Engine.CanPlaceItem(30, 2, out string reason))
@@ -6959,15 +6959,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                         WeightKg = 22.0
                     });
                     devRack.Invalidate();
-                    ZeroToast.Success(this, "Installed Dell PowerEdge R750 into Unit 30..31.");
+                    ZToastNotification.Success(this, "Installed Dell PowerEdge R750 into Unit 30..31.");
                 }
                 else
                 {
-                    ZeroToast.Warning(this, reason);
+                    ZToastNotification.Warning(this, reason);
                 }
             };
 
-            var btnPoE = new ZeroButton { Text = "⚡ Max Out PoE Load", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(180, 34) };
+            var btnPoE = new ZButton { Text = "⚡ Max Out PoE Load", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(180, 34) };
             btnPoE.Click += (s, e) =>
             {
                 for (int i = 1; i <= swFaceplate.PortLayout.Ports.Count; i++)
@@ -6979,7 +6979,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     }
                 }
                 swFaceplate.Invalidate();
-                ZeroToast.Info(this, "Simulated active 802.3af PoE draw across all RJ45 ports.");
+                ZToastNotification.Info(this, "Simulated active 802.3af PoE draw across all RJ45 ports.");
             };
 
             pnlCardBody.Controls.Add(btnToggleThermal);
@@ -6994,31 +6994,31 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabRackSwitch.Controls.Add(pnlRackRoot);
 
             // 2. Interactive Network Topology Canvas
-            var tabTopology = new ZeroTabPage("Network Topology & Pulse Flows", "🕸️");
+            var tabTopology = new TabPageEx("Network Topology & Pulse Flows", "🕸️");
             var netTopo = new ZNetworkTopology { Dock = DockStyle.Fill };
             var pnlTopoBar = new Panel { Dock = DockStyle.Top, Height = 42, BackColor = Color.FromArgb(20, 24, 33), Padding = new Padding(8, 4, 8, 4) };
             
-            var btnFit = new ZeroButton { Text = "🔍 Reset Zoom (100%)", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(8, 5), Size = new Size(160, 32) };
+            var btnFit = new ZButton { Text = "🔍 Reset Zoom (100%)", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(8, 5), Size = new Size(160, 32) };
             btnFit.Click += (s, e) =>
             {
                 netTopo.ZoomLevel = 1.0f;
-                ZeroToast.Info(this, "Zoom reset to 100%.");
+                ZToastNotification.Info(this, "Zoom reset to 100%.");
             };
 
-            var btnHier = new ZeroButton { Text = "📐 Layered Layout", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(176, 5), Size = new Size(150, 32) };
+            var btnHier = new ZButton { Text = "📐 Layered Layout", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(176, 5), Size = new Size(150, 32) };
             btnHier.Click += (s, e) =>
             {
                 netTopo.Engine.ApplyHierarchicalLayout(netTopo.Width, netTopo.Height);
                 netTopo.Invalidate();
-                ZeroToast.Info(this, "Applied Hierarchical layout.");
+                ZToastNotification.Info(this, "Applied Hierarchical layout.");
             };
 
-            var btnRing = new ZeroButton { Text = "🔄 Ring Layout", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(334, 5), Size = new Size(140, 32) };
+            var btnRing = new ZButton { Text = "🔄 Ring Layout", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(334, 5), Size = new Size(140, 32) };
             btnRing.Click += (s, e) =>
             {
                 netTopo.Engine.ApplyCircularLayout(netTopo.Width / 2f, netTopo.Height / 2f, Math.Min(netTopo.Width, netTopo.Height) * 0.35f);
                 netTopo.Invalidate();
-                ZeroToast.Info(this, "Applied Circular / Ring topology layout.");
+                ZToastNotification.Info(this, "Applied Circular / Ring topology layout.");
             };
 
             pnlTopoBar.Controls.Add(btnFit);
@@ -7028,11 +7028,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabTopology.Controls.Add(pnlTopoBar);
 
             // 3. Chassis Health HUD & Optical DDM
-            var tabChassis = new ZeroTabPage("Chassis Health & Optical DDM", "🖥️");
+            var tabChassis = new TabPageEx("Chassis Health & Optical DDM", "🖥️");
             var pnlChassisRoot = new Panel { Dock = DockStyle.Fill, BackColor = colors.Background, Padding = new Padding(16), AutoScroll = true };
             var devFaceplate = new ZDeviceFaceplate { Dock = DockStyle.Top, Height = 340 };
             
-            var cardPsuActions = new ZeroCard
+            var cardPsuActions = new ZCard
             {
                 Dock = DockStyle.Top,
                 StepNumber = 2,
@@ -7049,22 +7049,22 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(8)
             };
             
-            var btnFailPsu = new ZeroButton { Text = "⚡ Cut PSU 2 Power", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(180, 34) };
+            var btnFailPsu = new ZButton { Text = "⚡ Cut PSU 2 Power", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(180, 34) };
             btnFailPsu.Click += (s, e) =>
             {
                 devFaceplate.Profile.Psu2.IsPowered = false;
                 devFaceplate.Profile.Psu2.Status = PsuHealthStatus.Fault;
                 devFaceplate.Invalidate();
-                ZeroToast.Warning(this, "PSU 2 Power Lost! Operating on single-PSU redundancy.");
+                ZToastNotification.Warning(this, "PSU 2 Power Lost! Operating on single-PSU redundancy.");
             };
 
-            var btnRestorePsu = new ZeroButton { Text = "✅ Restore PSU 2 Power", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(180, 34) };
+            var btnRestorePsu = new ZButton { Text = "✅ Restore PSU 2 Power", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(180, 34) };
             btnRestorePsu.Click += (s, e) =>
             {
                 devFaceplate.Profile.Psu2.IsPowered = true;
                 devFaceplate.Profile.Psu2.Status = PsuHealthStatus.Normal;
                 devFaceplate.Invalidate();
-                ZeroToast.Success(this, "PSU 2 Restored! Dual redundancy healthy.");
+                ZToastNotification.Success(this, "PSU 2 Restored! Dual redundancy healthy.");
             };
 
             pnlPsuBody.Controls.Add(btnFailPsu);
@@ -7076,16 +7076,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             tabChassis.Controls.Add(pnlChassisRoot);
 
             // 4. IPAM Subnet Matrix & Latency Sparklines
-            var tabIpMatrix = new ZeroTabPage("2D IPAM Subnet Matrix", "🌐");
+            var tabIpMatrix = new TabPageEx("2D IPAM Subnet Matrix", "🌐");
             var ipMatrix = new ZIpMatrix { Dock = DockStyle.Fill };
             tabIpMatrix.Controls.Add(ipMatrix);
 
             // 5. Industrial Fieldbus & Cable Break Locator
-            var tabFieldbus = new ZeroTabPage("Fieldbus & Break Locator", "🔌");
+            var tabFieldbus = new TabPageEx("Fieldbus & Break Locator", "🔌");
             var pnlFbRoot = new Panel { Dock = DockStyle.Fill, BackColor = colors.Background, Padding = new Padding(16), AutoScroll = true };
             var fbMonitor = new ZFieldbusMonitor { Dock = DockStyle.Top, Height = 250 };
             
-            var cardFbActions = new ZeroCard
+            var cardFbActions = new ZCard
             {
                 Dock = DockStyle.Top,
                 StepNumber = 3,
@@ -7102,7 +7102,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(8)
             };
             
-            var btnBreakCable = new ZeroButton { Text = "✂ Sever Cable (Station 3 -> 4)", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(240, 34) };
+            var btnBreakCable = new ZButton { Text = "✂ Sever Cable (Station 3 -> 4)", ButtonStyle = ZeroButtonStyle.Danger, Size = new Size(240, 34) };
             btnBreakCable.Click += (s, e) =>
             {
                 for (int i = 3; i < fbMonitor.Network.Stations.Count; i++)
@@ -7110,10 +7110,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     fbMonitor.Network.Stations[i].Status = StationStatus.CommunicationLost;
                 }
                 fbMonitor.Invalidate();
-                ZeroToast.Error(this, "Severed cable between Station #3 (Remote I/O) and Station #4 (Valve Island)!");
+                ZToastNotification.Error(this, "Severed cable between Station #3 (Remote I/O) and Station #4 (Valve Island)!");
             };
 
-            var btnRepairCable = new ZeroButton { Text = "🔧 Repair Cable Link", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(180, 34) };
+            var btnRepairCable = new ZButton { Text = "🔧 Repair Cable Link", ButtonStyle = ZeroButtonStyle.Success, Size = new Size(180, 34) };
             btnRepairCable.Click += (s, e) =>
             {
                 for (int i = 0; i < fbMonitor.Network.Stations.Count; i++)
@@ -7122,7 +7122,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 }
                 fbMonitor.Network.RebuildSegments();
                 fbMonitor.Invalidate();
-                ZeroToast.Success(this, "Fieldbus line repaired. All stations online.");
+                ZToastNotification.Success(this, "Fieldbus line repaired. All stations online.");
             };
 
             pnlFbBody.Controls.Add(btnBreakCable);
@@ -7142,7 +7142,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cluster.Controls.Add(_subTabsNetwork);
         }
 
-        private void InitializeScadaProcessFlow(ZeroTabPage parentTab)
+        private void InitializeScadaProcessFlow(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -7156,13 +7156,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Top Alert Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 62,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "🏭 PHASE 1: DYNAMIC P&ID PROCESS FLOW SIMULATION",
-                Message = "Simulates dynamic fluid piping (ZPipeFlow), 60 FPS centrifugal pump (ZIndustrialPump), control valve (ZIndustrialValve) connecting dual 3D tanks (ZTank3D), pressure gauge (ZeroGauge), and telemetry oscilloscope (ZTrendChart)."
+                Message = "Simulates dynamic fluid piping (ZPipeFlow), 60 FPS centrifugal pump (ZIndustrialPump), control valve (ZIndustrialValve) connecting dual 3D tanks (ZTank3D), pressure gauge (ZCircularGauge), and telemetry oscilloscope (ZTrendChart)."
             };
             var spacer1 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
@@ -7188,7 +7188,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // 2. Interactive Quick Command Bar
             var quickBar = new Panel { Dock = DockStyle.Top, Height = 42, BackColor = Color.Transparent, Padding = new Padding(0, 4, 0, 4) };
 
-            var btnTogglePump = new ZeroButton
+            var btnTogglePump = new ZButton
             {
                 Text = "⏯ Start / Stop Pump (P-101A)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -7198,10 +7198,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnTogglePump.Click += (s, e) =>
             {
                 SimulatedPlcDriver.TogglePump();
-                ZeroToast.Info(this, $"Pump P-101A: {(SimulatedPlcDriver.PumpRunning ? "Running (2950 RPM)" : "Stopped")}");
+                ZToastNotification.Info(this, $"Pump P-101A: {(SimulatedPlcDriver.PumpRunning ? "Running (2950 RPM)" : "Stopped")}");
             };
 
-            var btnToggleValve = new ZeroButton
+            var btnToggleValve = new ZButton
             {
                 Text = "🔄 Open / Close Valve (XV-101)",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -7211,10 +7211,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnToggleValve.Click += (s, e) =>
             {
                 SimulatedPlcDriver.ToggleValve();
-                ZeroToast.Info(this, $"Valve XV-101: {(SimulatedPlcDriver.ValveOpen ? "OPEN (100%)" : "CLOSED (0%)")}");
+                ZToastNotification.Info(this, $"Valve XV-101: {(SimulatedPlcDriver.ValveOpen ? "OPEN (100%)" : "CLOSED (0%)")}");
             };
 
-            var btnSpike = new ZeroButton
+            var btnSpike = new ZButton
             {
                 Text = "⚡ Inject Surge (+50 PSI)",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -7224,10 +7224,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnSpike.Click += (s, e) =>
             {
                 SimulatedPlcDriver.InjectPressureSpike();
-                ZeroToast.Warning(this, "Triggered 98.5 PSI overpressure surge! ISA-18.2 alarm activated.");
+                ZToastNotification.Warning(this, "Triggered 98.5 PSI overpressure surge! ISA-18.2 alarm activated.");
             };
 
-            var btnEStop = new ZeroButton
+            var btnEStop = new ZButton
             {
                 Text = "🚨 E-STOP",
                 ButtonStyle = ZeroButtonStyle.Danger,
@@ -7237,10 +7237,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             btnEStop.Click += (s, e) =>
             {
                 SimulatedPlcDriver.ToggleEmergencyStop();
-                ZeroToast.Error(this, SimulatedPlcDriver.EmergencyStop ? "E-STOP ACTIVATED: All pumps and valves tripped offline!" : "E-STOP RESET.");
+                ZToastNotification.Error(this, SimulatedPlcDriver.EmergencyStop ? "E-STOP ACTIVATED: All pumps and valves tripped offline!" : "E-STOP RESET.");
             };
 
-            var btnPidFlyout = new ZeroButton
+            var btnPidFlyout = new ZButton
             {
                 Text = "🎛️ Tune Loop (ZPidFlyout)",
                 ButtonStyle = ZeroButtonStyle.Primary,
@@ -7258,11 +7258,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     ManipulatedVariable = 62.0
                 };
                 flyout.Show(this);
-                ZeroToast.Info(this, "Opened 60 FPS PID Loop Tuning Flyout.");
+                ZToastNotification.Info(this, "Opened 60 FPS PID Loop Tuning Flyout.");
             };
 
             bool isLotoActive = false;
-            var btnToggleLoto = new ZeroButton
+            var btnToggleLoto = new ZButton
             {
                 Text = "🔒 Toggle OSHA LOTO",
                 ButtonStyle = ZeroButtonStyle.Secondary,
@@ -7278,11 +7278,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 btnToggleLoto.Text = isLotoActive ? "🔓 Release OSHA LOTO" : "🔒 Toggle OSHA LOTO";
                 if (isLotoActive)
                 {
-                    ZeroToast.Alarm(this, "OSHA LOTO Padlock applied to Pump P-101A and Valve XV-101!", "Safety Interlock Engaged");
+                    ZToastNotification.Alarm(this, "OSHA LOTO Padlock applied to Pump P-101A and Valve XV-101!", "Safety Interlock Engaged");
                 }
                 else
                 {
-                    ZeroToast.Success(this, "OSHA LOTO Padlock removed. System clear for operation.", "Safety Interlock Cleared");
+                    ZToastNotification.Success(this, "OSHA LOTO Padlock removed. System clear for operation.", "Safety Interlock Cleared");
                 }
             };
 
@@ -7296,7 +7296,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var spacer2 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 3. P&ID Synoptic Canvas Card
-            var cardPid = new ZeroCard
+            var cardPid = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 310,
@@ -7348,7 +7348,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // In-line Pressure Gauge PI-101
-            var gauge = new ZeroGauge
+            var gauge = new ZCircularGauge
             {
                 Location = new Point(530, 95),
                 Size = new Size(140, 140),
@@ -7412,11 +7412,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var spacer3 = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // 4. Real-time Telemetry Oscilloscope Strip Chart (ZTrendChart)
-            var cardTrend = new ZeroCard
+            var cardTrend = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 260,
-                Title = "Real-Time Pressure & Flow Velocity Oscilloscope (60 FPS Stream)",
+                Title = "Real-Time Pressure & Flow Velocity ZOscilloscope (60 FPS Stream)",
                 StepNumber = 2
             };
 
@@ -7460,7 +7460,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             parentTab.Controls.Add(mainContainer);
         }
 
-        private void InitializeScadaAlarmsAndPid(ZeroTabPage parentTab)
+        private void InitializeScadaAlarmsAndPid(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -7474,7 +7474,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 62,
@@ -7488,7 +7488,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var rowDual = new Panel { Dock = DockStyle.Top, Height = 390, BackColor = Color.Transparent };
 
             // Left Card: ISA-18.2 Annunciator
-            var cardAlarms = new ZeroCard
+            var cardAlarms = new ZCard
             {
                 Dock = DockStyle.Left,
                 Width = 530,
@@ -7503,23 +7503,23 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardAlarms.ContentPanel.Controls.Add(annunciator);
 
             var alarmToolbar = new Panel { Dock = DockStyle.Bottom, Height = 38, BackColor = Color.Transparent, Padding = new Padding(4) };
-            var btnTriggerHighP = new ZeroButton { Text = "+ High Press", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(4, 4), Size = new Size(95, 28) };
+            var btnTriggerHighP = new ZButton { Text = "+ High Press", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(4, 4), Size = new Size(95, 28) };
             btnTriggerHighP.Click += (s, e) => annunciator.TriggerAlarm("Line1.Alarm.HighPressure", true);
 
-            var btnTriggerLowL = new ZeroButton { Text = "+ Low Level", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(105, 4), Size = new Size(95, 28) };
+            var btnTriggerLowL = new ZButton { Text = "+ Low Level", ButtonStyle = ZeroButtonStyle.Secondary, Location = new Point(105, 4), Size = new Size(95, 28) };
             btnTriggerLowL.Click += (s, e) => annunciator.TriggerAlarm("Line1.Alarm.LowLevel", true);
 
-            var btnTriggerTrip = new ZeroButton { Text = "+ Pump Trip", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(206, 4), Size = new Size(95, 28) };
+            var btnTriggerTrip = new ZButton { Text = "+ Pump Trip", ButtonStyle = ZeroButtonStyle.Danger, Location = new Point(206, 4), Size = new Size(95, 28) };
             btnTriggerTrip.Click += (s, e) => annunciator.TriggerAlarm("Line1.Alarm.PumpTrip", true);
 
-            var btnClearAll = new ZeroButton { Text = "✔ Clear Faults", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(307, 4), Size = new Size(110, 28) };
+            var btnClearAll = new ZButton { Text = "✔ Clear Faults", ButtonStyle = ZeroButtonStyle.Success, Location = new Point(307, 4), Size = new Size(110, 28) };
             btnClearAll.Click += (s, e) =>
             {
                 annunciator.TriggerAlarm("Line1.Alarm.HighPressure", false);
                 annunciator.TriggerAlarm("Line1.Alarm.LowLevel", false);
                 annunciator.TriggerAlarm("Line1.Alarm.PumpTrip", false);
                 annunciator.TriggerAlarm("Line1.Alarm.EmergencyStop", false);
-                ZeroToast.Info(this, "Cleared all active fault triggers. Press RESET on panel to silence and clear annunciator.");
+                ZToastNotification.Info(this, "Cleared all active fault triggers. Press RESET on panel to silence and clear annunciator.");
             };
 
             alarmToolbar.Controls.Add(btnTriggerHighP);
@@ -7531,7 +7531,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var splitSpace = new Panel { Dock = DockStyle.Left, Width = 16, BackColor = Color.Transparent };
 
             // Right Card: PID Faceplate & Tuning
-            var cardPid = new ZeroCard
+            var cardPid = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "PIC-101 Closed-Loop Controller Faceplate (Steam Pressure)",
@@ -7576,7 +7576,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             parentTab.Controls.Add(mainContainer);
         }
 
-        private void InitializeScadaTagEngineMonitor(ZeroTabPage parentTab)
+        private void InitializeScadaTagEngineMonitor(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -7590,7 +7590,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 62,
@@ -7603,7 +7603,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // 2. KPI Summary Cards (4 Cards)
             var rowStats = new Panel { Dock = DockStyle.Top, Height = 110, BackColor = Color.Transparent, Padding = new Padding(0, 0, 0, 10) };
 
-            var statTags = new ZeroStatistic
+            var statTags = new ZStatCard
             {
                 Location = new Point(0, 0),
                 Size = new Size(220, 100),
@@ -7614,7 +7614,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 TrendText = "100% Live In-Memory"
             };
 
-            var statScan = new ZeroStatistic
+            var statScan = new ZStatCard
             {
                 Location = new Point(230, 0),
                 Size = new Size(220, 100),
@@ -7625,7 +7625,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 TrendText = "Zero-Jitter Loop"
             };
 
-            var statDeadband = new ZeroStatistic
+            var statDeadband = new ZStatCard
             {
                 Location = new Point(460, 0),
                 Size = new Size(220, 100),
@@ -7636,7 +7636,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 TrendText = "Jitter Suppression Active"
             };
 
-            var statComm = new ZeroStatistic
+            var statComm = new ZStatCard
             {
                 Location = new Point(690, 0),
                 Size = new Size(220, 100),
@@ -7655,7 +7655,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var spacer2 = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // 3. Live Tag Registry Grid
-            var cardGrid = new ZeroCard
+            var cardGrid = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Active In-Memory SCADA Tag Registry (Real-Time Telemetry)",
@@ -7732,7 +7732,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             parentTab.Controls.Add(mainContainer);
         }
 
-        private void InitializeScadaHmiOverview(ZeroTabPage parentTab)
+        private void InitializeScadaHmiOverview(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -7752,7 +7752,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             ScadaAlarmEngine.RaiseAlarm("ALM-04", "Line1.Conveyor.Jam", "Feeder Conveyor CV-401 Material Jam Detected", ScadaAlarmSeverity.High, 1);
 
             // 1. Header Alert Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 60,
@@ -7763,7 +7763,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp1 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 2. Row 1: Operator HMI & Safety Interlocks
-            var cardHmi = new ZeroCard
+            var cardHmi = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 110,
@@ -7785,7 +7785,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 PressAndHoldSeconds = 1.2f,
                 RequiresConfirmation = false
             };
-            btnStart.CommandExecuted += (s, e) => ZeroToast.Success(this, "Line 1 startup sequence engaged!");
+            btnStart.CommandExecuted += (s, e) => ZToastNotification.Success(this, "Line 1 startup sequence engaged!");
 
             var btnEStop = new ZCommandButton
             {
@@ -7794,7 +7794,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 RequiresConfirmation = true,
                 PressAndHoldSeconds = 0f
             };
-            btnEStop.CommandExecuted += (s, e) => ZeroToast.Warning(this, "EMERGENCY STOP EXECUTED!");
+            btnEStop.CommandExecuted += (s, e) => ZToastNotification.Warning(this, "EMERGENCY STOP EXECUTED!");
 
             var spInput = new ZSetpointInput
             {
@@ -7826,7 +7826,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp2 = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // 3. Row 2: Physical Process Actuators & Sensors
-            var cardActuators = new ZeroCard
+            var cardActuators = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 180,
@@ -7863,7 +7863,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp3 = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // 4. Row 3: Plant Dashboard Overview (Cards, Production Scoreboard & Shift Status)
-            var cardOverview = new ZeroCard
+            var cardOverview = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 175,
@@ -7878,10 +7878,10 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Padding = new Padding(8)
             };
 
-            var machineCard = new ZeroMachineCard { MachineId = "CNC-04", OeePercent = 88.5, SpeedRpm = 12000.0 };
+            var machineCard = new ZMachineCard { MachineId = "CNC-04", OeePercent = 88.5, SpeedRpm = 12000.0 };
             var prodCounter = new ZProductionCounter { Plan = 2500, Actual = 2140, NG = 18 };
             var shiftStatus = new ZShiftStatus { ShiftName = "SHIFT A (DAY)", OperatorName = "David Nguyen" };
-            var sparkline = new ZeroSparkline(40) { LineColor = Color.FromArgb(56, 189, 248), Size = new Size(160, 110) };
+            var sparkline = new ZSparkline(40) { LineColor = Color.FromArgb(56, 189, 248), Size = new Size(160, 110) };
             for (int i = 0; i < 35; i++) sparkline.AddValue(40f + (float)Math.Sin(i * 0.4) * 20f);
 
             pnlOverview.Controls.Add(machineCard);
@@ -7893,7 +7893,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp4 = new Panel { Dock = DockStyle.Top, Height = 12, BackColor = Color.Transparent };
 
             // 5. Row 4: ISA-18.2 Alarm Grid Control
-            var cardAlarms = new ZeroCard
+            var cardAlarms = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 260,
@@ -7931,7 +7931,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             parentTab.Controls.Add(mainContainer);
         }
 
-        private void InitializeScadaClosedLoopProcess(ZeroTabPage parentTab)
+        private void InitializeScadaClosedLoopProcess(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -7945,7 +7945,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Header Alert Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 64,
@@ -7956,7 +7956,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp1 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 2. Supervisory Command & Control Console Card
-            var cardConsole = new ZeroCard
+            var cardConsole = new ZCard
             {
                 Dock = DockStyle.Top,
                 Title = "Supervisory Process Orchestration, Setpoints & Safety Permissives",
@@ -8064,7 +8064,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp2 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 3. Station 1 & 2: Chemical Inflow & Thermal Reactor Synoptic Card
-            var cardReactor = new ZeroCard
+            var cardReactor = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 295,
@@ -8170,7 +8170,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 State = ZeroFanState.Stopped
             };
 
-            var gaugePressure = new ZeroGauge
+            var gaugePressure = new ZCircularGauge
             {
                 Location = new Point(726, 16),
                 Size = new Size(115, 115),
@@ -8206,7 +8206,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp3 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 4. Station 3 & 4: Pneumatic Dosing & Packaging Conveyor Card
-            var cardPackaging = new ZeroCard
+            var cardPackaging = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 245,
@@ -8270,7 +8270,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 NG = 0
             };
 
-            var machineCard = new ZeroMachineCard
+            var machineCard = new ZMachineCard
             {
                 Location = new Point(935, 18),
                 Size = new Size(230, 120),
@@ -8294,11 +8294,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var sp4 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 5. Station 5: Process Dynamics Telemetry Oscilloscope Card
-            var cardTrend = new ZeroCard
+            var cardTrend = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 265,
-                Title = "Station 5: Closed-Loop Real-Time Telemetry Oscilloscope (60 FPS Multi-Channel RingBuffer)",
+                Title = "Station 5: Closed-Loop Real-Time Telemetry ZOscilloscope (60 FPS Multi-Channel RingBuffer)",
                 StepNumber = 4
             };
 
@@ -8358,7 +8358,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (isEmergencyStop)
                 {
-                    ZeroToast.Error(this, "Cannot start: EMERGENCY STOP is active! Please reset first.");
+                    ZToastNotification.Error(this, "Cannot start: EMERGENCY STOP is active! Please reset first.");
                     return;
                 }
                 isRunning = true;
@@ -8368,7 +8368,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                     phase = 1;
                     phaseTicks = 0;
                 }
-                ZeroToast.Success(this, "Batch execution engaged! Feeding raw material into Reactor RX-201.");
+                ZToastNotification.Success(this, "Batch execution engaged! Feeding raw material into Reactor RX-201.");
             };
 
             btnHoldBatch.CommandExecuted += (s, e) =>
@@ -8391,7 +8391,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 conveyorBelt.SpeedMpm = 0;
                 conveyorBelt.State = ConveyorState.Stopped;
                 machineCard.Status = MachineStatus.Idle;
-                ZeroToast.Warning(this, "Batch execution paused by operator.");
+                ZToastNotification.Warning(this, "Batch execution paused by operator.");
             };
 
             btnResetBatch.CommandExecuted += (s, e) =>
@@ -8436,7 +8436,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 badgeStatus.Text = "READY / IDLE";
                 safetyInterlock.SetInterlockCondition("Emergency Stop Released", false);
                 machineCard.Status = MachineStatus.Idle;
-                ZeroToast.Info(this, "Batch state reset to initial idle parameters.");
+                ZToastNotification.Info(this, "Batch state reset to initial idle parameters.");
             };
 
             btnEStop.CommandExecuted += (s, e) =>
@@ -8463,7 +8463,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 conveyorBelt.SpeedMpm = 0;
                 cylDosing.State = CylinderState.Fault;
                 machineCard.Status = MachineStatus.Alarm;
-                ZeroToast.Error(this, "EMERGENCY STOP ACTIVATED: All actuators, pumps, heaters, and conveyors shut down!");
+                ZToastNotification.Error(this, "EMERGENCY STOP ACTIVATED: All actuators, pumps, heaters, and conveyors shut down!");
             };
 
             // 7. 20 Hz (50 ms) Real-Time Simulation Loop
@@ -8662,7 +8662,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                                         currentPress = 14.7;
                                         tankReactor.FluidColor = Color.FromArgb(245, 158, 11);
                                         if (supplyLevel < 2000f) supplyLevel = 8500f;
-                                        ZeroToast.Success(this, "Batch completed! Auto-mode engaged: Starting next cycle.");
+                                        ZToastNotification.Success(this, "Batch completed! Auto-mode engaged: Starting next cycle.");
                                     }
                                     else
                                     {
@@ -8671,7 +8671,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                                         badgeStatus.Status = ZeroStatusType.Idle;
                                         badgeStatus.Text = "BATCH COMPLETE / IDLE";
                                         machineCard.Status = MachineStatus.Idle;
-                                        ZeroToast.Info(this, "Batch completed! System returned to Idle awaiting operator command.");
+                                        ZToastNotification.Info(this, "Batch completed! System returned to Idle awaiting operator command.");
                                     }
                                 }
                             }
@@ -8693,7 +8693,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _closedLoopTimer.Start();
         }
 
-        private void InitializeIndustrialRuntimeOverview(ZeroTabPage parentTab)
+        private void InitializeIndustrialRuntimeOverview(TabPageEx parentTab)
         {
             var colors = ZeroTheme.Colors;
             parentTab.BackColor = colors.Background;
@@ -8740,18 +8740,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             scheduler.Start();
 
             // 2. Header Alert Banner
-            var banner = new ZeroAlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 64,
                 Severity = ZeroAlertSeverity.Info,
                 Title = "⚡ PHASE 5: DETERMINISTIC INDUSTRIAL EDGE RUNTIME & 3-TIER SCADA PIPELINE",
-                Message = "Zero GC unboxed streaming: ZeroScheduler (100Hz) -> ZeroTelemetryBus -> ZeroTagStore (O(1) cache) -> ZeroAlarmRuntime (ISA-18.2) -> ZeroHistorianPipeline (SQLite WAL) -> ZeroPlantMimicCanvas."
+                Message = "Zero GC unboxed streaming: ZeroScheduler (100Hz) -> ZeroTelemetryBus -> ZeroTagStore (O(1) cache) -> ZeroAlarmRuntime (ISA-18.2) -> ZeroHistorianPipeline (SQLite WAL) -> ZPlantMimicCanvas."
             };
             var sp1 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
             // 3. Top KPI Vector Badges (Scheduler, Bus, Store, Alarm Runtime)
-            var cardKpi = new ZeroCard
+            var cardKpi = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 100,
@@ -8792,7 +8792,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnlMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
             // 4A. Left: Plant Process Mimic Canvas (ZeroScene)
-            var cardCanvas = new ZeroCard
+            var cardCanvas = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Plant Process Synoptic Mimic (ZeroScene Graph & Single-HWND Canvas)",
@@ -8836,11 +8836,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 WrapContents = false,
                 Padding = new Padding(4)
             };
-            var btnZoomIn = new ZeroButton { Text = "🔍 Zoom +", Width = 85, Height = 28 };
+            var btnZoomIn = new ZButton { Text = "🔍 Zoom +", Width = 85, Height = 28 };
             btnZoomIn.Click += (s, e) => canvas.ZoomFactor *= 1.2f;
-            var btnZoomOut = new ZeroButton { Text = "🔍 Zoom -", Width = 85, Height = 28 };
+            var btnZoomOut = new ZButton { Text = "🔍 Zoom -", Width = 85, Height = 28 };
             btnZoomOut.Click += (s, e) => canvas.ZoomFactor /= 1.2f;
-            var btnZoomReset = new ZeroButton { Text = "↺ Reset", Width = 85, Height = 28 };
+            var btnZoomReset = new ZButton { Text = "↺ Reset", Width = 85, Height = 28 };
             btnZoomReset.Click += (s, e) => { canvas.ZoomFactor = 1.0f; canvas.PanOffsetX = 0; canvas.PanOffsetY = 0; };
             pnlCanvasTools.Controls.Add(btnZoomIn);
             pnlCanvasTools.Controls.Add(btnZoomOut);
@@ -8861,7 +8861,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             pnlRight.RowStyles.Add(new RowStyle(SizeType.Percent, 52f));
 
             // Right Top: ISA-18.2 Alarm Annunciator & Management Console
-            var cardAlarms = new ZeroCard
+            var cardAlarms = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "ISA-18.2 Alarm Annunciator & Telemetry Spike Injection",
@@ -8879,36 +8879,36 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             double simTempTarget = 185.0;
             double simPressTarget = 6.5;
 
-            var btnTripTemp = new ZeroButton { Text = "🔥 Trip Temp Spike (275°C)", Width = 175, Height = 32 };
+            var btnTripTemp = new ZButton { Text = "🔥 Trip Temp Spike (275°C)", Width = 175, Height = 32 };
             btnTripTemp.Click += (s, e) =>
             {
                 simTempTarget = 278.0;
-                ZeroToast.Warning(this, "Simulated High-High Thermal Excursion engaged (278°C)!");
+                ZToastNotification.Warning(this, "Simulated High-High Thermal Excursion engaged (278°C)!");
             };
 
-            var btnTripPress = new ZeroButton { Text = "⚠️ Trip Overpressure (11.2 bar)", Width = 195, Height = 32 };
+            var btnTripPress = new ZButton { Text = "⚠️ Trip Overpressure (11.2 bar)", Width = 195, Height = 32 };
             btnTripPress.Click += (s, e) =>
             {
                 simPressTarget = 11.4;
-                ZeroToast.Warning(this, "Simulated Header Overpressure spike engaged (11.4 bar)!");
+                ZToastNotification.Warning(this, "Simulated Header Overpressure spike engaged (11.4 bar)!");
             };
 
-            var btnResetNormal = new ZeroButton { Text = "✅ Normal (185°C / 6.5 bar)", Width = 175, Height = 32 };
+            var btnResetNormal = new ZButton { Text = "✅ Normal (185°C / 6.5 bar)", Width = 175, Height = 32 };
             btnResetNormal.Click += (s, e) =>
             {
                 simTempTarget = 185.0;
                 simPressTarget = 6.5;
-                ZeroToast.Info(this, "Process setpoints returned to normal operating envelope.");
+                ZToastNotification.Info(this, "Process setpoints returned to normal operating envelope.");
             };
 
-            var btnAckAll = new ZeroButton { Text = "🔔 Acknowledge All", Width = 135, Height = 32 };
+            var btnAckAll = new ZButton { Text = "🔔 Acknowledge All", Width = 135, Height = 32 };
             btnAckAll.Click += (s, e) =>
             {
                 alarmRuntime.AcknowledgeAll("Operator Thorne");
-                ZeroToast.Success(this, "All active alarms acknowledged by Operator Thorne.");
+                ZToastNotification.Success(this, "All active alarms acknowledged by Operator Thorne.");
             };
 
-            var btnShelve = new ZeroButton { Text = "🛡️ Shelve (10m)", Width = 110, Height = 32 };
+            var btnShelve = new ZButton { Text = "🛡️ Shelve (10m)", Width = 110, Height = 32 };
             btnShelve.Click += (s, e) =>
             {
                 var actAlms = alarmRuntime.GetActiveAlarms();
@@ -8916,7 +8916,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 {
                     alarmRuntime.Shelve(actAlms[i].Id, TimeSpan.FromMinutes(10), "Operator Thorne");
                 }
-                ZeroToast.Info(this, "Active alarms shelved for 10 minutes (ISA-18.2).");
+                ZToastNotification.Info(this, "Active alarms shelved for 10 minutes (ISA-18.2).");
             };
 
             pnlAlarmBtns.Controls.Add(btnTripTemp);
@@ -8948,7 +8948,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             cardAlarms.ContentPanel.Controls.Add(pnlAlarmContent);
 
             // Right Bottom: Real-Time Historian Pipeline & Trend Oscilloscope
-            var cardHistorian = new ZeroCard
+            var cardHistorian = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Zero-Allocation Historian Pipeline & Ring Buffer Telemetry",
@@ -8982,13 +8982,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Text = "Samples: 0 | SQLite WAL Flush: Ready",
                 Padding = new Padding(0, 6, 10, 0)
             };
-            var btnFlushWal = new ZeroButton { Text = "💾 Flush SQLite WAL", Width = 140, Height = 28 };
+            var btnFlushWal = new ZButton { Text = "💾 Flush SQLite WAL", Width = 140, Height = 28 };
             btnFlushWal.Click += async (s, e) =>
             {
                 btnFlushWal.Enabled = false;
                 await historian.FlushAsync().ConfigureAwait(true);
                 btnFlushWal.Enabled = true;
-                ZeroToast.Success(this, "SQLite WAL batch successfully synchronized to disk!");
+                ZToastNotification.Success(this, "SQLite WAL batch successfully synchronized to disk!");
             };
             pnlHistFooter.Controls.Add(lblHistStats);
             pnlHistFooter.Controls.Add(btnFlushWal);

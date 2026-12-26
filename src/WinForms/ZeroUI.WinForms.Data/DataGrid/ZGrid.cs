@@ -829,8 +829,7 @@ namespace ZeroUI.WinForms.DataGrid
             }
         }
 
-
-        public int ScrollY
+public int ScrollY
         {
             get => _scrollY;
             set
@@ -4085,8 +4084,7 @@ namespace ZeroUI.WinForms.DataGrid
             menu.Show(this, location);
         }
 
-
-        private sealed class FastSortableComparer : System.Collections.Generic.IComparer<int>
+private sealed class FastSortableComparer : System.Collections.Generic.IComparer<int>
         {
             private readonly IZeroSortableSource _source;
             private readonly int _columnIndex;
@@ -4131,9 +4129,7 @@ namespace ZeroUI.WinForms.DataGrid
             }
         }
 
-
-
-        protected override void OnKeyDown(KeyEventArgs e)
+protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
             if (TryActivateNewItemRowKey(e))
@@ -5759,28 +5755,8 @@ namespace ZeroUI.WinForms.DataGrid
         }
     }
 
-    /// <summary>
-    /// Legacy alias for GridControl.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGrid instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGridControl : ZGrid
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGrid instead.")]
-    [ToolboxItem(false)]
-    public class GridControl : ZGrid
-    {
-    }
-
-    #endregion
+#endregion
 }
 

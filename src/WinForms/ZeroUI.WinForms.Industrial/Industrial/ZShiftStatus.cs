@@ -160,27 +160,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZShiftStatus"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroShiftStatus is deprecated and will be removed in 5 release cycles. Please migrate to ZShiftStatus instead.")]
-    [ToolboxItem(false)]
-    public class ZeroShiftStatus : ZShiftStatus
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZShiftStatus"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ShiftStatus is deprecated and will be removed in 5 release cycles. Please migrate to ZShiftStatus instead.")]
-    [ToolboxItem(false)]
-    public class ShiftStatus : ZShiftStatus
-    {
-    }
-
-    #endregion
+#endregion
 }

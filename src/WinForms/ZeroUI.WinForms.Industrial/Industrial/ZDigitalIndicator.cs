@@ -210,27 +210,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDigitalIndicator"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDigitalIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZDigitalIndicator instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDigitalIndicator : ZDigitalIndicator
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDigitalIndicator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DigitalIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZDigitalIndicator instead.")]
-    [ToolboxItem(false)]
-    public class DigitalIndicator : ZDigitalIndicator
-    {
-    }
-
-    #endregion
+#endregion
 }

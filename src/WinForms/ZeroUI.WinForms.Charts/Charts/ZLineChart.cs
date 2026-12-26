@@ -67,38 +67,7 @@ namespace ZeroUI.WinForms.Charts
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLineChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroLineChart is deprecated and will be removed in 5 release cycles. Please migrate to ZLineChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLineChart : ZLineChart
-    {
-        public new ZeroUI.WinForms.Charts.Model.ZeroChartLegendPosition LegendPosition
-        {
-            get => (ZeroUI.WinForms.Charts.Model.ZeroChartLegendPosition)base.LegendPosition;
-            set => base.LegendPosition = (ZeroUI.WinForms.Charts.Model.ChartLegendPosition)value;
-        }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-        public new ZeroUI.WinForms.Charts.Model.ZeroChartType ChartType
-        {
-            get => (ZeroUI.WinForms.Charts.Model.ZeroChartType)base.ChartType;
-            set => base.ChartType = (ZeroUI.WinForms.Charts.Model.ChartType)value;
-        }
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLineChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LineChart is deprecated and will be removed in 5 release cycles. Please migrate to ZLineChart instead.")]
-    [ToolboxItem(false)]
-    public class LineChart : ZLineChart
-    {
-    }
-
-    #endregion
+#endregion
 }

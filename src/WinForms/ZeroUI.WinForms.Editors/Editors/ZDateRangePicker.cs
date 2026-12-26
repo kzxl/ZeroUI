@@ -1142,20 +1142,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateRangePicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DateRangePicker is deprecated and will be removed in 5 release cycles. Please migrate to ZDateRangePicker instead.")]
-    [ToolboxItem(false)]
-    public class DateRangePicker : ZDateRangePicker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateRangePicker"/>.
-    /// </summary>
-    [Obsolete("ZeroDateRangePicker is deprecated. Use ZDateRangePicker instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDateRangePicker : ZDateRangePicker { }
-
-    #endregion
+#endregion
 }

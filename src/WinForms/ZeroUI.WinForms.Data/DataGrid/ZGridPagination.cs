@@ -42,24 +42,5 @@ namespace ZeroUI.WinForms.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridPagination is deprecated and will be removed in 5 release cycles. Please migrate to ZGridPagination instead.")]
-    [ToolboxItem(false)]
-    public class GridPagination : ZGridPagination
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridPagination"/>.
-    /// </summary>
-    [Obsolete("ZeroGridPagination is deprecated. Please use ZGridPagination instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGridPagination : ZGridPagination
-    {
-    }
-
-    #endregion
+#endregion
 }

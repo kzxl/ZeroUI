@@ -301,27 +301,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialMotor"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroIndustrialMotor is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialMotor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroIndustrialMotor : ZIndustrialMotor
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialMotor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialMotor is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialMotor instead.")]
-    [ToolboxItem(false)]
-    public class IndustrialMotor : ZIndustrialMotor
-    {
-    }
-
-    #endregion
+#endregion
 }

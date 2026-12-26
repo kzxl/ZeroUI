@@ -577,8 +577,7 @@ namespace ZeroUI.WinForms.Industrial
             }
         }
 
-
-        private void DrawGrid(Graphics g, bool isDark)
+private void DrawGrid(Graphics g, bool isDark)
         {
             Color gridColor = isDark ? Color.FromArgb(25, 35, 55) : Color.FromArgb(226, 232, 240);
             using (var gridPen = new Pen(gridColor, 1f))
@@ -630,27 +629,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlantMimicCanvas"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPlantMimicCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZPlantMimicCanvas instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPlantMimicCanvas : ZPlantMimicCanvas
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlantMimicCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PlantMimicCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZPlantMimicCanvas instead.")]
-    [ToolboxItem(false)]
-    public class PlantMimicCanvas : ZPlantMimicCanvas
-    {
-    }
-
-    #endregion
+#endregion
 }

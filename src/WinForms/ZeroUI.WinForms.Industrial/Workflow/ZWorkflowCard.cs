@@ -514,29 +514,7 @@ namespace ZeroUI.WinForms.Workflow
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZWorkflowCard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroWorkflowCard is deprecated and will be removed in 5 release cycles. Please migrate to ZWorkflowCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroWorkflowCard : ZWorkflowCard
-    {
-        public void AddStage(string id, string title, int quantity, string timestamp, ZeroStepStatus status, ZeroStepGlyph glyph)
-            => base.AddStage(id, title, quantity, timestamp, (StepStatus)status, (StepGlyph)glyph);
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWorkflowCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("WorkflowCard is deprecated and will be removed in 5 release cycles. Please migrate to ZWorkflowCard instead.")]
-    [ToolboxItem(false)]
-    public class WorkflowCard : ZWorkflowCard
-    {
-    }
-
-    #endregion
+#endregion
 }

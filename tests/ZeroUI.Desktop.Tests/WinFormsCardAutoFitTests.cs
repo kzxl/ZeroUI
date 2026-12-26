@@ -12,7 +12,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var card = new Card
+                using var card = new ZCard
                 {
                     Width = 300,
                     AutoFitContent = true,
@@ -40,7 +40,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var card = new Card
+                using var card = new ZCard
                 {
                     Width = 260, // Content width ~ 236px
                     AutoFitContent = true,
@@ -73,7 +73,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var card = new Card
+                using var card = new ZCard
                 {
                     Width = 300,
                     Title = "Redirect Test"

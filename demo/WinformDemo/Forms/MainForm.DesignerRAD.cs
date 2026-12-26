@@ -19,7 +19,7 @@ using ZeroUI.WinForms.Industrial;
 using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.PivotGrid;
 using ZeroUI.WinForms.Theme;
-using ZeroTabPage = ZeroUI.WinForms.Navigation.ZeroTabPage;
+using ZeroTabPage = ZeroUI.WinForms.Navigation.TabPageEx;
 
 namespace ZeroUI.Samples.WinformDemo.Forms
 {
@@ -32,7 +32,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private ZPivotGrid _designerPivotGrid = null!;
         private TextBox _txtGeneratedCode = null!;
 
-        private void InitializeDesignerRadDemo(ZeroTabPage targetTab)
+        private void InitializeDesignerRadDemo(TabPageEx targetTab)
         {
             var pnlContainer = new Panel
             {
@@ -44,7 +44,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Top Header Card
-            var headerCard = new ZeroUI.WinForms.Containers.ZeroCard
+            var headerCard = new ZeroUI.WinForms.Containers.ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 72,
@@ -122,16 +122,16 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Top Area: Live Component Tabs
-            var tabsPreview = new ZeroTabControl
+            var tabsPreview = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 34,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
             // Tab 1: Live ZGrid
-            var tabGrid = new ZeroTabPage("Live ZGrid Preview", "⚡", page =>
+            var tabGrid = new TabPageEx("Live ZGrid Preview", "⚡", page =>
             {
                 _designerGrid = new ZGrid
                 {
@@ -166,7 +166,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             });
 
             // Tab 2: Live ZChart
-            var tabChart = new ZeroTabPage("Live ZChart Preview", "📊", page =>
+            var tabChart = new TabPageEx("Live ZChart Preview", "📊", page =>
             {
                 _designerChart = new ZChart
                 {
@@ -191,7 +191,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             });
 
             // Tab 3: Live ZTreeList
-            var tabTreeList = new ZeroTabPage("Live ZTreeList Preview", "🌳", page =>
+            var tabTreeList = new TabPageEx("Live ZTreeList Preview", "🌳", page =>
             {
                 _designerTreeList = new ZTreeList
                 {
@@ -221,7 +221,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             });
 
             // Tab 4: Live ZPivotGrid
-            var tabPivot = new ZeroTabPage("Live ZPivotGrid Preview", "🔄", page =>
+            var tabPivot = new TabPageEx("Live ZPivotGrid Preview", "🔄", page =>
             {
                 _designerPivotGrid = new ZPivotGrid
                 {
@@ -257,7 +257,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             });
 
             // Tab 5: Live SCADA Radial Gauge
-            var tabGauge = new ZeroTabPage("Live SCADA Gauge Preview", "🎛️", page =>
+            var tabGauge = new TabPageEx("Live SCADA Gauge Preview", "🎛️", page =>
             {
                 var pnlGaugeContainer = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(20, 24, 34) };
 

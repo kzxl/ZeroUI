@@ -491,14 +491,14 @@ namespace ZeroUI.WinForms.Design.Forms
             if (grid == null) return string.Empty;
             var sb = new System.Text.StringBuilder();
             sb.AppendLine("<!-- ZeroUI DataGrid (WPF XAML) -->");
-            sb.AppendLine($"<z:ZeroGridControl ShowAutoFilterRow=\"{grid.ShowAutoFilterRow.ToString().ToLower()}\" ShowGroupPanel=\"{grid.ShowGroupPanel.ToString().ToLower()}\">");
-            sb.AppendLine("    <z:ZeroGridControl.Columns>");
+            sb.AppendLine($"<z:ZGrid ShowAutoFilterRow=\"{grid.ShowAutoFilterRow.ToString().ToLower()}\" ShowGroupPanel=\"{grid.ShowGroupPanel.ToString().ToLower()}\">");
+            sb.AppendLine("    <z:ZGrid.Columns>");
             foreach (var col in grid.Columns)
             {
                 sb.AppendLine($"        <z:ZeroColumn FieldName=\"{col.FieldName}\" HeaderText=\"{col.HeaderText}\" Width=\"{col.Width}\" Alignment=\"{col.Alignment}\" IsVisible=\"{col.IsVisible.ToString().ToLower()}\" />");
             }
-            sb.AppendLine("    </z:ZeroGridControl.Columns>");
-            sb.AppendLine("</z:ZeroGridControl>");
+            sb.AppendLine("    </z:ZGrid.Columns>");
+            sb.AppendLine("</z:ZGrid>");
             return sb.ToString();
         }
 

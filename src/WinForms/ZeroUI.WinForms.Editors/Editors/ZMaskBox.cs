@@ -291,24 +291,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ZMaskBox"/>.
-    /// </summary>
-    [Obsolete("ZeroMaskedTextBox is deprecated and will be removed in 5 release cycles. Please migrate to ZMaskBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroMaskedTextBox : ZMaskBox { }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMaskBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MaskBox is deprecated and will be removed in 5 release cycles. Please migrate to ZMaskBox instead.")]
-    [ToolboxItem(false)]
-    public class MaskBox : ZMaskBox
-    {
-    }
-
-    #endregion
+#endregion
 }

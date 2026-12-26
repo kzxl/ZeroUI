@@ -502,15 +502,5 @@ namespace ZeroUI.WinForms.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEdgewiseMeter"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EdgewiseMeter is deprecated and will be removed in 5 release cycles. Please migrate to ZEdgewiseMeter instead.")]
-    [ToolboxItem(false)]
-    public class EdgewiseMeter : ZEdgewiseMeter
-    {
-    }
-
-    #endregion
+#endregion
 }

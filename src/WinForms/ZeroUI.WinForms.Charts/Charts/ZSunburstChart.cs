@@ -295,15 +295,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSunburstChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SunburstChart is deprecated and will be removed in 5 release cycles. Please migrate to ZSunburstChart instead.")]
-    [ToolboxItem(false)]
-    public class SunburstChart : ZSunburstChart
-    {
-    }
-
-    #endregion
+#endregion
 }

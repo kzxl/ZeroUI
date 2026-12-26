@@ -106,29 +106,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZOscilloscope"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroOscilloscope is deprecated and will be removed in 5 release cycles. Please migrate to ZOscilloscope instead.")]
-    [ToolboxItem(false)]
-    public class ZeroOscilloscope : ZOscilloscope
-    {
-        public ZeroOscilloscope() : base() { }
-        public ZeroOscilloscope(int bufferCapacity) : base(bufferCapacity) { }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZOscilloscope"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Oscilloscope is deprecated and will be removed in 5 release cycles. Please migrate to ZOscilloscope instead.")]
-    [ToolboxItem(false)]
-    public class Oscilloscope : ZOscilloscope
-    {
-    }
-
-    #endregion
+#endregion
 }

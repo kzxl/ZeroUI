@@ -312,27 +312,7 @@ namespace ZeroUI.WinForms.Warehouse
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZStockMovementTimeline"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroStockMovementTimeline is deprecated and will be removed in 5 release cycles. Please migrate to ZStockMovementTimeline instead.")]
-    [ToolboxItem(false)]
-    public class ZeroStockMovementTimeline : ZStockMovementTimeline
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStockMovementTimeline"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StockMovementTimeline is deprecated and will be removed in 5 release cycles. Please migrate to ZStockMovementTimeline instead.")]
-    [ToolboxItem(false)]
-    public class StockMovementTimeline : ZStockMovementTimeline
-    {
-    }
-
-    #endregion
+#endregion
 }

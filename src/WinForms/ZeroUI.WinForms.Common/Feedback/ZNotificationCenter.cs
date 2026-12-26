@@ -611,11 +611,4 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    [Obsolete("Use ZNotificationCenter instead.")]
-    [ToolboxItem(false)]
-    public class NotificationCenterControl : ZNotificationCenter { }
-
-    [Obsolete("Use ZNotificationCenter instead.")]
-    [ToolboxItem(false)]
-    public class ZeroNotificationCenter : ZNotificationCenter { }
 }

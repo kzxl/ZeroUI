@@ -20,11 +20,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroWaterQualityDashboard is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroWaterQualityDashboard : ZWaterQualityDashboard { }
-
-    [Obsolete("WaterQualityDashboard is deprecated.")]
-    [ToolboxItem(false)]
-    public class WaterQualityDashboard : ZWaterQualityDashboard { }
 }

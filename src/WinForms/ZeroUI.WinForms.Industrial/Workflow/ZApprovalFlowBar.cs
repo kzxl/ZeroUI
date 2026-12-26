@@ -410,15 +410,5 @@ namespace ZeroUI.WinForms.Workflow
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZApprovalFlowBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ApprovalFlowBar is deprecated and will be removed in 5 release cycles. Please migrate to ZApprovalFlowBar instead.")]
-    [ToolboxItem(false)]
-    public class ApprovalFlowBar : ZApprovalFlowBar
-    {
-    }
-
-    #endregion
+#endregion
 }

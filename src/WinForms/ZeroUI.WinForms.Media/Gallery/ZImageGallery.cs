@@ -19,6 +19,7 @@ namespace ZeroUI.WinForms.Media
         public int SlideShowInterval { get; set; }
 
         public event EventHandler? ImageChanged;
+        protected virtual void OnImageChanged(EventArgs e) => ImageChanged?.Invoke(this, e);
 
         public ZImageGallery()
         {
@@ -41,14 +42,6 @@ namespace ZeroUI.WinForms.Media
             e.Graphics.Clear(ZeroTheme.Colors.Surface);
         }
 
-        
-    }
+}
 
-    [Obsolete("ImageGallery is deprecated and will be removed in 5 release cycles. Please migrate to ZImageGallery instead.")]
-    [ToolboxItem(false)]
-    public class ImageGallery : ZImageGallery { }
-
-    [Obsolete("ZeroImageGallery is deprecated. Please use ZImageGallery instead.")]
-    [ToolboxItem(false)]
-    public class ZeroImageGallery : ZImageGallery { }
 }

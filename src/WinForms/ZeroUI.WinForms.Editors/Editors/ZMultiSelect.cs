@@ -542,11 +542,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    [Obsolete("MultiSelect is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiSelect instead.")]
-    [ToolboxItem(false)]
-    public class MultiSelect : ZMultiSelect { }
-
-    [Obsolete("ZeroMultiSelect is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiSelect instead.")]
-    [ToolboxItem(false)]
-    public class ZeroMultiSelect : ZMultiSelect { }
 }

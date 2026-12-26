@@ -225,7 +225,4 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    [Obsolete("ZeroAvatar is deprecated and will be removed in 5 release cycles. Please migrate to ZAvatar instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAvatar : ZAvatar { }
 }

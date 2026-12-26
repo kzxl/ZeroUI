@@ -285,13 +285,5 @@ namespace ZeroUI.WinForms.Media
 
     #region Backward Compatibility Shims
 
-    [Obsolete("DocumentDeskew is deprecated. Please migrate to ZDocumentDeskew instead.")]
-    [ToolboxItem(false)]
-    public class DocumentDeskew : ZDocumentDeskew { }
-
-    [Obsolete("ZeroDocumentDeskew is deprecated. Please migrate to ZDocumentDeskew instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDocumentDeskew : ZDocumentDeskew { }
-
-    #endregion
+#endregion
 }

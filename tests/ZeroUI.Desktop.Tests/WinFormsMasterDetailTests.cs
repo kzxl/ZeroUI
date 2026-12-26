@@ -27,7 +27,7 @@ namespace ZeroUI.Desktop.Tests
             StaTestRunner.Run(() =>
             {
                 using var form = new Form { Size = new Size(800, 600) };
-                using var grid = new GridControl
+                using var grid = new ZGrid
                 {
                     Dock = DockStyle.Fill,
                     EnableMasterDetail = true,
@@ -50,7 +50,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.MasterRowGetChildData += (s, e) =>
                 {
                     childDataRequested = true;
-                    var childGrid = new GridControl
+                    var childGrid = new ZGrid
                     {
                         Dock = DockStyle.None,
                         RowHeight = 25
@@ -80,7 +80,7 @@ namespace ZeroUI.Desktop.Tests
                 Control? detailCtrl = null;
                 foreach (Control c in grid.Controls)
                 {
-                    if (c is GridControl)
+                    if (c is ZGrid)
                     {
                         detailCtrl = c;
                         break;
@@ -108,7 +108,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                using var grid = new GridControl
+                using var grid = new ZGrid
                 {
                     EnableMasterDetail = true,
                     DetailRowHeight = 160,

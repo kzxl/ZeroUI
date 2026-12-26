@@ -268,27 +268,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPolylinePipeFlow"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPolylinePipeFlow is deprecated and will be removed in 5 release cycles. Please migrate to ZPolylinePipeFlow instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPolylinePipeFlow : ZPolylinePipeFlow
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPolylinePipeFlow"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PolylinePipeFlow is deprecated and will be removed in 5 release cycles. Please migrate to ZPolylinePipeFlow instead.")]
-    [ToolboxItem(false)]
-    public class PolylinePipeFlow : ZPolylinePipeFlow
-    {
-    }
-
-    #endregion
+#endregion
 }

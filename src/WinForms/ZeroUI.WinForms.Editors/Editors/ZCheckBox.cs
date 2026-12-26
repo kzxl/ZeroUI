@@ -406,25 +406,5 @@ namespace ZeroUI.WinForms.Editors
     /// </summary>
     public class ZCheckEdit : ZCheckBox { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCheckBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CheckEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckBox instead.")]
-    [ToolboxItem(false)]
-    public class CheckEdit : ZCheckBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCheckBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCheckBox is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroCheckBox : ZCheckBox
-    {
-    }
-
-    #endregion
+#endregion
 }

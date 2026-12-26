@@ -298,15 +298,5 @@ namespace ZeroUI.WinForms.Bms
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChillerPlant"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChillerPlant is deprecated and will be removed in 5 release cycles. Please migrate to ZChillerPlant instead.")]
-    [ToolboxItem(false)]
-    public class ChillerPlant : ZChillerPlant
-    {
-    }
-
-    #endregion
+#endregion
 }

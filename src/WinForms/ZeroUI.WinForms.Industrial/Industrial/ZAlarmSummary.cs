@@ -419,13 +419,5 @@ namespace ZeroUI.WinForms.Industrial
     
     #region Backward Compatibility Shims
 
-    [Obsolete("AlarmSummary is deprecated. Please migrate to ZAlarmSummary instead.")]
-    [ToolboxItem(false)]
-    public class AlarmSummary : ZAlarmSummary { }
-
-    [Obsolete("ZeroAlarmSummary is deprecated. Please migrate to ZAlarmSummary instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAlarmSummary : ZAlarmSummary { }
-
-    #endregion
+#endregion
 }

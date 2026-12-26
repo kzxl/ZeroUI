@@ -339,27 +339,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDefectMatrix"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDefectMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZDefectMatrix instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDefectMatrix : ZDefectMatrix
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDefectMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DefectMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZDefectMatrix instead.")]
-    [ToolboxItem(false)]
-    public class DefectMatrix : ZDefectMatrix
-    {
-    }
-
-    #endregion
+#endregion
 }

@@ -318,26 +318,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZRadioGroup"/>.
-    /// </summary>
-    [Obsolete("ZeroRadioGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioGroup instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRadioGroup : ZRadioGroup
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadioGroup"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadioGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioGroup instead.")]
-    [ToolboxItem(false)]
-    public class RadioGroup : ZRadioGroup
-    {
-    }
-
-    #endregion
+#endregion
 }

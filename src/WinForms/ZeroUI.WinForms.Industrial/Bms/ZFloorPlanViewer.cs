@@ -13,17 +13,11 @@ namespace ZeroUI.WinForms.Industrial
         public System.Collections.Generic.List<SensorPin> Sensors { get; set; } = new System.Collections.Generic.List<SensorPin>();
         public bool ShowSensorValues { get; set; }
         public event EventHandler SensorClicked;
+        protected virtual void OnSensorClicked(EventArgs e) => SensorClicked?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroFloorPlanViewer is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroFloorPlanViewer : ZFloorPlanViewer { }
-
-    [Obsolete("FloorPlanViewer is deprecated.")]
-    [ToolboxItem(false)]
-    public class FloorPlanViewer : ZFloorPlanViewer { }
 }

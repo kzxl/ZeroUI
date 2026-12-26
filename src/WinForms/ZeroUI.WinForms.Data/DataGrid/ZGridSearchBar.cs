@@ -167,8 +167,7 @@ namespace ZeroUI.WinForms.DataGrid
             };
             _btnExport.Click += (s, e) => ExportClicked?.Invoke(this, EventArgs.Empty);
 
-
-            Controls.Add(_searchBox);
+Controls.Add(_searchBox);
             Controls.Add(_lblMatchCount);
             Controls.Add(_btnDensity);
             Controls.Add(_btnExport);
@@ -185,8 +184,7 @@ namespace ZeroUI.WinForms.DataGrid
             Invalidate();
         }
 
-
-        public void TriggerExport()
+public void TriggerExport()
         {
             ExportClicked?.Invoke(this, EventArgs.Empty);
         }
@@ -228,8 +226,7 @@ namespace ZeroUI.WinForms.DataGrid
                 return false;
             });
 
-
-            UpdateCountBadge();
+UpdateCountBadge();
         }
 
         public void UpdateCountBadge()
@@ -274,24 +271,5 @@ namespace ZeroUI.WinForms.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridSearchBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridSearchBar is deprecated and will be removed in 5 release cycles. Please migrate to ZGridSearchBar instead.")]
-    [ToolboxItem(false)]
-    public class GridSearchBar : ZGridSearchBar
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridSearchBar"/>.
-    /// </summary>
-    [Obsolete("ZeroGridSearchBar is deprecated. Please use ZGridSearchBar instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGridSearchBar : ZGridSearchBar
-    {
-    }
-
-    #endregion
+#endregion
 }

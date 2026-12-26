@@ -731,26 +731,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZLookUpEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroLookup is deprecated and will be removed in 5 release cycles. Please migrate to ZLookUpEdit instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLookup : ZLookUpEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZLookUpEdit instead.")]
-    [ToolboxItem(false)]
-    public class LookUpEdit : ZLookUpEdit
-    {
-    }
-
-    #endregion
+#endregion
 }

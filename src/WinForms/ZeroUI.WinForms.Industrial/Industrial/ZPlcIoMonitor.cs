@@ -57,12 +57,9 @@ namespace ZeroUI.WinForms.Industrial
             BackColor = Color.Transparent;
             Font = new Font("Segoe UI", 8f);
 
+}
 
-        }
-
-
-
-        protected override void Dispose(bool disposing)
+protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
@@ -235,27 +232,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlcIoMonitor"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroPlcIoMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZPlcIoMonitor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPlcIoMonitor : ZPlcIoMonitor
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlcIoMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PlcIoMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZPlcIoMonitor instead.")]
-    [ToolboxItem(false)]
-    public class PlcIoMonitor : ZPlcIoMonitor
-    {
-    }
-
-    #endregion
+#endregion
 }

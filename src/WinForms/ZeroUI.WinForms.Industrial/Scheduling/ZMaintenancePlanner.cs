@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 namespace ZeroUI.WinForms.Industrial.Scheduling
 {
     /// <summary>
@@ -39,6 +38,4 @@ namespace ZeroUI.WinForms.Industrial.Scheduling
         }
     }
 
-    [Obsolete("Use ZMaintenancePlanner instead.")]
-    public class ZeroMaintenancePlanner : ZMaintenancePlanner { }
 }

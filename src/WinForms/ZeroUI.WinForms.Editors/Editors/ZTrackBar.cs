@@ -433,26 +433,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZTrackBar"/>.
-    /// </summary>
-    [Obsolete("ZeroSlider is deprecated and will be removed in 5 release cycles. Please migrate to ZTrackBar instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSlider : ZTrackBar
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrackBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TrackBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTrackBar instead.")]
-    [ToolboxItem(false)]
-    public class TrackBarControl : ZTrackBar
-    {
-    }
-
-    #endregion
+#endregion
 }

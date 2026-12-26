@@ -173,29 +173,7 @@ namespace ZeroUI.WinForms.Charts
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSparkline"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroSparkline is deprecated and will be removed in 5 release cycles. Please migrate to ZSparkline instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSparkline : ZSparkline
-    {
-        public ZeroSparkline() : base() { }
-        public ZeroSparkline(int capacity) : base(capacity) { }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSparkline"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Sparkline is deprecated and will be removed in 5 release cycles. Please migrate to ZSparkline instead.")]
-    [ToolboxItem(false)]
-    public class Sparkline : ZSparkline
-    {
-    }
-
-    #endregion
+#endregion
 }

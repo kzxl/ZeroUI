@@ -374,25 +374,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadioButton"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadioButtonControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioButton instead.")]
-    [ToolboxItem(false)]
-    public class RadioButtonControl : ZRadioButton
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadioButton"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRadioButton is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioButton instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRadioButton : ZRadioButton
-    {
-    }
-
-    #endregion
+#endregion
 }

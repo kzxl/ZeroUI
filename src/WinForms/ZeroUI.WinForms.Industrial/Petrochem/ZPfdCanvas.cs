@@ -19,11 +19,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroPfdCanvas is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroPfdCanvas : ZPfdCanvas { }
-
-    [Obsolete("PfdCanvas is deprecated.")]
-    [ToolboxItem(false)]
-    public class PfdCanvas : ZPfdCanvas { }
 }

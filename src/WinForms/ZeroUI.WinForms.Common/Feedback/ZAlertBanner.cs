@@ -235,27 +235,7 @@ namespace ZeroUI.WinForms.Feedback
             ZeroUIConfig.CreateRoundedRectangle(rect, radius);
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlertBanner"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroAlertBanner is deprecated and will be removed in 5 release cycles. Please migrate to ZAlertBanner instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAlertBanner : ZAlertBanner
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlertBanner"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AlertBanner is deprecated and will be removed in 5 release cycles. Please migrate to ZAlertBanner instead.")]
-    [ToolboxItem(false)]
-    public class AlertBanner : ZAlertBanner
-    {
-    }
-
-    #endregion
+#endregion
 }

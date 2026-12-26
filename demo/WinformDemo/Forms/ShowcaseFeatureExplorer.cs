@@ -520,7 +520,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // 1. UI & DATA
             _allItems.Add(new ShowcaseFeatureItem(
                 "feat_design_rad", "Visual Designers & RAD Suite", "UI & Data", "🛠️", "RAD SUITE", Color.FromArgb(14, 165, 233),
-                "Enterprise visual design tools: Smart Tag Action Lists, In-Place Grid/TreeList/Chart Wizards, Modal Threshold/Palette UITypeEditors, and 1-Click C#/XAML Code Generation.",
+                "Enterprise visual design tools: Smart Tag Action Lists, In-Place Grid/ZTreeList/Chart Wizards, Modal Threshold/Palette UITypeEditors, and 1-Click C#/XAML Code Generation.",
                 @"// Launch Visual Studio In-Place Designers & Wizards
 using var gridDesigner = new GridDesignerForm(myZGrid);
 gridDesigner.ShowDialog();
@@ -534,12 +534,12 @@ treeDesigner.ShowDialog();"
 
             _allItems.Add(new ShowcaseFeatureItem(
                 "feat_components", "UI Components & Editors", "UI & Data", "🎨", "CATALOG", Color.FromArgb(59, 130, 246),
-                "Comprehensive control suite: ButtonEdit, CalcEdit, ColorPick, Rating, RangeSlider, PictureEdit, TreeList, PropertyGrid, PivotGrid, FilterControl, Wizard, etc.",
+                "Comprehensive control suite: ZButtonEdit, ZCalcEdit, ColorPick, Rating, ZRangeSlider, ZPictureEdit, ZTreeList, PropertyGrid, PivotGrid, ZFilterControl, Wizard, etc.",
                 @"// ZeroUI Components & Editors Suite
 var btnEdit = new ZButtonEdit();
 var calc = new ZCalcEdit { Value = 18450.75m };
 var rating = new ZRatingControl { Value = 4.5m };
-var propGrid = new PropertyGridControl();
+var propGrid = new ZPropertyGrid();
 var pivotGrid = new ZPivotGrid();"
             ));
 
@@ -547,7 +547,7 @@ var pivotGrid = new ZPivotGrid();"
                 "feat_datagrid", "DataGrid & Benchmarks", "UI & Data", "⚡", "10M ROWS", Color.FromArgb(16, 185, 129),
                 "Zero-allocation virtual data grid smoothly scrolling up to 10,000,000 rows with Auto-filter, Grouping, Summaries, Banded Headers, and standard DataGridView comparison.",
                 @"// Initialize High-Volume Virtual DataGrid
-var grid = new ZeroGridControl();
+var grid = new ZGrid();
 grid.VirtualMode = true;
 grid.RowCount = 10_000_000;
 grid.ShowAutoFilterRow = true;
@@ -579,7 +579,7 @@ var kanban = new ZKanbanBoard();"
                 "feat_warehouse", "Warehouse & Logistics", "Operations & Logistics", "📦", "LOGISTICS", Color.FromArgb(16, 185, 129),
                 "GS1-128 barcode receiving station, FEFO/FIFO lot traceability, and 2D/3D visual warehouse rack modeling (WMS).",
                 @"// Warehouse Workstation & Traceability
-var scanner = new BarcodeScanControl();
+var scanner = new ZBarcodeScan();
 var timeline = new ZStockMovementTimeline();
 var rack = new ZWarehouseRack();"
             ));
@@ -608,7 +608,7 @@ var ipMatrix = new ZIpMatrix();"
                 "8 domain verticals: Gantt schedule, Energy & Smart Grid, Oil & Gas, Pharma ISA-88, Water Treatment, HVAC/BMS, Lab & AGV/ASRS Robotics.",
                 @"// Industrial Domain Solutions
 var gantt = new ZGantt();
-var sld = new SingleLineDiagram();
+var sld = new ZSingleLineDiagram();
 var column = new ZDistillationColumn();
 var bioreactor = new ZBioreactorVessel();"
             ));

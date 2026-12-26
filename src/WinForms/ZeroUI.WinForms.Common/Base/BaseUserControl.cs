@@ -148,9 +148,4 @@ namespace ZeroUI.WinForms.Base
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="BaseUserControl"/>.
-    /// </summary>
-    [Obsolete("Use BaseUserControl instead.")]
-    public class ZeroUserControl : BaseUserControl { }
 }

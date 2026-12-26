@@ -400,15 +400,5 @@ namespace ZeroUI.WinForms.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEsdMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EsdMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZEsdMatrix instead.")]
-    [ToolboxItem(false)]
-    public class EsdMatrix : ZEsdMatrix
-    {
-    }
-
-    #endregion
+#endregion
 }

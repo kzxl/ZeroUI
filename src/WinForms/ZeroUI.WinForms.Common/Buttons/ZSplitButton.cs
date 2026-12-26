@@ -397,15 +397,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSplitButton"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SplitButton is deprecated and will be removed in 5 release cycles. Please migrate to ZSplitButton instead.")]
-    [ToolboxItem(false)]
-    public class SplitButton : ZSplitButton
-    {
-    }
-
-    #endregion
+#endregion
 }

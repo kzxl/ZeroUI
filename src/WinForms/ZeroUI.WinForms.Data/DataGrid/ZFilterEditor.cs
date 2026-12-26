@@ -336,15 +336,5 @@ namespace ZeroUI.WinForms.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFilterEditor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FilterEditorControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFilterEditor instead.")]
-    [ToolboxItem(false)]
-    public class FilterEditorControl : ZFilterEditor
-    {
-    }
-
-    #endregion
+#endregion
 }

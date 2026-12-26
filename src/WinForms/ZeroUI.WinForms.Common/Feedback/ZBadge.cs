@@ -191,24 +191,7 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBadge"/>.
-    /// </summary>
-    [Obsolete("ZeroBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZBadge instead.")]
-    [ToolboxItem(false)]
-    public class ZeroBadge : ZBadge { }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBadge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Badge is deprecated and will be removed in 5 release cycles. Please migrate to ZBadge instead.")]
-    [ToolboxItem(false)]
-    public class Badge : ZBadge
-    {
-    }
-
-    #endregion
+#endregion
 }

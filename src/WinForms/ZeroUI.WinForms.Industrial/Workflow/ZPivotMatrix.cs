@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 namespace ZeroUI.WinForms.Industrial.Workflow
 {
     /// <summary>
@@ -39,6 +38,4 @@ namespace ZeroUI.WinForms.Industrial.Workflow
         }
     }
 
-    [Obsolete("Use ZPivotMatrix instead.")]
-    public class ZeroPivotMatrix : ZPivotMatrix { }
 }

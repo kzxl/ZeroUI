@@ -799,7 +799,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    [Obsolete("Use ZAutoComplete instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAutoComplete : ZAutoComplete { }
 }

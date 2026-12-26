@@ -347,7 +347,7 @@ namespace ZeroUI.Desktop.Tests
                 Assert.Contains("Columns.Add", cs);
 
                 Assert.NotNull(xaml);
-                Assert.Contains("ZeroGridControl", xaml);
+                Assert.Contains("ZGrid", xaml);
                 Assert.Contains("ZeroColumn", xaml);
             });
         }

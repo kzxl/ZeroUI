@@ -369,27 +369,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpcChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroSpcChart is deprecated and will be removed in 5 release cycles. Please migrate to ZSpcChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSpcChart : ZSpcChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpcChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SpcChart is deprecated and will be removed in 5 release cycles. Please migrate to ZSpcChart instead.")]
-    [ToolboxItem(false)]
-    public class SpcChart : ZSpcChart
-    {
-    }
-
-    #endregion
+#endregion
 }

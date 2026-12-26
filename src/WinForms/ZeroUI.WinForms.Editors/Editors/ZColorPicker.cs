@@ -596,27 +596,7 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Legacy alias for ColorPickEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroColorPicker is deprecated and will be removed in 5 release cycles. Please migrate to ZColorPicker instead.")]
-    [ToolboxItem(false)]
-    public class ZeroColorPicker : ZColorPicker
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorPicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColorPickEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZColorPicker instead.")]
-    [ToolboxItem(false)]
-    public class ColorPickEdit : ZColorPicker
-    {
-    }
-
-    #endregion
+#endregion
 }

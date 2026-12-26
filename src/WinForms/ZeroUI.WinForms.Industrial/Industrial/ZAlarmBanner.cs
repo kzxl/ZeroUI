@@ -307,15 +307,5 @@ namespace ZeroUI.WinForms.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlarmBanner"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AlarmBannerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZAlarmBanner instead.")]
-    [ToolboxItem(false)]
-    public class AlarmBannerControl : ZAlarmBanner
-    {
-    }
-
-    #endregion
+#endregion
 }

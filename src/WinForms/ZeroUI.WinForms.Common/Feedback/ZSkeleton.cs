@@ -173,29 +173,7 @@ namespace ZeroUI.WinForms.Feedback
         }
     }
 
-    [Obsolete("Use SkeletonControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSkeleton : SkeletonControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("Use SkeletonControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSkeletonControl : ZSkeleton
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSkeleton"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SkeletonControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSkeleton instead.")]
-    [ToolboxItem(false)]
-    public class SkeletonControl : ZSkeleton
-    {
-    }
-
-    #endregion
+#endregion
 }

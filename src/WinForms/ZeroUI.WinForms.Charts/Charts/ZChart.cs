@@ -65,8 +65,7 @@ namespace ZeroUI.WinForms.Charts
         private int _hoveredPieSliceIndex = -1;
         private readonly List<RectangleF> _legendHitBoxes = new List<RectangleF>();
 
-
-        public List<ChartSeries> Series { get; } = new List<ChartSeries>();
+public List<ChartSeries> Series { get; } = new List<ChartSeries>();
 
         [Category("Appearance")]
         [DefaultValue("")]
@@ -621,8 +620,7 @@ namespace ZeroUI.WinForms.Charts
                 }
             }
 
-
-            // 3. Render Visualizations per Series
+// 3. Render Visualizations per Series
             foreach (var series in visibleSeries)
             {
                 var effectiveType = series.ChartTypeOverride ?? _chartType;
@@ -1296,8 +1294,7 @@ namespace ZeroUI.WinForms.Charts
 
         #endregion
 
-    
-    private void OnThemeChanged(object sender, EventArgs e) => Invalidate();
+private void OnThemeChanged(object sender, EventArgs e) => Invalidate();
 
     protected override void Dispose(bool disposing)
     {
@@ -1310,48 +1307,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroChart is deprecated. Please use ChartControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroChart : ChartControl
-    {
-        public new ZeroUI.WinForms.Charts.Model.ZeroChartLegendPosition LegendPosition
-        {
-            get => (ZeroUI.WinForms.Charts.Model.ZeroChartLegendPosition)base.LegendPosition;
-            set => base.LegendPosition = (ZeroUI.WinForms.Charts.Model.ChartLegendPosition)value;
-        }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-        public new ZeroUI.WinForms.Charts.Model.ZeroChartType ChartType
-        {
-            get => (ZeroUI.WinForms.Charts.Model.ZeroChartType)base.ChartType;
-            set => base.ChartType = (ZeroUI.WinForms.Charts.Model.ChartType)value;
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZChart"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroChartControl is deprecated and will be removed in 5 release cycles. Please migrate to ZChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroChartControl : ZeroChart
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChartControl is deprecated and will be removed in 5 release cycles. Please migrate to ZChart instead.")]
-    [ToolboxItem(false)]
-    public class ChartControl : ZChart
-    {
-    }
-
-    #endregion
+#endregion
 }

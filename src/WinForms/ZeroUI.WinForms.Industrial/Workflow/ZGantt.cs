@@ -1172,37 +1172,7 @@ namespace ZeroUI.WinForms.Workflow
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGantt"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGanttChart is deprecated. Please use GanttControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGanttChart : GanttControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGantt"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGanttControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGantt instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGanttControl : ZGantt
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGantt"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GanttControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGantt instead.")]
-    [ToolboxItem(false)]
-    public class GanttControl : ZGantt
-    {
-    }
-
-    #endregion
+#endregion
 }

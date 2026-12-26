@@ -451,15 +451,5 @@ namespace ZeroUI.WinForms.Navigation
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBreadcrumb"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BreadcrumbControl is deprecated and will be removed in 5 release cycles. Please migrate to ZBreadcrumb instead.")]
-    [ToolboxItem(false)]
-    public class BreadcrumbControl : ZBreadcrumb
-    {
-    }
-
-    #endregion
+#endregion
 }

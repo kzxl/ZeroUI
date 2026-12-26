@@ -254,7 +254,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    [Obsolete("ZeroPasswordBox is deprecated. Use ZPasswordBox instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPasswordBox : ZPasswordBox { }
 }

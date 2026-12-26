@@ -219,9 +219,4 @@ namespace ZeroUI.WinForms.Base
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="BaseForm"/>.
-    /// </summary>
-    [Obsolete("Use BaseForm instead.")]
-    public class ZeroForm : BaseForm { }
 }

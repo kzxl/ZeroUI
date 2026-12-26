@@ -32,15 +32,4 @@ namespace ZeroUI.WinForms.Charts.Model
         public override string ToString() => $"{Label}: {Value}";
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ChartPoint"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroChartPoint is deprecated. Please use ChartPoint instead.")]
-    public class ZeroChartPoint : ChartPoint
-    {
-        public ZeroChartPoint() : base() { }
-        public ZeroChartPoint(string label, double value, Color? colorOverride = null) : base(label, value, colorOverride) { }
-        public ZeroChartPoint(double value, string? formattedValue = null) : base(value, formattedValue) { }
-    }
 }

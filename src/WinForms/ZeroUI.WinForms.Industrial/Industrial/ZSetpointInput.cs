@@ -214,27 +214,7 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSetpointInput"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroSetpointInput is deprecated and will be removed in 5 release cycles. Please migrate to ZSetpointInput instead.")]
-    [ToolboxItem(false)]
-    public class ZeroSetpointInput : ZSetpointInput
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSetpointInput"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SetpointInput is deprecated and will be removed in 5 release cycles. Please migrate to ZSetpointInput instead.")]
-    [ToolboxItem(false)]
-    public class SetpointInput : ZSetpointInput
-    {
-    }
-
-    #endregion
+#endregion
 }

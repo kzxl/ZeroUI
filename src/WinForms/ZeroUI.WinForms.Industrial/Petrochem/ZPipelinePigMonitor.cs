@@ -340,15 +340,5 @@ namespace ZeroUI.WinForms.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPipelinePigMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PipelinePigMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZPipelinePigMonitor instead.")]
-    [ToolboxItem(false)]
-    public class PipelinePigMonitor : ZPipelinePigMonitor
-    {
-    }
-
-    #endregion
+#endregion
 }

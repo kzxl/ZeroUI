@@ -11,7 +11,7 @@ using ZeroUI.WinForms.DataGrid.Repositories;
 using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.Overlays;
 using ZeroUI.WinForms.Theme;
-using ZeroTabPage = ZeroUI.WinForms.Navigation.ZeroTabPage;
+using ZeroTabPage = ZeroUI.WinForms.Navigation.TabPageEx;
 
 namespace ZeroUI.Samples.WinformDemo.Forms
 {
@@ -46,17 +46,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             public decimal Price { get; set; }
         }
 
-        private void InitializeMasterDetailDemo(ZeroTabPage targetTab)
+        private void InitializeMasterDetailDemo(TabPageEx targetTab)
         {
             var pnlContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
 
             // Top Summary Card
-            var headerCard = new ZeroCard
+            var headerCard = new ZCard
             {
                 Dock = DockStyle.Top,
                 Height = 85,
                 Title = "DevExpress Parity: Hierarchical Master-Detail & In-Place Multi-Column Lookups",
-                Subtitle = "Deep row nesting with [+] / [-] indicators, on-demand child grid binding, and in-place GridLookupEdit dropdowns."
+                Subtitle = "Deep row nesting with [+] / [-] indicators, on-demand child grid binding, and in-place ZGridLookupEdit dropdowns."
             };
 
             var actionsPanel = new FlowLayoutPanel
@@ -154,7 +154,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Master Grid Setup
-            var masterGrid = new GridControl
+            var masterGrid = new ZGrid
             {
                 Dock = DockStyle.Fill,
                 RowHeight = 38,
@@ -178,7 +178,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 if (e.MasterRowData is DemoOrder order && orderItemsMap.TryGetValue(order.OrderId, out var items))
                 {
-                    var childGrid = new GridControl
+                    var childGrid = new ZGrid
                     {
                         Dock = DockStyle.None,
                         RowHeight = 30,
@@ -235,11 +235,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 var focusedOrder = masterGrid.GetFocusedRow<DemoOrder>();
                 if (focusedOrder != null)
                 {
-                    ZeroToast.Success(this, $"Focused Order: [{focusedOrder.OrderCode}] - {focusedOrder.CustomerName} (${focusedOrder.TotalAmount:N0})");
+                    ZToastNotification.Success(this, $"Focused Order: [{focusedOrder.OrderCode}] - {focusedOrder.CustomerName} (${focusedOrder.TotalAmount:N0})");
                 }
                 else
                 {
-                    ZeroToast.Info(this, "Please select an Order row in the Master Grid first.");
+                    ZToastNotification.Info(this, "Please select an Order row in the Master Grid first.");
                 }
             };
 

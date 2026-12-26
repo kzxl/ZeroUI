@@ -387,27 +387,7 @@ namespace ZeroUI.WinForms.Charts
 
 }
 
-    /// <summary>
-    /// Legacy alias for FunnelChart.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroFunnelChart is deprecated and will be removed in 5 release cycles. Please migrate to ZFunnelChart instead.")]
-    [ToolboxItem(false)]
-    public class ZeroFunnelChart : ZFunnelChart
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFunnelChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FunnelChart is deprecated and will be removed in 5 release cycles. Please migrate to ZFunnelChart instead.")]
-    [ToolboxItem(false)]
-    public class FunnelChart : ZFunnelChart
-    {
-    }
-
-    #endregion
+#endregion
 }

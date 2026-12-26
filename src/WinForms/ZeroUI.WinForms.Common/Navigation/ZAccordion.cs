@@ -588,39 +588,7 @@ namespace ZeroUI.WinForms.Navigation
         }
     }
 
-    [Obsolete("Use AccordionItem instead.")]
-    public class ZeroAccordionItem : AccordionItem
-    {
-        public ZeroAccordionItem() : base() { }
-        public ZeroAccordionItem(string text, string? glyph = null, EventHandler? onClick = null, string? badge = null)
-            : base(text, glyph, onClick, badge) { }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("Use AccordionGroup instead.")]
-    public class ZeroAccordionGroup : AccordionGroup
-    {
-        public ZeroAccordionGroup() : base() { }
-        public ZeroAccordionGroup(string text, string? glyph = null, bool isExpanded = true)
-            : base(text, glyph, isExpanded) { }
-    }
-
-    [Obsolete("ZeroAccordion is deprecated and will be removed in 5 release cycles. Please migrate to ZAccordion instead.")]
-    [ToolboxItem(false)]
-    public class ZeroAccordion : ZAccordion
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAccordion"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AccordionControl is deprecated and will be removed in 5 release cycles. Please migrate to ZAccordion instead.")]
-    [ToolboxItem(false)]
-    public class AccordionControl : ZAccordion
-    {
-    }
-
-    #endregion
+#endregion
 }

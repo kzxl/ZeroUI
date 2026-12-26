@@ -18,11 +18,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroComfortZoneChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroComfortZoneChart : ZComfortZoneChart { }
-
-    [Obsolete("ComfortZoneChart is deprecated.")]
-    [ToolboxItem(false)]
-    public class ComfortZoneChart : ZComfortZoneChart { }
 }

@@ -1185,65 +1185,7 @@ namespace ZeroUI.WinForms.Docking
 
 }
 
-    [Obsolete("Use DockPosition instead.")]
-    public enum ZeroDockPosition
-    {
-        Left = DockPosition.Left,
-        Right = DockPosition.Right,
-        Top = DockPosition.Top,
-        Bottom = DockPosition.Bottom,
-        Document = DockPosition.Document,
-        Float = DockPosition.Float
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    [Obsolete("Use DockPanelControl instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDockPanel : DockPanelControl
-    {
-        public new ZeroDockPosition DockPosition
-        {
-            get => (ZeroDockPosition)base.DockPosition;
-            set => base.DockPosition = (DockPosition)value;
-        }
-    }
-
-    [Obsolete("Use FloatingWindow instead.")]
-    [ToolboxItem(false)]
-    public class ZeroFloatingWindow : FloatingWindow
-    {
-        public ZeroFloatingWindow(DockManager dockManager, DockPanelControl panel, Rectangle? initialBounds = null)
-            : base(dockManager, panel, initialBounds)
-        {
-        }
-
-        public ZeroFloatingWindow(DockManager dockManager, DockPanelControl panel)
-            : base(dockManager, panel)
-        {
-        }
-
-        public void RedockToManager(ZeroDockPosition targetPosition)
-            => base.RedockToManager((DockPosition)targetPosition);
-    }
-
-    [Obsolete("ZeroDockManager is deprecated and will be removed in 5 release cycles. Please migrate to ZDockManager instead.")]
-    [ToolboxItem(false)]
-    public class ZeroDockManager : ZDockManager
-    {
-        public void AddPanel(DockPanelControl panel, ZeroDockPosition position)
-            => base.AddPanel(panel, (DockPosition)position);
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDockManager"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DockManager is deprecated and will be removed in 5 release cycles. Please migrate to ZDockManager instead.")]
-    [ToolboxItem(false)]
-    public class DockManager : ZDockManager
-    {
-    }
-
-    #endregion
+#endregion
 }

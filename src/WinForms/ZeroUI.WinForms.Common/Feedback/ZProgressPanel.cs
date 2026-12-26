@@ -234,29 +234,7 @@ namespace ZeroUI.WinForms.Feedback
 
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZProgressPanel"/>.
-    /// </summary>
-    [Obsolete("Use ProgressPanel instead.")]
-    public class ProgressPanelControl : ProgressPanel { }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZProgressPanel"/>.
-    /// </summary>
-    [Obsolete("Use ProgressPanel instead.")]
-    public class ZeroProgressPanel : ZProgressPanel { }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZProgressPanel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ProgressPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZProgressPanel instead.")]
-    [ToolboxItem(false)]
-    public class ProgressPanel : ZProgressPanel
-    {
-    }
-
-    #endregion
+#endregion
 }

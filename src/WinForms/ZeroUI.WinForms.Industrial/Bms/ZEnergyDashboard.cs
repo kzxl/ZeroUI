@@ -20,11 +20,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
 
-    [Obsolete("ZeroEnergyDashboard is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroEnergyDashboard : ZEnergyDashboard { }
-
-    [Obsolete("EnergyDashboard is deprecated.")]
-    [ToolboxItem(false)]
-    public class EnergyDashboard : ZEnergyDashboard { }
 }

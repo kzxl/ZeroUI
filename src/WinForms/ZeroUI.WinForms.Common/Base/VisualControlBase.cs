@@ -131,12 +131,5 @@ namespace ZeroUI.WinForms.Base
         #endregion
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="VisualControlBase"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use VisualControlBase instead.")]
-    public abstract class ZeroVisualControlBase : VisualControlBase
-    {
-    }
 }
 

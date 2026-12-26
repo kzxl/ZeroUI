@@ -106,8 +106,7 @@ namespace ZeroUI.WinForms.PivotGrid
             DoubleBuffered = true;
             BackColor = ZeroTheme.Colors.Surface;
 
-
-            _vScrollBar = new VScrollBar
+_vScrollBar = new VScrollBar
             {
                 Dock = DockStyle.Right,
                 Visible = false
@@ -652,26 +651,7 @@ namespace ZeroUI.WinForms.PivotGrid
 
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZPivotGrid"/>.
-    /// </summary>
-    [Obsolete("ZeroPivotGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotGrid instead.")]
-    [ToolboxItem(false)]
-    public class ZeroPivotGrid : ZPivotGrid
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPivotGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PivotGridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotGrid instead.")]
-    [ToolboxItem(false)]
-    public class PivotGridControl : ZPivotGrid
-    {
-    }
-
-    #endregion
+#endregion
 }

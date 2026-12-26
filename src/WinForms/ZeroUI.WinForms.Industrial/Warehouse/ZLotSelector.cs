@@ -538,27 +538,7 @@ namespace ZeroUI.WinForms.Warehouse
         #endregion
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLotSelector"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroLotSelector is deprecated and will be removed in 5 release cycles. Please migrate to ZLotSelector instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLotSelector : ZLotSelector
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLotSelector"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LotSelector is deprecated and will be removed in 5 release cycles. Please migrate to ZLotSelector instead.")]
-    [ToolboxItem(false)]
-    public class LotSelector : ZLotSelector
-    {
-    }
-
-    #endregion
+#endregion
 }

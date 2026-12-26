@@ -6,7 +6,6 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Theme;
 using ZeroUI.WinForms.Base;
 
-
 namespace ZeroUI.WinForms.Industrial.Workflow
 {
     /// <summary>
@@ -14,7 +13,7 @@ namespace ZeroUI.WinForms.Industrial.Workflow
     /// </summary>
     public class ZFacetedFilterBar : ControlBase
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Workflow.Facet> Facets { get; set; } public event EventHandler FilterChanged;
+        public System.Collections.Generic.List<ZeroUI.Core.Workflow.Facet> Facets { get; set; } public event EventHandler FilterChanged; protected virtual void OnFilterChanged(EventArgs e) => FilterChanged?.Invoke(this, e);
 
         public ZFacetedFilterBar()
         {
@@ -39,6 +38,4 @@ namespace ZeroUI.WinForms.Industrial.Workflow
         }
     }
 
-    [Obsolete("Use ZFacetedFilterBar instead.")]
-    public class ZeroFacetedFilterBar : ZFacetedFilterBar { }
 }

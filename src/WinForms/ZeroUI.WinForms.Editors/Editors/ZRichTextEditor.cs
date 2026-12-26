@@ -313,12 +313,4 @@ namespace ZeroUI.WinForms.Editors
         }
     }
 
-    /// <summary>
-    /// Backward compatibility shim.
-    /// </summary>
-    [Obsolete("Use ZRichTextEditor instead.")]
-    [ToolboxItem(false)]
-    public class ZeroRichTextEditor : ZRichTextEditor
-    {
-    }
 }

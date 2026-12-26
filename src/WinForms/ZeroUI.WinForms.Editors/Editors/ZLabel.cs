@@ -412,25 +412,5 @@ namespace ZeroUI.WinForms.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLabel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LabelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZLabel instead.")]
-    [ToolboxItem(false)]
-    public class LabelControl : ZLabel
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLabel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLabel is deprecated and will be removed in 5 release cycles. Please migrate to ZLabel instead.")]
-    [ToolboxItem(false)]
-    public class ZeroLabel : ZLabel
-    {
-    }
-
-    #endregion
+#endregion
 }

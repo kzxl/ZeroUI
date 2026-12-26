@@ -590,27 +590,7 @@ namespace ZeroUI.WinForms.Containers
 
 }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridCard"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroGridCard is deprecated and will be removed in 5 release cycles. Please migrate to ZGridCard instead.")]
-    [ToolboxItem(false)]
-    public class ZeroGridCard : ZGridCard
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridCard is deprecated and will be removed in 5 release cycles. Please migrate to ZGridCard instead.")]
-    [ToolboxItem(false)]
-    public class GridCard : ZGridCard
-    {
-    }
-
-    #endregion
+#endregion
 }

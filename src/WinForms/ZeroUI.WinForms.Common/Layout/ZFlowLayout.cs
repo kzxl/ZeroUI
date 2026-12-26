@@ -314,15 +314,5 @@ namespace ZeroUI.WinForms.Layout
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFlowLayout"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FlowLayoutControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowLayout instead.")]
-    [ToolboxItem(false)]
-    public class FlowLayoutControl : ZFlowLayout
-    {
-    }
-
-    #endregion
+#endregion
 }

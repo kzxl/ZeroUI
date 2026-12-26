@@ -233,13 +233,5 @@ namespace ZeroUI.WinForms.Base
         #endregion
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="PopupEditorBase{TValue, TPopupContent}"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use PopupEditorBase<TValue, TPopupContent> instead.")]
-    public abstract class ZeroPopupEditorBase<TValue, TPopupContent> : PopupEditorBase<TValue, TPopupContent>
-        where TPopupContent : Control, new()
-    {
-    }
 }
 

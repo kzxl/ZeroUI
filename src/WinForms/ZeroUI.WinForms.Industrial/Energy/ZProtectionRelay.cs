@@ -12,17 +12,11 @@ namespace ZeroUI.WinForms.Industrial
         public string TripCode { get; set; } = string.Empty;
         public bool ResetEnabled { get; set; }
         public event EventHandler ResetClicked;
+        protected virtual void OnResetClicked(EventArgs e) => ResetClicked?.Invoke(this, e);
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
         }
     }
 
-    [Obsolete("ZeroProtectionRelay is deprecated.")]
-    [ToolboxItem(false)]
-    public class ZeroProtectionRelay : ZProtectionRelay { }
-
-    [Obsolete("ProtectionRelay is deprecated.")]
-    [ToolboxItem(false)]
-    public class ProtectionRelay : ZProtectionRelay { }
 }

@@ -492,26 +492,7 @@ namespace ZeroUI.WinForms.Workflow
         #endregion
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZStepBar"/>.
-    /// </summary>
-    [Obsolete("ZeroStepBar is deprecated and will be removed in 5 release cycles. Please migrate to ZStepBar instead.")]
-    [ToolboxItem(false)]
-    public class ZeroStepBar : ZStepBar
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStepBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StepBar is deprecated and will be removed in 5 release cycles. Please migrate to ZStepBar instead.")]
-    [ToolboxItem(false)]
-    public class StepBar : ZStepBar
-    {
-    }
-
-    #endregion
+#endregion
 }

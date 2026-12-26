@@ -13,8 +13,8 @@ using ZeroUI.WinForms.Navigation;
 using ZeroUI.WinForms.Overlays;
 using ZeroUI.WinForms.Security;
 using ZeroUI.WinForms.Theme;
-using ZeroTabPage = ZeroUI.WinForms.Navigation.ZeroTabPage;
-using ZeroTabControl = ZeroUI.WinForms.Navigation.ZeroTabControl;
+using ZeroTabPage = ZeroUI.WinForms.Navigation.TabPageEx;
+using ZeroTabControl = ZeroUI.WinForms.Navigation.TabControlEx;
 
 namespace ZeroUI.Samples.WinformDemo.Forms
 {
@@ -29,7 +29,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private ZTouchKeyboardProvider? _touchKeyboardProvider;
         private TextBox? _demoVirtualKeyPreview;
 
-        private void InitializeSecuritySuiteCluster(ZeroTabPage page)
+        private void InitializeSecuritySuiteCluster(TabPageEx page)
         {
             var colors = ZeroTheme.Colors;
             page.BackColor = colors.Background;
@@ -57,7 +57,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // 1. Alert Banner
-            var banner = new AlertBanner
+            var banner = new ZAlertBanner
             {
                 Dock = DockStyle.Top,
                 Height = 64,
@@ -79,17 +79,17 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             mainContainer.Controls.Add(spacerToolbar);
 
             // 3. Tabbed Sub-Workspace for Security Suite
-            var subTabs = new ZeroTabControl
+            var subTabs = new TabControlEx
             {
                 Dock = DockStyle.Fill,
-                Orientation = ZeroTabOrientation.Horizontal,
+                Orientation = TabOrientation.Horizontal,
                 TabHeight = 36,
-                TabStyle = ZeroTabStyle.Pill
+                TabStyle = TabStyle.Pill
             };
 
-            var tabTouchAndRbac = new ZeroTabPage("Touch HMI & Declarative RBAC", "🔤", p => BuildTouchAndRbacTab(p, session, _securityStore));
-            var tabUserManagement = new ZeroTabPage("User & Role Matrix Admin", "👥", p => BuildUserAndRoleMatrixTab(p, _securityStore));
-            var tabAuditLogs = new ZeroTabPage("21 CFR Part 11 Audit Trail", "📜", p => BuildAuditLogsTab(p, _securityStore));
+            var tabTouchAndRbac = new TabPageEx("Touch HMI & Declarative RBAC", "🔤", p => BuildTouchAndRbacTab(p, session, _securityStore));
+            var tabUserManagement = new TabPageEx("User & Role Matrix Admin", "👥", p => BuildUserAndRoleMatrixTab(p, _securityStore));
+            var tabAuditLogs = new TabPageEx("21 CFR Part 11 Audit Trail", "📜", p => BuildAuditLogsTab(p, _securityStore));
 
             subTabs.AddTab(tabTouchAndRbac);
             subTabs.AddTab(tabUserManagement);
@@ -198,7 +198,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             });
         }
 
-        private void BuildTouchAndRbacTab(ZeroTabPage page, SessionContext session, InMemoryUserStore store)
+        private void BuildTouchAndRbacTab(TabPageEx page, SessionContext session, InMemoryUserStore store)
         {
             var colors = ZeroTheme.Colors;
             var split = new SplitContainer
@@ -211,7 +211,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // LEFT CARD: Touch HMI & Virtual Keyboards
-            var cardTouch = new Card
+            var cardTouch = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Touch-Screen HMI & On-Screen Virtual Keyboard",
@@ -295,7 +295,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             split.Panel1.Controls.Add(cardTouch);
 
             // RIGHT CARD: Declarative RBAC Actions
-            var cardRbac = new Card
+            var cardRbac = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Declarative RBAC Dynamic Control Authorization",
@@ -377,7 +377,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             page.Controls.Add(split);
         }
 
-        private void BuildUserAndRoleMatrixTab(ZeroTabPage page, InMemoryUserStore store)
+        private void BuildUserAndRoleMatrixTab(TabPageEx page, InMemoryUserStore store)
         {
             var split = new SplitContainer
             {
@@ -389,7 +389,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // LEFT: Role Matrix
-            var cardMatrix = new Card
+            var cardMatrix = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Role-to-Permission Access Matrix (ZRoleMatrix)",
@@ -404,7 +404,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             split.Panel1.Controls.Add(cardMatrix);
 
             // RIGHT: User Manager
-            var cardUsers = new Card
+            var cardUsers = new ZCard
             {
                 Dock = DockStyle.Fill,
                 Title = "Industrial Operator Accounts (ZUserManager)",
@@ -421,7 +421,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             page.Controls.Add(split);
         }
 
-        private void BuildAuditLogsTab(ZeroTabPage page, InMemoryUserStore store)
+        private void BuildAuditLogsTab(TabPageEx page, InMemoryUserStore store)
         {
             var colors = ZeroTheme.Colors;
             var pnlContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10) };

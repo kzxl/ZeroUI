@@ -259,15 +259,5 @@ namespace ZeroUI.WinForms.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreemapChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TreemapChart is deprecated and will be removed in 5 release cycles. Please migrate to ZTreemapChart instead.")]
-    [ToolboxItem(false)]
-    public class TreemapChart : ZTreemapChart
-    {
-    }
-
-    #endregion
+#endregion
 }

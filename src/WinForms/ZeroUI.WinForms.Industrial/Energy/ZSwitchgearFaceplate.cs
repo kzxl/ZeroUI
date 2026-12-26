@@ -339,15 +339,5 @@ namespace ZeroUI.WinForms.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSwitchgearFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SwitchgearFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZSwitchgearFaceplate instead.")]
-    [ToolboxItem(false)]
-    public class SwitchgearFaceplate : ZSwitchgearFaceplate
-    {
-    }
-
-    #endregion
+#endregion
 }
