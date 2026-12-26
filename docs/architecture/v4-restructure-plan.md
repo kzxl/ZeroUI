@@ -8,7 +8,7 @@ Key objectives:
 
 1. **Wave 1 — P0 Performance, Resource Safety & Broken Flagship Visuals — COMPLETED (`6f49797`..`e95a3ed`)**: Eliminated frame-loop CPU waste, hot-path GC allocations, GDI/Font leaks, `NU1903` vulnerable transitive dependencies (`SQLitePCLRaw.bundle_e_sqlite3 3.0.3`), and broken dark/light flagship visuals across Core, WinForms, and WPF.
 2. **Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning) — COMPLETED (`a55694f`..`29b0030`)**: Removed all 1,113 `[Obsolete]` shims (`10,670+` lines deleted), removed `<NoWarn>CS0618</NoWarn>` from all 13 `.csproj` files, eliminated all `57` `CS0067` and `2` `CS0414` warnings, canonicalized `ZeroWpfStyles` XAML, and published `docs/MIGRATION_V4.md`.
-3. **Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & Compiled XAML**: Expand semantic token palettes, fix contrast failures across all themes, eliminate hardcoded literals, replace chrome emoji with crisp vector icons, add keyboard focus rings in WinForms, and migrate inline XAML strings to compiled ResourceDictionaries.
+3. **Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & Compiled XAML — COMPLETED (PR #8, #9, #10 + Wave 2D)**: Expanded to 33 semantic tokens + `ZeroDesignMetrics`, achieved WCAG 2.1 AA across all 9 built-in skins, added `ZeroSvgPaths`/`ZeroWpfVectorIcons` and removed flagship chrome emoji, added solid 1.5px WinForms focus rings, compiled `ZeroWpfStyles` into 8 BAML `ResourceDictionary` files (fixing 4 dead `DynamicResource` keys and capping shadow opacity `<= 0.16`), and tokenized flagship chrome colors/cached WinForms paint fonts.
 4. **Wave 3 — Core Engine Extraction & Monolith Decomposition**: Extract shared grid, layout, chart, and process-map view engines into `ZeroUI.Core` and split oversized files into cohesive, maintainable partial/module units.
 5. **Wave 4 — Full WinForms & WPF Parity (8 Clusters)**: Achieve feature and control parity across all 8 cluster packages (`Common`, `Design`, `Editors`, `Data`, `Charts`, `Industrial`, `Documents`, `Media`), including porting missing WPF-only creative/inspection `Media` editors to WinForms and hardening automated parity inspection tests.
 6. **Wave 5 — Modular Demos, CI Benchmarks & Release Readiness**: Decompose monolithic demo hosts into feature-area modules, add real CI regression benchmarks, and complete `v4.0.0` pre-release verification.
@@ -22,8 +22,8 @@ Key objectives:
 | `CS0067` unused event warnings | 57 unique (342 across TFMs) | **0** |
 | `CS0414` unused field warnings | 2 unique (12 across TFMs) | **0** |
 | `NU1903` SQLite vulnerability | Active (`lib.e_sqlite3 2.1.6`) | **0** (`bundle_e_sqlite3 3.0.3`) |
-| `ZeroUI.Core.Tests` (`net8.0` / `net10.0`) | 656/656 | **681/681** & **681/681** |
-| `ZeroUI.Desktop.Tests` (`net8.0-windows` / `net10.0-windows`) | 401/401 | **441/441** & **441/441** |
+| `ZeroUI.Core.Tests` (`net8.0` / `net10.0`) | 656/656 | **688/688** & **688/688** (after Wave 2) |
+| `ZeroUI.Desktop.Tests` (`net8.0-windows` / `net10.0-windows`) | 401/401 | **447/447** & **447/447** (after Wave 2) |
 | Remaining `CS0618` | Masked | 10 upstream `ZeroPrimitives` parity tests + 67 `net462` WPF `FormattedText` |
 
 ## 2. Baseline Findings
@@ -87,14 +87,12 @@ Executed as 3 parallel disjoint worktrees:
 - Resolve uninitialized event warnings and high-impact `CS8618` nullable defects.
 - Note: Version/tag bumps remain gated on explicit release approval.
 
-### Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & BAML
+### Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & BAML (COMPLETED)
 
-- Expand `ZeroTokens` with full surface, border, semantic, elevation, spacing, and typography tokens consumed identically by WinForms and WPF (closing the 8/24 dropped WinForms tokens).
-- Fix `ControlBase` double-firing theme change events.
-- Enforce WCAG 2.1 AA contrast (`>= 4.5:1` text, `>= 3:1` controls) across all light/dark themes.
-- Eliminate hardcoded ARGB/RGB/hex literals and unmanaged `new Font` calls across library assemblies.
-- Add crisp keyboard `:focus-visible` rings in WinForms and replace chrome emoji (`MenuIcons`, `ZSideNav`, `ZEmptyState`, `ZGrid`, `ZModalDialog`) with monochrome/semantic vector SVG icons.
-- Migrate the 2,728-line inline XAML string in `ZeroWpfStyles.cs` into compiled BAML `ResourceDictionary` files with flattened 1px borders and clean elevation tokens.
+- **Wave 2A — Semantic Tokens, WCAG 2.1 AA & Focus Rings (PR #8, `84e7c83`)**: Added 9 tokens (`OnPrimary`, `OnSuccess`, `OnWarning`, `OnDanger`, `OnInfo`, `SurfaceElevated`, `FocusRing`, `Divider`, `OverlayBackdrop`) for a 33-token contract plus `ZeroDesignMetrics`; fixed `ZeroColorUtils.GetBestContrastTextColor` and added `EnsureContrast`; achieved 0 WCAG 2.1 AA failures across all 9 built-in skins; fixed `ZeroWpfTheme.ApplyPalette` `OnPrimary` recomputation on `SecondaryAccent` fallback; eliminated `ControlBase` double-firing `OnThemeChanged`; upgraded `PaintHelper.DrawFocusRing` to a solid 1.5px anti-aliased ring and wired it across flagship WinForms/WPF controls.
+- **Wave 2B — Vector Icons & Chrome Emoji Removal (PR #9, `f95f296`)**: Added `ZeroSvgPaths` (normalized 16x16 SVG paths for every `IconKey`), `MenuIcons.TryGetIconKey`, and `ZeroWpfVectorIcons` (thread-safe frozen `Geometry` cache); replaced chrome emoji across flagship WinForms and WPF `ZSideNav`, `ZEmptyState`, `ZAlertBanner`, `ZToastNotification`, and `ZModalDialog`; softened WPF toast shadow opacity to `0.16`.
+- **Wave 2C — Compiled WPF BAML Styles (PR #10, `c81ae64`)**: Extracted 2,700+ lines of inline XAML from `ZeroWpfStyles.cs` into 8 compiled BAML `ResourceDictionary` files across `Common`, `Editors`, `Industrial`, and `Media`; fixed 4 dead `DynamicResource` keys (`TextPlaceholder`, `FocusBorder`, `BorderHover`, `BgDarker`); capped popup/menu/flyout `DropShadowEffect` opacity at `<= 0.16`; replaced `ZInfoBar` emoji with vector `<Path>` elements and `ZeroUI.On*` tokens; added `PackUriHelper.UriSchemePack` registration and recursive `Style.Seal()` for headless STA safety.
+- **Wave 2D — Flagship Chrome Tokenization, Font-Cache Cleanup & Docs (`feat/wave2d-token-cleanup-docs`)**: Reduced hardcoded color literals across `WinForms.Common`, `WinForms.Editors`, `Wpf.Common`, and `Wpf.Editors` from **650 -> 519** (`-131`, keeping intentional swatches in `ZColorPicker`, diagnostic HUDs, and semantic alpha overlays) and per-control/per-paint `new Font(...)` calls from **248 -> 170** (`-78`) via `ZeroFontCache.Get(...)`. Updated theming, UI standards, roadmap, changelog, and README.
 
 ### Wave 3 — Core Engine Extraction & Monolith Decomposition
 

@@ -19,9 +19,10 @@ ZeroUI enforces a decoupled, cross-platform theme engine where **`ZeroUI.Core`**
 │  - ZeroWpfTheme              │ │  - ZeroTheme                 │
 │    • Frozen SolidColorBrushes│ │    • Static Color Tokens     │
 │    • Frozen Pens             │ │    • ZeroThemePalette (Light)│
-│  - ZeroWpfStyles.xaml        │ │    • ZeroThemePalette (Dark) │
+│  - ZeroWpfStyles (BAML)      │ │    • ZeroThemePalette (Dark) │
 │    • DynamicResource Dict    │ │    • DoubleBuffered GDI+     │
-│    • Implicit TextBlock Style│ │    • TextRenderer Hinting    │
+│    • Compiled ResourceDicts  │ │    • TextRenderer Hinting    │
+│    • SealStylesRecursive     │ │    • ZeroFontCache + Focus   │
 └──────────────────────────────┘ └──────────────────────────────┘
 ```
 
@@ -31,7 +32,9 @@ ZeroUI enforces a decoupled, cross-platform theme engine where **`ZeroUI.Core`**
 
 Every control in ZeroUI must consume one of the standardized semantic tokens below. Under no circumstances should arbitrary hex colors or static system brushes be introduced.
 
-### 2.1 Color Tokens Specification
+### 2.1 Color Tokens Specification (33-Token Contract)
+
+Core tokens below are extended with Wave 2A semantic additions: `OnPrimary`, `OnSuccess`, `OnWarning`, `OnDanger`, `OnInfo`, `SurfaceElevated`, `FocusRing`, `Divider`, and `OverlayBackdrop`. All 9 built-in skins guarantee **WCAG 2.1 AA** contrast (`>= 4.5:1` text, `>= 3:1` controls). Shared layout geometry lives in `ZeroUI.Core.Theme.ZeroDesignMetrics`.
 
 | Token Identifier | Semantic Meaning | Recommended Dark Hex | Recommended Light Hex | WPF Accessor | WinForms Accessor |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -44,7 +47,12 @@ Every control in ZeroUI must consume one of the standardized semantic tokens bel
 | `BorderSubtle` | Inner cell line, subtle separator | `#22273D` | `#EDF0F7` | `ZeroWpfTheme.BorderSubtle` | `ZeroTheme.Colors.Border` |
 | `TextPrimary` | High-contrast headline / title | `#F1F5F9` | `#0F172A` | `ZeroWpfTheme.TextPrimary` | `ZeroTheme.Colors.TextPrimary` |
 | `TextSecondary` | Subtitles, captions, legends | `#94A3B8` | `#475569` | `ZeroWpfTheme.TextSecondary` | `ZeroTheme.Colors.TextSecondary` |
-| `TextMuted` | Disabled labels, micro units | `#64748B` | `#94A3B8` | `ZeroWpfTheme.TextMuted` | `ZeroTheme.Colors.TextSecondary` |
+| `TextMuted` | Disabled labels, micro units | `#64748B` | `#94A3B8` | `ZeroWpfTheme.TextMuted` | `ZeroTheme.Colors.TextMuted` |
+| `OnPrimary` | Foreground on primary fill | Contrast-safe | Contrast-safe | `ZeroWpfTheme.OnPrimary` | `ZeroTheme.Colors.OnPrimary` |
+| `OnSuccess` / `OnWarning` / `OnDanger` / `OnInfo` | Foreground on semantic fills | Contrast-safe | Contrast-safe | `ZeroWpfTheme.On*` | `ZeroTheme.Colors.On*` |
+| `SurfaceElevated` | Popups, badges, flyout cards | Elevated dark | Elevated light | `ZeroWpfTheme.SurfaceElevated` | `ZeroTheme.Colors.SurfaceElevated` |
+| `FocusRing` | Keyboard focus outline | Accent-derived | Accent-derived | `ZeroWpfTheme.FocusRing` | `ZeroTheme.Colors.FocusRing` |
+| `Divider` / `OverlayBackdrop` | Structural rules & modal scrim | Tokenized | Tokenized | `ZeroWpfTheme.Divider` / `OverlayBackdrop` | `ZeroTheme.Colors.Divider` / `OverlayBackdrop` |
 | `PrimaryAccent` | Brand color, primary actions | `#818CF8` | `#4F46E5` | `ZeroWpfTheme.PrimaryAccent` | `ZeroTheme.Colors.Primary` |
 | `Success` | Normal status, healthy state | `#A6E3A1` | `#16A34A` | `ZeroWpfTheme.SuccessAccent` | `ZeroTheme.Colors.Success` |
 | `Warning` | Alert, caution, degraded state | `#F9E2AF` | `#D97706` | `ZeroWpfTheme.WarningAccent` | `ZeroTheme.Colors.Warning` |
@@ -190,6 +198,10 @@ public interface IZeroSkinnable
 Before committing any UI or control modifications:
 - [ ] No hardcoded hex strings (`#181B26`, `#F1F5F9`, etc.) exist in modified files.
 - [ ] No static brushes (`Brushes.White`, `Brushes.Black`, etc.) exist for standard UI elements.
-- [ ] Control has been visually inspected under both **Dark** and **Light** skins.
+- [ ] No chrome emoji glyphs exist in control chrome; use `ZeroSvgPaths` / `ZeroVectorIcons` / `ZeroWpfVectorIcons`.
+- [ ] Elevation `DropShadowEffect` opacity on popups/menus/flyouts is capped at `<= 0.16` (no heavy drop shadows on buttons/cards).
+- [ ] Shared WPF styles are authored in compiled BAML `ResourceDictionary` files (omitting self-referencing `;assembly=...` suffixes).
+- [ ] WinForms paint paths lease fonts from `ZeroFontCache.Get(...)` without disposing them.
+- [ ] Control has been visually inspected under both **Dark** and **Light** skins (WCAG 2.1 AA contrast).
 - [ ] Dynamic skin change verified at runtime without UI artifacts or retained stale colors.
-- [ ] All target frameworks (`net462`, `net8.0-windows`, `netstandard2.0`) compile with **0 Warnings, 0 Errors**.
+- [ ] All target frameworks (`net462`, `net8.0-windows`, `net10.0-windows`, `netstandard2.0`) compile with **0 Errors**.

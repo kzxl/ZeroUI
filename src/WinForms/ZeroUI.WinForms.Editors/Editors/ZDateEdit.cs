@@ -7,6 +7,7 @@ using ZeroUI.Core.Editors;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -88,13 +89,13 @@ namespace ZeroUI.WinForms.Editors
         {
             Size = new Size(160, 36);
             BackColor = Color.Transparent;
-            Font = new Font("Segoe UI", 9.25f, FontStyle.Regular);
+            Font = ZeroFontCache.Get("Segoe UI", 9.25f, FontStyle.Regular);
             Cursor = Cursors.Default;
 
             _innerBox = new TextBox
             {
                 BorderStyle = BorderStyle.None,
-                Font = new Font(Font.FontFamily, 9.25f, FontStyle.Bold),
+                Font = ZeroFontCache.Get(Font.FontFamily.Name, 9.25f, FontStyle.Bold),
                 BackColor = CurrentPalette.Surface,
                 ForeColor = CurrentPalette.TextPrimary,
                 TextAlign = HorizontalAlignment.Left
@@ -118,7 +119,7 @@ namespace ZeroUI.WinForms.Editors
             ZeroUIConfig.FontChanged += (s, e) =>
             {
                 Font = ZeroUIConfig.DefaultFont;
-                _innerBox.Font = new Font(Font.FontFamily, 9.25f, FontStyle.Bold);
+                _innerBox.Font = ZeroFontCache.Get(Font.FontFamily.Name, 9.25f, FontStyle.Bold);
                 Invalidate();
             };
         }
@@ -321,7 +322,7 @@ namespace ZeroUI.WinForms.Editors
             }
 
             // 3. Calendar Glyph Icon (📅)
-            using (var iconFont = new Font("Segoe UI Emoji", 9.5f))
+            var iconFont = ZeroFontCache.Get("Segoe UI Emoji", 9.5f);
             using (var brushIcon = new SolidBrush(palette.Primary))
             {
                 g.DrawString("📅", iconFont, brushIcon, 7, (Height - 18) / 2);
@@ -422,7 +423,7 @@ namespace ZeroUI.WinForms.Editors
                 int w = 270;
                 int h = _showPresets ? 316 : 280;
                 Size = new Size(w, h);
-                Font = new Font("Segoe UI", 9f);
+                Font = ZeroFontCache.Get("Segoe UI", 9f);
                 BackColor = ZeroTheme.Colors.CardBackground;
 
                 BuildGridDates();
@@ -699,7 +700,7 @@ namespace ZeroUI.WinForms.Editors
                 if (_viewMode == CalendarViewMode.Days && _showPresets)
                 {
                     int pW = (Width - 20) / 4;
-                    using var fontPreset = new Font(Font.FontFamily, 8f, FontStyle.Bold);
+                    var fontPreset = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Bold);
 
                     for (int i = 0; i < 4; i++)
                     {
@@ -744,7 +745,7 @@ namespace ZeroUI.WinForms.Editors
                     g.FillPath(brushHovHeader, pathHovHeader);
                 }
 
-                using (var fontTitle = new Font(Font.FontFamily, 9.5f, FontStyle.Bold))
+                var fontTitle = ZeroFontCache.Get(Font.FontFamily.Name, 9.5f, FontStyle.Bold);
                 using (var brushTitle = new SolidBrush((_isHeaderHovered && _viewMode != CalendarViewMode.Years) ? palette.Primary : palette.TextPrimary))
                 {
                     var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -752,7 +753,7 @@ namespace ZeroUI.WinForms.Editors
                 }
 
                 // Draw Arrow Nav Buttons («, ‹, ›, »)
-                using (var fontNav = new Font("Segoe UI", 9f, FontStyle.Bold))
+                var fontNav = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold);
                 using (var brushNav = new SolidBrush(palette.TextSecondary))
                 {
                     var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -783,7 +784,7 @@ namespace ZeroUI.WinForms.Editors
                     // Day of Week Column Headers
                     string[] dayHeaders = new[] { "Su", "Mo", "Tu", "We", "Th", "Fr", "Sa" };
                     int cellW = (Width - 16) / 7;
-                    using (var fontDOW = new Font(Font.FontFamily, 7.75f, FontStyle.Bold))
+                    var fontDOW = ZeroFontCache.Get(Font.FontFamily.Name, 7.75f, FontStyle.Bold);
                     {
                         for (int c = 0; c < 7; c++)
                         {
@@ -801,8 +802,8 @@ namespace ZeroUI.WinForms.Editors
                     int cellH = 26;
                     DateTime today = DateTime.Today;
 
-                    using var fontDay = new Font(Font.FontFamily, 8.5f, FontStyle.Regular);
-                    using var fontDayBold = new Font(Font.FontFamily, 8.5f, FontStyle.Bold);
+                    var fontDay = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Regular);
+                    var fontDayBold = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Bold);
 
                     for (int i = 0; i < 42; i++)
                     {
@@ -858,8 +859,8 @@ namespace ZeroUI.WinForms.Editors
                     int colW = (Width - 20) / 4;
                     DateTime today = DateTime.Today;
 
-                    using var fontMonth = new Font(Font.FontFamily, 9f, FontStyle.Regular);
-                    using var fontMonthBold = new Font(Font.FontFamily, 9f, FontStyle.Bold);
+                    var fontMonth = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Regular);
+                    var fontMonthBold = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
 
                     for (int i = 0; i < 12; i++)
                     {
@@ -912,8 +913,8 @@ namespace ZeroUI.WinForms.Editors
                     int colW = (Width - 20) / 4;
                     DateTime today = DateTime.Today;
 
-                    using var fontYear = new Font(Font.FontFamily, 9f, FontStyle.Regular);
-                    using var fontYearBold = new Font(Font.FontFamily, 9f, FontStyle.Bold);
+                    var fontYear = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Regular);
+                    var fontYearBold = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
 
                     for (int i = 0; i < 12; i++)
                     {
@@ -973,7 +974,7 @@ namespace ZeroUI.WinForms.Editors
                 }
 
                 _todayLinkRect = new Rectangle(8, Height - 24, Width - 16, 20);
-                using (var fontFoot = new Font(Font.FontFamily, 8f, FontStyle.Regular))
+                var fontFoot = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Regular);
                 using (var brushFoot = new SolidBrush(palette.Primary))
                 {
                     var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };

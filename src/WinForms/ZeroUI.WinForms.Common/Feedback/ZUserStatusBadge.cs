@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using ZeroUI.Core.Security;
 using ZeroUI.WinForms.Base;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Feedback
@@ -131,13 +132,12 @@ namespace ZeroUI.WinForms.Feedback
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            var skin = EffectiveSkin;
-            bool isDark = skin.IsDark;
+            var palette = ZeroTheme.Colors;
 
-            Color backColor = isDark ? Color.FromArgb(26, 32, 44) : Color.FromArgb(243, 244, 246);
-            Color borderColor = isDark ? Color.FromArgb(51, 65, 85) : Color.FromArgb(209, 213, 219);
-            Color textColor = isDark ? Color.FromArgb(241, 245, 249) : Color.FromArgb(15, 23, 42);
-            Color subColor = isDark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(100, 116, 139);
+            Color backColor = palette.SurfaceElevated;
+            Color borderColor = palette.Border;
+            Color textColor = palette.TextPrimary;
+            Color subColor = palette.TextSecondary;
 
             var bounds = new Rectangle(0, 0, Width - 1, Height - 1);
             using (var path = CreateRoundedRectanglePath(bounds, 6))
@@ -160,7 +160,7 @@ namespace ZeroUI.WinForms.Feedback
                 int avSize = Height - 10;
                 var avRect = new Rectangle(curX, (Height - avSize) / 2, avSize, avSize);
 
-                Color avColor = auth ? Color.FromArgb(14, 165, 233) : Color.FromArgb(100, 116, 139);
+                Color avColor = auth ? palette.Primary : palette.TextMuted;
                 using (var avBrush = new SolidBrush(avColor))
                 {
                     g.FillEllipse(avBrush, avRect);
@@ -170,10 +170,11 @@ namespace ZeroUI.WinForms.Feedback
                     ? (user.DisplayName.Length > 0 ? user.DisplayName.Substring(0, Math.Min(2, user.DisplayName.Length)).ToUpperInvariant() : "U")
                     : "?";
 
-                using (var avFont = new Font(Font.FontFamily, 8f, FontStyle.Bold))
+                var avFont = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Bold);
+                using (var avTextBrush = new SolidBrush(palette.OnPrimary))
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                 {
-                    g.DrawString(initials, avFont, Brushes.White, avRect, sf);
+                    g.DrawString(initials, avFont, avTextBrush, avRect, sf);
                 }
 
                 curX += avSize + 6;
@@ -183,8 +184,8 @@ namespace ZeroUI.WinForms.Feedback
             string nameText = auth && user != null ? user.DisplayName : "Not Signed In";
             string roleText = auth && user != null && user.Roles.Count > 0 ? user.Roles[0] : "Guest";
 
-            using (var nameFont = new Font(Font.FontFamily, 8.5f, FontStyle.Bold))
-            using (var roleFont = new Font(Font.FontFamily, 7.5f, FontStyle.Regular))
+            var nameFont = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Bold);
+            var roleFont = ZeroFontCache.Get(Font.FontFamily.Name, 7.5f, FontStyle.Regular);
             using (var textBrush = new SolidBrush(textColor))
             using (var subBrush = new SolidBrush(subColor))
             {
@@ -202,28 +203,30 @@ namespace ZeroUI.WinForms.Feedback
                 _logoutRect = new Rectangle(rightX - btnSize, (Height - btnSize) / 2, btnSize, btnSize);
                 rightX -= btnSize + 4;
 
-                using (var btnBrush = new SolidBrush(_isLogoutHovered ? Color.FromArgb(239, 68, 68) : Color.FromArgb(71, 85, 105)))
+                using (var btnBrush = new SolidBrush(_isLogoutHovered ? palette.Danger : palette.Hover))
                 {
                     g.FillEllipse(btnBrush, _logoutRect);
                 }
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-                using (var iconFont = new Font(Font.FontFamily, 7.5f, FontStyle.Bold))
+                using (var fgBrush = new SolidBrush(_isLogoutHovered ? palette.OnDanger : palette.TextPrimary))
                 {
-                    g.DrawString("✕", iconFont, Brushes.White, _logoutRect, sf);
+                    var iconFont = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Bold);
+                    g.DrawString("×", iconFont, fgBrush, _logoutRect, sf);
                 }
 
                 // Switch button [⇄]
                 _switchRect = new Rectangle(rightX - btnSize, (Height - btnSize) / 2, btnSize, btnSize);
                 rightX -= btnSize + 6;
 
-                using (var btnBrush = new SolidBrush(_isSwitchHovered ? Color.FromArgb(14, 165, 233) : Color.FromArgb(71, 85, 105)))
+                using (var btnBrush = new SolidBrush(_isSwitchHovered ? palette.Primary : palette.Hover))
                 {
                     g.FillEllipse(btnBrush, _switchRect);
                 }
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-                using (var iconFont = new Font(Font.FontFamily, 8f, FontStyle.Bold))
+                using (var fgBrush = new SolidBrush(_isSwitchHovered ? palette.OnPrimary : palette.TextPrimary))
                 {
-                    g.DrawString("⇄", iconFont, Brushes.White, _switchRect, sf);
+                    var iconFont = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Bold);
+                    g.DrawString("⇄", iconFont, fgBrush, _switchRect, sf);
                 }
 
                 // Countdown
@@ -233,8 +236,8 @@ namespace ZeroUI.WinForms.Feedback
                     if (remain < TimeSpan.Zero) remain = TimeSpan.Zero;
                     string timeStr = $"{(int)remain.TotalMinutes}:{remain.Seconds:D2}";
 
-                    using (var timeFont = new Font(Font.FontFamily, 7.5f, FontStyle.Regular))
-                    using (var timeBrush = new SolidBrush(remain.TotalSeconds < 60 ? Color.FromArgb(239, 68, 68) : subColor))
+                    var timeFont = ZeroFontCache.Get(Font.FontFamily.Name, 7.5f, FontStyle.Regular);
+                    using (var timeBrush = new SolidBrush(remain.TotalSeconds < 60 ? palette.Danger : subColor))
                     {
                         var size = g.MeasureString(timeStr, timeFont);
                         rightX -= (int)size.Width + 4;

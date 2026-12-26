@@ -7,6 +7,7 @@ using ZeroUI.Core.Editors;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -56,7 +57,7 @@ namespace ZeroUI.WinForms.Editors
         public ZMemoEdit()
         {
             BackColor = Color.Transparent;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            Font = ZeroFontCache.Get("Segoe UI", 9.5f, FontStyle.Regular);
 
             _innerBox = new TextBox
             {
@@ -294,8 +295,8 @@ namespace ZeroUI.WinForms.Editors
 
             if (!Enabled)
             {
-                borderColor = isDark ? Color.FromArgb(55, 60, 70) : Color.FromArgb(215, 220, 228);
-                bgColor = isDark ? Color.FromArgb(28, 33, 43) : Color.FromArgb(243, 246, 249);
+                borderColor = palette.BorderSubtle;
+                bgColor = palette.BgDisabled;
             }
             else if (_isFocused)
             {
@@ -331,7 +332,7 @@ namespace ZeroUI.WinForms.Editors
             // Placeholder Text
             if (string.IsNullOrEmpty(_innerBox.Text) && !string.IsNullOrEmpty(_placeholderText) && !_isFocused)
             {
-                Color phColor = isDark ? Color.FromArgb(100, 105, 115) : Color.FromArgb(160, 165, 175);
+                Color phColor = palette.TextMuted;
                 var phRect = new Rectangle(12, 8, Width - 24, Height - 16);
                 var flags = TextFormatFlags.Top | TextFormatFlags.Left | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix;
                 TextRenderer.DrawText(g, _placeholderText, Font, phRect, phColor, flags);
@@ -342,8 +343,8 @@ namespace ZeroUI.WinForms.Editors
             {
                 string countText = TextCounterHelper.FormatCharacterCount(_innerBox.TextLength, MaxLength, false);
 
-                Color countColor = isDark ? Color.FromArgb(120, 125, 135) : Color.FromArgb(150, 155, 165);
-                using var countFont = new Font("Segoe UI", 7.5f);
+                Color countColor = palette.TextMuted;
+                var countFont = ZeroFontCache.Get("Segoe UI", 7.5f);
                 var countRect = new Rectangle(Width - 110, Height - 18, 100, 14);
                 var flags = TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix;
                 TextRenderer.DrawText(g, countText, countFont, countRect, countColor, flags);

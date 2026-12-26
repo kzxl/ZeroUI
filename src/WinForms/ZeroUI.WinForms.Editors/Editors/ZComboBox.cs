@@ -10,6 +10,7 @@ using ZeroUI.Core.Input;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -106,7 +107,7 @@ namespace ZeroUI.WinForms.Editors
 
             Size = new Size(220, 36);
             Cursor = Cursors.Hand;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            Font = ZeroFontCache.Get("Segoe UI", 9.5f, FontStyle.Regular);
             BackColor = Color.Transparent;
 
             _selection.SetSource(_items);
@@ -364,8 +365,8 @@ namespace ZeroUI.WinForms.Editors
 
             if (!Enabled)
             {
-                borderColor = isDark ? Color.FromArgb(55, 60, 70) : Color.FromArgb(215, 220, 228);
-                bgColor = isDark ? Color.FromArgb(28, 33, 43) : Color.FromArgb(243, 246, 249);
+                borderColor = palette.BorderSubtle;
+                bgColor = palette.BgDisabled;
             }
             else if (_isDroppedDown || _isFocused)
             {
@@ -405,14 +406,14 @@ namespace ZeroUI.WinForms.Editors
 
             string displayText = SelectedItem != null ? SelectedItem.ToString()! : _placeholder;
             Color textColor = !Enabled
-                ? (isDark ? Color.FromArgb(100, 105, 115) : Color.FromArgb(160, 165, 175))
+                ? palette.TextMuted
                 : (SelectedItem != null ? palette.TextPrimary : palette.TextSecondary);
 
             var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.WordEllipsis | TextFormatFlags.NoPrefix;
             TextRenderer.DrawText(g, displayText, Font, textRect, textColor, flags);
 
             // Vector Chevron (▼ or ▲)
-            Color chevColor = Enabled ? palette.TextSecondary : Color.FromArgb(120, 125, 135);
+            Color chevColor = Enabled ? palette.TextSecondary : palette.TextMuted;
             using var chevBrush = new SolidBrush(chevColor);
             float cx = Width - 18;
             float cy = Height / 2f;

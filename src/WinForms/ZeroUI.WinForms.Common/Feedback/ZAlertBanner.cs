@@ -52,7 +52,7 @@ namespace ZeroUI.WinForms.Feedback
 
             Size = new Size(500, 48);
             Dock = DockStyle.Top;
-            Font = new Font("Segoe UI", 9f);
+            Font = ZeroFontCache.Get("Segoe UI", 9f);
 
             ZeroTheme.ThemeChanged += OnThemeChanged;
         }
@@ -137,7 +137,7 @@ namespace ZeroUI.WinForms.Feedback
             int textRight = _isClosable ? Width - 36 : Width - 14;
             int textWidth = Math.Max(20, textRight - textLeft);
 
-            using var titleFont = new Font("Segoe UI", 9f, FontStyle.Bold);
+            var titleFont = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold);
             Size titleSize = TextRenderer.MeasureText(g, _title, titleFont);
             var palette = ZeroTheme.Colors;
 
@@ -153,7 +153,7 @@ namespace ZeroUI.WinForms.Feedback
                 TextRenderer.DrawText(g, _title + ":", titleFont, titleRect, palette.TextPrimary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
 
                 int msgLeft = titleRect.Right + 4;
-                using var msgFont = new Font("Segoe UI", 9f, FontStyle.Regular);
+                var msgFont = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Regular);
                 Rectangle msgRect = new Rectangle(msgLeft, 0, textRight - msgLeft, Height);
                 TextRenderer.DrawText(g, _message, msgFont, msgRect, palette.TextSecondary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
             }
@@ -214,21 +214,13 @@ namespace ZeroUI.WinForms.Feedback
 
         private static (Color bg, Color border, Color icon, string glyph) GetThemeColors(ZeroAlertSeverity severity)
         {
-            bool isDark = ZeroTheme.IsDark;
+            var palette = ZeroTheme.Colors;
             return severity switch
             {
-                ZeroAlertSeverity.Success => isDark
-                    ? (Color.FromArgb(35, 16, 185, 129), Color.FromArgb(16, 185, 129), Color.FromArgb(52, 211, 153), "✔")
-                    : (Color.FromArgb(246, 255, 237), Color.FromArgb(183, 235, 143), Color.FromArgb(82, 196, 26), "✔"),
-                ZeroAlertSeverity.Warning => isDark
-                    ? (Color.FromArgb(35, 245, 158, 11), Color.FromArgb(245, 158, 11), Color.FromArgb(251, 191, 36), "⚠")
-                    : (Color.FromArgb(255, 251, 230), Color.FromArgb(255, 229, 143), Color.FromArgb(250, 173, 20), "⚠"),
-                ZeroAlertSeverity.Error => isDark
-                    ? (Color.FromArgb(35, 239, 68, 68), Color.FromArgb(239, 68, 68), Color.FromArgb(248, 113, 113), "✖")
-                    : (Color.FromArgb(255, 242, 240), Color.FromArgb(255, 204, 199), Color.FromArgb(255, 77, 79), "✖"),
-                _ => isDark
-                    ? (Color.FromArgb(35, 59, 130, 246), Color.FromArgb(59, 130, 246), Color.FromArgb(96, 165, 250), "ℹ")
-                    : (Color.FromArgb(230, 244, 255), Color.FromArgb(145, 202, 255), Color.FromArgb(22, 119, 255), "ℹ")
+                ZeroAlertSeverity.Success => (Color.FromArgb(ZeroTheme.IsDark ? 35 : 28, palette.Success), palette.Success, palette.Success, "✔"),
+                ZeroAlertSeverity.Warning => (Color.FromArgb(ZeroTheme.IsDark ? 35 : 28, palette.Warning), palette.Warning, palette.Warning, "⚠"),
+                ZeroAlertSeverity.Error => (Color.FromArgb(ZeroTheme.IsDark ? 35 : 28, palette.Danger), palette.Danger, palette.Danger, "✖"),
+                _ => (Color.FromArgb(ZeroTheme.IsDark ? 35 : 28, palette.Info), palette.Info, palette.Info, "ℹ")
             };
         }
 

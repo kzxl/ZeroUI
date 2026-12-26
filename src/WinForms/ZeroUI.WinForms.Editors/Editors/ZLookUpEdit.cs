@@ -8,6 +8,7 @@ using ZeroUI.Core.Editors;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -131,7 +132,7 @@ namespace ZeroUI.WinForms.Editors
 
         public ZLookUpEdit()
         {
-            Font = new Font("Segoe UI", 9.5f);
+            Font = ZeroFontCache.Get("Segoe UI", 9.5f);
             BackColor = Color.Transparent;
 
             _searchTextBox = new TextBox
@@ -427,7 +428,7 @@ namespace ZeroUI.WinForms.Editors
             }
 
             // 2. Search Icon (🔍)
-            using (var iconFont = new Font("Segoe UI Emoji", 9f))
+            var iconFont = ZeroFontCache.Get("Segoe UI Emoji", 9f);
             using (var brushIcon = new SolidBrush(palette.TextSecondary))
             {
                 g.DrawString("🔍", iconFont, brushIcon, 10, (Height - 18) / 2);
@@ -437,7 +438,7 @@ namespace ZeroUI.WinForms.Editors
             if (!string.IsNullOrEmpty(_searchTextBox.Text) || _selectedItem != null)
             {
                 Color clearCol = _hoverOnClear ? palette.Danger : palette.TextSecondary;
-                using var clearFont = new Font("Segoe UI", 8.5f, FontStyle.Bold);
+                var clearFont = ZeroFontCache.Get("Segoe UI", 8.5f, FontStyle.Bold);
                 using var brushClear = new SolidBrush(clearCol);
                 var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                 g.DrawString("✕", clearFont, brushClear, _clearButtonRect, sf);
@@ -483,8 +484,8 @@ namespace ZeroUI.WinForms.Editors
                     ControlStyles.OptimizedDoubleBuffer |
                     ControlStyles.ResizeRedraw, true);
 
-                Font = new Font("Segoe UI", 9f);
-                BackColor = Color.FromArgb(30, 41, 59);
+                Font = ZeroFontCache.Get("Segoe UI", 9f);
+                BackColor = ZeroTheme.Colors.SurfaceElevated;
 
                 _vScrollBar = new VScrollBar
                 {
@@ -636,7 +637,7 @@ namespace ZeroUI.WinForms.Editors
 
                 if (_items.Count == 0)
                 {
-                    using var fontEmpty = new Font(Font.FontFamily, 9f, FontStyle.Italic);
+                    var fontEmpty = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Italic);
                     using var brushEmpty = new SolidBrush(palette.TextSecondary);
                     g.DrawString("No matching items found", fontEmpty, brushEmpty, 14, 14);
                 }
@@ -646,9 +647,9 @@ namespace ZeroUI.WinForms.Editors
                     int start = _scrollOffset;
                     int end = Math.Min(_items.Count, start + (listHeight / _itemHeight) + 2);
 
-                    using var fontBold = new Font(Font.FontFamily, 9f, FontStyle.Bold);
-                    using var fontSub = new Font(Font.FontFamily, 8f, FontStyle.Regular);
-                    using var fontCat = new Font(Font.FontFamily, 7.5f, FontStyle.Regular);
+                    var fontBold = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
+                    var fontSub = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Regular);
+                    var fontCat = ZeroFontCache.Get(Font.FontFamily.Name, 7.5f, FontStyle.Regular);
 
                     for (int i = start; i < end; i++)
                     {
@@ -722,7 +723,7 @@ namespace ZeroUI.WinForms.Editors
                     using var penTop = new Pen(palette.Border, 1f);
                     g.DrawLine(penTop, 0, Height - footerH, Width, Height - footerH);
 
-                    using var fontNew = new Font(Font.FontFamily, 8.5f, FontStyle.Bold);
+                    var fontNew = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Bold);
                     using var brushNew = new SolidBrush(palette.Primary);
                     var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                     g.DrawString(_owner.AddNewButtonText, fontNew, brushNew, footerRect, sf);

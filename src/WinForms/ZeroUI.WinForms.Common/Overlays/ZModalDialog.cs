@@ -270,7 +270,7 @@ namespace ZeroUI.WinForms.Overlays
 
             // 2. Draw Header (Title & Divider)
             int headerY = 14;
-            using var titleFont = new Font("Segoe UI", 11f, FontStyle.Bold);
+            var titleFont = ZeroFontCache.Get("Segoe UI", 11f, FontStyle.Bold);
             Rectangle titleRect = new Rectangle(20, headerY, Width - 65, 24);
             TextRenderer.DrawText(g, _title, titleFont, titleRect, theme.TextPrimary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
@@ -387,7 +387,7 @@ namespace ZeroUI.WinForms.Overlays
 
                 if (_iconType == ModalIconType.Confirm)
                 {
-                    using (var fontGlyph = new Font("Segoe UI", 18f, FontStyle.Bold))
+                    var fontGlyph = ZeroFontCache.Get("Segoe UI", 18f, FontStyle.Bold);
                     using (var brushGlyph = new SolidBrush(badgeColor))
                     using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                     {

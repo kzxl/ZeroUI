@@ -92,7 +92,7 @@ namespace ZeroUI.Wpf.Feedback
             
             _badgeText = new TextBlock
             {
-                Foreground = Brushes.White,
+                Foreground = ZeroWpfTheme.OnPrimary,
                 FontSize = 11,
                 FontWeight = FontWeights.Bold,
                 HorizontalAlignment = HorizontalAlignment.Center,
@@ -326,7 +326,7 @@ namespace ZeroUI.Wpf.Feedback
                     actionBtn.Child = new TextBlock
                     {
                         Text = n.ActionText,
-                        Foreground = Brushes.White,
+                        Foreground = ZeroWpfTheme.OnPrimary,
                         FontSize = 11,
                         HorizontalAlignment = HorizontalAlignment.Center,
                         VerticalAlignment = VerticalAlignment.Center,
@@ -431,7 +431,7 @@ namespace ZeroUI.Wpf.Feedback
 
             _badgeText = new TextBlock
             {
-                Foreground = Brushes.White,
+                Foreground = ZeroWpfTheme.OnDanger,
                 FontSize = 10,
                 FontWeight = FontWeights.Bold,
                 HorizontalAlignment = HorizontalAlignment.Center,

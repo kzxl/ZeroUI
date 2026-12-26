@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -41,7 +42,7 @@ namespace ZeroUI.WinForms.Editors
 
             Size = new Size(140, 26);
             Cursor = Cursors.Hand;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            Font = ZeroFontCache.Get("Segoe UI", 9.5f, FontStyle.Regular);
             BackColor = Color.Transparent;
 
             ZeroUIConfig.FontChanged += (s, e) =>
@@ -288,9 +289,9 @@ namespace ZeroUI.WinForms.Editors
 
             if (!Enabled)
             {
-                borderColor = isDark ? Color.FromArgb(60, 65, 75) : Color.FromArgb(200, 205, 215);
-                fillColor = isDark ? Color.FromArgb(35, 40, 50) : Color.FromArgb(240, 243, 246);
-                dotColor = isDark ? Color.FromArgb(80, 85, 95) : Color.FromArgb(170, 175, 185);
+                borderColor = palette.BorderSubtle;
+                fillColor = palette.BgDisabled;
+                dotColor = palette.TextMuted;
             }
             else if (_checked)
             {

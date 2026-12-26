@@ -53,7 +53,7 @@ namespace ZeroUI.WinForms.Navigation
                 ControlStyles.SupportsTransparentBackColor, true);
 
             Size = new Size(360, 32);
-            Font = new Font("Segoe UI", 9f);
+            Font = ZeroFontCache.Get("Segoe UI", 9f);
             Cursor = Cursors.Default;
             BackColor = Color.Transparent;
 
@@ -191,8 +191,9 @@ namespace ZeroUI.WinForms.Navigation
             _isEditingPath = true;
             _pathEditor.Text = Path;
             _pathEditor.Bounds = new Rectangle(Padding.Left + 4, (Height - _pathEditor.PreferredHeight) / 2, Width - Padding.Horizontal - 8, _pathEditor.PreferredHeight);
-            _pathEditor.BackColor = ZeroTheme.IsDark ? Color.FromArgb(30, 41, 59) : Color.White;
-            _pathEditor.ForeColor = ZeroTheme.IsDark ? Color.FromArgb(241, 245, 249) : Color.FromArgb(15, 23, 42);
+            var palette = ZeroTheme.Colors;
+            _pathEditor.BackColor = palette.BgInput;
+            _pathEditor.ForeColor = palette.TextPrimary;
             _pathEditor.Visible = true;
             _pathEditor.Focus();
             _pathEditor.SelectAll();
@@ -339,12 +340,13 @@ namespace ZeroUI.WinForms.Navigation
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
             // Outer Container Border / Background
-            Color bg = ZeroTheme.IsDark ? Color.FromArgb(15, 23, 42) : Color.FromArgb(248, 250, 252);
-            Color border = ZeroTheme.IsDark ? Color.FromArgb(51, 65, 85) : Color.FromArgb(226, 232, 240);
-            Color textPrimary = ZeroTheme.IsDark ? Color.FromArgb(241, 245, 249) : Color.FromArgb(15, 23, 42);
-            Color textMuted = ZeroTheme.IsDark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(100, 116, 139);
-            Color hoverPillBg = ZeroTheme.IsDark ? Color.FromArgb(30, 41, 59) : Color.FromArgb(241, 245, 249);
-            Color activeAccent = Color.FromArgb(14, 165, 233); // Sky Blue
+            var palette = ZeroTheme.Colors;
+            Color bg = palette.Surface;
+            Color border = palette.Border;
+            Color textPrimary = palette.TextPrimary;
+            Color textMuted = palette.TextMuted;
+            Color hoverPillBg = palette.Hover;
+            Color activeAccent = palette.Primary;
 
             var bounds = new Rectangle(0, 0, Width - 1, Height - 1);
             using (var path = CreateRoundedRectanglePath(bounds, 4))

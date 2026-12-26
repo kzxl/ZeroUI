@@ -220,22 +220,23 @@ namespace ZeroUI.Wpf.Editors
             double splitX = ActualWidth - SplitWidth;
             if (IsEnabled && splitX > 0)
             {
+                Color overlayColor = ZeroWpfTheme.OnPrimary.Color;
                 if (_isActionHovered || _isActionPressed)
                 {
-                    Brush hBrush = new SolidColorBrush(Color.FromArgb(_isActionPressed ? (byte)40 : (byte)20, 255, 255, 255));
+                    Brush hBrush = new SolidColorBrush(Color.FromArgb(_isActionPressed ? (byte)40 : (byte)20, overlayColor.R, overlayColor.G, overlayColor.B));
                     dc.DrawRectangle(hBrush, null, new Rect(0, 0, splitX, ActualHeight));
                 }
 
                 if (_isDropDownHovered || _isDropDownPressed)
                 {
-                    Brush hBrush = new SolidColorBrush(Color.FromArgb(_isDropDownPressed ? (byte)40 : (byte)20, 255, 255, 255));
+                    Brush hBrush = new SolidColorBrush(Color.FromArgb(_isDropDownPressed ? (byte)40 : (byte)20, overlayColor.R, overlayColor.G, overlayColor.B));
                     dc.DrawRectangle(hBrush, null, new Rect(splitX, 0, SplitWidth, ActualHeight));
                 }
 
                 // 4. Draw 1px Divider
                 Brush divBrush = Variant == ButtonVariant.Secondary
                     ? ZeroWpfTheme.BorderDefault
-                    : new SolidColorBrush(Color.FromArgb(80, 255, 255, 255));
+                    : new SolidColorBrush(Color.FromArgb(80, overlayColor.R, overlayColor.G, overlayColor.B));
 
                 dc.DrawLine(new Pen(divBrush, 1.0), new Point(splitX, 4), new Point(splitX, ActualHeight - 4));
             }
@@ -285,11 +286,11 @@ namespace ZeroUI.Wpf.Editors
 
             return Variant switch
             {
-                ButtonVariant.Primary => (ZeroWpfTheme.PrimaryAccent, Brushes.White, ZeroWpfTheme.PrimaryAccentDark),
+                ButtonVariant.Primary => (ZeroWpfTheme.PrimaryAccent, ZeroWpfTheme.OnPrimary, ZeroWpfTheme.PrimaryAccentDark),
                 ButtonVariant.Secondary => (ZeroWpfTheme.BgInput, ZeroWpfTheme.TextPrimary, ZeroWpfTheme.BorderDefault),
-                ButtonVariant.Success => (ZeroWpfTheme.SuccessAccent, Brushes.White, Brushes.Transparent),
-                ButtonVariant.Danger => (ZeroWpfTheme.DangerAccent, Brushes.White, Brushes.Transparent),
-                _ => (ZeroWpfTheme.PrimaryAccent, Brushes.White, Brushes.Transparent)
+                ButtonVariant.Success => (ZeroWpfTheme.SuccessAccent, ZeroWpfTheme.OnSuccess, Brushes.Transparent),
+                ButtonVariant.Danger => (ZeroWpfTheme.DangerAccent, ZeroWpfTheme.OnDanger, Brushes.Transparent),
+                _ => (ZeroWpfTheme.PrimaryAccent, ZeroWpfTheme.OnPrimary, Brushes.Transparent)
             };
         }
 

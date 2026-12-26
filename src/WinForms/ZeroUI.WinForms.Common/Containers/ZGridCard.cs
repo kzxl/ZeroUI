@@ -382,7 +382,7 @@ namespace ZeroUI.WinForms.Containers
             int gridHeaderY = headerH + 4;
 
             var colHeaderRect = new RectangleF(gridLeft, gridHeaderY, gridWidth, colHeaderH);
-            Color chBg = ZeroTheme.IsDark ? Color.FromArgb(30, 41, 59) : Color.FromArgb(241, 245, 249);
+            Color chBg = palette.HeaderBackground;
             using (var chBrush = new SolidBrush(chBg))
             using (var chPen = new Pen(palette.Border, 1f))
             {
@@ -441,7 +441,7 @@ namespace ZeroUI.WinForms.Containers
             using (var alertRedBrush = new SolidBrush(palette.Danger))
             using (var linePen = new Pen(Color.FromArgb(40, palette.Border), 1f))
             using (var hovBrush = new SolidBrush(Color.FromArgb(20, palette.Primary)))
-            using (var altBrush = new SolidBrush(ZeroTheme.IsDark ? Color.FromArgb(20, 255, 255, 255) : Color.FromArgb(248, 250, 252)))
+            using (var altBrush = new SolidBrush(palette.Hover))
             {
                 for (int r = 0; r < _rows.Count; r++)
                 {
@@ -534,7 +534,7 @@ namespace ZeroUI.WinForms.Containers
             if (!string.IsNullOrEmpty(_footerText))
             {
                 var footFont = ZeroFontCache.Get(8f, _isFooterHovered ? FontStyle.Underline : FontStyle.Regular);
-                using var footBrush = new SolidBrush(_isFooterHovered ? Color.FromArgb(29, 78, 216) : _footerTextColor);
+                using var footBrush = new SolidBrush(_isFooterHovered ? palette.PrimaryHover : _footerTextColor);
                 var fSz = g.MeasureString(_footerText, footFont);
                 _footerRect = new Rectangle(14, footerY - 2, (int)fSz.Width + 8, (int)fSz.Height + 4);
                 g.DrawString(_footerText, footFont, footBrush, 14, footerY);

@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Ribbon
@@ -106,7 +107,7 @@ namespace ZeroUI.WinForms.Ribbon
             Dock = DockStyle.Top;
             Height = _expandedHeight;
             DoubleBuffered = true;
-            Font = new Font("Segoe UI", 9f);
+            Font = ZeroFontCache.Get("Segoe UI", 9f);
             _toolTip.InitialDelay = 350;
             _toolTip.ReshowDelay = 150;
         }
@@ -446,7 +447,7 @@ namespace ZeroUI.WinForms.Ribbon
             }
 
             string minGlyph = _isMinimized ? "v" : "^";
-            using (var minFont = new Font("Segoe UI", 8f, FontStyle.Bold))
+            var minFont = ZeroFontCache.Get("Segoe UI", 8f, FontStyle.Bold);
             {
                 TextRenderer.DrawText(g, minGlyph, minFont, _minimizeButtonRect, pal.TextSecondary,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
@@ -549,7 +550,7 @@ namespace ZeroUI.WinForms.Ribbon
                 if (grpW > 0)
                 {
                     var captionRect = new Rectangle(grpStartX, Height - 18, grpW, 16);
-                    using (var captionFont = new Font(Font.FontFamily, 7.5f))
+                    var captionFont = ZeroFontCache.Get(Font.FontFamily.Name, 7.5f);
                     {
                         TextRenderer.DrawText(g, grp.Text, captionFont, captionRect, pal.TextSecondary,
                             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
@@ -611,7 +612,7 @@ namespace ZeroUI.WinForms.Ribbon
 
                         // Group Title at bottom
                         var captionRect = new Rectangle(agX, Height - 18, agW, 16);
-                        using (var captionFont = new Font(Font.FontFamily, 7.5f))
+                        var captionFont = ZeroFontCache.Get(Font.FontFamily.Name, 7.5f);
                         {
                             TextRenderer.DrawText(g, ag.Title, captionFont, captionRect, pal.TextSecondary,
                                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
@@ -621,7 +622,7 @@ namespace ZeroUI.WinForms.Ribbon
                         int cols = Math.Max(1, (int)Math.Ceiling(ag.Items.Count / 3.0));
                         int colW = (agW - 6) / cols;
 
-                        using (var itemFont = new Font("Segoe UI", 8.25f))
+                        var itemFont = ZeroFontCache.Get("Segoe UI", 8.25f);
                         {
                             for (int itemIdx = 0; itemIdx < ag.Items.Count; itemIdx++)
                             {
@@ -653,7 +654,7 @@ namespace ZeroUI.WinForms.Ribbon
                                 var dotRect = new Rectangle(dotX, dotY, dotSize, dotSize);
                                 Color dotColor = item.StatusColor
                                     ?? item.StatusColorResolver?.Invoke(item)
-                                    ?? (item.Count > 0 ? pal.Danger : Color.FromArgb(16, 185, 129));
+                                    ?? (item.Count > 0 ? pal.Danger : pal.Success);
 
                                 using (var db = new SolidBrush(dotColor))
                                 {
@@ -704,13 +705,13 @@ namespace ZeroUI.WinForms.Ribbon
                         int badgeSize = 18;
                         var badgeRect = new Rectangle(agRect.Right - badgeSize - 6, agRect.Y + (agRect.Height - badgeSize) / 2, badgeSize, badgeSize);
                         Color badgeColor = ag.BadgeColorResolver?.Invoke(ag.TotalCount)
-                            ?? (ag.TotalCount > 0 ? pal.Danger : Color.FromArgb(16, 185, 129));
+                            ?? (ag.TotalCount > 0 ? pal.Danger : pal.Success);
 
                         using (var bb = new SolidBrush(badgeColor))
                         {
                             g.FillEllipse(bb, badgeRect);
                         }
-                        using (var bf = new Font("Segoe UI", 7f, FontStyle.Bold))
+                        var bf = ZeroFontCache.Get("Segoe UI", 7f, FontStyle.Bold);
                         {
                             TextRenderer.DrawText(g, ag.TotalCount.ToString(), bf, badgeRect, Color.White,
                                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
@@ -735,7 +736,7 @@ namespace ZeroUI.WinForms.Ribbon
             if (ag.Items.Count == 0) return 90;
             int cols = Math.Max(1, (int)Math.Ceiling(ag.Items.Count / 3.0));
             int maxItemW = 55;
-            using (var itemFont = new Font("Segoe UI", 8.25f))
+            var itemFont = ZeroFontCache.Get("Segoe UI", 8.25f);
             {
                 foreach (var item in ag.Items)
                 {
@@ -873,7 +874,7 @@ namespace ZeroUI.WinForms.Ribbon
                     // Capsule Badge if present
                     if (!string.IsNullOrEmpty(item.BadgeText))
                     {
-                        using (var bf = new Font("Segoe UI", 7f, FontStyle.Bold))
+                        var bf = ZeroFontCache.Get("Segoe UI", 7f, FontStyle.Bold);
                         {
                             Size bSize = TextRenderer.MeasureText(item.BadgeText, bf);
                             int bw = Math.Max(16, bSize.Width + 6);
@@ -892,7 +893,7 @@ namespace ZeroUI.WinForms.Ribbon
 
                     // Text
                     var textRect = new Rectangle(x + 2, contentY + 40, w - 4, h - 42);
-                    using (var f = new Font(Font.FontFamily, 8f))
+                    var f = ZeroFontCache.Get(Font.FontFamily.Name, 8f);
                     {
                         TextRenderer.DrawText(g, item.Text, f, textRect, pal.TextPrimary,
                             TextFormatFlags.HorizontalCenter | TextFormatFlags.Top | TextFormatFlags.WordBreak);
@@ -959,7 +960,7 @@ namespace ZeroUI.WinForms.Ribbon
                     }
 
                     var textRect = new Rectangle(smRect.X + 24, smRect.Y, textMaxW, smRect.Height);
-                    using (var f = new Font(Font.FontFamily, 8.5f))
+                    var f = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f);
                     {
                         TextRenderer.DrawText(g, item.Text, f, textRect, pal.TextPrimary,
                             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
@@ -968,7 +969,7 @@ namespace ZeroUI.WinForms.Ribbon
                     // Small capsule badge
                     if (!string.IsNullOrEmpty(item.BadgeText))
                     {
-                        using (var bf = new Font("Segoe UI", 7f, FontStyle.Bold))
+                        var bf = ZeroFontCache.Get("Segoe UI", 7f, FontStyle.Bold);
                         {
                             Size bSize = TextRenderer.MeasureText(item.BadgeText, bf);
                             int bw = Math.Max(16, bSize.Width + 4);
@@ -1216,7 +1217,7 @@ namespace ZeroUI.WinForms.Ribbon
         {
             var menu = new ContextMenuStrip
             {
-                Font = new Font("Segoe UI", 9.5f)
+                Font = ZeroFontCache.Get("Segoe UI", 9.5f)
             };
 
             var pal = CurrentPalette;
@@ -1229,14 +1230,14 @@ namespace ZeroUI.WinForms.Ribbon
                     ?? item.StatusColorResolver?.Invoke(item)
                     ?? ag.StatusColorResolver?.Invoke(item)
                     ?? ApprovalStatusColorResolver?.Invoke(item)
-                    ?? (item.Count > 0 ? pal.Danger : Color.FromArgb(59, 130, 246));
+                    ?? (item.Count > 0 ? pal.Danger : pal.Info);
 
                 var dotImage = CreateDotImage(dotColor, 12);
 
                 string text = $"  {item.GetDisplayText()}";
                 var menuItem = new ToolStripMenuItem(text, dotImage)
                 {
-                    Font = item.Count > 0 ? new Font(menu.Font, FontStyle.Bold) : menu.Font
+                    Font = item.Count > 0 ? ZeroFontCache.Get(menu.Font.FontFamily.Name, menu.Font.Size, FontStyle.Bold) : menu.Font
                 };
 
                 menuItem.Click += (s, e) =>
@@ -1256,7 +1257,7 @@ namespace ZeroUI.WinForms.Ribbon
         {
             var menu = new ContextMenuStrip
             {
-                Font = new Font("Segoe UI", 9f)
+                Font = ZeroFontCache.Get("Segoe UI", 9f)
             };
 
             var activePage = SelectedPage;

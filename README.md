@@ -5,7 +5,7 @@
 [![ZeroPlatform Tier](https://img.shields.io/badge/ZeroPlatform-Tier%205%20(Presentation%20%26%20Apps)-e11d48.svg)](https://github.com/kzxl/ZeroPlatform)
 [![NuGet Version](https://img.shields.io/badge/nuget-3.1.0%20%7C%20v4.0%20dev-blue.svg)](https://www.nuget.org/packages/ZeroUI.Core)
 [![GPU Acceleration](https://img.shields.io/badge/GPU%20Acceleration-Direct3D%2011%20%7C%20Direct2D-cyan.svg)](https://github.com/kzxl/ZeroGraphics)
-[![Unit Tests](https://img.shields.io/badge/tests-681%20Core%20%7C%20441%20Desktop%20passed-brightgreen.svg)]()
+[![Unit Tests](https://img.shields.io/badge/tests-688%20Core%20%7C%20447%20Desktop%20passed-brightgreen.svg)]()
 [![Target Frameworks](https://img.shields.io/badge/targets-netstandard2.0%20%7C%20net462%20%7C%20net8.0%20%7C%20net10.0-blue.svg)](#-package-matrix)
 [![UI Frame Latency](https://img.shields.io/badge/Frame%20Latency-%3C%204ms%20P95-brightgreen.svg)](docs/BENCHMARKS.md)
 [![GC Allocations](https://img.shields.io/badge/Hot%20Path%20Allocations-0%20B%20(Zero--Alloc)-brightgreen.svg)](docs/BENCHMARKS.md)
@@ -55,7 +55,7 @@ Headless and interactive stress-test verified on `.NET 8.0` (x64, Intel Core i7 
 * **Single-HWND Architecture**: Composite controls maintain **1 Win32 window handle**, completely eliminating OS handle exhaustion crashes (10,000 handle limit) and window flicker.
 * **Win32 Memory DC DIBSection Engine**: Offscreen unmanaged double buffering with zero-copy `BitBlt` presentation (100% resilient across RDP and virtual machines).
 * **Enterprise Dual-Runtime Support**: Full native compatibility with **.NET Framework 4.6.2** as well as modern **.NET 8.0 / 9.0**.
-* **Unified Theme Engine**: Instant reactive switching between **Obsidian Dark Mode** (`#12151C`) and **Clean Light Mode** across all controls.
+* **Unified Theme Engine (33 Semantic Tokens & WCAG 2.1 AA)**: Instant reactive switching across **9 built-in skins** (anchored by **Obsidian Dark** `#12151C` and **Clean Light** `#F8FAFC`), shared `ZeroDesignMetrics`, compiled WPF BAML `ResourceDictionary` styles, flat elevation (`<= 0.16` shadow opacity), solid 1.5px WinForms keyboard focus rings, and normalized 16x16 SVG vector icons (`ZeroSvgPaths` / `ZeroWpfVectorIcons`).
 * **Interactive Guided Tour & Onboarding Engine**: Native spotlight aperture cutout masking (`Region.Exclude` / `CombinedGeometry.Exclude`), semi-transparent glass backdrop dimming, collision-free adaptive popovers, and full keyboard navigation across WinForms and WPF (`ZTour`).
 * **Specialized Creative & Forensic Inspection Media Suite**: High-performance vector defect tagging with direct bitmap burning (`ZAnnotationCanvas`), optical precision metrology caliper (`ZMeasurementRuler`), dynamic screen-capture security stamps (`ZWatermarkOverlay`), GPU-accelerated video playback (`ZVideoPlayer`), symmetrical audio waveform scrubbers (`ZAudioWaveform`), and document straightening/binarization (`ZDocumentDeskew`).
 * **Specialized Analytics & Business Charts Suite**: Clean Architecture with 100% platform-neutral mathematical engines in `ZeroUI.Core.Analytics` and lightweight hardware rendering layers for WinForms and WPF (`HistogramChart`, `ScatterChart`, `SunburstChart`, `LollipopChart`, `TreemapChart`, `SankeyChart`, `BulletChart`, `ParetoChart`).

@@ -266,14 +266,10 @@ namespace ZeroUI.Wpf.Editors
             bool isHovering = _hoverValue != null;
 
             Brush ratedBrush = isHovering
-                ? new SolidColorBrush(Color.FromRgb(251, 191, 36))  // Amber 400
-                : new SolidColorBrush(Color.FromRgb(245, 158, 11)); // Amber 500
-            ratedBrush.Freeze();
+                ? ZeroWpfTheme.WarningAccent
+                : ZeroWpfTheme.PrimaryAccent;
 
-            Brush unratedBrush = new SolidColorBrush(ZeroWpfTheme.IsDark
-                ? Color.FromRgb(51, 65, 85)     // Slate 700
-                : Color.FromRgb(203, 213, 225)); // Slate 300
-            unratedBrush.Freeze();
+            Brush unratedBrush = ZeroWpfTheme.BorderDefault;
 
             for (int i = 0; i < count; i++)
             {

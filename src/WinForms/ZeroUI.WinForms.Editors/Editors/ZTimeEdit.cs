@@ -8,6 +8,7 @@ using ZeroUI.Core.Input.Time;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -44,7 +45,7 @@ namespace ZeroUI.WinForms.Editors
         {
             Size = new Size(160, 36);
             Cursor = Cursors.Hand;
-            Font = new Font("Segoe UI", 10f, FontStyle.Regular);
+            Font = ZeroFontCache.Get("Segoe UI", 10f, FontStyle.Regular);
             BackColor = Color.Transparent;
 
             _model.TimeChanged += (s, e) =>
@@ -270,8 +271,8 @@ namespace ZeroUI.WinForms.Editors
 
             if (!Enabled)
             {
-                borderColor = isDark ? Color.FromArgb(55, 60, 70) : Color.FromArgb(215, 220, 228);
-                bgColor = isDark ? Color.FromArgb(28, 33, 43) : Color.FromArgb(243, 246, 249);
+                borderColor = palette.BorderSubtle;
+                bgColor = palette.BgDisabled;
             }
             else if (_isFocused || _isDroppedDown)
             {
@@ -392,7 +393,7 @@ namespace ZeroUI.WinForms.Editors
                     ControlStyles.OptimizedDoubleBuffer |
                     ControlStyles.ResizeRedraw, true);
 
-                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular);
+                Font = ZeroFontCache.Get("Segoe UI", 8.5f, FontStyle.Regular);
 
                 _presetItems = new List<TimePreset>
                 {
