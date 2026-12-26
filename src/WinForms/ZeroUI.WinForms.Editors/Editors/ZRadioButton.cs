@@ -296,13 +296,13 @@ namespace ZeroUI.WinForms.Editors
             {
                 borderColor = palette.Primary;
                 fillColor = palette.Primary;
-                dotColor = Color.White;
+                dotColor = palette.OnPrimary;
             }
             else if (_isPressed)
             {
                 borderColor = palette.Primary;
                 fillColor = Color.FromArgb(40, palette.Primary);
-                dotColor = Color.White;
+                dotColor = palette.OnPrimary;
             }
             else if (_isHovered)
             {
@@ -315,11 +315,11 @@ namespace ZeroUI.WinForms.Editors
                 fillColor = palette.Surface;
             }
 
-            // Focus glow
-            if (_isFocused && Enabled)
+            // Crisp keyboard focus ring
+            if (_isFocused && ShowFocusCues && Enabled)
             {
-                using var glowPen = new Pen(Color.FromArgb(50, palette.Primary), 3f);
-                g.DrawEllipse(glowPen, circleX - 1.5f, circleY - 1.5f, circleSize + 3f, circleSize + 3f);
+                using var focusPen = new Pen(palette.FocusRing, 1.5f);
+                g.DrawEllipse(focusPen, circleX - 2f, circleY - 2f, circleSize + 4f, circleSize + 4f);
             }
 
             // Background fill

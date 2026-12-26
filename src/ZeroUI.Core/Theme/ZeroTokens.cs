@@ -37,6 +37,19 @@ namespace ZeroUI.Core.Theme
         public string Danger { get; set; } = string.Empty;
         public string Info { get; set; } = string.Empty;
 
+        // Accessible Foreground Tokens on Accent/Status Fills (WCAG 2.1 AA >= 4.5:1)
+        public string OnPrimary { get; set; } = string.Empty;
+        public string OnSuccess { get; set; } = string.Empty;
+        public string OnWarning { get; set; } = string.Empty;
+        public string OnDanger { get; set; } = string.Empty;
+        public string OnInfo { get; set; } = string.Empty;
+
+        // Extended Elevation, Focus & Overlay Tokens
+        public string SurfaceElevated { get; set; } = string.Empty;
+        public string FocusRing { get; set; } = string.Empty;
+        public string Divider { get; set; } = string.Empty;
+        public string OverlayBackdrop { get; set; } = string.Empty;
+
         // High-Contrast Selection (WCAG AAA >8:1)
         public string SelectionBackground { get; set; } = string.Empty;
         public string SelectionForeground { get; set; } = string.Empty;
@@ -70,7 +83,7 @@ namespace ZeroUI.Core.Theme
             // Text
             TextPrimary = "#F1F5F9",
             TextSecondary = "#94A3B8",
-            TextMuted = "#64748B",
+            TextMuted = "#8A97B0",
 
             // Accents
             PrimaryAccent = "#818CF8",
@@ -82,6 +95,19 @@ namespace ZeroUI.Core.Theme
             Warning = "#F9E2AF",
             Danger = "#F38BA8",
             Info = "#89DCEB",
+
+            // On-Accent / On-Status Foregrounds (WCAG 2.1 AA >= 4.5:1)
+            OnPrimary = "#0F172A",
+            OnSuccess = "#0F172A",
+            OnWarning = "#0F172A",
+            OnDanger = "#0F172A",
+            OnInfo = "#0F172A",
+
+            // Extended Elevation, Focus & Overlay
+            SurfaceElevated = "#22253A",
+            FocusRing = "#818CF8",
+            Divider = "#23273C",
+            OverlayBackdrop = "#800B0D16",
 
             // High-Contrast Selection (WCAG AAA)
             SelectionBackground = "#1E3A8A", // Royal Blue
@@ -111,7 +137,7 @@ namespace ZeroUI.Core.Theme
             // Text
             TextPrimary = "#0F172A",
             TextSecondary = "#475569",
-            TextMuted = "#94A3B8",
+            TextMuted = "#5B677B",
 
             // Accents
             PrimaryAccent = "#4F46E5",
@@ -122,7 +148,20 @@ namespace ZeroUI.Core.Theme
             Success = "#16A34A",
             Warning = "#D97706",
             Danger = "#DC2626",
-            Info = "#0284C7",
+            Info = "#0369A1",
+
+            // On-Accent / On-Status Foregrounds (WCAG 2.1 AA >= 4.5:1)
+            OnPrimary = "#FFFFFF",
+            OnSuccess = "#0F172A",
+            OnWarning = "#0F172A",
+            OnDanger = "#FFFFFF",
+            OnInfo = "#FFFFFF",
+
+            // Extended Elevation, Focus & Overlay
+            SurfaceElevated = "#FFFFFF",
+            FocusRing = "#4F46E5",
+            Divider = "#E2E8F0",
+            OverlayBackdrop = "#660F172A",
 
             // High-Contrast Selection (WCAG AAA)
             SelectionBackground = "#DBEAFE", // Soft Blue

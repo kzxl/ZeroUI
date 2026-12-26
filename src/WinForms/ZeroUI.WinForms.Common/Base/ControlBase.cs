@@ -17,10 +17,15 @@ namespace ZeroUI.WinForms.Base
     {
         private bool _useDefaultSkin = true;
         private ZeroSkin? _customSkin;
-        private readonly Action<ZeroSkin> _skinChangedHandler;
         private readonly EventHandler _themeChangedHandler;
         private bool _isDisposed;
         private float _currentDpiScale = 1.0f;
+
+        /// <summary>
+        /// Override and return <c>true</c> on focusable controls that want the base class to
+        /// draw a semantic focus ring when <see cref="Control.Focused"/> and <see cref="Control.ShowFocusCues"/> are active.
+        /// </summary>
+        protected virtual bool DrawKeyboardFocusRing => false;
 
         #region Properties & Skinnable Contract
 
@@ -144,27 +149,6 @@ namespace ZeroUI.WinForms.Base
 
             DoubleBuffered = true;
 
-            _skinChangedHandler = skin =>
-            {
-                if (_useDefaultSkin && !_isDisposed && !IsDisposed && !Disposing)
-                {
-                    if (IsHandleCreated && InvokeRequired)
-                    {
-                        try { BeginInvoke(new Action(() => { OnThemeChanged(skin); Invalidate(); })); }
-                        catch (ObjectDisposedException) { }
-                    }
-                    else
-                    {
-                        try
-                        {
-                            OnThemeChanged(skin);
-                            Invalidate();
-                        }
-                        catch (ObjectDisposedException) { }
-                    }
-                }
-            };
-
             _themeChangedHandler = (s, e) =>
             {
                 if (_useDefaultSkin && !_isDisposed && !IsDisposed && !Disposing)
@@ -186,7 +170,8 @@ namespace ZeroUI.WinForms.Base
                 }
             };
 
-            ZeroSkinManager.SkinChanged += _skinChangedHandler;
+            // ZeroTheme already forwards ZeroSkinManager.SkinChanged -> ZeroTheme.ThemeChanged,
+            // so subscribing only here prevents double-firing OnThemeChanged on every skin switch.
             ZeroTheme.ThemeChanged += _themeChangedHandler;
 
             OnThemeChanged(EffectiveSkin);
@@ -248,12 +233,32 @@ namespace ZeroUI.WinForms.Base
             Invalidate();
         }
 
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            if (DrawKeyboardFocusRing) Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            if (DrawKeyboardFocusRing) Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            if (DrawKeyboardFocusRing && Focused && ShowFocusCues && Enabled)
+            {
+                PaintHelper.DrawFocusRing(e.Graphics, ClientRectangle, CurrentPalette.FocusRing, ZeroDesignMetrics.RadiusSmall);
+            }
+        }
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && !_isDisposed)
             {
                 _isDisposed = true;
-                ZeroSkinManager.SkinChanged -= _skinChangedHandler;
                 ZeroTheme.ThemeChanged -= _themeChangedHandler;
             }
             base.Dispose(disposing);

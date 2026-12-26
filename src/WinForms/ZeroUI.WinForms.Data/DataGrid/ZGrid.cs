@@ -2227,8 +2227,9 @@ public int ScrollY
                 {
                     RenderCardView(width, height, textHeight);
                     _dibSection.BitBltTo(hdc, 0, 0, width, height);
-                    return;
                 }
+                else
+                {
 
                 // 1. Render Cells
                 if (_dataSource != null && totalRows > 0 && totalCols > 0)
@@ -2917,10 +2918,16 @@ public int ScrollY
 
                 // 4. BitBlt to Screen in <0.5ms
                 _dibSection.BitBltTo(hdc, 0, 0, width, height);
+                }
             }
             finally
             {
                 e.Graphics.ReleaseHdc(hdc);
+            }
+
+            if (Focused && ShowFocusCues && Enabled)
+            {
+                PaintHelper.DrawFocusRing(e.Graphics, ClientRectangle, ZeroTheme.Palette.FocusRing, 0);
             }
         }
 

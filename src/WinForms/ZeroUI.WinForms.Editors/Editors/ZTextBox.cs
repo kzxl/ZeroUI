@@ -482,9 +482,9 @@ namespace ZeroUI.WinForms.Editors
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
             int radius = ZeroUIConfig.RoundedCorners ? ZeroUIConfig.DefaultBorderRadius : 0;
 
-            Color bgColor = ReadOnly ? p.HeaderBackground : p.Surface;
-            Color borderColor = HasError ? p.Danger : (IsEditorFocused ? p.Primary : (IsHovered ? p.PrimaryHover : p.Border));
-            float borderWidth = IsEditorFocused ? 1.75f : 1.0f;
+            Color bgColor = ReadOnly ? p.HeaderBackground : p.BgInput;
+            Color borderColor = HasError ? p.Danger : (IsEditorFocused ? p.FocusRing : (IsHovered ? p.PrimaryHover : p.Border));
+            float borderWidth = IsEditorFocused ? 1.5f : 1.0f;
 
             // 1. Fill & Border
             using (var path = CreateRoundedRectangle(rect, radius))

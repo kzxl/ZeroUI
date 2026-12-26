@@ -327,7 +327,7 @@ namespace ZeroUI.WinForms.Editors
             // 2. Draw Checkmark or Indeterminate Bar
             if (_checkState == CheckState.Checked)
             {
-                using (var pen = new Pen(Color.White, 2.0f))
+                using (var pen = new Pen(p.OnPrimary, 2.0f))
                 {
                     pen.StartCap = LineCap.Round;
                     pen.EndCap = LineCap.Round;
@@ -343,7 +343,7 @@ namespace ZeroUI.WinForms.Editors
             else if (_checkState == CheckState.Indeterminate)
             {
                 Rectangle barRect = new Rectangle(boxRect.X + 4, boxRect.Y + 8, boxRect.Width - 8, 2);
-                using (var brush = new SolidBrush(Color.White))
+                using (var brush = new SolidBrush(p.OnPrimary))
                 {
                     g.FillRectangle(brush, barRect);
                 }
@@ -368,13 +368,10 @@ namespace ZeroUI.WinForms.Editors
             }
 
             // 4. Focus border
-            if (_isFocused && ShowFocusCues)
+            if (_isFocused && ShowFocusCues && Enabled)
             {
                 Rectangle focusRect = new Rectangle(boxX - 2, boxY - 2, boxSize + 4, boxSize + 4);
-                using (var focusPen = new Pen(Color.FromArgb(120, p.Primary), 1f) { DashStyle = DashStyle.Dot })
-                {
-                    g.DrawRectangle(focusPen, focusRect);
-                }
+                PaintHelper.DrawFocusRing(g, focusRect, p.FocusRing, 4);
             }
         }
 

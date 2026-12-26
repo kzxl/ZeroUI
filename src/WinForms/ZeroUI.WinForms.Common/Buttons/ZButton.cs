@@ -342,7 +342,7 @@ namespace ZeroUI.WinForms.Editors
                     _badgeText,
                     ZeroFontCache.Get(Font.Name, BadgeFontSize, FontStyle.Bold),
                     badgeRect,
-                    badgePalette.Surface,
+                    badgePalette.OnDanger,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             }
 
@@ -356,6 +356,12 @@ namespace ZeroUI.WinForms.Editors
                 textRect,
                 fg,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+
+            // 4. Crisp keyboard focus ring
+            if (Focused && ShowFocusCues && Enabled)
+            {
+                PaintHelper.DrawFocusRing(g, ClientRectangle, CurrentPalette.FocusRing, effRadius);
+            }
         }
 
         private (Color bg, Color fg, Color border) GetColors()
@@ -367,9 +373,6 @@ namespace ZeroUI.WinForms.Editors
                 return (palette.Border, palette.TextSecondary, Color.Transparent);
             }
 
-            // Filled styles render their caption with the surface token, which contrasts with every accent token
-            // in both light and dark skins.
-            Color onAccent = palette.Surface;
             Color contrast = palette.TextPrimary;
 
             switch (_style)
@@ -380,10 +383,10 @@ namespace ZeroUI.WinForms.Editors
                     return (palette.Surface, contrast, palette.Border);
 
                 case ZeroButtonStyle.Success:
-                    return (StateFill(palette.Success, contrast), onAccent, Color.Transparent);
+                    return (StateFill(palette.Success, contrast), palette.OnSuccess, Color.Transparent);
 
                 case ZeroButtonStyle.Danger:
-                    return (StateFill(palette.Danger, contrast), onAccent, Color.Transparent);
+                    return (StateFill(palette.Danger, contrast), palette.OnDanger, Color.Transparent);
 
                 case ZeroButtonStyle.Ghost:
                     if (_isPressed) return (Mix(palette.Hover, palette.Primary, PressedMix), contrast, Color.Transparent);
@@ -391,9 +394,9 @@ namespace ZeroUI.WinForms.Editors
                     return (Color.Transparent, contrast, Color.Transparent);
 
                 default:
-                    if (_isPressed) return (Mix(palette.PrimaryHover, contrast, PressedMix), onAccent, Color.Transparent);
-                    if (_isHovered) return (palette.PrimaryHover, onAccent, Color.Transparent);
-                    return (palette.Primary, onAccent, Color.Transparent);
+                    if (_isPressed) return (Mix(palette.PrimaryHover, contrast, PressedMix), palette.OnPrimary, Color.Transparent);
+                    if (_isHovered) return (palette.PrimaryHover, palette.OnPrimary, Color.Transparent);
+                    return (palette.Primary, palette.OnPrimary, Color.Transparent);
             }
         }
 

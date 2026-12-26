@@ -75,7 +75,7 @@ namespace ZeroUI.Wpf.Editors
             {
                 case ButtonVariant.Primary:
                     Background = ZeroWpfTheme.PrimaryAccent;
-                    Foreground = Brushes.White;
+                    Foreground = ZeroWpfTheme.OnPrimary;
                     BorderBrush = ZeroWpfTheme.PrimaryAccentDark;
                     BorderThickness = new Thickness(1);
                     break;
@@ -87,13 +87,13 @@ namespace ZeroUI.Wpf.Editors
                     break;
                 case ButtonVariant.Success:
                     Background = ZeroWpfTheme.SuccessAccent;
-                    Foreground = ZeroWpfTheme.IsDark ? Brushes.Black : Brushes.White;
+                    Foreground = ZeroWpfTheme.OnSuccess;
                     BorderBrush = Brushes.Transparent;
                     BorderThickness = new Thickness(0);
                     break;
                 case ButtonVariant.Danger:
                     Background = ZeroWpfTheme.DangerAccent;
-                    Foreground = Brushes.White;
+                    Foreground = ZeroWpfTheme.OnDanger;
                     BorderBrush = Brushes.Transparent;
                     BorderThickness = new Thickness(0);
                     break;
