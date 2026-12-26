@@ -373,8 +373,5 @@ namespace ZeroUI.Wpf.Bms
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

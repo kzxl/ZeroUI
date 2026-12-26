@@ -197,8 +197,5 @@ private void DrawRibbonCanvas(DrawingContext dc, Rect rect, ColdChainTelemetry t
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

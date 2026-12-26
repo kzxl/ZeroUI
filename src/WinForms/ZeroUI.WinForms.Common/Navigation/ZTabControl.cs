@@ -1014,7 +1014,4 @@ namespace ZeroUI.WinForms.Navigation
         public ZTabPage(string title, string icon, Action<TabPageEx> lazyInitializer) : base(title, icon, lazyInitializer) { }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

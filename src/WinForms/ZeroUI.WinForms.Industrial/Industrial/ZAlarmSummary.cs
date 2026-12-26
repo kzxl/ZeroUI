@@ -417,7 +417,4 @@ namespace ZeroUI.WinForms.Industrial
         }
     }
     
-    #region Backward Compatibility Shims
-
-#endregion
 }

@@ -222,7 +222,4 @@ namespace ZeroUI.WinForms.Editors
             ZeroUIConfig.CreateRoundedRectangleF(rect, radius);
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

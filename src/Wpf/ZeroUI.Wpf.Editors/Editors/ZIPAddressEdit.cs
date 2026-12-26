@@ -349,8 +349,5 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

@@ -882,7 +882,4 @@ public void InvalidateRouteCache()
 
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

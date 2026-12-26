@@ -433,8 +433,5 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

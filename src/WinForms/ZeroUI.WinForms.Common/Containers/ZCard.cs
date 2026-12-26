@@ -638,7 +638,4 @@ protected override void OnResize(EventArgs eventargs)
 
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

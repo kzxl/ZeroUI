@@ -237,8 +237,5 @@ protected override void OnRender(DrawingContext dc)
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

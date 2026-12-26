@@ -1307,7 +1307,4 @@ private void OnThemeChanged(object sender, EventArgs e) => Invalidate();
 
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

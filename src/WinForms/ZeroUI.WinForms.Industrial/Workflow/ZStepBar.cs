@@ -492,7 +492,4 @@ namespace ZeroUI.WinForms.Workflow
         #endregion
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

@@ -225,7 +225,4 @@ namespace ZeroUI.WinForms.Energy
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

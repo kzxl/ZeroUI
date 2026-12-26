@@ -291,8 +291,5 @@ private void OnWpfMouseMove(object sender, MouseEventArgs e)
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

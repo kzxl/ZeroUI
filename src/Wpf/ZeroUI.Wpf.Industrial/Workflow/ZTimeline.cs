@@ -184,7 +184,4 @@ namespace ZeroUI.Wpf.Workflow
         };
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

@@ -185,8 +185,5 @@ private void DrawModuleList(DrawingContext dc, Rect rect, BessRack rack, double 
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

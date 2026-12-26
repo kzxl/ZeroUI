@@ -236,8 +236,5 @@ namespace ZeroUI.Wpf.Industrial
             dc.DrawGeometry(null, pen, geom);
         }
     }
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

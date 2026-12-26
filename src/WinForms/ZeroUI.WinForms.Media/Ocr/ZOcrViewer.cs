@@ -745,7 +745,4 @@ namespace ZeroUI.WinForms.Media
         #endregion
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

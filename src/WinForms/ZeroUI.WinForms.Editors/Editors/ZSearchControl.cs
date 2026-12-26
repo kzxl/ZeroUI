@@ -247,7 +247,4 @@ private void TextBox_TextChanged(object? sender, EventArgs e)
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

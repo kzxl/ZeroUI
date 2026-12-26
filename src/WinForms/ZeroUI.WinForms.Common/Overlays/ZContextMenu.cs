@@ -453,7 +453,4 @@ namespace ZeroUI.WinForms.Overlays
             ZeroUIConfig.CreateRoundedRectangle(r, radius);
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

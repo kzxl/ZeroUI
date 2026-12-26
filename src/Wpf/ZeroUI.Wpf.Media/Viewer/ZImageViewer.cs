@@ -360,7 +360,4 @@ namespace ZeroUI.Wpf.Media
         #endregion
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

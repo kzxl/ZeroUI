@@ -633,8 +633,5 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => UpdateThemeColors(isFocused: _dateBox.IsFocused);
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

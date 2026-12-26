@@ -532,7 +532,4 @@ public void OnAnimationFrame(double deltaSeconds, long frameCount)
 
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

@@ -211,8 +211,5 @@ private void DrawTripCoilRow(DrawingContext dc, double left, double right, doubl
         }
     }
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 
 }

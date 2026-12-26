@@ -498,7 +498,4 @@ namespace ZeroUI.Wpf.Editors
         #endregion
     }
 
-    #region Backward Compatibility Shims
-
-#endregion
 }

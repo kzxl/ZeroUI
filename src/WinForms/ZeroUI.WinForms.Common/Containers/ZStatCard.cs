@@ -165,7 +165,4 @@ namespace ZeroUI.WinForms.Containers
             ZeroUIConfig.CreateRoundedRectangle(rect, radius);
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

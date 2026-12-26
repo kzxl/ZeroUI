@@ -393,7 +393,4 @@ public ZPipeFlow()
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

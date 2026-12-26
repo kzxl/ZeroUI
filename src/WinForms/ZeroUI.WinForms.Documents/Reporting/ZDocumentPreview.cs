@@ -202,7 +202,4 @@ namespace ZeroUI.WinForms.Reporting
 
 }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

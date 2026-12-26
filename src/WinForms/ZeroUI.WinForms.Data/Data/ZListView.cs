@@ -311,7 +311,4 @@ public void AddLogs(IEnumerable<LogEntry> batch)
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }

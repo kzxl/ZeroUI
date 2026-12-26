@@ -588,7 +588,4 @@ namespace ZeroUI.WinForms.Navigation
         }
     }
 
-#region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-#endregion
 }
