@@ -7,6 +7,7 @@ using ZeroUI.Core.Input;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -45,7 +46,7 @@ namespace ZeroUI.WinForms.Editors
 
             Size = new Size(200, 36);
             Cursor = Cursors.Hand;
-            Font = new Font("Segoe UI", 8.5f, FontStyle.Bold);
+            Font = ZeroFontCache.Get("Segoe UI", 8.5f, FontStyle.Bold);
             BackColor = Color.Transparent;
 
             _rangeModel.ValueChanged += (s, e) =>
@@ -320,8 +321,8 @@ namespace ZeroUI.WinForms.Editors
             int trackMargin = _thumbSize / 2 + 4;
             float fraction = GetFraction();
 
-            Color trackBg = isDark ? Color.FromArgb(40, 48, 62) : Color.FromArgb(226, 232, 240);
-            Color activeColor = Enabled ? palette.Primary : (isDark ? Color.FromArgb(60, 70, 85) : Color.FromArgb(180, 190, 200));
+            Color trackBg = palette.Border;
+            Color activeColor = Enabled ? palette.Primary : palette.TextMuted;
 
             if (_orientation == Orientation.Horizontal)
             {
@@ -383,7 +384,7 @@ namespace ZeroUI.WinForms.Editors
             }
 
             // Thumb body (White circle with subtle border)
-            Color thumbFill = Enabled ? Color.White : (isDark ? Color.FromArgb(80, 85, 95) : Color.FromArgb(200, 205, 215));
+            Color thumbFill = Enabled ? palette.OnPrimary : palette.BgDisabled;
             using (var thumbBrush = new SolidBrush(thumbFill))
             {
                 g.FillEllipse(thumbBrush, thumbRect);
@@ -398,7 +399,7 @@ namespace ZeroUI.WinForms.Editors
             if (_showValueBadge && (_isDragging || _isThumbHovered || _isFocused || _isHovered))
             {
                 string badgeText = $"{Value:0.##}{_unit}";
-                using var badgeFont = new Font("Segoe UI", 7.5f, FontStyle.Bold);
+                var badgeFont = ZeroFontCache.Get("Segoe UI", 7.5f, FontStyle.Bold);
                 Size badgeSize = TextRenderer.MeasureText(badgeText, badgeFont);
                 int bw = badgeSize.Width + 10;
                 int bh = 18;
@@ -420,14 +421,14 @@ namespace ZeroUI.WinForms.Editors
 
                 var badgeRect = new Rectangle((int)bx, (int)by, bw, bh);
                 using (var badgePath = ZeroUIConfig.CreateRoundedRectangle(badgeRect, 4))
-                using (var badgeBrush = new SolidBrush(isDark ? Color.FromArgb(20, 25, 35) : Color.FromArgb(40, 50, 65)))
+                using (var badgeBrush = new SolidBrush(palette.SurfaceElevated))
                 using (var badgeBorderPen = new Pen(palette.Primary, 1f))
                 {
                     g.FillPath(badgeBrush, badgePath);
                     g.DrawPath(badgeBorderPen, badgePath);
                 }
 
-                TextRenderer.DrawText(g, badgeText, badgeFont, badgeRect, Color.White,
+                TextRenderer.DrawText(g, badgeText, badgeFont, badgeRect, palette.TextPrimary,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
             }
         }

@@ -7,6 +7,7 @@ using ZeroUI.Core.Input.Date;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -40,7 +41,7 @@ namespace ZeroUI.WinForms.Editors
         public ZDateRangePicker()
         {
             Size = new Size(260, 36);
-            Font = new Font("Segoe UI", 9.25f);
+            Font = ZeroFontCache.Get("Segoe UI", 9.25f);
             BackColor = Color.Transparent;
             Cursor = Cursors.Hand;
 
@@ -252,7 +253,7 @@ namespace ZeroUI.WinForms.Editors
             }
 
             // 2. Calendar Glyph (📅)
-            using (var iconFont = new Font("Segoe UI Emoji", 9.5f))
+            var iconFont = ZeroFontCache.Get("Segoe UI Emoji", 9.5f);
             using (var brushIcon = new SolidBrush(palette.Primary))
             {
                 g.DrawString("📅", iconFont, brushIcon, 8, (Height - 18) / 2);
@@ -262,7 +263,7 @@ namespace ZeroUI.WinForms.Editors
             string sText = _startDate.ToString(_dateFormat);
             string eText = _endDate.ToString(_dateFormat);
 
-            using (var fontText = new Font(Font.FontFamily, 9f, FontStyle.Bold))
+            var fontText = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
             using (var brushText = new SolidBrush(palette.TextPrimary))
             using (var brushArrow = new SolidBrush(palette.Primary))
             {
@@ -347,7 +348,7 @@ namespace ZeroUI.WinForms.Editors
                     ControlStyles.OptimizedDoubleBuffer |
                     ControlStyles.ResizeRedraw, true);
 
-                Font = new Font("Segoe UI", 9f);
+                Font = ZeroFontCache.Get("Segoe UI", 9f);
                 BackColor = ZeroTheme.Colors.CardBackground;
             }
 
@@ -818,7 +819,7 @@ namespace ZeroUI.WinForms.Editors
                 }
 
                 string[] presets = GetCurrentPresetNames();
-                using var fontPreset = new Font(Font.FontFamily, 8.5f, FontStyle.Regular);
+                var fontPreset = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Regular);
                 for (int i = 0; i < presets.Length; i++)
                 {
                     int py = 10 + (i * 34);
@@ -861,14 +862,14 @@ namespace ZeroUI.WinForms.Editors
                     _prevYearRect = new Rectangle(calLeft, 10, btnSz, btnSz);
                     _nextYearRect = new Rectangle(Width - 26, 10, btnSz, btnSz);
 
-                    using var fontTitle = new Font(Font.FontFamily, 9.5f, FontStyle.Bold);
+                    var fontTitle = ZeroFontCache.Get(Font.FontFamily.Name, 9.5f, FontStyle.Bold);
                     using var brushTitle = new SolidBrush(palette.TextPrimary);
                     string yearText = _viewMonth.Year.ToString();
                     var titleRect = new Rectangle(calLeft + 30, 10, calW - 60, 22);
                     var sfTitle = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                     g.DrawString(yearText, fontTitle, brushTitle, titleRect, sfTitle);
 
-                    using (var fontNav = new Font("Segoe UI", 9f, FontStyle.Bold))
+                    var fontNav = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold);
                     using (var brushNav = new SolidBrush(palette.TextSecondary))
                     {
                         var sfNav = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -884,8 +885,8 @@ namespace ZeroUI.WinForms.Editors
                     DateTime rangeStart = _tempStart;
                     DateTime rangeEnd = (_clickStep == 1 && _hoverDate >= _tempStart) ? _hoverDate : _tempEnd;
 
-                    using var fontMonth = new Font(Font.FontFamily, 9f, FontStyle.Regular);
-                    using var fontMonthBold = new Font(Font.FontFamily, 9f, FontStyle.Bold);
+                    var fontMonth = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Regular);
+                    var fontMonthBold = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
 
                     for (int m = 0; m < 12; m++)
                     {
@@ -943,14 +944,14 @@ namespace ZeroUI.WinForms.Editors
                     _prevYearRect = new Rectangle(calLeft, 10, btnSz, btnSz);
                     _nextYearRect = new Rectangle(Width - 26, 10, btnSz, btnSz);
 
-                    using var fontTitle = new Font(Font.FontFamily, 9.5f, FontStyle.Bold);
+                    var fontTitle = ZeroFontCache.Get(Font.FontFamily.Name, 9.5f, FontStyle.Bold);
                     using var brushTitle = new SolidBrush(palette.TextPrimary);
                     string decadeText = $"{startDecade} - {startDecade + 9}";
                     var titleRect = new Rectangle(calLeft + 30, 10, calW - 60, 22);
                     var sfTitle = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                     g.DrawString(decadeText, fontTitle, brushTitle, titleRect, sfTitle);
 
-                    using (var fontNav = new Font("Segoe UI", 9f, FontStyle.Bold))
+                    var fontNav = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold);
                     using (var brushNav = new SolidBrush(palette.TextSecondary))
                     {
                         var sfNav = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -966,8 +967,8 @@ namespace ZeroUI.WinForms.Editors
                     int curStartYear = _tempStart.Year;
                     int curEndYear = (_clickStep == 1 && _hoverDate.Year >= _tempStart.Year) ? _hoverDate.Year : _tempEnd.Year;
 
-                    using var fontYear = new Font(Font.FontFamily, 9f, FontStyle.Regular);
-                    using var fontYearBold = new Font(Font.FontFamily, 9f, FontStyle.Bold);
+                    var fontYear = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Regular);
+                    var fontYearBold = ZeroFontCache.Get(Font.FontFamily.Name, 9f, FontStyle.Bold);
 
                     for (int i = 0; i < 12; i++)
                     {
@@ -1010,7 +1011,7 @@ namespace ZeroUI.WinForms.Editors
                             g.FillPath(brushEndpoint, pathEp);
                         }
 
-                        Color textColor = (isStart || isEnd) ? Color.White : (isOutside ? Color.FromArgb(120, palette.TextSecondary) : palette.TextPrimary);
+                        Color textColor = (isStart || isEnd) ? palette.OnPrimary : (isOutside ? Color.FromArgb(120, palette.TextSecondary) : palette.TextPrimary);
                         using var brushYr = new SolidBrush(textColor);
                         var activeFont = (isStart || isEnd) ? fontYearBold : fontYear;
                         var sfYr = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -1026,7 +1027,7 @@ namespace ZeroUI.WinForms.Editors
                     _nextYearRect = new Rectangle(Width - 26, 10, btnSz, btnSz);
 
                     // Title: "MMMM yyyy"
-                    using var fontTitle = new Font(Font.FontFamily, 9.5f, FontStyle.Bold);
+                    var fontTitle = ZeroFontCache.Get(Font.FontFamily.Name, 9.5f, FontStyle.Bold);
                     using var brushTitle = new SolidBrush(palette.TextPrimary);
                     string monthName = _viewMonth.ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
                     var titleRect = new Rectangle(calLeft + 48, 10, calW - 96, 22);
@@ -1034,7 +1035,7 @@ namespace ZeroUI.WinForms.Editors
                     g.DrawString(monthName, fontTitle, brushTitle, titleRect, sfTitle);
 
                     // Navigation Glyph Arrows («, ‹, ›, »)
-                    using (var fontNav = new Font("Segoe UI", 9f, FontStyle.Bold))
+                    var fontNav = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold);
                     using (var brushNav = new SolidBrush(palette.TextSecondary))
                     {
                         var sfNav = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -1050,7 +1051,7 @@ namespace ZeroUI.WinForms.Editors
                     int dayH = 26;
                     int startY = 38;
 
-                    using var fontHeader = new Font(Font.FontFamily, 7.75f, FontStyle.Bold);
+                    var fontHeader = ZeroFontCache.Get(Font.FontFamily.Name, 7.75f, FontStyle.Bold);
                     for (int c = 0; c < 7; c++)
                     {
                         var cellRect = new Rectangle(calLeft + (c * dayW), startY, dayW, 18);
@@ -1065,8 +1066,8 @@ namespace ZeroUI.WinForms.Editors
                     int daysInMonth = DateTime.DaysInMonth(_viewMonth.Year, _viewMonth.Month);
                     int gridY = startY + 20;
 
-                    using var fontDay = new Font(Font.FontFamily, 8.5f, FontStyle.Regular);
-                    using var fontDayBold = new Font(Font.FontFamily, 8.5f, FontStyle.Bold);
+                    var fontDay = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Regular);
+                    var fontDayBold = ZeroFontCache.Get(Font.FontFamily.Name, 8.5f, FontStyle.Bold);
 
                     DateTime rangeStart = _tempStart;
                     DateTime rangeEnd = (_clickStep == 1 && _hoverDate >= _tempStart) ? _hoverDate : _tempEnd;
@@ -1130,10 +1131,10 @@ namespace ZeroUI.WinForms.Editors
                 {
                     g.FillPath(brushApply, pathApply);
                 }
-                using (var brushApplyText = new SolidBrush(Color.White))
-                using (var fontApply = new Font(Font.FontFamily, 8f, FontStyle.Bold))
+                var fontApply = ZeroFontCache.Get(Font.FontFamily.Name, 8f, FontStyle.Bold);
+                using (var brushApplyText = new SolidBrush(palette.OnPrimary))
+                using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                 {
-                    var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                     g.DrawString("Apply", fontApply, brushApplyText, applyRect, sf);
                 }
             }

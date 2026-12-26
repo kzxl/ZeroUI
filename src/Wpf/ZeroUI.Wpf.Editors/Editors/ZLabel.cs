@@ -103,7 +103,7 @@ namespace ZeroUI.Wpf.Editors
             FontFamily = new FontFamily("Segoe UI");
             HorizontalContentAlignment = HorizontalAlignment.Left;
             VerticalContentAlignment = VerticalAlignment.Center;
-            Foreground = new SolidColorBrush(Color.FromRgb(30, 35, 45));
+            Foreground = ZeroWpfTheme.TextPrimary;
 
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -134,7 +134,7 @@ namespace ZeroUI.Wpf.Editors
             }
 
             var typeface = new Typeface(FontFamily, FontStyle, FontWeight, FontStretch);
-            var ft = CreateFormattedText(Text, typeface, FontSize, Foreground ?? Brushes.Black);
+            var ft = CreateFormattedText(Text, typeface, FontSize, Foreground ?? ZeroWpfTheme.TextPrimary);
 
             double w = ft.Width + Padding.Left + Padding.Right;
             double h = ft.Height + Padding.Top + Padding.Bottom;
@@ -163,7 +163,7 @@ namespace ZeroUI.Wpf.Editors
             }
 
             var typeface = new Typeface(FontFamily, FontStyle, FontWeight, FontStretch);
-            var ft = CreateFormattedText(Text, typeface, FontSize, Foreground ?? Brushes.Black);
+            var ft = CreateFormattedText(Text, typeface, FontSize, Foreground ?? ZeroWpfTheme.TextPrimary);
 
             double availableWidth = Math.Max(0, ActualWidth - Padding.Left - Padding.Right);
             IsTextTruncated = ft.Width > availableWidth;

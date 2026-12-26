@@ -325,7 +325,7 @@ namespace ZeroUI.Wpf.Editors
             if (isChecked)
             {
                 // Crisp vector checkmark
-                Pen checkPen = new Pen(Brushes.White, 2.0)
+                Pen checkPen = new Pen(ZeroWpfTheme.OnPrimary, 2.0)
                 {
                     StartLineCap = PenLineCap.Round,
                     EndLineCap = PenLineCap.Round,
@@ -345,7 +345,7 @@ namespace ZeroUI.Wpf.Editors
             else if (isIndeterminate)
             {
                 // Horizontal indeterminate dash
-                Pen dashPen = new Pen(Brushes.White, 2.2)
+                Pen dashPen = new Pen(ZeroWpfTheme.OnPrimary, 2.2)
                 {
                     StartLineCap = PenLineCap.Round,
                     EndLineCap = PenLineCap.Round

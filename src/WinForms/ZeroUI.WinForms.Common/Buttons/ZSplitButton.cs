@@ -275,14 +275,14 @@ namespace ZeroUI.WinForms.Editors
 
                     if (_isActionHovered || _isActionPressed)
                     {
-                        Color actionHighlight = _isActionPressed ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(20, 255, 255, 255);
+                        Color actionHighlight = _isActionPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
                         using var hBrush = new SolidBrush(actionHighlight);
                         g.FillRectangle(hBrush, new RectangleF(0, 0, splitX, Height));
                     }
 
                     if (_isDropDownHovered || _isDropDownPressed)
                     {
-                        Color dropHighlight = _isDropDownPressed ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(20, 255, 255, 255);
+                        Color dropHighlight = _isDropDownPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
                         using var hBrush = new SolidBrush(dropHighlight);
                         g.FillRectangle(hBrush, new RectangleF(splitX, 0, _splitWidth, Height));
                     }
@@ -290,7 +290,7 @@ namespace ZeroUI.WinForms.Editors
                     // 3. Draw 1px Divider
                     Color divColor = _buttonStyle == ZeroButtonStyle.Secondary
                         ? palette.Border
-                        : Color.FromArgb(80, 255, 255, 255);
+                        : Color.FromArgb(80, palette.OnPrimary);
 
                     using var divPen = new Pen(divColor, 1f);
                     g.DrawLine(divPen, splitX, 4, splitX, Height - 5);
@@ -318,21 +318,21 @@ namespace ZeroUI.WinForms.Editors
 
                     if (_isActionHovered || _isActionPressed)
                     {
-                        Color actionHighlight = _isActionPressed ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(20, 255, 255, 255);
+                        Color actionHighlight = _isActionPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
                         using var hBrush = new SolidBrush(actionHighlight);
                         g.FillRectangle(hBrush, new Rectangle(0, 0, splitX, Height));
                     }
 
                     if (_isDropDownHovered || _isDropDownPressed)
                     {
-                        Color dropHighlight = _isDropDownPressed ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(20, 255, 255, 255);
+                        Color dropHighlight = _isDropDownPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
                         using var hBrush = new SolidBrush(dropHighlight);
                         g.FillRectangle(hBrush, new Rectangle(splitX, 0, _splitWidth, Height));
                     }
 
                     Color divColor = _buttonStyle == ZeroButtonStyle.Secondary
                         ? palette.Border
-                        : Color.FromArgb(80, 255, 255, 255);
+                        : Color.FromArgb(80, palette.OnPrimary);
 
                     using var divPen = new Pen(divColor, 1f);
                     g.DrawLine(divPen, splitX, 4, splitX, Height - 5);
@@ -374,18 +374,18 @@ namespace ZeroUI.WinForms.Editors
         {
             if (!Enabled)
             {
-                Color disabledBg = EffectiveSkin.IsDark ? Color.FromArgb(40, 44, 60) : Color.FromArgb(229, 231, 235);
-                return (disabledBg, palette.TextSecondary, Color.Transparent);
+                Color disabledBg = palette.BgDisabled;
+                return (disabledBg, palette.TextMuted, Color.Transparent);
             }
 
             return _buttonStyle switch
             {
-                ZeroButtonStyle.Primary => (palette.Primary, Color.White, Color.Transparent),
+                ZeroButtonStyle.Primary => (palette.Primary, palette.OnPrimary, Color.Transparent),
                 ZeroButtonStyle.Secondary => (palette.Surface, palette.TextPrimary, palette.Border),
-                ZeroButtonStyle.Success => (palette.Success, Color.White, Color.Transparent),
-                ZeroButtonStyle.Danger => (palette.Danger, Color.White, Color.Transparent),
+                ZeroButtonStyle.Success => (palette.Success, palette.OnSuccess, Color.Transparent),
+                ZeroButtonStyle.Danger => (palette.Danger, palette.OnDanger, Color.Transparent),
                 ZeroButtonStyle.Ghost => (Color.Transparent, palette.TextPrimary, Color.Transparent),
-                _ => (palette.Primary, Color.White, Color.Transparent)
+                _ => (palette.Primary, palette.OnPrimary, Color.Transparent)
             };
         }
 

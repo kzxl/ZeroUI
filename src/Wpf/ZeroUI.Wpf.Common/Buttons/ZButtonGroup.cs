@@ -182,7 +182,7 @@ namespace ZeroUI.Wpf.Editors
                     FlowDirection.LeftToRight,
                     new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, item.IsChecked ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal),
                     12.0,
-                    Brushes.Black,
+                    ZeroWpfTheme.TextPrimary,
                     VisualTreeHelper.GetDpi(this).PixelsPerDip);
                 textW = ft.Width;
             }
@@ -197,7 +197,7 @@ namespace ZeroUI.Wpf.Editors
                     FlowDirection.LeftToRight,
                     new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal),
                     10.0,
-                    Brushes.White,
+                    ZeroWpfTheme.OnPrimary,
                     VisualTreeHelper.GetDpi(this).PixelsPerDip);
                 w += Math.Max(16.0, badgeFt.Width + 8.0) + 6.0;
             }
@@ -508,7 +508,7 @@ namespace ZeroUI.Wpf.Editors
                         FlowDirection.LeftToRight,
                         new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal),
                         9.5,
-                        Brushes.White,
+                        ZeroWpfTheme.OnDanger,
                         VisualTreeHelper.GetDpi(this).PixelsPerDip);
 
                     double badgeW = Math.Max(16.0, badgeFt.Width + 6.0);
@@ -548,9 +548,17 @@ namespace ZeroUI.Wpf.Editors
 
         private Brush GetItemTextBrush(ButtonGroupItem item)
         {
-            if (item.IsChecked || item.Style == ButtonGroupItemStyle.Primary || item.Style == ButtonGroupItemStyle.Success || item.Style == ButtonGroupItemStyle.Danger)
+            if (item.IsChecked || item.Style == ButtonGroupItemStyle.Primary)
             {
-                return Brushes.White;
+                return ZeroWpfTheme.OnPrimary;
+            }
+            if (item.Style == ButtonGroupItemStyle.Success)
+            {
+                return ZeroWpfTheme.OnSuccess;
+            }
+            if (item.Style == ButtonGroupItemStyle.Danger)
+            {
+                return ZeroWpfTheme.OnDanger;
             }
 
             if (!string.IsNullOrEmpty(item.CustomForeColorHex))

@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using ZeroUI.Core.Security;
 using ZeroUI.Wpf.Base;
+using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Feedback
 {
@@ -116,8 +117,8 @@ namespace ZeroUI.Wpf.Feedback
         private void BuildUI()
         {
             _rootBorder.CornerRadius = new CornerRadius(6);
-            _rootBorder.Background = new SolidColorBrush(Color.FromRgb(26, 32, 44));
-            _rootBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(51, 65, 85));
+            _rootBorder.Background = ZeroWpfTheme.SurfaceElevated;
+            _rootBorder.BorderBrush = ZeroWpfTheme.BorderDefault;
             _rootBorder.BorderThickness = new Thickness(1);
             _rootBorder.Padding = new Thickness(6, 2, 6, 2);
 
@@ -129,7 +130,7 @@ namespace ZeroUI.Wpf.Feedback
                 Width = 26,
                 Height = 26,
                 CornerRadius = new CornerRadius(13),
-                Background = new SolidColorBrush(Color.FromRgb(14, 165, 233)),
+                Background = ZeroWpfTheme.PrimaryAccent,
                 Margin = new Thickness(0, 0, 6, 0),
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -138,7 +139,7 @@ namespace ZeroUI.Wpf.Feedback
             _txtAvatar.Text = "U";
             _txtAvatar.FontSize = 10;
             _txtAvatar.FontWeight = FontWeights.Bold;
-            _txtAvatar.Foreground = Brushes.White;
+            _txtAvatar.Foreground = ZeroWpfTheme.OnPrimary;
             _txtAvatar.HorizontalAlignment = HorizontalAlignment.Center;
             _txtAvatar.VerticalAlignment = VerticalAlignment.Center;
             avBorder.Child = _txtAvatar;
@@ -147,13 +148,13 @@ namespace ZeroUI.Wpf.Feedback
             // Right action buttons
             var btnLogout = new Button
             {
-                Content = "✕",
+                Content = "×",
                 Width = 18,
                 Height = 18,
-                FontSize = 9,
+                FontSize = 11,
                 FontWeight = FontWeights.Bold,
-                Foreground = Brushes.White,
-                Background = new SolidColorBrush(Color.FromRgb(71, 85, 105)),
+                Foreground = ZeroWpfTheme.TextPrimary,
+                Background = ZeroWpfTheme.BgHover,
                 BorderThickness = new Thickness(0),
                 Cursor = Cursors.Hand,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -174,8 +175,8 @@ namespace ZeroUI.Wpf.Feedback
                 Height = 18,
                 FontSize = 10,
                 FontWeight = FontWeights.Bold,
-                Foreground = Brushes.White,
-                Background = new SolidColorBrush(Color.FromRgb(71, 85, 105)),
+                Foreground = ZeroWpfTheme.TextPrimary,
+                Background = ZeroWpfTheme.BgHover,
                 BorderThickness = new Thickness(0),
                 Cursor = Cursors.Hand,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -186,7 +187,7 @@ namespace ZeroUI.Wpf.Feedback
             dock.Children.Add(btnSwitch);
 
             _txtCountdown.FontSize = 10;
-            _txtCountdown.Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184));
+            _txtCountdown.Foreground = ZeroWpfTheme.TextMuted;
             _txtCountdown.VerticalAlignment = VerticalAlignment.Center;
             _txtCountdown.Margin = new Thickness(4, 0, 0, 0);
             DockPanel.SetDock(_txtCountdown, Dock.Right);
@@ -196,10 +197,10 @@ namespace ZeroUI.Wpf.Feedback
             var centerStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             _txtName.FontSize = 11;
             _txtName.FontWeight = FontWeights.Bold;
-            _txtName.Foreground = Brushes.White;
+            _txtName.Foreground = ZeroWpfTheme.TextPrimary;
 
             _txtRole.FontSize = 9;
-            _txtRole.Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184));
+            _txtRole.Foreground = ZeroWpfTheme.TextSecondary;
 
             centerStack.Children.Add(_txtName);
             centerStack.Children.Add(_txtRole);

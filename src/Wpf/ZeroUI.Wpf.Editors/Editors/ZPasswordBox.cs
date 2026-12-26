@@ -244,10 +244,10 @@ namespace ZeroUI.Wpf.Editors
 
             Color barColor = _strength switch
             {
-                PasswordStrength.Weak => Color.FromRgb(231, 76, 60),  // Red
-                PasswordStrength.Fair => Color.FromRgb(243, 156, 18),    // Orange
-                PasswordStrength.Good => Color.FromRgb(241, 196, 15),    // Yellow
-                _ => Color.FromRgb(46, 204, 113)     // Green
+                PasswordStrength.Weak => ZeroWpfTheme.DangerAccent.Color,
+                PasswordStrength.Fair => ZeroWpfTheme.WarningAccent.Color,
+                PasswordStrength.Good => ZeroWpfTheme.InfoAccent.Color,
+                _ => ZeroWpfTheme.SuccessAccent.Color
             };
 
             double fraction = Math.Min(1.0, score / 5.0);
