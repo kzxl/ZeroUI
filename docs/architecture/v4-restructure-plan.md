@@ -1,0 +1,114 @@
+# ZeroUI v4.0.0 Master Architecture, Design System & Performance Plan
+
+## 1. Executive Summary
+
+This document defines the phased restructuring plan to elevate **ZeroUI** into a cohesive, enterprise-grade, high-performance dual-platform (WinForms & WPF) UI suite targeting **`v4.0.0`**.
+
+Key objectives:
+
+1. **Wave 1 — P0 Performance, Resource Safety & Broken Flagship Visuals**: Eliminate frame-loop CPU waste, hot-path GC allocations, GDI/Font leaks, `NU1903` vulnerable transitive dependencies, and broken dark/light flagship visuals across Core, WinForms, and WPF.
+2. **Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning)**: Remove all deprecated compatibility shims and clean compiler warnings (`CS0067`, `CS0414`, uninitialized `CS8618` hotspots) to produce a lean, idiomatic `Z`-prefixed API surface.
+3. **Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & Compiled XAML**: Expand semantic token palettes, fix contrast failures across all themes, eliminate hardcoded literals, replace chrome emoji with crisp vector icons, add keyboard focus rings in WinForms, and migrate inline XAML strings to compiled ResourceDictionaries.
+4. **Wave 3 — Core Engine Extraction & Monolith Decomposition**: Extract shared grid, layout, chart, and process-map view engines into `ZeroUI.Core` and split oversized files into cohesive, maintainable partial/module units.
+5. **Wave 4 — Full WinForms & WPF Parity (8 Clusters)**: Achieve feature and control parity across all 8 cluster packages (`Common`, `Design`, `Editors`, `Data`, `Charts`, `Industrial`, `Documents`, `Media`), including porting missing WPF-only creative/inspection `Media` editors to WinForms and hardening automated parity inspection tests.
+6. **Wave 5 — Modular Demos, CI Benchmarks & Release Readiness**: Decompose monolithic demo hosts into feature-area modules, add real CI regression benchmarks, and complete `v4.0.0` pre-release verification.
+
+## 2. Baseline Findings
+
+| Dimension | Baseline Snapshot |
+| --- | --- |
+| Codebase Volume | `ZeroUI.Core` ~49.0k LOC, `WinForms/*` ~136.2k LOC, `Wpf/*` ~90.3k LOC, `demo/*` ~21.5k LOC (~297k total) |
+| Top Monoliths | `WinformDemo/Forms/MainForm.cs` (9,201), `WinForms ZGrid.cs` (5,444), `WinForms ZProcessMap.cs` (3,368), `WpfDemo/MainWindow.xaml.cs` (2,800), `ZeroWpfStyles.cs` (2,728 inline XAML), `WpfDemo/MainWindow.xaml` (2,690), `WPF ZProcessMap.cs` (1,960) |
+| Deprecation & Warnings | 1,113 `[Obsolete]` shims masked by `<NoWarn>CS0618</NoWarn>`, 34 `CS0067` unused events, 2 `CS0414` fields, 702 `CS8618` uninitialized fields, 9 uninitialized events |
+| Security Advisory | `ZeroUI.Historian.Sqlite` pinned `Microsoft.Data.Sqlite 8.0.8` -> transitive `SQLitePCLRaw.lib.e_sqlite3 2.1.6` (`NU1903`) |
+| Theme & Contrast | 24 core color tokens; WinForms drops 8/24; 2,177 `Color.FromArgb` & 886 `new Font` (WF); 948 `Color.FromRgb` (WPF); `CleanLight` `TextMuted` 2.56:1 and `ObsidianDark` button white text 1.55–3.16:1 |
+| Parity Gaps | WPF `ZGrid` missing 16 features vs WinForms `ZGrid`; WinForms `Media` missing 18 creative/inspection editors vs WPF `Media`; 5 misplaced controls; `ControlParityInspectionTests` omits `Media` and `Design` |
+
+## 3. Wave Execution Roadmap
+
+### Wave 1 — P0 Performance, Resource Leaks, `NU1903` & Broken Visuals
+
+Executed as 3 parallel disjoint worktrees:
+
+- **Slice 1A — Core Engine, Virtual Data, Runtime & Security**
+  - `src/ZeroUI.Core/Data/ListSource.cs`, `src/ZeroUI.Core/Data/DataFrameSource.cs`: Replace per-cell `PropertyInfo.GetValue` reflection and boxing with compiled delegate getters/comparers and `ISpanFormattable` formatting paths.
+  - `src/ZeroUI.Core/DataGrid/IAsyncVirtualSource.cs`: Bound `AsyncVirtualGridSource<T>` cache with deterministic LRU eviction and propagate `CancellationToken`.
+  - `src/ZeroUI.Core/Rendering/ZeroAnimationClock.cs`: Eliminate duplicate `System.Threading.Timer` spawning when `TargetFps` is configured alongside an active runtime subscription.
+  - `src/ZeroUI.Core/Runtime/ZeroRuntime.cs`: Stop idle 120 Hz `UiDispatcher.Post`, busy-yielding, and holding `timeBeginPeriod(1)` when no animations/subscribers are active.
+  - `src/ZeroUI.Core/Runtime/ZeroTelemetryBus.cs`: Fix lock-free iteration race using immutable copy-on-write subscriber snapshots.
+  - `src/ZeroUI.Core/Scada/ZeroTagEngine.cs`: Reduce boxing allocations and global lock contention on hot tag updates.
+  - `src/ZeroUI.Historian.Sqlite/ZeroUI.Historian.Sqlite.csproj`: Upgrade `Microsoft.Data.Sqlite` / `SQLitePCLRaw` (>= 2.1.10) to eliminate `NU1903`.
+  - Verification: `tests/ZeroUI.Core.Tests/Wave1CorePerfRegressionTests.cs`.
+
+- **Slice 1B — WinForms GDI/DIB, `ZGrid` Hot Paths & Flagship Visuals**
+  - `src/WinForms/ZeroUI.WinForms.Common/Rendering/MemoryDIBSection.cs`, `src/WinForms/ZeroUI.WinForms.Common/Native/NativeMethods.cs`: Set `SetLastError = false` on hot GDI P/Invokes, use `SetTextAlign` instead of double draw calls for Center/Right text, round buffer growth to 256 px blocks with shrink policy, and deduplicate `SelectFont`.
+  - `src/WinForms/ZeroUI.WinForms.Common/Rendering/ZeroFontCache.cs`: Convert to bounded LRU cache, fix case-sensitive hash key mismatch, eliminate `FontFamily` leaks, and cache font height metrics.
+  - `src/WinForms/ZeroUI.WinForms.Common/Base/VisualControlBase.cs`: Guard animation/invalidation ticks against invisible handles and thread-marshaling overhead.
+  - `src/WinForms/ZeroUI.WinForms.Common/Base/BaseForm.cs`: Sync dark DWM titlebar (`DWMWA_USE_IMMERSIVE_DARK_MODE = 20`) and `BackColor` with active theme tokens.
+  - `src/WinForms/ZeroUI.WinForms.Common/Buttons/ZButton.cs`: Provide distinct Hover/Pressed visual states and properly dispose `Region`/event subscriptions.
+  - `src/WinForms/ZeroUI.WinForms.Common/Navigation/ZSideNav.cs`: Fix DPI font double-scaling (`9.5f * scaleFactor`).
+  - `src/WinForms/ZeroUI.WinForms.Data/DataGrid/ZGrid.cs`, `ZGrid.Accessibility.cs`, `ZGrid.Unbound.cs`:
+    - Clear `_summariesDirty = false` for `<= 50k` row datasets; use span parsing and dispose CTS cleanly.
+    - Guard `cellBuffer.Text.ToString()` behind `CustomDrawCell != null`.
+    - Cache `_visibleColWidths` and font height across paint/hit-test passes.
+    - Pre-parse filter criteria and eliminate per-cell `StringBuilder`/`Substring`/event-arg churn in unbound mode.
+    - Reduce Master-Detail row lookup from `O(startRow * E)` / `O(N)` to `O(log E)` binary search.
+    - Reuse a 1-row buffer for `AllowCellMerge` instead of reading cells 4x per frame.
+    - Always deselect `_hFont` before `DeleteObject` and dispose owned `Font` instances.
+    - Replace hardcoded beige/CardView hex literals with semantic `ZeroTheme` tokens.
+  - Verification: `tests/ZeroUI.Desktop.Tests/WinFormsWave1PerfVisualTests.cs`.
+
+- **Slice 1C — WPF `ZGrid` Rendering, Idle Frame Gate & Template Fixes**
+  - `src/Wpf/ZeroUI.Wpf.Data/DataGrid/ZGrid.DataOperations.cs`: Clear `_summariesDirty = false` for `<= 50k` rows, add `_isSorting` re-entrancy guard, dispose CTS properly, and use safe collection snapshots.
+  - `src/Wpf/ZeroUI.Wpf.Data/DataGrid/ZGrid.Rendering.cs`: Replace full-clear `_formattedTextCache` (`Count > 512`) with bounded LRU (cap 4,096) and `MaxTextWidth` clipping; pool frozen `SolidColorBrush`/`Pen`/checkmark `StreamGeometry` instances; fix `ReferenceEquals` brush cache miss; cache `_visibleColWidths`.
+  - `src/Wpf/ZeroUI.Wpf.Common/Base/WpfVisualBase.cs`, `src/Wpf/ZeroUI.Wpf.Common/Rendering/Optimizer/ZeroWpfRenderMonitor.cs`: Gate idle `AutoAnimate` and `CompositionTarget.Rendering` hooks when nothing is animating.
+  - `src/Wpf/ZeroUI.Wpf.Common/Buttons/ZButton.cs`, `src/Wpf/ZeroUI.Wpf.Common/Theme/ZeroWpfStyles.cs`: Fix gray-hover trigger regression on `ZButton`.
+  - `src/Wpf/ZeroUI.Wpf.Editors/Editors/ZTextBox.cs`: Provide dedicated `ControlTemplate` supporting `Placeholder`, `LeadingText`, `ShowClearButton`, `CornerRadius`, and multiline scrollbar.
+  - `src/Wpf/ZeroUI.Wpf.Common/Docking/ZDockManager.cs`: Subscribe to `ThemeChanged` and unsubscribe on `Unloaded` to avoid stale skins and leaks.
+  - Verification: `tests/ZeroUI.Desktop.Tests/WpfWave1PerfVisualTests.cs`.
+
+### Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning)
+
+- Prune all 1,113 `[Obsolete]` compatibility shims and drop `<NoWarn>CS0618</NoWarn>`.
+- Remove 34 `CS0067` unused events and 2 `CS0414` dead fields (`Wpf ZCommandPalette.cs`, `Wpf ZAiChatBox.cs`).
+- Resolve uninitialized event warnings and high-impact `CS8618` nullable defects.
+- Note: Version/tag bumps remain gated on explicit release approval.
+
+### Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & BAML
+
+- Expand `ZeroTokens` with full surface, border, semantic, elevation, spacing, and typography tokens consumed identically by WinForms and WPF (closing the 8/24 dropped WinForms tokens).
+- Fix `ControlBase` double-firing theme change events.
+- Enforce WCAG 2.1 AA contrast (`>= 4.5:1` text, `>= 3:1` controls) across all light/dark themes.
+- Eliminate hardcoded ARGB/RGB/hex literals and unmanaged `new Font` calls across library assemblies.
+- Add crisp keyboard `:focus-visible` rings in WinForms and replace chrome emoji (`MenuIcons`, `ZSideNav`, `ZEmptyState`, `ZGrid`, `ZModalDialog`) with monochrome/semantic vector SVG icons.
+- Migrate the 2,728-line inline XAML string in `ZeroWpfStyles.cs` into compiled BAML `ResourceDictionary` files with flattened 1px borders and clean elevation tokens.
+
+### Wave 3 — Core Engine Extraction & Monolith Decomposition
+
+- Extract shared headless data/layout/chart/process-map engines into `ZeroUI.Core` so WinForms and WPF act as thin, deterministic rendering shells.
+- Split oversized monolithic classes (`WinForms ZGrid.cs`, `WinForms ZProcessMap.cs`, `WPF ZProcessMap.cs`) into cohesive partial/module files with single responsibilities.
+- Enforce `net462`, `net8.0`, and `net10.0` compatibility without sacrificing hot-path zero-allocation invariants.
+
+### Wave 4 — Full WinForms & WPF Parity (All 8 Clusters)
+
+- Close the 16 feature gaps in WPF `ZGrid` relative to WinForms `ZGrid`.
+- Port the 18 WPF-only creative/inspection editors from `ZeroUI.Wpf.Media` to `ZeroUI.WinForms.Media`.
+- Relocate the 5 misplaced controls (`ZRangeControl`, `ZFacetedFilterBar`, `ZGridCard`, `ZHeatmap`, `ZPagination`) to their canonical cluster packages.
+- Expand `ControlParityInspectionTests` to cover all 8 clusters (including `Media` and `Design`) and fail CI on unintended parity drift.
+
+### Wave 5 — Modular Demos, CI Benchmarks & v4.0.0 Verification
+
+- Decompose `WinformDemo/Forms/MainForm.cs` (9,201 LOC) and `WpfDemo/MainWindow.xaml{.cs}` (~5,490 LOC) into modular feature-area views.
+- Add 4 automated CI benchmark gates (grid scroll frame time, 100k sort/filter throughput, idle CPU/timer wakeups, allocation budget).
+- Complete dual-mode build verification (`UseLocalZeroPlatform=true` and `false`), whole-family lockstep packaging check across all 21 `ZeroUI.*` packages, and `CHANGELOG.md` update before any explicit `v4.0.0` tag.
+
+## 4. Non-Negotiable Engineering Gates
+
+- Zero external commercial UI library brand names in code, docs, comments, commit messages, or UI strings.
+- Zero GC allocations on hot paint/scroll paths where `Span<T>`, `ArrayPool<T>`, pooling, or value types apply.
+- Strict Standard Technical English across all library components, docs, and demo apps.
+- Dual-mode MSBuild compatibility (`UseLocalZeroPlatform=true` inside `ZeroPlatform` submodule; `false` standalone).
+- Full test gate before merging every wave:
+  - `dotnet build ZeroUI.slnx -c Release` (0 errors, 0 `NU1903`)
+  - `dotnet test tests/ZeroUI.Core.Tests/ZeroUI.Core.Tests.csproj -c Release` (`net8.0` & `net10.0`)
+  - `dotnet test tests/ZeroUI.Desktop.Tests/ZeroUI.Desktop.Tests.csproj -c Release` (`net8.0-windows` & `net10.0-windows`)
