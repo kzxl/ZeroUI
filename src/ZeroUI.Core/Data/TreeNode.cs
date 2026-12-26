@@ -98,10 +98,4 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    [Obsolete("ZeroTreeNode is deprecated. Use TreeNode instead.")]
-    public class ZeroTreeNode : TreeNode
-    {
-        public ZeroTreeNode() { }
-        public ZeroTreeNode(params string[] cellValues) : base(cellValues) { }
-    }
 }

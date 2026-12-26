@@ -76,7 +76,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 100));
 
                 var data = CreateSampleData(100);
-                var source = new ZeroListSource<ItemModel>(data, grid.Columns);
+                var source = new ListSource<ItemModel>(data, grid.Columns);
                 grid.DataSource = source;
 
                 Assert.Equal(100, grid.VisualRowCount);
@@ -95,7 +95,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Price", "Price", 100));
 
                 var data = CreateSampleData(20);
-                var source = new ZeroListSource<ItemModel>(data, grid.Columns);
+                var source = new ListSource<ItemModel>(data, grid.Columns);
                 grid.DataSource = source;
 
                 // Sort ascending on Price (column 1)
@@ -132,7 +132,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 100));
 
                 var data = CreateSampleData(30);
-                var source = new ZeroListSource<ItemModel>(data, grid.Columns);
+                var source = new ListSource<ItemModel>(data, grid.Columns);
                 grid.DataSource = source;
 
                 Assert.Equal(30, grid.VisualRowCount);
@@ -161,7 +161,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 100));
 
                 var data = CreateSampleData(30);
-                var source = new ZeroListSource<ItemModel>(data, grid.Columns);
+                var source = new ListSource<ItemModel>(data, grid.Columns);
                 grid.DataSource = source;
 
                 // Group by column 1 (Category: 3 categories -> 3 group headers + data rows)
@@ -192,7 +192,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Id", "ID", 60));
 
                 var data = CreateSampleData(10);
-                grid.DataSource = new ZeroListSource<ItemModel>(data, grid.Columns);
+                grid.DataSource = new ListSource<ItemModel>(data, grid.Columns);
 
                 Assert.False(grid.IsMasterRowExpanded(0));
 
@@ -242,7 +242,7 @@ namespace ZeroUI.Desktop.Tests
 
                 // 2. Popup with data
                 var data = CreateSampleData(10);
-                grid.DataSource = new ZeroListSource<ItemModel>(data, grid.Columns);
+                grid.DataSource = new ListSource<ItemModel>(data, grid.Columns);
 
                 var distinctValues = grid.GetDistinctColumnValues(1);
                 Assert.Equal(10, distinctValues.Count);
@@ -260,7 +260,7 @@ namespace ZeroUI.Desktop.Tests
                 var grid = new GridControl();
                 grid.Columns.Add(new ZeroColumn("Id", "ID", 60));
                 var data = CreateSampleData(20);
-                grid.DataSource = new ZeroListSource<ItemModel>(data, grid.Columns);
+                grid.DataSource = new ListSource<ItemModel>(data, grid.Columns);
 
                 grid.SelectedIndex = 5;
                 Assert.Equal(5, grid.SelectedIndex);

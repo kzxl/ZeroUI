@@ -51,7 +51,7 @@ using ZeroStepItem = ZeroUI.WinForms.Workflow.ZeroStepItem;
 using ZeroStepStatus = ZeroUI.WinForms.Workflow.ZeroStepStatus;
 using ZeroStepGlyph = ZeroUI.WinForms.Workflow.ZeroStepGlyph;
 using ZeroListView = ZeroUI.WinForms.Data.ZeroListView;
-using ZeroTreeNode = ZeroUI.WinForms.Data.ZeroTreeNode;
+using TreeNode = ZeroUI.WinForms.Data.ZTreeNode;
 using BarcodeBox = ZeroUI.WinForms.Editors.BarcodeBox;
 using TabPageEx = ZeroUI.WinForms.Navigation.TabPageEx;
 using System.Drawing.Printing;
@@ -4569,13 +4569,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             };
 
             // Populate 5,000 realistic electronic/industrial items
-            var catalogItems = new List<ZeroLookupItem>(5000);
-            catalogItems.Add(new ZeroLookupItem("IC-MCU-STM32", "STM32F407VGT6 Cortex-M4 168MHz", "Foxconn Precision • Stock: 12,450 PCS • $8.50", "Active IC"));
-            catalogItems.Add(new ZeroLookupItem("IC-RAM-ISSI", "IS42S16400J 64Mb SDRAM 166MHz", "ISSI Micro • Stock: 8,200 PCS • $2.40", "Memory"));
-            catalogItems.Add(new ZeroLookupItem("IC-ETH-LAN8720", "LAN8720A 10/100 Ethernet Transceiver", "Microchip • Stock: 5,600 PCS • $1.15", "Interface"));
-            catalogItems.Add(new ZeroLookupItem("SEN-KEY-OPTO", "Keyence PR-M51N3 Optical Sensor", "Keyence Japan • Stock: 320 PCS • $68.00", "Sensors"));
-            catalogItems.Add(new ZeroLookupItem("PLC-FX5U-32M", "Mitsubishi FX5U-32MR/ES PLC Main", "Mitsubishi Electric • Stock: 45 PCS • $285.00", "PLC"));
-            catalogItems.Add(new ZeroLookupItem("DRV-STEP-TMC", "TMC2209 Ultra-Silent Stepper Driver", "Trinamic GmbH • Stock: 2,100 PCS • $4.20", "Motion"));
+            var catalogItems = new List<LookUpItem>(5000);
+            catalogItems.Add(new LookUpItem("IC-MCU-STM32", "STM32F407VGT6 Cortex-M4 168MHz", "Foxconn Precision • Stock: 12,450 PCS • $8.50", "Active IC"));
+            catalogItems.Add(new LookUpItem("IC-RAM-ISSI", "IS42S16400J 64Mb SDRAM 166MHz", "ISSI Micro • Stock: 8,200 PCS • $2.40", "Memory"));
+            catalogItems.Add(new LookUpItem("IC-ETH-LAN8720", "LAN8720A 10/100 Ethernet Transceiver", "Microchip • Stock: 5,600 PCS • $1.15", "Interface"));
+            catalogItems.Add(new LookUpItem("SEN-KEY-OPTO", "Keyence PR-M51N3 Optical Sensor", "Keyence Japan • Stock: 320 PCS • $68.00", "Sensors"));
+            catalogItems.Add(new LookUpItem("PLC-FX5U-32M", "Mitsubishi FX5U-32MR/ES PLC Main", "Mitsubishi Electric • Stock: 45 PCS • $285.00", "PLC"));
+            catalogItems.Add(new LookUpItem("DRV-STEP-TMC", "TMC2209 Ultra-Silent Stepper Driver", "Trinamic GmbH • Stock: 2,100 PCS • $4.20", "Motion"));
 
             string[] catPrefixes = new[] { "RES", "CAP", "IND", "DIO", "MOS", "CONN", "RELAY", "FUSE", "OPTO", "SW" };
             string[] catNames = new[] { "Chip Resistor", "Ceramic Capacitor", "Wirewound Inductor", "Schottky Diode", "N-Channel MOSFET", "Header Connector", "Intermediate Relay", "PTC Resettable Fuse", "Optocoupler Isolator", "Toggle Switch" };
@@ -4586,7 +4586,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 string pCode = $"{catPrefixes[catIdx]}-{i:D5}";
                 string pName = $"{catNames[catIdx]} SMD #{i}";
                 string pSub = $"Standard AEC-Q200 • Stock: {(i * 17) % 5000 + 100:N0} PCS • ${(i % 99 + 1) * 0.05f:F2}";
-                catalogItems.Add(new ZeroLookupItem(pCode, $"{pCode} • {pName}", pSub, catPrefixes[catIdx]));
+                catalogItems.Add(new LookUpItem(pCode, $"{pCode} • {pName}", pSub, catPrefixes[catIdx]));
             }
             lookupCatalog.SetItems(catalogItems);
 
@@ -4724,7 +4724,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             treeBom.ContextMenuStrip = bomMenu;
 
             // Build realistic BOM hierarchy for Industrial Smart Gateway
-            var rootBom = new ZeroTreeNode("ASM-9000: Industrial IoT Gateway Controller", "⚙️", "Total BOM Cost: $24.80 • 28 Parts")
+            var rootBom = new TreeNode("ASM-9000: Industrial IoT Gateway Controller", "⚙️", "Total BOM Cost: $24.80 • 28 Parts")
             {
                 Badge = "Main Assy",
                 BadgeColor = ZeroTheme.Colors.Info

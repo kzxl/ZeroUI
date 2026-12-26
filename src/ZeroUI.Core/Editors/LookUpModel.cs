@@ -28,18 +28,7 @@ namespace ZeroUI.Core.Editors
         public override string ToString() => DisplayText;
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="LookUpItem"/>.
-    /// </summary>
-    [Obsolete("ZeroLookupItem is deprecated. Use LookUpItem instead.")]
-    public class ZeroLookupItem : LookUpItem
-    {
-        public ZeroLookupItem() { }
-        public ZeroLookupItem(string key, string displayText, string subText = "", string category = "")
-            : base(key, displayText, subText, category) { }
-    }
-
-    /// <summary>
+/// <summary>
     /// High-performance filtering utilities for <see cref="LookUpItem"/> collections.
     /// </summary>
     public static class LookUpFilterHelper

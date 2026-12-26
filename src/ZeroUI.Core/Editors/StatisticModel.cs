@@ -12,14 +12,4 @@ namespace ZeroUI.Core.Editors
         Down
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="TrendDirection"/>.
-    /// </summary>
-    [Obsolete("ZeroTrendDirection is deprecated. Use TrendDirection instead.")]
-    public enum ZeroTrendDirection
-    {
-        None,
-        Up,
-        Down
-    }
 }

@@ -60,16 +60,6 @@ namespace ZeroUI.Core.Tests
             Assert.Equal(5, model.VisibleNodeCount);
         }
 
-        [Fact]
-        [Obsolete]
-        public void ZeroTreeModel_BackwardCompatibility_WorksCorrectly()
-        {
-            var model = new ZeroTreeModel();
-            var root = model.AddRoot(new ZeroTreeNode("Legacy Root"));
-            Assert.Equal(1, model.VisibleNodeCount);
-            Assert.Equal("Legacy Root", model.GetVisibleNode(0).GetValue(0));
-        }
-
         private class SampleTestDevice
         {
             [Category("Hardware")]
@@ -94,7 +84,7 @@ namespace ZeroUI.Core.Tests
         public void ZeroPropertyModel_ReflectionAndCategorization_WorksAccurately()
         {
             var device = new SampleTestDevice();
-            var model = new ZeroPropertyModel();
+            var model = new PropertyModel();
             model.SetSelectedObject(device);
 
             // Expect 2 categories: Hardware and Operational

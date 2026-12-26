@@ -446,17 +446,7 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ListSource{T}"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use ListSource<T> instead.")]
-    public class ZeroListSource<T> : ListSource<T>
-    {
-        public ZeroListSource(IList<T> items) : base(items) { }
-        public ZeroListSource(IList<T> items, IEnumerable<ZeroColumn> columns) : base(items, columns) { }
-    }
-
-    /// <summary>
+/// <summary>
     /// Formats a value into a destination span without allocating.
     /// </summary>
     internal delegate bool SpanValueFormatter<TValue>(TValue value, Span<char> destination, out int charsWritten);

@@ -140,11 +140,4 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="PropertyModel"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use PropertyModel instead.")]
-    public class ZeroPropertyModel : PropertyModel
-    {
-    }
 }

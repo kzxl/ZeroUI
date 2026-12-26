@@ -28,7 +28,7 @@ namespace ZeroUI.Desktop.Tests
                     new Row { Id = 2, Category = "Electrical" },
                     new Row { Id = 3, Category = "Optical" }
                 };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
                 grid.ShowAutoFilterRow = true;
                 grid.ShowFilterPanel = true;
 

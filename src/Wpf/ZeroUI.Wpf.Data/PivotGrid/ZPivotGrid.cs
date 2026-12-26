@@ -60,7 +60,7 @@ namespace ZeroUI.Wpf.PivotGrid
 
             BuildVisualStructure();
 
-            ZeroLocalizer.CultureChanged += (s, e) => RefreshData();
+            Localizer.CultureChanged += (s, e) => RefreshData();
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
         }
@@ -226,7 +226,7 @@ namespace ZeroUI.Wpf.PivotGrid
             {
                 var emptyNotice = new TextBlock
                 {
-                    Text = ZeroLocalizer.GetString(ZeroStringId.PivotDropDataFields),
+                    Text = Localizer.GetString(StringId.PivotDropDataFields),
                     Foreground = ZeroWpfTheme.TextMuted,
                     FontSize = 13.0,
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -264,7 +264,7 @@ namespace ZeroUI.Wpf.PivotGrid
                 AddCell(0, c + 1, header, ZeroWpfTheme.BgInput, ZeroWpfTheme.TextPrimary, FontWeights.Bold, TextAlignment.Center);
             }
             // Column Grand Total Header
-            AddCell(0, numCols - 1, ZeroLocalizer.GetString(ZeroStringId.PivotGrandTotal), ZeroWpfTheme.BgInput, ZeroWpfTheme.PrimaryAccent, FontWeights.Bold, TextAlignment.Center);
+            AddCell(0, numCols - 1, Localizer.GetString(StringId.PivotGrandTotal), ZeroWpfTheme.BgInput, ZeroWpfTheme.PrimaryAccent, FontWeights.Bold, TextAlignment.Center);
 
             // Row Headers & Data Matrix
             for (int r = 0; r < _model.RowCount; r++)
@@ -289,7 +289,7 @@ namespace ZeroUI.Wpf.PivotGrid
 
             // Bottom Grand Total Row
             int gtRow = numRows - 1;
-            AddCell(gtRow, 0, ZeroLocalizer.GetString(ZeroStringId.PivotGrandTotal), ZeroWpfTheme.BgInput, ZeroWpfTheme.PrimaryAccent, FontWeights.Bold, TextAlignment.Left);
+            AddCell(gtRow, 0, Localizer.GetString(StringId.PivotGrandTotal), ZeroWpfTheme.BgInput, ZeroWpfTheme.PrimaryAccent, FontWeights.Bold, TextAlignment.Left);
 
             for (int c = 0; c < _model.ColumnCount; c++)
             {

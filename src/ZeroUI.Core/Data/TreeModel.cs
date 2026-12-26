@@ -145,8 +145,4 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    [Obsolete("ZeroTreeModel is deprecated. Use TreeModel instead.")]
-    public class ZeroTreeModel : TreeModel
-    {
-    }
 }

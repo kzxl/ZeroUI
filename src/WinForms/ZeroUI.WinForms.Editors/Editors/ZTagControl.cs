@@ -165,13 +165,6 @@ namespace ZeroUI.WinForms.Editors
             _ => (Color.FromArgb(250, 250, 250), Color.FromArgb(217, 217, 217), Color.FromArgb(38, 38, 38))                    // Slate
         };
 
-        [Obsolete("ZeroTagType is deprecated. Use TagType overload instead.")]
-        public static (Color bg, Color border, Color fg) GetTagColors(ZeroTagType type) => GetTagColors((TagType)type, false);
-
-        [Obsolete("ZeroTagType is deprecated. Use TagType overload instead.")]
-        public static (Color bg, Color border, Color fg) GetTagColors(ZeroTagType type, bool isDark) => GetTagColors((TagType)type, isDark);
-
-
         private static GraphicsPath CreateRoundedRectangle(Rectangle rect, int radius) =>
             ZeroUIConfig.CreateRoundedRectangle(rect, radius);
     }

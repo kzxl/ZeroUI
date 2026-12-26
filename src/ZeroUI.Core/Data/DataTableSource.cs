@@ -290,16 +290,4 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="DataTableSource"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDataTableSource is deprecated. Use DataTableSource instead.")]
-    public class ZeroDataTableSource : DataTableSource
-    {
-        public ZeroDataTableSource(DataTable table) : base(table) { }
-        public ZeroDataTableSource(DataTable table, IEnumerable<ZeroColumn> columns) : base(table, columns) { }
-        public ZeroDataTableSource(DataView view) : base(view) { }
-        public ZeroDataTableSource(DataView view, IEnumerable<ZeroColumn> columns) : base(view, columns) { }
-    }
 }

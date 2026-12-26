@@ -219,13 +219,7 @@ namespace ZeroUI.Core.Localization
             CultureChanged?.Invoke(null, EventArgs.Empty);
         }
 
-        /// <summary>
-        /// Legacy overload for backward compatibility with <see cref="ZeroStringId"/>.
-        /// </summary>
-        [Obsolete("Use StringId overload instead.")]
-        public static void Override(ZeroStringId id, string customText) => Override((StringId)id, customText);
-
-        /// <summary>
+/// <summary>
         /// Resets all custom overrides.
         /// </summary>
         public static void ResetOverrides()
@@ -244,22 +238,7 @@ namespace ZeroUI.Core.Localization
             CustomLanguages[languageCode] = dict;
         }
 
-        /// <summary>
-        /// Legacy overload for backward compatibility with <see cref="ZeroStringId"/>.
-        /// </summary>
-        [Obsolete("Use StringId overload instead.")]
-        public static void RegisterLanguage(string languageCode, IDictionary<ZeroStringId, string> dictionary)
-        {
-            if (string.IsNullOrWhiteSpace(languageCode) || dictionary == null) return;
-            var dict = new Dictionary<StringId, string>();
-            foreach (var kvp in dictionary)
-            {
-                dict[(StringId)kvp.Key] = kvp.Value;
-            }
-            CustomLanguages[languageCode] = dict;
-        }
-
-        /// <summary>
+/// <summary>
         /// Retrieves the localized string for the specified ID according to CurrentCulture.
         /// Falls back to English if missing from the active culture.
         /// </summary>
@@ -293,13 +272,7 @@ namespace ZeroUI.Core.Localization
             return id.ToString();
         }
 
-        /// <summary>
-        /// Legacy overload for backward compatibility with <see cref="ZeroStringId"/>.
-        /// </summary>
-        [Obsolete("Use StringId overload instead.")]
-        public static string GetString(ZeroStringId id) => GetString((StringId)id);
-
-        /// <summary>
+/// <summary>
         /// Retrieves a localized formatted string with argument replacement.
         /// </summary>
         public static string GetFormattedString(StringId id, params object[] args)
@@ -316,41 +289,6 @@ namespace ZeroUI.Core.Localization
             }
         }
 
-        /// <summary>
-        /// Legacy overload for backward compatibility with <see cref="ZeroStringId"/>.
-        /// </summary>
-        [Obsolete("Use StringId overload instead.")]
-        public static string GetFormattedString(ZeroStringId id, params object[] args) => GetFormattedString((StringId)id, args);
     }
 
-    /// <summary>
-    /// Legacy coordinator for backward compatibility. Use <see cref="Localizer"/> instead.
-    /// </summary>
-    [Obsolete("Use Localizer instead.")]
-    public static class ZeroLocalizer
-    {
-        public static CultureInfo CurrentCulture
-        {
-            get => Localizer.CurrentCulture;
-            set => Localizer.CurrentCulture = value;
-        }
-
-        public static event EventHandler? CultureChanged
-        {
-            add => Localizer.CultureChanged += value;
-            remove => Localizer.CultureChanged -= value;
-        }
-
-        public static void SetLanguage(string languageCode) => Localizer.SetLanguage(languageCode);
-        public static void SetLanguage(CultureInfo culture) => Localizer.SetLanguage(culture);
-        public static void Override(StringId id, string customText) => Localizer.Override(id, customText);
-        public static void Override(ZeroStringId id, string customText) => Localizer.Override(id, customText);
-        public static void ResetOverrides() => Localizer.ResetOverrides();
-        public static void RegisterLanguage(string languageCode, IDictionary<StringId, string> dictionary) => Localizer.RegisterLanguage(languageCode, dictionary);
-        public static void RegisterLanguage(string languageCode, IDictionary<ZeroStringId, string> dictionary) => Localizer.RegisterLanguage(languageCode, dictionary);
-        public static string GetString(StringId id) => Localizer.GetString(id);
-        public static string GetString(ZeroStringId id) => Localizer.GetString(id);
-        public static string GetFormattedString(StringId id, params object[] args) => Localizer.GetFormattedString(id, args);
-        public static string GetFormattedString(ZeroStringId id, params object[] args) => Localizer.GetFormattedString(id, args);
-    }
 }

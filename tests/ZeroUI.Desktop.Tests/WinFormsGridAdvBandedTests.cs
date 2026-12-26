@@ -91,7 +91,7 @@ namespace ZeroUI.Desktop.Tests
                     new SampleRow { Code = "B2", Name = "Beta" },
                     new SampleRow { Code = "C3", Name = "Gamma" }
                 };
-                grid.DataSource = new ZeroListSource<SampleRow>(data, grid.Columns);
+                grid.DataSource = new ListSource<SampleRow>(data, grid.Columns);
 
                 Assert.Equal(3, grid.VisualRowCount);
                 Assert.Equal(0, grid.GetRowY(0));

@@ -23,7 +23,7 @@ namespace ZeroUI.Core.Tests
                 new SampleOrder { OrderId = 102, Customer = "Zero Global", TotalAmount = 12500m }
             };
 
-            var source = new ZeroListSource<SampleOrder>(list);
+            var source = new ListSource<SampleOrder>(list);
             Assert.IsAssignableFrom<IZeroItemSource>(source);
 
             var itemSource = (IZeroItemSource)source;

@@ -44,7 +44,7 @@ namespace ZeroUI.Desktop.Tests
                     new Row { Id = 1, Name = "Alpha", Notes = "hidden" },
                     new Row { Id = 2, Name = "Beta", Notes = "hidden2" }
                 };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
 
                 using Form? form = grid.CreateEditForm(0);
                 Assert.NotNull(form);
@@ -74,7 +74,7 @@ namespace ZeroUI.Desktop.Tests
                 {
                     new Row { Id = 10, Name = "Before" }
                 };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
 
                 grid.CommitEditFormValues(0, new Dictionary<int, string> { [0] = "10", [1] = "After" });
                 Assert.Equal("After", data[0].Name);

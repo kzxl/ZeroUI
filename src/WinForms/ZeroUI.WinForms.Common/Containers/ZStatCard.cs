@@ -86,14 +86,6 @@ namespace ZeroUI.WinForms.Containers
             set { _trend = value; Invalidate(); }
         }
 
-        [Obsolete("ZeroTrend is deprecated. Use Trend instead.")]
-        [Browsable(false)]
-        public ZeroTrendDirection ZeroTrend
-        {
-            get => (ZeroTrendDirection)_trend;
-            set => Trend = (TrendDirection)value;
-        }
-
         [Category("Data")]
         [DefaultValue(null)]
         public string? TrendText

@@ -28,7 +28,7 @@ namespace ZeroUI.Desktop.Tests
                     new Row { Id = 2, Name = "Beta" },
                     new Row { Id = 3, Name = "Gamma" }
                 };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
 
                 Assert.False(grid.IsFindPanelVisible);
 
@@ -56,7 +56,7 @@ namespace ZeroUI.Desktop.Tests
                 using var grid = new ZGrid();
                 grid.Columns.Add(new ZeroColumn("Name", "Name", 120));
                 var data = new List<Row> { new Row { Id = 1, Name = "Alpha" } };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
 
                 grid.FindQuery = "zzz";
                 Assert.False(grid.FindNext());

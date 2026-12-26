@@ -466,14 +466,4 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="DataFrameSource"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDataFrameSource is deprecated. Use DataFrameSource instead.")]
-    public class ZeroDataFrameSource : DataFrameSource
-    {
-        public ZeroDataFrameSource(DataFrame dataFrame) : base(dataFrame) { }
-        public ZeroDataFrameSource(DataFrame dataFrame, IEnumerable<ZeroColumn> columns) : base(dataFrame, columns) { }
-    }
 }

@@ -35,7 +35,7 @@ namespace ZeroUI.Desktop.Tests
 
             // Backward compatibility test
             var dictLegacy = new Dictionary<string, string>(StringComparer.Ordinal);
-            ZeroJsonScanner.Parse(json, dictLegacy);
+            JsonScanner.Parse(json, dictLegacy);
             Assert.Equal("OK", dictLegacy["Common.Ok"]);
         }
 

@@ -152,13 +152,13 @@ namespace ZeroUI.Core.Tests
             dt.Rows.Add(123);
 
 #pragma warning disable CS0618 // Type or member is obsolete
-            var legacyDtSource = new ZeroDataTableSource(dt);
+            var legacyDtSource = new DataTableSource(dt);
             Assert.IsAssignableFrom<DataTableSource>(legacyDtSource);
             Assert.Equal(1, legacyDtSource.TotalRowCount);
 
             var df = new DataFrame();
             df.AddColumn(new DataColumn<int>("Y", new[] { 456 }));
-            var legacyDfSource = new ZeroDataFrameSource(df);
+            var legacyDfSource = new DataFrameSource(df);
             Assert.IsAssignableFrom<DataFrameSource>(legacyDfSource);
             Assert.Equal(1, legacyDfSource.TotalRowCount);
 #pragma warning restore CS0618

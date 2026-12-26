@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using ZeroPrimitives.Validation;
+using ZeroText.Normalization;
 
 namespace ZeroUI.Core.Data
 {

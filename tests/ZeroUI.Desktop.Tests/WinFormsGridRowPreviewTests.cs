@@ -54,7 +54,7 @@ namespace ZeroUI.Desktop.Tests
                 {
                     new Row { Id = 1, Name = "A", Summary = "from-field" }
                 };
-                grid.DataSource = new ZeroListSource<Row>(data, grid.Columns);
+                grid.DataSource = new ListSource<Row>(data, grid.Columns);
                 grid.SelectedVisualRow = 0;
                 grid.PreviewFieldName = "Summary";
 

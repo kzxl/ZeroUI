@@ -63,7 +63,7 @@ namespace ZeroUI.Desktop.Tests
             {
                 grid.Columns.Add(new ZeroColumn("Active", "Active", 70) { ColumnType = GridColumnType.Boolean });
             }
-            grid.DataSource = new ZeroListSource<Row>(CreateRows(rowCount), grid.Columns);
+            grid.DataSource = new ListSource<Row>(CreateRows(rowCount), grid.Columns);
             return grid;
         }
 

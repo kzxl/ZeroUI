@@ -23,13 +23,4 @@ namespace ZeroUI.Core.Data
         public override string ToString() => DisplayText;
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="BreadcrumbItem"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use BreadcrumbItem instead.")]
-    public class ZeroBreadcrumbItem : BreadcrumbItem
-    {
-        public ZeroBreadcrumbItem() { }
-        public ZeroBreadcrumbItem(string key, string displayText, object? tag = null) : base(key, displayText, tag) { }
-    }
 }

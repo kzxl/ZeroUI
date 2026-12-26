@@ -134,16 +134,5 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="ClipboardHelper"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use ClipboardHelper instead.")]
-    public static class ZeroClipboardHelper
-    {
-        public static string FormatTsv(string[,] matrix) => ClipboardHelper.FormatTsv(matrix);
-        public static string FormatTsv(int rowCount, int colCount, Func<int, int, string?> cellValueSelector) => ClipboardHelper.FormatTsv(rowCount, colCount, cellValueSelector);
-        public static void ParseTsv(string? tsv, TsvCellSpanCallback cellCallback) => ClipboardHelper.ParseTsv(tsv, cellCallback);
-        public static void ParseTsv(ReadOnlySpan<char> tsv, TsvCellSpanCallback cellCallback) => ClipboardHelper.ParseTsv(tsv, cellCallback);
-    }
 }
 

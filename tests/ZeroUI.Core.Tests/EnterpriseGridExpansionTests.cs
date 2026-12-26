@@ -115,7 +115,7 @@ namespace ZeroUI.Core.Tests
             string tsv = "Col1\tCol2\tCol3\r\nVal1\tVal2\tVal3\r\n100\t200\t300";
 
             var parsed = new List<(int Row, int Col, string Text)>();
-            ZeroClipboardHelper.ParseTsv(tsv.AsSpan(), (r, c, span) =>
+            ClipboardHelper.ParseTsv(tsv.AsSpan(), (r, c, span) =>
             {
                 parsed.Add((r, c, span.ToString()));
             });

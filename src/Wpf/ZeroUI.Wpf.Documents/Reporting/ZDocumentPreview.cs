@@ -97,7 +97,7 @@ namespace ZeroUI.Wpf.Reporting
 
             var barPanel = new StackPanel { Orientation = Orientation.Horizontal };
 
-            _btnPrint = CreateToolbarButton(ZeroLocalizer.GetString(ZeroStringId.PrintButton), (s, e) => ExecutePrint());
+            _btnPrint = CreateToolbarButton(Localizer.GetString(StringId.PrintButton), (s, e) => ExecutePrint());
             barPanel.ControlsAdd(_btnPrint);
 
             var separator1 = CreateSeparator();
@@ -105,7 +105,7 @@ namespace ZeroUI.Wpf.Reporting
 
             var btnZoomOut = CreateToolbarButton("➖", (s, e) => ZoomFactor -= 0.15);
             var btnZoomIn = CreateToolbarButton("➕", (s, e) => ZoomFactor += 0.15);
-            _btnFit = CreateToolbarButton(ZeroLocalizer.GetString(ZeroStringId.ZoomFit), (s, e) => ZoomFactor = 1.0);
+            _btnFit = CreateToolbarButton(Localizer.GetString(StringId.ZoomFit), (s, e) => ZoomFactor = 1.0);
             barPanel.Children.Add(btnZoomOut);
             barPanel.Children.Add(btnZoomIn);
             barPanel.Children.Add(_btnFit);
@@ -200,7 +200,7 @@ namespace ZeroUI.Wpf.Reporting
             rootGrid.Children.Add(_scrollViewer);
 
             AddVisualChild(rootGrid);
-            ZeroLocalizer.CultureChanged += (s, e) =>
+            Localizer.CultureChanged += (s, e) =>
             {
                 UpdateLocalizedStrings();
                 UpdatePageDisplay();
@@ -284,13 +284,13 @@ namespace ZeroUI.Wpf.Reporting
 
         private void UpdateLocalizedStrings()
         {
-            _btnPrint.Content = ZeroLocalizer.GetString(ZeroStringId.PrintButton);
-            _btnFit.Content = ZeroLocalizer.GetString(ZeroStringId.ZoomFit);
+            _btnPrint.Content = Localizer.GetString(StringId.PrintButton);
+            _btnFit.Content = Localizer.GetString(StringId.ZoomFit);
         }
 
         private void UpdatePageDisplay()
         {
-            _pageStatusLabel.Text = ZeroLocalizer.GetFormattedString(ZeroStringId.PrintStatusFormat, _currentPageIndex + 1, PageCount);
+            _pageStatusLabel.Text = Localizer.GetFormattedString(StringId.PrintStatusFormat, _currentPageIndex + 1, PageCount);
             _paperCanvas.Width = _paperWidth;
             _paperCanvas.Height = _paperHeight;
 

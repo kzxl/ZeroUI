@@ -205,11 +205,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 _designerTreeList.Columns.Add(new TreeListColumn("Progress", "Progress %", 100));
                 _designerTreeList.Columns.Add(new TreeListColumn("Status", "Status", 120));
 
-                var root1 = new ZeroUI.WinForms.Data.ZeroTreeNode("Engineering & SCADA Modernization", "⚙️", "85%");
+                var root1 = new ZeroUI.WinForms.Data.ZTreeNode("Engineering & SCADA Modernization", "⚙️", "85%");
                 root1.AddChild("Visual Studio Form Designers", "🛠️", "100%");
                 root1.AddChild("Real-Time OPC-UA Tag Streamer", "⚡", "70%");
 
-                var root2 = new ZeroUI.WinForms.Data.ZeroTreeNode("MES Production Orchestration", "🏭", "92%");
+                var root2 = new ZeroUI.WinForms.Data.ZTreeNode("MES Production Orchestration", "🏭", "92%");
                 root2.AddChild("Smart Kanban WIP Throttling", "📋", "95%");
 
                 _designerTreeList.AddNode(root1);

@@ -60,7 +60,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 110));
 
                 var data = CreateSampleProducts(50);
-                var source = new ZeroListSource<ProductRecord>(data, grid.Columns);
+                var source = new ListSource<ProductRecord>(data, grid.Columns);
                 grid.DataSource = source;
 
                 Assert.Equal(50, grid.VisualRowCount);
@@ -145,7 +145,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 110));
 
                 var data = CreateSampleProducts(30);
-                grid.DataSource = new ZeroListSource<ProductRecord>(data, grid.Columns);
+                grid.DataSource = new ListSource<ProductRecord>(data, grid.Columns);
 
                 Assert.Equal(30, grid.VisualRowCount);
 
@@ -169,7 +169,7 @@ namespace ZeroUI.Desktop.Tests
                 grid.Columns.Add(new ZeroColumn("Category", "Category", 110));
 
                 var data = CreateSampleProducts(30);
-                grid.DataSource = new ZeroListSource<ProductRecord>(data, grid.Columns);
+                grid.DataSource = new ListSource<ProductRecord>(data, grid.Columns);
 
                 grid.GroupBy(new[] { 1 });
                 Assert.True(grid.VisualRowCount >= 3);

@@ -991,7 +991,7 @@ namespace ZeroUI.Samples.WpfDemo
             _inventorySource = null;
             sw.Stop();
 
-            TxtCapacity.Text = $"{list.Count:N0} Objects (ZeroListSource)";
+            TxtCapacity.Text = $"{list.Count:N0} Objects (ListSource)";
             GridSearch.SetMatchCount(list.Count, list.Count);
             GridPager.UpdateTotalRecords(list.Count);
             TxtLatency.Text = $"{sw.ElapsedMilliseconds} ms (Generic List Adapter)";
@@ -1007,7 +1007,7 @@ namespace ZeroUI.Samples.WpfDemo
                 "• Fixed / Pinned Columns: Freeze columns to the left with elevation shadow.\n" +
                 "• Multi-Row Selection: Multi-row select & Ctrl+C clipboard TSV copy.\n" +
                 "• Summary Footer: Real-time footer aggregation (Sum, Count, Avg, Min, Max).\n" +
-                "• Universal Generic Adapter: ZeroListSource<T> for IList<T>.\n" +
+                "• Universal Generic Adapter: ListSource<T> for IList<T>.\n" +
                 "• 100% Zero-Allocation hotpaths on scroll and render.\n" +
                 "• Supports both .NET Framework 4.6.2 and .NET 8.0-windows.\n\n" +
                 "Developed with Deepmind Advanced Agentic Engineering.",

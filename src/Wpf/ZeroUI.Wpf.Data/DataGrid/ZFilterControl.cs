@@ -39,7 +39,7 @@ namespace ZeroUI.Wpf.DataGrid
             Width = 560;
             Height = 280;
 
-            ZeroLocalizer.CultureChanged += (s, e) => RebuildTreeUI();
+            Localizer.CultureChanged += (s, e) => RebuildTreeUI();
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
 
@@ -152,7 +152,7 @@ namespace ZeroUI.Wpf.DataGrid
             // [+] Add Condition
             var btnAddCond = new Button
             {
-                Content = ZeroLocalizer.GetString(ZeroStringId.FilterAddCondition),
+                Content = Localizer.GetString(StringId.FilterAddCondition),
                 Height = 26,
                 Padding = new Thickness(8, 0, 8, 0),
                 Margin = new Thickness(0, 0, 6, 0)
@@ -169,7 +169,7 @@ namespace ZeroUI.Wpf.DataGrid
             // [+] Add Group
             var btnAddGrp = new Button
             {
-                Content = ZeroLocalizer.GetString(ZeroStringId.FilterAddGroup),
+                Content = Localizer.GetString(StringId.FilterAddGroup),
                 Height = 26,
                 Padding = new Thickness(8, 0, 8, 0)
             };

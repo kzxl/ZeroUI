@@ -14,16 +14,4 @@ namespace ZeroUI.Core.Editors
         Error
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="TagType"/>.
-    /// </summary>
-    [Obsolete("ZeroTagType is deprecated. Use TagType instead.")]
-    public enum ZeroTagType
-    {
-        Default,
-        Success,
-        Processing,
-        Warning,
-        Error
-    }
 }

@@ -108,13 +108,13 @@ namespace ZeroUI.Wpf.Editors
 
         public string Placeholder
         {
-            get => (string?)GetValue(PlaceholderProperty) ?? ZeroLocalizer.GetString(ZeroStringId.CheckedComboPlaceholder);
+            get => (string?)GetValue(PlaceholderProperty) ?? Localizer.GetString(StringId.CheckedComboPlaceholder);
             set => SetValue(PlaceholderProperty, value);
         }
 
         public string SummaryFormat
         {
-            get => (string?)GetValue(SummaryFormatProperty) ?? ZeroLocalizer.GetString(ZeroStringId.CheckedComboSummaryFormat);
+            get => (string?)GetValue(SummaryFormatProperty) ?? Localizer.GetString(StringId.CheckedComboSummaryFormat);
             set => SetValue(SummaryFormatProperty, value);
         }
 
@@ -207,10 +207,10 @@ namespace ZeroUI.Wpf.Editors
                 UpdateDisplayText();
             };
 
-            ZeroLocalizer.CultureChanged += (s, e) =>
+            Localizer.CultureChanged += (s, e) =>
             {
                 UpdateDisplayText();
-                if (_selectAllBox != null) _selectAllBox.Content = ZeroLocalizer.GetString(ZeroStringId.CheckedComboSelectAll);
+                if (_selectAllBox != null) _selectAllBox.Content = Localizer.GetString(StringId.CheckedComboSelectAll);
             };
 
             BuildVisualTemplate();
@@ -330,7 +330,7 @@ namespace ZeroUI.Wpf.Editors
 
             _selectAllBox = new CheckBox
             {
-                Content = ZeroLocalizer.GetString(ZeroStringId.CheckedComboSelectAll),
+                Content = Localizer.GetString(StringId.CheckedComboSelectAll),
                 FontWeight = FontWeights.Bold,
                 Foreground = ZeroWpfTheme.TextPrimary,
                 Margin = new Thickness(6, 2, 6, 6)

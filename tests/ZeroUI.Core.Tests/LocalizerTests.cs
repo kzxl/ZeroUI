@@ -29,10 +29,6 @@ namespace ZeroUI.Core.Tests
             Assert.Equal("Cancel", Localizer.GetString(StringId.Cancel));
             Assert.Equal("Select items...", Localizer.GetString(StringId.CheckedComboPlaceholder));
             Assert.Equal("This field is required.", Localizer.GetString(StringId.ValRequired));
-
-            // Legacy backward-compatibility test
-            Assert.Equal("OK", ZeroLocalizer.GetString(ZeroStringId.Ok));
-            Assert.Equal("Cancel", ZeroLocalizer.GetString(ZeroStringId.Cancel));
         }
 
         [Fact]
@@ -47,9 +43,6 @@ namespace ZeroUI.Core.Tests
             Assert.Equal("HOẶC", Localizer.GetString(StringId.FilterOpOr));
             Assert.Equal("Hoàn tất ✓", Localizer.GetString(StringId.WizardFinish));
             Assert.Equal("Trường này là bắt buộc.", Localizer.GetString(StringId.ValRequired));
-
-            // Legacy backward-compatibility test
-            Assert.Equal("Đồng ý", ZeroLocalizer.GetString(ZeroStringId.Ok));
         }
 
         [Fact]
@@ -62,10 +55,6 @@ namespace ZeroUI.Core.Tests
             Localizer.SetLanguage("vi");
             string summaryVi = Localizer.GetFormattedString(StringId.CheckedComboSummaryFormat, 4);
             Assert.Equal("Đã chọn 4 mục", summaryVi);
-
-            // Legacy backward-compatibility test
-            string summaryViLegacy = ZeroLocalizer.GetFormattedString(ZeroStringId.CheckedComboSummaryFormat, 4);
-            Assert.Equal("Đã chọn 4 mục", summaryViLegacy);
         }
 
         [Fact]
@@ -80,9 +69,6 @@ namespace ZeroUI.Core.Tests
                 Localizer.Override(StringId.Ok, "Custom Confirm");
                 Assert.True(eventFired);
                 Assert.Equal("Custom Confirm", Localizer.GetString(StringId.Ok));
-
-                // Legacy backward-compatibility test
-                Assert.Equal("Custom Confirm", ZeroLocalizer.GetString(ZeroStringId.Ok));
             }
             finally
             {

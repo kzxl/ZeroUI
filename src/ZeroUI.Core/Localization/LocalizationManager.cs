@@ -351,13 +351,7 @@ namespace ZeroUI.Core.Localization
             return Localizer.GetString(id);
         }
 
-        /// <summary>
-        /// Retrieves localized string using legacy ZeroStringId enum for backward compatibility.
-        /// </summary>
-        [Obsolete("Use StringId overload instead.")]
-        public static string GetString(ZeroStringId id) => GetString((StringId)id);
-
-        #endregion
+#endregion
 
         #region Missing Keys Harvester
 

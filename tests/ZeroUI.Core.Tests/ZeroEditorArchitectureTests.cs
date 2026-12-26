@@ -135,7 +135,7 @@ namespace ZeroUI.Core.Tests
                 { "102", "Bob", "88.0" }
             };
 
-            string tsv = ZeroClipboardHelper.FormatTsv(matrix);
+            string tsv = ClipboardHelper.FormatTsv(matrix);
 
             Assert.Equal("ID\tName\tScore\r\n101\tAlice\t95.5\r\n102\tBob\t88.0", tsv);
         }
@@ -146,7 +146,7 @@ namespace ZeroUI.Core.Tests
             string tsv = "Header1\tHeader2\r\nVal1\tVal2\r\nVal3\tVal4";
             var parsed = new List<(int row, int col, string val)>();
 
-            ZeroClipboardHelper.ParseTsv(tsv.AsSpan(), (row, col, cellSpan) =>
+            ClipboardHelper.ParseTsv(tsv.AsSpan(), (row, col, cellSpan) =>
             {
                 parsed.Add((row, col, cellSpan.ToString()));
             });

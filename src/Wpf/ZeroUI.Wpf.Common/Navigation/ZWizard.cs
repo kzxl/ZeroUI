@@ -157,7 +157,7 @@ namespace ZeroUI.Wpf.Navigation
                 else RebuildStepIndicators();
             };
 
-            ZeroLocalizer.CultureChanged += (s, e) => UpdateLocalizedStrings();
+            Localizer.CultureChanged += (s, e) => UpdateLocalizedStrings();
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
 
@@ -359,7 +359,7 @@ namespace ZeroUI.Wpf.Navigation
                 {
                     if (!string.IsNullOrEmpty(err))
                     {
-                        MessageBox.Show(err, ZeroLocalizer.GetString(ZeroStringId.WizardValidationTitle), MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show(err, Localizer.GetString(StringId.WizardValidationTitle), MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                     return;
                 }
@@ -382,7 +382,7 @@ namespace ZeroUI.Wpf.Navigation
                 {
                     if (!string.IsNullOrEmpty(err))
                     {
-                        MessageBox.Show(err, ZeroLocalizer.GetString(ZeroStringId.WizardValidationTitle), MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show(err, Localizer.GetString(StringId.WizardValidationTitle), MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                     return;
                 }
@@ -392,10 +392,10 @@ namespace ZeroUI.Wpf.Navigation
 
         private void UpdateLocalizedStrings()
         {
-            if (_btnBack != null) _btnBack.Content = ZeroLocalizer.GetString(ZeroStringId.WizardBack);
-            if (_btnNext != null) _btnNext.Content = ZeroLocalizer.GetString(ZeroStringId.WizardNext);
-            if (_btnFinish != null) _btnFinish.Content = ZeroLocalizer.GetString(ZeroStringId.WizardFinish);
-            if (_btnCancel != null) _btnCancel.Content = ZeroLocalizer.GetString(ZeroStringId.WizardCancel);
+            if (_btnBack != null) _btnBack.Content = Localizer.GetString(StringId.WizardBack);
+            if (_btnNext != null) _btnNext.Content = Localizer.GetString(StringId.WizardNext);
+            if (_btnFinish != null) _btnFinish.Content = Localizer.GetString(StringId.WizardFinish);
+            if (_btnCancel != null) _btnCancel.Content = Localizer.GetString(StringId.WizardCancel);
         }
 
         private void UpdateWizardView()
@@ -403,8 +403,8 @@ namespace ZeroUI.Wpf.Navigation
             UpdateLocalizedStrings();
             if (_pages.Count == 0)
             {
-                if (_titleBlock != null) _titleBlock.Text = ZeroLocalizer.GetString(ZeroStringId.WizardNoPages);
-                if (_subBlock != null) _subBlock.Text = ZeroLocalizer.GetString(ZeroStringId.WizardNoPagesDesc);
+                if (_titleBlock != null) _titleBlock.Text = Localizer.GetString(StringId.WizardNoPages);
+                if (_subBlock != null) _subBlock.Text = Localizer.GetString(StringId.WizardNoPagesDesc);
                 if (_pageContentHost != null) _pageContentHost.Content = null;
                 if (_btnBack != null) _btnBack.IsEnabled = false;
                 if (_btnNext != null) _btnNext.IsEnabled = false;

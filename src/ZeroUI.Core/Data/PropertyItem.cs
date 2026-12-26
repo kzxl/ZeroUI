@@ -105,18 +105,7 @@ namespace ZeroUI.Core.Data
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="PropertyItem"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use PropertyItem instead.")]
-    public class ZeroPropertyItem : PropertyItem
-    {
-        public ZeroPropertyItem() { }
-        public ZeroPropertyItem(string name, object? value, string category = "General", string description = "", bool isReadOnly = false)
-            : base(name, value, category, description, isReadOnly) { }
-    }
-
-    public class PropertyValueChangedEventArgs : EventArgs
+public class PropertyValueChangedEventArgs : EventArgs
     {
         public object? OldValue { get; }
         public object? NewValue { get; }
