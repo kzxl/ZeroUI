@@ -27,19 +27,27 @@ namespace ZeroUI.Core.Scada
         private static readonly ConcurrentDictionary<string, ScadaTagRecord> _registry =
             new ConcurrentDictionary<string, ScadaTagRecord>(StringComparer.OrdinalIgnoreCase);
 
-        private static readonly List<ScadaTagRecord> _recordsById = new List<ScadaTagRecord>();
+        // Lock-free TagId -> record lookup. Writers (tag registration) serialize on _registryLock,
+        // store the record, then publish the new count with release semantics. Readers read the
+        // count first and then the array, so any id below the observed count is always populated.
+        private static ScadaTagRecord[] _records = new ScadaTagRecord[256];
+        private static int _recordCount;
         private static readonly object _registryLock = new object();
 
         private static readonly object _subLock = new object();
         private static readonly Dictionary<string, List<Action<IScadaTag>>> _subscriptions =
             new Dictionary<string, List<Action<IScadaTag>>>(StringComparer.OrdinalIgnoreCase);
 
-        private static readonly Dictionary<int, List<Action<IScadaTag>>> _subscriptionsByTagId =
-            new Dictionary<int, List<Action<IScadaTag>>>();
+        // Copy-on-write dispatch tables: mutated under _subLock, read lock-free on the hot path.
+        private static readonly ConcurrentDictionary<int, Action<IScadaTag>[]> _subscriptionsByTagId =
+            new ConcurrentDictionary<int, Action<IScadaTag>[]>();
 
-        // Inverted Index: TagId -> List of bound controls (eliminates 500M comparisons/sec scan)
-        private static readonly Dictionary<int, List<IScadaBindable>> _boundControlsByTagId =
-            new Dictionary<int, List<IScadaBindable>>();
+        // Inverted Index: TagId -> bound controls (eliminates 500M comparisons/sec scan)
+        private static readonly ConcurrentDictionary<int, IScadaBindable[]> _boundControlsByTagId =
+            new ConcurrentDictionary<int, IScadaBindable[]>();
+
+        private static readonly object BoxedTrue = true;
+        private static readonly object BoxedFalse = false;
 
         private static readonly List<IScadaBindable> _allBoundControls = new List<IScadaBindable>();
         private static IHistorianEngine? _attachedHistorian;
@@ -88,15 +96,67 @@ namespace ZeroUI.Core.Scada
                     return existingId;
                 }
 
-                int newId = _recordsById.Count;
+                int newId = _recordCount;
                 var record = new ScadaTagRecord(tagPath, newId);
-                _recordsById.Add(record);
-                _registry[tagPath] = record;
-                _pathToId[tagPath] = newId;
+
+                var arr = _records;
+                if (newId >= arr.Length)
+                {
+                    var grown = new ScadaTagRecord[arr.Length * 2];
+                    Array.Copy(arr, grown, arr.Length);
+                    Volatile.Write(ref _records, grown);
+                    arr = grown;
+                }
 
                 Storage.EnsureCapacity(newId);
+                arr[newId] = record;
+                Volatile.Write(ref _recordCount, newId + 1);
+
+                _registry[tagPath] = record;
+                _pathToId[tagPath] = newId;
                 return newId;
             }
+        }
+
+        private static bool TryGetRecord(int tagId, out ScadaTagRecord record)
+        {
+            int count = Volatile.Read(ref _recordCount);
+            if ((uint)tagId >= (uint)count)
+            {
+                record = null!;
+                return false;
+            }
+
+            record = Volatile.Read(ref _records)[tagId];
+            return record != null;
+        }
+
+        /// <summary>
+        /// True when at least one observer would receive an <see cref="IScadaTag"/> snapshot for this tag.
+        /// When false, updates skip snapshot materialization entirely (no allocation, no boxing).
+        /// </summary>
+        private static bool HasSnapshotObservers(int tagId, bool dispatchUi)
+        {
+            if (TagUpdated != null) return true;
+            if (_subscriptionsByTagId.ContainsKey(tagId)) return true;
+            return dispatchUi && !IsDecoupledUiMode && _boundControlsByTagId.ContainsKey(tagId);
+        }
+
+        private static void PublishUpdate(ScadaTagRecord record, bool dispatchUi)
+        {
+            int tagId = record.TagId;
+            if (!HasSnapshotObservers(tagId, dispatchUi)) return;
+
+            var newTag = record.GetSnapshot();
+            if (newTag == null) return;
+
+            DispatchSubscribers(tagId, record.TagPath, newTag);
+            if (dispatchUi && !IsDecoupledUiMode)
+            {
+                DispatchInvertedIndex(tagId, newTag);
+            }
+
+            TagUpdated?.Invoke(newTag);
         }
 
         /// <summary>
@@ -113,11 +173,7 @@ namespace ZeroUI.Core.Scada
         /// </summary>
         public static string? GetTagPath(int tagId)
         {
-            if (tagId < 0) return null;
-            lock (_registryLock)
-            {
-                return tagId < _recordsById.Count ? _recordsById[tagId].TagPath : null;
-            }
+            return TryGetRecord(tagId, out var record) ? record.TagPath : null;
         }
 
         /// <summary>
@@ -126,47 +182,34 @@ namespace ZeroUI.Core.Scada
         /// </summary>
         public static bool SetNumeric(int tagId, double value, ScadaQuality quality = ScadaQuality.Good, long timestampUtcMs = 0, bool dispatchUi = true)
         {
-            ScadaTagRecord record;
-            lock (_registryLock)
-            {
-                if (tagId < 0 || tagId >= _recordsById.Count) return false;
-                record = _recordsById[tagId];
-            }
+            if (!TryGetRecord(tagId, out var record)) return false;
 
             long nowMs = timestampUtcMs > 0 ? timestampUtcMs : DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-            lock (record)
+            // Fine-grained per-tag lock: writers of different tags never contend.
+            lock (record.Gate)
             {
-                // Deadband suppression
-                if (record.Deadband > 0 && record.CurrentTag != null && record.CurrentTag.Value != null)
+                // Deadband suppression against the unboxed last numeric value
+                if (record.Deadband > 0 && record.Kind == TagValueKind.Numeric)
                 {
-                    if (TryGetNumeric(record.CurrentTag.Value, out double oldNum))
+                    if (Math.Abs(value - record.NumericValue) < record.Deadband && quality == record.Quality)
                     {
-                        if (Math.Abs(value - oldNum) < record.Deadband && quality == record.CurrentTag.Quality)
-                        {
-                            return false; // Suppressed
-                        }
+                        return false; // Suppressed
                     }
                 }
 
                 // Update Flat Storage
-                var scadaVal = new ScadaValue(value, quality);
-                Storage.Set(tagId, scadaVal, nowMs);
-
-                var nowDt = DateTimeOffset.FromUnixTimeMilliseconds(nowMs).UtcDateTime;
-                var newTag = new ScadaTag(record.TagPath, value, quality, nowDt);
-                record.CurrentTag = newTag;
+                Storage.Set(tagId, new ScadaValue(value, quality), nowMs);
+                record.SetNumeric(value, quality, nowMs);
 
                 record.HistoryBuffer?.Write(new TimePoint(nowMs, value));
-                _attachedHistorian?.LogSample(record.TagPath, value, quality, nowDt);
-
-                DispatchSubscribers(tagId, record.TagPath, newTag);
-                if (dispatchUi && !IsDecoupledUiMode)
+                var historian = _attachedHistorian;
+                if (historian != null)
                 {
-                    DispatchInvertedIndex(tagId, newTag);
+                    historian.LogSample(record.TagPath, value, quality, DateTimeOffset.FromUnixTimeMilliseconds(nowMs).UtcDateTime);
                 }
 
-                TagUpdated?.Invoke(newTag);
+                PublishUpdate(record, dispatchUi);
                 return true;
             }
         }
@@ -176,29 +219,18 @@ namespace ZeroUI.Core.Scada
         /// </summary>
         public static bool SetBoolean(int tagId, bool value, ScadaQuality quality = ScadaQuality.Good, long timestampUtcMs = 0, bool dispatchUi = true)
         {
-            ScadaTagRecord record;
-            lock (_registryLock)
-            {
-                if (tagId < 0 || tagId >= _recordsById.Count) return false;
-                record = _recordsById[tagId];
-            }
+            if (!TryGetRecord(tagId, out var record)) return false;
 
             long nowMs = timestampUtcMs > 0 ? timestampUtcMs : DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            var scadaVal = new ScadaValue(value, quality);
-            Storage.Set(tagId, scadaVal, nowMs);
 
-            var nowDt = DateTimeOffset.FromUnixTimeMilliseconds(nowMs).UtcDateTime;
-            var newTag = new ScadaTag(record.TagPath, value, quality, nowDt);
-            record.CurrentTag = newTag;
-
-            DispatchSubscribers(tagId, record.TagPath, newTag);
-            if (dispatchUi && !IsDecoupledUiMode)
+            lock (record.Gate)
             {
-                DispatchInvertedIndex(tagId, newTag);
-            }
+                Storage.Set(tagId, new ScadaValue(value, quality), nowMs);
+                record.SetBoolean(value, quality, nowMs);
 
-            TagUpdated?.Invoke(newTag);
-            return true;
+                PublishUpdate(record, dispatchUi);
+                return true;
+            }
         }
 
         /// <summary>
@@ -224,27 +256,16 @@ namespace ZeroUI.Core.Scada
             }
 
             // Fallback for null or custom types
-            ScadaTagRecord record;
-            lock (_registryLock)
-            {
-                record = _recordsById[tagId];
-            }
+            if (!TryGetRecord(tagId, out var record)) return false;
 
-            lock (record)
+            lock (record.Gate)
             {
-                var nowDt = DateTimeOffset.FromUnixTimeMilliseconds(nowMs).UtcDateTime;
-                var newTag = new ScadaTag(tagPath, value, quality, nowDt);
-                record.CurrentTag = newTag;
+                // Preserve the caller-supplied path spelling on the snapshot for custom values.
+                record.SetObject(tagPath, value, quality, nowMs);
 
                 Storage.Set(tagId, new ScadaValue(0.0, ScadaQuality.Bad), nowMs);
 
-                DispatchSubscribers(tagId, tagPath, newTag);
-                if (dispatchUi && !IsDecoupledUiMode)
-                {
-                    DispatchInvertedIndex(tagId, newTag);
-                }
-
-                TagUpdated?.Invoke(newTag);
+                PublishUpdate(record, dispatchUi);
                 return true;
             }
         }
@@ -255,7 +276,7 @@ namespace ZeroUI.Core.Scada
         public static IScadaTag? GetTag(string tagPath)
         {
             if (string.IsNullOrWhiteSpace(tagPath)) return null;
-            return _registry.TryGetValue(tagPath, out var record) ? record.CurrentTag : null;
+            return _registry.TryGetValue(tagPath, out var record) ? record.GetSnapshot() : null;
         }
 
         /// <summary>
@@ -263,11 +284,7 @@ namespace ZeroUI.Core.Scada
         /// </summary>
         public static IScadaTag? GetTag(int tagId)
         {
-            if (tagId < 0) return null;
-            lock (_registryLock)
-            {
-                return tagId < _recordsById.Count ? _recordsById[tagId].CurrentTag : null;
-            }
+            return TryGetRecord(tagId, out var record) ? record.GetSnapshot() : null;
         }
 
         /// <summary>
@@ -277,9 +294,12 @@ namespace ZeroUI.Core.Scada
         {
             if (string.IsNullOrWhiteSpace(tagPath)) return;
             int tagId = GetOrRegisterTag(tagPath);
-            lock (_registryLock)
+            if (TryGetRecord(tagId, out var record))
             {
-                _recordsById[tagId].Deadband = Math.Max(0, deadbandThreshold);
+                lock (record.Gate)
+                {
+                    record.Deadband = Math.Max(0, deadbandThreshold);
+                }
             }
         }
 
@@ -302,12 +322,8 @@ namespace ZeroUI.Core.Scada
                 }
                 list.Add(callback);
 
-                if (!_subscriptionsByTagId.TryGetValue(tagId, out var idList))
-                {
-                    idList = new List<Action<IScadaTag>>();
-                    _subscriptionsByTagId[tagId] = idList;
-                }
-                idList.Add(callback);
+                _subscriptionsByTagId.TryGetValue(tagId, out var idArr);
+                _subscriptionsByTagId[tagId] = Append(idArr, callback);
             }
 
             var current = GetTag(tagId);
@@ -337,14 +353,10 @@ namespace ZeroUI.Core.Scada
                 if (!string.IsNullOrEmpty(control.BoundTagPath))
                 {
                     int tagId = GetOrRegisterTag(control.BoundTagPath!);
-                    if (!_boundControlsByTagId.TryGetValue(tagId, out var list))
+                    _boundControlsByTagId.TryGetValue(tagId, out var arr);
+                    if (arr == null || Array.IndexOf(arr, control) < 0)
                     {
-                        list = new List<IScadaBindable>();
-                        _boundControlsByTagId[tagId] = list;
-                    }
-                    if (!list.Contains(control))
-                    {
-                        list.Add(control);
+                        _boundControlsByTagId[tagId] = Append(arr, control);
                     }
                 }
             }
@@ -373,12 +385,16 @@ namespace ZeroUI.Core.Scada
                 if (!string.IsNullOrEmpty(control.BoundTagPath))
                 {
                     int? tagId = GetTagId(control.BoundTagPath!);
-                    if (tagId.HasValue && _boundControlsByTagId.TryGetValue(tagId.Value, out var list))
+                    if (tagId.HasValue && _boundControlsByTagId.TryGetValue(tagId.Value, out var arr))
                     {
-                        list.Remove(control);
-                        if (list.Count == 0)
+                        var next = Remove(arr, control);
+                        if (next == null)
                         {
-                            _boundControlsByTagId.Remove(tagId.Value);
+                            _boundControlsByTagId.TryRemove(tagId.Value, out _);
+                        }
+                        else if (!ReferenceEquals(next, arr))
+                        {
+                            _boundControlsByTagId[tagId.Value] = next;
                         }
                     }
                 }
@@ -418,38 +434,20 @@ namespace ZeroUI.Core.Scada
 
         private static void DispatchSubscribers(int tagId, string tagPath, IScadaTag newTag)
         {
-            List<Action<IScadaTag>>? callbacks = null;
-            lock (_subLock)
-            {
-                if (_subscriptionsByTagId.TryGetValue(tagId, out var list) && list.Count > 0)
-                {
-                    callbacks = new List<Action<IScadaTag>>(list);
-                }
-            }
+            // Lock-free: the array is an immutable snapshot replaced atomically by writers.
+            if (!_subscriptionsByTagId.TryGetValue(tagId, out var callbacks)) return;
 
-            if (callbacks != null)
+            for (int i = 0; i < callbacks.Length; i++)
             {
-                for (int i = 0; i < callbacks.Count; i++)
-                {
-                    try { callbacks[i](newTag); } catch { }
-                }
+                try { callbacks[i](newTag); } catch { }
             }
         }
 
         private static void DispatchInvertedIndex(int tagId, IScadaTag newTag)
         {
-            List<IScadaBindable>? targets = null;
-            lock (_subLock)
-            {
-                if (_boundControlsByTagId.TryGetValue(tagId, out var list) && list.Count > 0)
-                {
-                    targets = new List<IScadaBindable>(list);
-                }
-            }
+            if (!_boundControlsByTagId.TryGetValue(tagId, out var targets)) return;
 
-            if (targets == null) return;
-
-            for (int i = 0; i < targets.Count; i++)
+            for (int i = 0; i < targets.Length; i++)
             {
                 var control = targets[i];
                 try
@@ -475,18 +473,18 @@ namespace ZeroUI.Core.Scada
         /// </summary>
         public static IReadOnlyCollection<IScadaTag> GetAllTags()
         {
-            lock (_registryLock)
+            int count = Volatile.Read(ref _recordCount);
+            var records = Volatile.Read(ref _records);
+            var list = new List<IScadaTag>(count);
+            for (int i = 0; i < count; i++)
             {
-                var list = new List<IScadaTag>(_recordsById.Count);
-                for (int i = 0; i < _recordsById.Count; i++)
+                var tag = records[i]?.GetSnapshot();
+                if (tag != null)
                 {
-                    if (_recordsById[i].CurrentTag != null)
-                    {
-                        list.Add(_recordsById[i].CurrentTag!);
-                    }
+                    list.Add(tag);
                 }
-                return list.AsReadOnly();
             }
+            return list.AsReadOnly();
         }
 
         /// <summary>
@@ -504,13 +502,10 @@ namespace ZeroUI.Core.Scada
         {
             if (string.IsNullOrWhiteSpace(tagPath)) return;
             int tagId = GetOrRegisterTag(tagPath);
-            lock (_registryLock)
+            if (!TryGetRecord(tagId, out var record)) return;
+            lock (record.Gate)
             {
-                var record = _recordsById[tagId];
-                lock (record)
-                {
-                    record.HistoryBuffer = new RingBuffer<TimePoint>(capacity);
-                }
+                record.HistoryBuffer = new RingBuffer<TimePoint>(capacity);
             }
         }
 
@@ -521,16 +516,46 @@ namespace ZeroUI.Core.Scada
         {
             if (string.IsNullOrWhiteSpace(tagPath)) return Array.Empty<TimePoint>();
             int? tagId = GetTagId(tagPath);
-            if (!tagId.HasValue) return Array.Empty<TimePoint>();
+            if (!tagId.HasValue || !TryGetRecord(tagId.Value, out var record)) return Array.Empty<TimePoint>();
 
-            lock (_registryLock)
+            lock (record.Gate)
             {
-                var record = _recordsById[tagId.Value];
-                lock (record)
+                return record.HistoryBuffer != null ? record.HistoryBuffer.ToArray() : Array.Empty<TimePoint>();
+            }
+        }
+
+        private static TItem[] Append<TItem>(TItem[]? source, TItem item)
+        {
+            if (source == null || source.Length == 0) return new[] { item };
+            var next = new TItem[source.Length + 1];
+            Array.Copy(source, next, source.Length);
+            next[source.Length] = item;
+            return next;
+        }
+
+        /// <summary>
+        /// Returns a copy without the first occurrence of <paramref name="item"/>, the same array when
+        /// the item is absent, or null when the result would be empty.
+        /// </summary>
+        private static TItem[]? Remove<TItem>(TItem[] source, TItem item) where TItem : class
+        {
+            int idx = -1;
+            for (int i = 0; i < source.Length; i++)
+            {
+                if (ReferenceEquals(source[i], item) || Equals(source[i], item))
                 {
-                    return record.HistoryBuffer != null ? record.HistoryBuffer.ToArray() : Array.Empty<TimePoint>();
+                    idx = i;
+                    break;
                 }
             }
+
+            if (idx < 0) return source;
+            if (source.Length == 1) return null;
+
+            var next = new TItem[source.Length - 1];
+            Array.Copy(source, 0, next, 0, idx);
+            Array.Copy(source, idx + 1, next, idx, source.Length - idx - 1);
+            return next;
         }
 
         private static bool TryGetNumeric(object? val, out double result)
@@ -547,18 +572,104 @@ namespace ZeroUI.Core.Scada
             return false;
         }
 
+        private enum TagValueKind : byte
+        {
+            None = 0,
+            Numeric = 1,
+            Boolean = 2,
+            Object = 3
+        }
+
+        /// <summary>
+        /// Per-tag state holding the latest value unboxed. The public <see cref="IScadaTag"/> snapshot
+        /// is materialized lazily (once per update, and only when observed), so hot-path updates
+        /// without observers perform no heap allocation.
+        /// All mutations happen under <see cref="Gate"/>.
+        /// </summary>
         private sealed class ScadaTagRecord
         {
+            public readonly object Gate = new object();
+
             public string TagPath { get; }
             public int TagId { get; }
-            public IScadaTag? CurrentTag { get; set; }
             public double Deadband { get; set; }
             public RingBuffer<TimePoint>? HistoryBuffer { get; set; }
+
+            public TagValueKind Kind;
+            public double NumericValue;
+            public bool BooleanValue;
+            public object? ObjectValue;
+            public string? SnapshotPath;
+            public ScadaQuality Quality;
+            public long TimestampUtcMs;
+
+            private volatile IScadaTag? _snapshot;
 
             public ScadaTagRecord(string tagPath, int tagId)
             {
                 TagPath = tagPath;
                 TagId = tagId;
+            }
+
+            public void SetNumeric(double value, ScadaQuality quality, long timestampUtcMs)
+            {
+                Kind = TagValueKind.Numeric;
+                NumericValue = value;
+                ObjectValue = null;
+                SnapshotPath = null;
+                Quality = quality;
+                TimestampUtcMs = timestampUtcMs;
+                _snapshot = null;
+            }
+
+            public void SetBoolean(bool value, ScadaQuality quality, long timestampUtcMs)
+            {
+                Kind = TagValueKind.Boolean;
+                BooleanValue = value;
+                ObjectValue = null;
+                SnapshotPath = null;
+                Quality = quality;
+                TimestampUtcMs = timestampUtcMs;
+                _snapshot = null;
+            }
+
+            public void SetObject(string snapshotPath, object? value, ScadaQuality quality, long timestampUtcMs)
+            {
+                Kind = TagValueKind.Object;
+                ObjectValue = value;
+                SnapshotPath = snapshotPath;
+                Quality = quality;
+                TimestampUtcMs = timestampUtcMs;
+                _snapshot = null;
+            }
+
+            /// <summary>
+            /// Returns the immutable snapshot for the latest value, materializing it at most once per update.
+            /// </summary>
+            public IScadaTag? GetSnapshot()
+            {
+                var snap = _snapshot;
+                if (snap != null) return snap;
+
+                lock (Gate)
+                {
+                    snap = _snapshot;
+                    if (snap != null) return snap;
+
+                    object? boxed;
+                    switch (Kind)
+                    {
+                        case TagValueKind.Numeric: boxed = NumericValue; break;
+                        case TagValueKind.Boolean: boxed = BooleanValue ? BoxedTrue : BoxedFalse; break;
+                        case TagValueKind.Object: boxed = ObjectValue; break;
+                        default: return null;
+                    }
+
+                    var timestamp = DateTimeOffset.FromUnixTimeMilliseconds(TimestampUtcMs).UtcDateTime;
+                    snap = new ScadaTag(SnapshotPath ?? TagPath, boxed, Quality, timestamp);
+                    _snapshot = snap;
+                    return snap;
+                }
             }
         }
 
@@ -588,10 +699,17 @@ namespace ZeroUI.Core.Scada
                         if (list.Count == 0) _subscriptions.Remove(_tagPath);
                     }
 
-                    if (_subscriptionsByTagId.TryGetValue(_tagId, out var idList))
+                    if (_subscriptionsByTagId.TryGetValue(_tagId, out var idArr))
                     {
-                        idList.Remove(_callback);
-                        if (idList.Count == 0) _subscriptionsByTagId.Remove(_tagId);
+                        var next = Remove(idArr, _callback);
+                        if (next == null)
+                        {
+                            _subscriptionsByTagId.TryRemove(_tagId, out _);
+                        }
+                        else if (!ReferenceEquals(next, idArr))
+                        {
+                            _subscriptionsByTagId[_tagId] = next;
+                        }
                     }
                 }
             }

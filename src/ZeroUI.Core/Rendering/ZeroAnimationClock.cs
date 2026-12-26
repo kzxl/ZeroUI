@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Threading;
 using ZeroUI.Core.Runtime;
 
@@ -31,25 +30,20 @@ namespace ZeroUI.Core.Rendering
         private static Action<double, long>[] _actionListeners = Array.Empty<Action<double, long>>();
         private static IAnimationFrameListener[] _contractListeners = Array.Empty<IAnimationFrameListener>();
 
-        private static Timer? _timer;
+        private static volatile Timer? _timer;
         private static readonly Stopwatch _stopwatch = new Stopwatch();
         private static double _lastElapsedSeconds;
         private static long _frameCount;
-        private static bool _isRunning;
+        private static volatile bool _isRunning;
         private static int _targetFps = 60;
         private static int _baseFps = 60;
         private static int _boostCount;
         private static SynchronizationContext? _syncContext;
-        private static bool _timerPeriodSet;
 
-        private static IDisposable? _runtimeSub;
+        // Single authoritative tick source: the shared runtime Animation cycle subscription.
+        // _timer is a fallback that is only allocated when no runtime subscription exists.
+        private static volatile IDisposable? _runtimeSub;
         private static double _totalElapsedTime;
-
-        [DllImport("winmm.dll", EntryPoint = "timeBeginPeriod", ExactSpelling = true)]
-        private static extern uint TimeBeginPeriod(uint uMilliseconds);
-
-        [DllImport("winmm.dll", EntryPoint = "timeEndPeriod", ExactSpelling = true)]
-        private static extern uint TimeEndPeriod(uint uMilliseconds);
 
         /// <summary>
         /// Total monotonic frames rendered since clock startup.
@@ -134,11 +128,19 @@ namespace ZeroUI.Core.Rendering
             set
             {
                 if (value <= 0) throw new ArgumentOutOfRangeException(nameof(value), "FPS must be greater than 0.");
-                _targetFps = Math.Min(240, Math.Max(10, value));
-                ZeroRuntime.Shared.SetCycleInterval(RuntimeCycle.Animation, TimeSpan.FromMilliseconds(Math.Max(4, 1000.0 / _targetFps)));
-                if (_isRunning)
+                lock (_lock)
                 {
-                    RestartTimer();
+                    _targetFps = Math.Min(240, Math.Max(10, value));
+
+                    // The shared runtime Animation cycle is the single authoritative tick source.
+                    // Changing the cadence only re-times that cycle; it never spawns a parallel timer.
+                    ZeroRuntime.Shared.SetCycleInterval(RuntimeCycle.Animation, TimeSpan.FromMilliseconds(Math.Max(4, 1000.0 / _targetFps)));
+
+                    if (_isRunning && _runtimeSub == null)
+                    {
+                        // Fallback path only: no runtime subscription is driving frames.
+                        RestartFallbackTimer();
+                    }
                 }
             }
         }
@@ -198,23 +200,23 @@ namespace ZeroUI.Core.Rendering
                 _lastElapsedSeconds = 0;
                 _isRunning = true;
 
-                if (!_timerPeriodSet && Environment.OSVersion.Platform == PlatformID.Win32NT)
-                {
-                    try
-                    {
-                        TimeBeginPeriod(1);
-                        _timerPeriodSet = true;
-                    }
-                    catch { }
-                }
+                // System timer resolution is acquired on demand by the shared runtime only while
+                // it has active cycle work, and released when it goes idle or stops.
+                DisposeFallbackTimer();
 
                 ZeroRuntime.Shared.SetCycleInterval(RuntimeCycle.Animation, TimeSpan.FromMilliseconds(Math.Max(4, 1000.0 / _targetFps)));
-                _runtimeSub ??= ZeroRuntime.Shared.Register(RuntimeCycle.Animation, (delta, frame) => TriggerFrame(delta.TotalSeconds));
+                _runtimeSub ??= ZeroRuntime.Shared.Register(RuntimeCycle.Animation, OnRuntimeAnimationCycle);
                 if (!ZeroRuntime.Shared.IsRunning)
                 {
                     ZeroRuntime.Shared.Start();
                 }
             }
+        }
+
+        private static void OnRuntimeAnimationCycle(TimeSpan delta, long frame)
+        {
+            if (!_isRunning) return;
+            TriggerFrame(delta.TotalSeconds);
         }
 
         /// <summary>
@@ -227,19 +229,8 @@ namespace ZeroUI.Core.Rendering
                 _isRunning = false;
                 _runtimeSub?.Dispose();
                 _runtimeSub = null;
-                _timer?.Dispose();
-                _timer = null;
+                DisposeFallbackTimer();
                 _stopwatch.Stop();
-
-                if (_timerPeriodSet && Environment.OSVersion.Platform == PlatformID.Win32NT)
-                {
-                    try
-                    {
-                        TimeEndPeriod(1);
-                        _timerPeriodSet = false;
-                    }
-                    catch { }
-                }
             }
         }
 
@@ -353,16 +344,32 @@ namespace ZeroUI.Core.Rendering
             TriggerFrame(deltaSeconds);
         }
 
-        private static void RestartTimer()
+        /// <summary>
+        /// Recreates the fallback worker timer. Must be called under <see cref="_lock"/> and only
+        /// when no runtime subscription drives frames, so that exactly one tick source exists.
+        /// </summary>
+        private static void RestartFallbackTimer()
         {
-            _timer?.Dispose();
-            int intervalMs = Math.Max(8, 1000 / _targetFps);
-            _timer = new Timer(OnTimerTick, null, intervalMs, intervalMs);
+            DisposeFallbackTimer();
+            if (_runtimeSub != null) return;
+
+            int intervalMs = Math.Max(4, 1000 / _targetFps);
+            var timer = new Timer(OnTimerTick, null, Timeout.Infinite, Timeout.Infinite);
+            _timer = timer;
+            timer.Change(intervalMs, intervalMs);
+        }
+
+        private static void DisposeFallbackTimer()
+        {
+            var timer = _timer;
+            _timer = null;
+            timer?.Dispose();
         }
 
         private static void OnTimerTick(object? state)
         {
-            if (!_isRunning) return;
+            // Never tick from the fallback timer while the runtime cycle is the authoritative source.
+            if (!_isRunning || _timer == null || _runtimeSub != null) return;
 
             double currentElapsed = _stopwatch.Elapsed.TotalSeconds;
             double delta = currentElapsed - _lastElapsedSeconds;

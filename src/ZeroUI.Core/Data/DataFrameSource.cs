@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq.Expressions;
+using System.Reflection;
 using ZeroData.Core;
 using ZeroUI.Core.Common;
 
@@ -78,7 +80,16 @@ namespace ZeroUI.Core.Data
                 return;
             }
 
-            // Primitive typed columns without boxing
+            // Primitive typed columns: compiled typed accessor + span formatting (no boxing, no string allocation)
+            var typed = binding.TypedAccessor;
+            if (typed != null && typed.TryFormat(rowIndex, out ReadOnlySpan<char> typedText))
+            {
+                buffer.Text = typedText;
+                buffer.Alignment = binding.Alignment;
+                return;
+            }
+
+            // Generic fallback
             object? val = col.GetValue(rowIndex);
             if (val == null)
             {
@@ -115,6 +126,12 @@ namespace ZeroUI.Core.Data
                 string? strA = binding.StringDictColumn.GetString(rowA);
                 string? strB = binding.StringDictColumn.GetString(rowB);
                 return string.Compare(strA, strB, StringComparison.OrdinalIgnoreCase);
+            }
+
+            var typed = binding.TypedAccessor;
+            if (typed != null && typed.TryCompare(rowA, rowB, out int typedResult))
+            {
+                return typedResult;
             }
 
             object? valA = col.GetValue(rowA);
@@ -209,7 +226,8 @@ namespace ZeroUI.Core.Data
                     StringDictColumn = col as StringDictionaryColumn,
                     DataType = col.DataType,
                     Alignment = ResolveAlignment(col.DataType),
-                    ReadOnly = false
+                    ReadOnly = false,
+                    TypedAccessor = col is StringDictionaryColumn ? null : TypedColumnAccessor.TryCreate(col, null)
                 });
             }
         }
@@ -243,7 +261,8 @@ namespace ZeroUI.Core.Data
                         DataType = col.DataType,
                         Alignment = zc.Alignment != CellAlignment.Left ? zc.Alignment : ResolveAlignment(col.DataType),
                         FormatString = zc.DisplayFormat,
-                        ReadOnly = false
+                        ReadOnly = false,
+                        TypedAccessor = col is StringDictionaryColumn ? null : TypedColumnAccessor.TryCreate(col, zc.DisplayFormat)
                     });
                 }
             }
@@ -306,6 +325,144 @@ namespace ZeroUI.Core.Data
             public CellAlignment Alignment { get; set; }
             public string? FormatString { get; set; }
             public bool ReadOnly { get; set; }
+            public TypedColumnAccessor? TypedAccessor { get; set; }
+        }
+
+        /// <summary>
+        /// Strongly typed, non-boxing row accessor for a primitive column. Built once per binding by
+        /// compiling the column's typed row indexer (or typed row getter method) into a delegate.
+        /// When the column exposes no typed accessor, no instance is created and the boxed
+        /// <see cref="IDataColumn.GetValue(int)"/> path is used instead.
+        /// </summary>
+        private abstract class TypedColumnAccessor
+        {
+            private static readonly string[] s_rowGetterMethodNames =
+            {
+                "Get", "GetTyped", "GetItem", "GetAt", "ValueAt", "GetValueAt"
+            };
+
+            private static readonly MethodInfo s_createGeneric =
+                typeof(TypedColumnAccessor).GetMethod(nameof(CreateGeneric), BindingFlags.NonPublic | BindingFlags.Static)!;
+
+            /// <summary>
+            /// Formats the cell without allocation. Returns false when the caller must use the fallback path.
+            /// </summary>
+            public abstract bool TryFormat(int row, out ReadOnlySpan<char> text);
+
+            /// <summary>
+            /// Compares two non-null cells with a typed comparer. Returns false when the type is not comparable.
+            /// </summary>
+            public abstract bool TryCompare(int rowA, int rowB, out int result);
+
+            public static TypedColumnAccessor? TryCreate(IDataColumn column, string? formatString)
+            {
+                try
+                {
+                    var valueType = column.DataType;
+                    if (valueType == null || valueType == typeof(object) || valueType == typeof(string) ||
+                        valueType.IsByRef || valueType.IsPointer)
+                    {
+                        return null;
+                    }
+
+                    var getter = TryBuildRowGetter(column, valueType);
+                    if (getter == null) return null;
+
+                    var factory = s_createGeneric.MakeGenericMethod(valueType);
+                    return (TypedColumnAccessor?)factory.Invoke(null, new object?[] { getter, formatString });
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+
+            private static TypedColumnAccessor? CreateGeneric<TValue>(Delegate getter, string? formatString)
+            {
+                // Same culture semantics as the boxed path: IFormattable.ToString(format, CurrentCulture)
+                // when a format is configured, otherwise ToString(). A null provider resolves to the
+                // current culture at format time.
+                var formatter = CellTextFormatter.CreateSpanFormatter<TValue>(
+                    string.IsNullOrEmpty(formatString) ? null : formatString, null);
+                var comparer = CellValueComparers.Resolve<TValue>();
+
+                if (formatter == null && comparer == null) return null;
+                return new TypedColumnAccessor<TValue>((Func<int, TValue>)getter, formatter, comparer);
+            }
+
+            private static Delegate? TryBuildRowGetter(IDataColumn column, Type valueType)
+            {
+                var columnType = column.GetType();
+                var rowParam = Expression.Parameter(typeof(int), "row");
+                var instance = Expression.Constant(column, columnType);
+                Expression? body = null;
+
+                foreach (var prop in columnType.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                {
+                    var indexParams = prop.GetIndexParameters();
+                    if (indexParams.Length == 1 && indexParams[0].ParameterType == typeof(int) &&
+                        prop.PropertyType == valueType && prop.GetGetMethod() != null)
+                    {
+                        body = Expression.Property(instance, prop, rowParam);
+                        break;
+                    }
+                }
+
+                if (body == null)
+                {
+                    foreach (var name in s_rowGetterMethodNames)
+                    {
+                        var method = columnType.GetMethod(name, BindingFlags.Public | BindingFlags.Instance, null, new[] { typeof(int) }, null);
+                        if (method != null && method.ReturnType == valueType && !method.IsGenericMethodDefinition)
+                        {
+                            body = Expression.Call(instance, method, rowParam);
+                            break;
+                        }
+                    }
+                }
+
+                if (body == null) return null;
+
+                var delegateType = typeof(Func<,>).MakeGenericType(typeof(int), valueType);
+                return Expression.Lambda(delegateType, body, rowParam).Compile();
+            }
+        }
+
+        private sealed class TypedColumnAccessor<TValue> : TypedColumnAccessor
+        {
+            private readonly Func<int, TValue> _getter;
+            private readonly SpanValueFormatter<TValue>? _formatter;
+            private readonly IComparer<TValue>? _comparer;
+
+            public TypedColumnAccessor(Func<int, TValue> getter, SpanValueFormatter<TValue>? formatter, IComparer<TValue>? comparer)
+            {
+                _getter = getter;
+                _formatter = formatter;
+                _comparer = comparer;
+            }
+
+            public override bool TryFormat(int row, out ReadOnlySpan<char> text)
+            {
+                if (_formatter == null)
+                {
+                    text = default;
+                    return false;
+                }
+
+                return CellTextFormatter.TryFormat(_formatter, _getter(row), out text);
+            }
+
+            public override bool TryCompare(int rowA, int rowB, out int result)
+            {
+                if (_comparer == null)
+                {
+                    result = 0;
+                    return false;
+                }
+
+                result = _comparer.Compare(_getter(rowA), _getter(rowB));
+                return true;
+            }
         }
     }
 

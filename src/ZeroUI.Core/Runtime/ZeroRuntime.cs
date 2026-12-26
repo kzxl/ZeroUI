@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace ZeroUI.Core.Runtime
@@ -36,10 +37,28 @@ namespace ZeroUI.Core.Runtime
         private readonly ManualResetEventSlim _stopSignal = new ManualResetEventSlim(false);
         private readonly ManualResetEventSlim _pauseSignal = new ManualResetEventSlim(true);
 
+        // Single wake source for the real-time master loop: signaled on Stop, on new registrations
+        // and on schedule reconfiguration so the parked worker re-evaluates pending work on demand.
+        private readonly AutoResetEvent _wakeSignal = new AutoResetEvent(false);
+
         private RuntimeMode _mode = RuntimeMode.RealTime;
-        private bool _isRunning = false;
-        private bool _isPaused = false;
-        private bool _disposed = false;
+        private volatile bool _isRunning = false;
+        private volatile bool _isPaused = false;
+        private volatile bool _disposed = false;
+        private volatile bool _isIdle = false;
+        private volatile bool _timerResolutionHeld = false;
+
+        /// <summary>
+        /// Upper bound for a single real-time sleep slice. Keeps the master loop responsive
+        /// to clock adjustments without spinning.
+        /// </summary>
+        private const int MaxSleepSliceMs = 250;
+
+        [DllImport("winmm.dll", EntryPoint = "timeBeginPeriod", ExactSpelling = true)]
+        private static extern uint TimeBeginPeriod(uint uMilliseconds);
+
+        [DllImport("winmm.dll", EntryPoint = "timeEndPeriod", ExactSpelling = true)]
+        private static extern uint TimeEndPeriod(uint uMilliseconds);
 
         private long _virtualElapsedTicks = 0;
         private long _lastRealTimeTicks = 0;
@@ -79,6 +98,19 @@ namespace ZeroUI.Core.Runtime
         /// Gets whether the runtime is currently paused.
         /// </summary>
         public bool IsPaused => _isPaused;
+
+        /// <summary>
+        /// Gets whether the real-time master loop is parked because no enabled cycle has any
+        /// registered listener. While idle the runtime performs no UI posts, no spinning and
+        /// does not hold an elevated system timer resolution.
+        /// </summary>
+        public bool IsIdle => _isIdle;
+
+        /// <summary>
+        /// Gets whether the real-time master loop currently holds a 1 ms system timer resolution.
+        /// The resolution is acquired only while there is active cycle work and released when idle or stopped.
+        /// </summary>
+        public bool IsHighResolutionTimerActive => _timerResolutionHeld;
 
         /// <summary>
         /// Creates a new instance of <see cref="ZeroRuntime"/>.
@@ -163,12 +195,15 @@ namespace ZeroUI.Core.Runtime
             _isRunning = false;
             _stopSignal.Set();
             _pauseSignal.Set();
+            SignalWake();
 
-            if (_workerThread != null && _workerThread.IsAlive)
+            var worker = _workerThread;
+            if (worker != null && worker.IsAlive && worker != Thread.CurrentThread)
             {
-                _workerThread.Join(500);
-                _workerThread = null;
+                worker.Join(500);
             }
+            _workerThread = null;
+            _isIdle = false;
 
             _stopwatch.Stop();
         }
@@ -243,6 +278,7 @@ namespace ZeroUI.Core.Runtime
                 }
             }
 
+            SignalWake();
             return new RuntimeSubscriptionToken(() => Unregister(cycle, callback));
         }
 
@@ -263,6 +299,7 @@ namespace ZeroUI.Core.Runtime
                 }
             }
 
+            SignalWake();
             return new RuntimeSubscriptionToken(() => Unregister(cycle, task));
         }
 
@@ -321,6 +358,15 @@ namespace ZeroUI.Core.Runtime
             var slot = _slots[(int)cycle];
             slot.Interval = interval;
             slot.IntervalTicks = (long)(interval.TotalSeconds * Stopwatch.Frequency);
+
+            // Pull the next trigger forward when the cadence shortens so a faster rate applies immediately.
+            long earliest = slot.LastRunTicks + slot.IntervalTicks;
+            if (_isRunning && earliest < slot.NextTriggerTicks)
+            {
+                slot.NextTriggerTicks = earliest;
+            }
+
+            SignalWake();
         }
 
         /// <summary>
@@ -329,6 +375,7 @@ namespace ZeroUI.Core.Runtime
         public void SetCycleEnabled(RuntimeCycle cycle, bool enabled)
         {
             _slots[(int)cycle].IsEnabled = enabled;
+            SignalWake();
         }
 
         /// <summary>
@@ -357,7 +404,7 @@ namespace ZeroUI.Core.Runtime
             long stepTicks = (long)(delta.TotalSeconds * Stopwatch.Frequency);
             _virtualElapsedTicks += stepTicks;
 
-            ProcessCycles(_virtualElapsedTicks);
+            ProcessCycles(_virtualElapsedTicks, skipListenerlessSlots: false);
         }
 
         /// <summary>
@@ -392,40 +439,161 @@ namespace ZeroUI.Core.Runtime
 
         private void MasterWorkerLoop()
         {
-            while (_isRunning)
+            try
             {
-                if (_stopSignal.Wait(0)) break;
-
-                _pauseSignal.Wait();
-                if (!_isRunning) break;
-
-                long nowTicks = _stopwatch.ElapsedTicks;
-                ProcessCycles(nowTicks);
-
-                // Compute sleep duration to next scheduled cycle boundary
-                long minTicksToNext = long.MaxValue;
-                for (int i = 0; i < TotalCycles; i++)
+                while (_isRunning)
                 {
-                    if (!_slots[i].IsEnabled) continue;
-                    long diff = _slots[i].NextTriggerTicks - nowTicks;
-                    if (diff < minTicksToNext) minTicksToNext = diff;
-                }
+                    if (_stopSignal.Wait(0)) break;
 
-                if (minTicksToNext > 0)
-                {
-                    double msToNext = (double)minTicksToNext / Stopwatch.Frequency * 1000.0;
-                    if (msToNext >= 2.0)
+                    if (!_pauseSignal.IsSet)
                     {
-                        // Sleep for integer ms minus 1ms headroom for scheduling precision
-                        int sleepMs = Math.Max(1, (int)msToNext - 1);
-                        _stopSignal.Wait(sleepMs);
+                        // Paused: no cycle work, so do not hold the elevated timer resolution.
+                        ReleaseTimerResolution();
+                        _pauseSignal.Wait();
                     }
-                    else
+                    if (!_isRunning) break;
+
+                    if (!HasActiveWork())
                     {
-                        // Microsecond fine-grained spinning/yielding
-                        Thread.Yield();
+                        ParkUntilWorkArrives();
+                        continue;
+                    }
+
+                    AcquireTimerResolution();
+
+                    long nowTicks = _stopwatch.ElapsedTicks;
+                    ProcessCycles(nowTicks, skipListenerlessSlots: true);
+
+                    // Compute sleep duration to the next scheduled boundary of a slot that has work.
+                    long minTicksToNext = long.MaxValue;
+                    for (int i = 0; i < TotalCycles; i++)
+                    {
+                        var slot = _slots[i];
+                        if (!slot.HasWork) continue;
+                        long diff = slot.NextTriggerTicks - nowTicks;
+                        if (diff < minTicksToNext) minTicksToNext = diff;
+                    }
+
+                    if (minTicksToNext == long.MaxValue)
+                    {
+                        // Listeners vanished while processing; the next iteration parks the loop.
+                        continue;
+                    }
+
+                    if (minTicksToNext > 0)
+                    {
+                        double msToNext = (double)minTicksToNext / Stopwatch.Frequency * 1000.0;
+
+                        // Blocking wait only (no spin/yield). With the 1 ms timer resolution held while
+                        // work is active, sub-2 ms waits resolve within one scheduler quantum.
+                        int sleepMs = msToNext >= 2.0 ? (int)msToNext - 1 : 1;
+                        if (sleepMs > MaxSleepSliceMs) sleepMs = MaxSleepSliceMs;
+                        WaitForWake(sleepMs);
                     }
                 }
+            }
+            finally
+            {
+                _isIdle = false;
+                ReleaseTimerResolution();
+            }
+        }
+
+        /// <summary>
+        /// Returns true when at least one enabled cycle has registered listeners.
+        /// </summary>
+        private bool HasActiveWork()
+        {
+            for (int i = 0; i < TotalCycles; i++)
+            {
+                if (_slots[i].HasWork) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Parks the real-time loop without any periodic wake until a registration,
+        /// a schedule change or Stop signals the wake event.
+        /// </summary>
+        private void ParkUntilWorkArrives()
+        {
+            ReleaseTimerResolution();
+            _isIdle = true;
+            try
+            {
+                while (_isRunning && !HasActiveWork())
+                {
+                    WaitForWake(Timeout.Infinite);
+                }
+            }
+            finally
+            {
+                _isIdle = false;
+            }
+
+            if (!_isRunning) return;
+
+            // Rebase schedules so the first tick after idling fires promptly with a nominal delta
+            // instead of a huge catch-up delta accumulated while parked.
+            long nowTicks = _stopwatch.ElapsedTicks;
+            for (int i = 0; i < TotalCycles; i++)
+            {
+                var slot = _slots[i];
+                slot.NextTriggerTicks = nowTicks;
+                slot.LastRunTicks = nowTicks - slot.IntervalTicks;
+            }
+        }
+
+        private void WaitForWake(int timeoutMs)
+        {
+            try
+            {
+                _wakeSignal.WaitOne(timeoutMs);
+            }
+            catch (ObjectDisposedException)
+            {
+                _isRunning = false;
+            }
+        }
+
+        private void SignalWake()
+        {
+            if (_disposed) return;
+            try
+            {
+                _wakeSignal.Set();
+            }
+            catch (ObjectDisposedException)
+            {
+                // Runtime disposed concurrently; nothing to wake.
+            }
+        }
+
+        private void AcquireTimerResolution()
+        {
+            if (_timerResolutionHeld || Environment.OSVersion.Platform != PlatformID.Win32NT) return;
+            try
+            {
+                TimeBeginPeriod(1);
+                _timerResolutionHeld = true;
+            }
+            catch
+            {
+                // winmm unavailable (e.g., restricted sandbox); fall back to the default resolution.
+            }
+        }
+
+        private void ReleaseTimerResolution()
+        {
+            if (!_timerResolutionHeld) return;
+            _timerResolutionHeld = false;
+            try
+            {
+                TimeEndPeriod(1);
+            }
+            catch
+            {
+                // Ignore release failures.
             }
         }
 
@@ -433,7 +601,7 @@ namespace ZeroUI.Core.Runtime
         // DETERMINISTIC PHASE PROCESSING
         // ==========================================
 
-        private void ProcessCycles(long currentTicks)
+        private void ProcessCycles(long currentTicks, bool skipListenerlessSlots)
         {
             // Guaranteed strictly deterministic order:
             // 0: Plc -> 1: Logic -> 2: Telemetry -> 3: Historian -> 4: Ui -> 5: Animation -> 6: Cleanup
@@ -444,6 +612,15 @@ namespace ZeroUI.Core.Runtime
 
                 if (currentTicks >= slot.NextTriggerTicks)
                 {
+                    if (skipListenerlessSlots && !slot.HasWork)
+                    {
+                        // Real-time idle discipline: an empty cycle neither posts to the UI thread
+                        // nor counts as executed. Keep its schedule aligned for when listeners arrive.
+                        slot.NextTriggerTicks = currentTicks + slot.IntervalTicks;
+                        slot.LastRunTicks = currentTicks;
+                        continue;
+                    }
+
                     long elapsedSinceLast = currentTicks - slot.LastRunTicks;
                     if (elapsedSinceLast <= 0) elapsedSinceLast = slot.IntervalTicks;
 
@@ -461,7 +638,39 @@ namespace ZeroUI.Core.Runtime
                     // Execute cycle
                     if (slot.IsUiMarshaled && _mode == RuntimeMode.RealTime && UiDispatcher.IsInitialized)
                     {
-                        UiDispatcher.Post(() => ExecuteSlot(slot, delta, elapsedSinceLast));
+                        // Coalesce: at most one outstanding UI post per cycle. A UI thread that falls
+                        // behind skips frames instead of accumulating an unbounded message backlog.
+                        // A post that was silently dropped by the host (e.g. a disposing window) is
+                        // considered stale after a bounded window so the cycle can never stall forever.
+                        bool canPost = Interlocked.CompareExchange(ref slot.UiPostPending, 1, 0) == 0;
+                        if (!canPost)
+                        {
+                            long staleTicks = Math.Max(slot.IntervalTicks * 8, Stopwatch.Frequency / 4);
+                            canPost = currentTicks - Interlocked.Read(ref slot.UiPostIssuedTicks) > staleTicks;
+                        }
+
+                        if (canPost)
+                        {
+                            Interlocked.Exchange(ref slot.UiPostIssuedTicks, currentTicks);
+                            try
+                            {
+                                UiDispatcher.Post(() =>
+                                {
+                                    try
+                                    {
+                                        ExecuteSlot(slot, delta, elapsedSinceLast);
+                                    }
+                                    finally
+                                    {
+                                        Volatile.Write(ref slot.UiPostPending, 0);
+                                    }
+                                });
+                            }
+                            catch
+                            {
+                                Volatile.Write(ref slot.UiPostPending, 0);
+                            }
+                        }
                     }
                     else
                     {
@@ -551,11 +760,12 @@ namespace ZeroUI.Core.Runtime
         public void Dispose()
         {
             if (_disposed) return;
-            _disposed = true;
 
             Stop();
+            _disposed = true;
             _stopSignal.Dispose();
             _pauseSignal.Dispose();
+            _wakeSignal.Dispose();
         }
 
         // ==========================================
@@ -580,6 +790,13 @@ namespace ZeroUI.Core.Runtime
             public long LastElapsedTicks;
             public long OverrunCount;
             public double LastJitterMicros;
+            public int UiPostPending;
+            public long UiPostIssuedTicks;
+
+            /// <summary>
+            /// True when the cycle is enabled and has at least one registered listener.
+            /// </summary>
+            public bool HasWork => IsEnabled && (Volatile.Read(ref ActionSnapshot) != null || Volatile.Read(ref TaskSnapshot) != null);
 
             public readonly List<Action<TimeSpan, long>> ActionListeners = new List<Action<TimeSpan, long>>(16);
             public readonly List<IRuntimeTask> TaskListeners = new List<IRuntimeTask>(16);

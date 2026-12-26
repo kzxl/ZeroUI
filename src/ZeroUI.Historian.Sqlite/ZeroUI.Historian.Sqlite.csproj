@@ -16,6 +16,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.11" />
+    <!--
+      Explicit native bundle pin: guarantees SQLitePCLRaw.lib.e_sqlite3 >= 2.1.10 on every TFM
+      (NuGet audit warning NU1903: high-severity advisory for lib.e_sqlite3 below 2.1.10).
+    -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.11" />
   </ItemGroup>
 </Project>

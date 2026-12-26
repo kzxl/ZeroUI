@@ -29,8 +29,8 @@ namespace ZeroUI.Core.Runtime
         private TagUpdateBatchHandler[] _batchHandlers = Array.Empty<TagUpdateBatchHandler>();
 
         // Topic subscriptions for structured events (Alarms, System Status, OEE)
-        private readonly ConcurrentDictionary<string, List<object>> _topicSubscribers =
-            new ConcurrentDictionary<string, List<object>>(StringComparer.OrdinalIgnoreCase);
+        private readonly ConcurrentDictionary<string, TopicSubscriberSet> _topicSubscribers =
+            new ConcurrentDictionary<string, TopicSubscriberSet>(StringComparer.OrdinalIgnoreCase);
 
         private long _totalUpdatesPublished;
         private long _totalBatchesPublished;
@@ -126,46 +126,27 @@ namespace ZeroUI.Core.Runtime
             if (topic == null) throw new ArgumentNullException(nameof(topic));
             if (handler == null) throw new ArgumentNullException(nameof(handler));
 
-            _topicSubscribers.AddOrUpdate(
-                topic,
-                _ => new List<object> { handler },
-                (_, list) =>
-                {
-                    lock (list)
-                    {
-                        var copy = new List<object>(list) { handler };
-                        return copy;
-                    }
-                });
+            // The per-topic set is created once and never replaced, so subscribe/unsubscribe always
+            // operate on the same instance and atomically swap its immutable handler snapshot.
+            var set = _topicSubscribers.GetOrAdd(topic, _ => new TopicSubscriberSet());
+            set.Add(handler);
 
-            return new SubscriptionToken(() =>
-            {
-                if (_topicSubscribers.TryGetValue(topic, out var list))
-                {
-                    lock (list)
-                    {
-                        list.Remove(handler);
-                    }
-                }
-            });
+            return new SubscriptionToken(() => set.Remove(handler));
         }
 
         /// <summary>
         /// Publishes a message to a typed topic.
+        /// Dispatch iterates an immutable snapshot without taking any lock, so concurrent
+        /// subscribe/unsubscribe calls can never corrupt or race the iteration.
         /// </summary>
         public void Publish<T>(string topic, in T message)
         {
             if (topic == null) return;
 
-            if (_topicSubscribers.TryGetValue(topic, out var list))
+            if (_topicSubscribers.TryGetValue(topic, out var set))
             {
-                List<object> snapshot;
-                lock (list)
-                {
-                    snapshot = list;
-                }
-
-                for (int i = 0; i < snapshot.Count; i++)
+                var snapshot = set.Snapshot;
+                for (int i = 0; i < snapshot.Length; i++)
                 {
                     if (snapshot[i] is Action<T> typed)
                     {
@@ -182,7 +163,61 @@ namespace ZeroUI.Core.Runtime
             }
         }
 
+        /// <summary>
+        /// Gets the number of active subscribers registered for a topic.
+        /// </summary>
+        public int GetTopicSubscriberCount(string topic)
+        {
+            if (topic == null) return 0;
+            return _topicSubscribers.TryGetValue(topic, out var set) ? set.Snapshot.Length : 0;
+        }
+
         #endregion
+
+        /// <summary>
+        /// Copy-on-write subscriber set. Writers serialize on a private lock and publish a new
+        /// immutable array; readers take a single volatile read of the current array.
+        /// </summary>
+        private sealed class TopicSubscriberSet
+        {
+            private readonly object _gate = new object();
+            private object[] _handlers = Array.Empty<object>();
+
+            public object[] Snapshot => Volatile.Read(ref _handlers);
+
+            public void Add(object handler)
+            {
+                lock (_gate)
+                {
+                    var current = _handlers;
+                    var next = new object[current.Length + 1];
+                    Array.Copy(current, next, current.Length);
+                    next[current.Length] = handler;
+                    Volatile.Write(ref _handlers, next);
+                }
+            }
+
+            public void Remove(object handler)
+            {
+                lock (_gate)
+                {
+                    var current = _handlers;
+                    int idx = Array.IndexOf(current, handler);
+                    if (idx < 0) return;
+
+                    if (current.Length == 1)
+                    {
+                        Volatile.Write(ref _handlers, Array.Empty<object>());
+                        return;
+                    }
+
+                    var next = new object[current.Length - 1];
+                    Array.Copy(current, 0, next, 0, idx);
+                    Array.Copy(current, idx + 1, next, idx, current.Length - idx - 1);
+                    Volatile.Write(ref _handlers, next);
+                }
+            }
+        }
 
         private sealed class SubscriptionToken : IDisposable
         {
