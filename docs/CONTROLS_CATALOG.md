@@ -1,31 +1,31 @@
 # ZeroUI: Comprehensive Industrial & Enterprise Control Catalog
 
-A complete reference catalog of enterprise and industrial controls provided by ZeroUI across Windows Forms and WPF (.NET Framework 4.6.2, .NET 8.0/9.0).
+A complete reference catalog of enterprise and industrial controls provided by ZeroUI across Windows Forms and WPF (.NET Framework 4.6.2, .NET 8.0, .NET 10.0).
 
 > [!NOTE]
-> **Canonical `Z*` Control Naming Standard:** All UI controls strictly adopt the canonical **`Z`** prefix (e.g., `ZGrid`, `ZChart`, `ZSevenSegment`, `ZLinearGauge`, `ZRadialGauge`, `ZButton`, `ZTextBox`, `ZRatingControl`, `ZTour`, `ZDockManager`). This eliminates naming collisions (`CS0104`) with native WinForms and WPF BCL controls while offering instant IDE discovery. Full backward compatibility is preserved across all namespaces via `[Obsolete]` class aliases and shims (`GridControl`, `ZeroGridControl`, etc.).
+> **v4.0 Canonical `Z*` Control Naming Standard:** All UI controls strictly adopt the canonical **`Z`** prefix (e.g., `ZGrid`, `ZChart`, `ZSevenSegment`, `ZLinearGauge`, `ZRadialGauge`, `ZButton`, `ZTextBox`, `ZRating`, `ZTour`, `ZDockManager`). This eliminates naming collisions (`CS0104`) with native WinForms and WPF BCL controls while offering instant IDE discovery. As of **Wave 1.5**, all legacy `[Obsolete]` compatibility shims (`GridControl`, `ZeroGridControl`, `SimpleButton`, `TextEdit`, etc.) have been removed — see **[`MIGRATION_V4.md`](MIGRATION_V4.md)** for exact replacement tables.
 
 ---
 
 ## 1. Data Matrix & Virtualization Subsystem (`ZeroUI.WinForms.DataGrid` / `ZeroUI.Wpf.DataGrid`)
 
-* **`ZGrid`** *(Aliases: `GridControl`, `ZeroGridControl`, `ZeroGrid`)*:
+* **`ZGrid`**:
   * High-performance virtual data grid powered by Win32 Memory DC DIBSection double-buffering (WinForms) or Direct3D 11 shared texture bridge (WPF).
   * Smoothly renders **10,000,000+ virtual rows** at 60–144 FPS with **0 bytes GC heap allocation** on hot scrolling loops.
   * Features multi-column sorting (`RowIndexMap`), frozen columns (left/right pinned), density switching (`Compact = 24px`, `Normal = 28px`, `Comfortable = 36px`), and hierarchical row grouping (`GroupedRowIndexMap`).
   * Built-in CardView and TileView presentation modes using `GridCardLayoutManager`.
-* **`ZPivotGrid`** *(Aliases: `PivotGridControl`, `ZeroPivotGrid`)*:
+* **`ZPivotGrid`**:
   * High-performance multidimensional OLAP aggregation matrix.
   * Dynamically pivots tabular datasets across Row and Column dimensions, calculating summary aggregations (`Sum`, `Count`, `Average`, `Min`, `Max`), interactive collapsible drill-down tree nodes (`▶`/`▼`), automated sub-totals, and grand totals with zero-alloc matrix virtualization.
-* **`ZTreeList`** *(Aliases: `TreeList`, `ZeroTreeList`)*:
+* **`ZTreeList`**:
   * Hierarchical virtual multi-level BOM tree with expandable nodes, tri-state cascading checkboxes (`Unchecked`, `Checked`, `Indeterminate`), and guidelines.
-* **`ZFilterControl` & `FilterCriteria`** *(Aliases: `FilterControl`, `ZeroFilterControl`)*:
+* **`ZFilterControl` & `FilterCriteria`**:
   * Enterprise Visual Query Builder UI rendering condition trees with boolean operator badges (`AND`, `OR`, `NOT AND`, `NOT OR`), comparison selectors (`Equals`, `GreaterThan`, `Contains`, `Between`, `IsNull`), and automated SQL `WHERE` clause generation.
-* **`ZGridSearchBar`** *(Aliases: `GridSearchBar`, `ZeroGridSearchBar`)*:
+* **`ZGridSearchBar`**:
   * Integrated search header with 150ms debounced input, live match counter, density switcher, and CSV export trigger.
-* **`ZGridPagination`** *(Aliases: `GridPagination`, `ZeroGridPagination`)*:
+* **`ZGridPagination`**:
   * Enterprise pagination toolbar with page size selector (`50`, `100`, `500`, `1000`, `All`), row statistics, and navigation buttons.
-* **`ZGridExporter`** *(Aliases: `GridDataExporter`, `ZeroGridExporter`)*:
+* **`ZGridExporter`**:
   * High-throughput streaming CSV and OpenXML (`.xlsx`) exporter streaming >1,100,000 rows/sec directly to disk without loading datasets into memory.
 
 ---
@@ -34,13 +34,13 @@ A complete reference catalog of enterprise and industrial controls provided by Z
 
 All specialized analytics charts are built upon a decoupled Clean Architecture: **100% mathematical logic and layout calculation** reside in platform-agnostic `ZeroUI.Core.Analytics` engines, while thin presentation view layers render via GDI+ (`ZeroUI.WinForms.Charts`) and `DrawingContext`/`StreamGeometry` (`ZeroUI.Wpf.Charts`).
 
-* **`ZChart`** *(Aliases: `ChartControl`, `ZeroChart`)*:
+* **`ZChart`**:
   * Universal multi-series chart engine supporting Cartesian (Column, Bar, Line, Spline, Area) and Polar (Pie, Donut) visualizations with subpixel antialiasing, automatic human-friendly $Y$-axis rounding, interactive cursor crosshairs, halo tooltips, and clickable legends.
-* **`ZBarChart`** *(Aliases: `BarChart`, `ZeroBarChart`)*:
+* **`ZBarChart`**:
   * Specialized Column and Bar comparison chart with grouped and stacked modes (`IsHorizontal = true/false`, `IsStacked = true/false`), rounded column caps, and custom value formatting.
-* **`ZLineChart`** *(Aliases: `LineChart`, `ZeroLineChart`)*:
+* **`ZLineChart`**:
   * Specialized Line and Area trend chart featuring smooth Catmull-Rom spline curves (`IsCurved = true`), vertical translucent area gradient fills with bottom fade, point markers, and interactive hover tooltips.
-* **`ZPieChart`** *(Aliases: `PieChart`, `ZeroPieChart`)*:
+* **`ZPieChart`**:
   * Categorical distribution chart supporting full Pie and Donut rings (`IsDonut = true`, `DonutHoleRatio = 0.58f`), center KPI summary metrics, radial hover slice explosion, and percentage calculations.
 * **`ZHistogramChart`** *(New in v1.9.0)*:
   * Continuous statistical distribution histogram powered by `HistogramEngine`. Supports automated binning via Sturges' rule ($k = \lceil \log_2(n) + 1 \rceil$), statistical distribution moments (Mean $\mu$, StdDev $\sigma$), and parametric Gaussian normal distribution PDF bell curve overlay with hover tooltips.
@@ -58,32 +58,32 @@ All specialized analytics charts are built upon a decoupled Clean Architecture: 
   * Stephen Few linear bullet graph powered by `BulletBenchmarkEngine`. Benchmarks dense executive KPIs against comparative targets and qualitative threshold ranges (`Poor`, `Satisfactory`, `Good`).
 * **`ZParetoChart`** *(New in v1.9.0)*:
   * Quality root cause distribution chart powered by `ParetoEngine`. Computes Juran's 80/20 rule, sorting defect frequencies, plotting cumulative percentage curves, and delineating the "Vital Few" from the "Useful Many".
-* **`ZCandlestickChart`** *(Aliases: `CandlestickChart`, `ZeroCandlestickChart`)*:
+* **`ZCandlestickChart`**:
   * High-performance OHLC candlestick chart with volume histogram, moving average (MA) curve, and interactive crosshair HUD.
-* **`ZBoxPlotChart`** *(Aliases: `BoxPlotChart`, `ZeroBoxPlotChart`)*:
+* **`ZBoxPlotChart`**:
   * Statistical Box-and-Whisker chart for industrial Six Sigma / SPC tolerance inspection with five-number statistical summaries (Min, Q1, Median, Q3, Max) and USL/LSL specification limits.
-* **`ZRadarChart`** *(Aliases: `RadarChart`, `ZeroRadarChart`)*:
+* **`ZRadarChart`**:
   * Multi-dimensional radar and spider chart with customizable concentric web rings, radial spokes, polygonal series fills, and vertex markers.
-* **`ZFunnelChart` & `ZPyramidChart`** *(Aliases: `FunnelChart`, `PyramidChart`, `ZeroFunnelChart`, `ZeroPyramidChart`)*:
+* **`ZFunnelChart` & `ZPyramidChart`**:
   * Conversion funnel and yield rate visualizer with dual presentation modes, interactive slice selection, drop-off metrics, and automated inward yield rate computation.
-* **`ZWaterfallChart`** *(Aliases: `WaterfallChart`, `ZeroWaterfallChart`)*:
+* **`ZWaterfallChart`**:
   * Financial and variance waterfall chart visualizing cumulative effects of sequential positive and negative values.
 
 ---
 
 ## 3. Industrial Instrumentation & SCADA Suite (`ZeroUI.WinForms.Industrial` / `ZeroUI.Wpf.Industrial`)
 
-* **`ZSevenSegment`** *(Aliases: `SevenSegment`, `ZeroSevenSegment`)*:
+* **`ZSevenSegment`**:
   * Industrial 7-segment digital LED readout display with 100% feature parity across WinForms and WPF.
   * Backed by platform-neutral `SevenSegmentState` in `ZeroUI.Core.Industrial` with hardware bitmask decoding (`0x7F` mapping).
   * Supports custom digit counts, decimal points, colons, negative signs, italic slant angles, unlit ghost segments, and standardized color presets (`Green`, `Amber`, `Red`, `Cyan`, `Blue`, `White`).
-* **`ZLinearGauge`** *(Aliases: `LinearGauge`, `ZeroLinearGauge`)*:
+* **`ZLinearGauge`**:
   * High-precision industrial vertical and horizontal thermometer gauge with multi-color threshold bands (`GaugeThresholdRange`: Normal, Warning, Critical) and magnetic needle damping.
-* **`ZRadialGauge`** *(Aliases: `RadialGauge`, `ZeroRadialGauge`, `ZeroGauge`)*:
+* **`ZRadialGauge`**:
   * Industrial Bourdon tube circular dial gauge (180° / 270° sweep) with subpixel anti-aliased needle, warning arcs, and direct telemetry binding via `IScadaBindable`.
-* **`ZTrendChart`** *(Aliases: `TrendChart`, `ZeroTrendChart`)*:
+* **`ZTrendChart`**:
   * 60 FPS real-time multi-channel oscilloscope streaming high-frequency telemetry via ring buffers (`ZeroTripleBuffer`), limit lines (USL/LSL), and LTTB peak downsampling.
-* **`ZAlarmGrid`** *(Aliases: `AlarmGrid`, `ZeroAlarmGrid`)*:
+* **`ZAlarmGrid`**:
   * ISA-18.2 compliant real-time alarm monitoring grid with state-synchronized blinking driven by `ZeroAnimationClock`, severity badges (`Critical`, `High`, `Medium`, `Low`), and operator acknowledgment.
 * **`ZPlantMimicCanvas` & P&ID Vector Primitives**:
   * Single-HWND vector synoptic canvas supporting infinite pan/zoom and hardware nodes:
@@ -96,7 +96,7 @@ All specialized analytics charts are built upon a decoupled Clean Architecture: 
     * `PneumaticCylinder`: Bidirectional stroke extension (0–100%) and magnetic limit switches.
     * `ConveyorBelt`: Roller belt speed, item indexing, moving product flow.
     * `PipeFlow`: Subpixel animated liquid/gas pulse lines connecting equipment.
-* **`ZLedTowerControl`** *(Aliases: `LedTowerControl`, `ZeroLedTowerControl`)*:
+* **`ZLedTowerControl`**:
   * 4-tier Andon signal tower (`Red`, `Amber`, `Green`, `Blue`) with `On`, `Off`, `BlinkFast`, `BlinkSlow` states.
 
 ---
@@ -113,11 +113,11 @@ All editors implement `IZeroEditor` and integrate with `ZeroDataBinder` for auto
 * **`ZRatingControl` / `ZRating`**: Inspection severity and QA rating half-star selector supporting stars, shields, hearts, and diamonds.
 * **`ZRangeControl` & `ZRangeSlider`**: Interactive dual-thumb range selector with background sparkline / distribution histogram track.
 * **`ZNumericSliderEdit` & `ZSlider`**: High-precision slider + label + direct numeric input composite control with reset to default.
-* **`ZGridLookupEdit`** *(Aliases: `GridLookupEdit`, `ZeroGridLookup`)*: Multi-column dropdown editor hosting an embedded virtual DataGrid with instant live search across 100k+ records.
+* **`ZGridLookupEdit`**: Multi-column dropdown editor hosting an embedded virtual DataGrid with instant live search across 100k+ records.
 * **`ZSearchLookUpEdit`**: Paginated high-capacity dropdown with persistent top search bar for 50,000+ item master catalogs.
-* **`ZCheckedComboBoxEdit`** *(Aliases: `CheckedComboBoxEdit`, `ZeroCheckedComboBox`)*: Multi-select dropdown with checkbox items and search.
-* **`ZTokenEdit`** *(Aliases: `TokenEdit`, `ZeroTokenEdit`)*: Tag & badge input with dismissible chips and keyboard navigation.
-* **`ZColorPicker` / `ZColorPickEdit`** *(Aliases: `ColorPickEdit`, `ZeroColorPicker`)*: Swatch matrix and HEX color editor.
+* **`ZCheckedComboBoxEdit`**: Multi-select dropdown with checkbox items and search.
+* **`ZTokenEdit`**: Tag & badge input with dismissible chips and keyboard navigation.
+* **`ZColorPicker` / `ZColorPickEdit`**: Swatch matrix and HEX color editor.
 * **`ZDateEdit` & `ZDateRangePicker`**: Multi-tier zoom navigation calendar (Days &rarr; Months &rarr; Years) and dual-date range presets.
 * **`ZTimeSpanEdit` & `ZTimePicker`**: Precision duration and shift time picker (Hours : Minutes : Seconds).
 * **`ZIPAddressEdit` & `ZMaskedTextBox`**: Byte-validated IPv4 / IPv6 network address editor and customizable masked text inputs.
@@ -165,31 +165,31 @@ All creative photo studio, inspection, color grading, and media controls reside 
   * Features bounding box overlays, confidence score color coding (Green $\ge 85\%$, Amber $70-84\%$, Crimson $< 70\%$), confidence badges, and selectable text overlays.
   * Interactive word & line selection, hit-testing, copy-to-clipboard, zoom-to-fit, center-anchored pan/zoom, and dynamic drag-and-drop Region of Interest (ROI) box filtering (`GetWordsInRoi`).
 * **`ZDocumentDeskew`** *(WinForms & WPF - Aliases: `DocumentDeskew`, `ZeroDocumentDeskew`)*: Document straightening, perspective keystone deskew, alignment grid guides, and high-performance pixel binarization (fixed / Otsu thresholding) for OCR and scanned document cleanup.
-* **`ZCompareViewer`** *(Aliases: `CompareViewerControl`, `ZeroCompareViewer`)*: Dual-image comparison inspection viewer featuring Split-Curtain (with draggable divider line), Side-by-Side (horizontal split), and Fade-Blend modes with synchronized panning and zoom.
-* **`ZCropBox`** *(Aliases: `CropBoxControl`, `ZeroCropBox`)*: Non-destructive image cropping canvas with 8-point bounding box handles, aspect ratio locking, and dynamic rule overlays (Rule of Thirds, Golden Ratio, Diagonals, Grid, None).
-* **`ZHistogramScope`** *(Aliases: `HistogramScopeControl`, `ZeroHistogramScope`)*: Real-time histogram and waveform scope supporting RGB Parade, Luminance curve, 5-zone parametric tonal range dragging (Blacks, Shadows, Midtones, Highlights, Whites), and clipping warnings.
-* **`ZCurveEditor` & `CurveMath`** *(Aliases: `CurveEditor`, `ZeroCurveEditor`)*: Monotone cubic spline curve editor supporting RGB and per-channel curves (Red, Green, Blue), 4x4 coordinate grid, interactive control point manipulation, delete, and evaluate.
-* **`ZColorWheel`** *(Aliases: `ColorWheelEdit`, `ColorWheel`, `ZeroColorWheel`)*: 360° Hue/Saturation color grading wheel with pre-calculated antialiased gamut bitmap, smooth dragging crosshairs, and numeric degree/distance updates.
-* **`ZMiniMapNavigator`** *(Aliases: `MiniMapNavigator`, `ZeroMiniMapNavigator`)*: Floating / docking thumbnail canvas overview with an interactive translucent viewport box for fluid 2D pan/zoom navigation.
-* **`ZMaskGizmoOverlay`** *(Aliases: `MaskGizmoOverlay`, `ZeroMaskGizmoOverlay`)*: Non-destructive linear / radial gradient and brush mask gizmo with interactive origin pin, cardinal handles, feather boundary ellipses, and rotation arcs.
-* **`ZHistoryTimeline`** *(Aliases: `HistoryTimelineControl`, `ZeroHistoryTimeline`)*: Visual undo/redo history and snapshot tree timeline with step indexing, relative timestamps, state jumping, and snapshot curation.
-* **`ZFilmstripScroller`** *(Aliases: `FilmstripScrollerControl`, `ZeroFilmstripScroller`)*: Horizontal smooth-scrolling thumbnail filmstrip with rating stars, color label flags, active badges, and multi-selection support.
-* **`ZThumbnailGrid`** *(Aliases: `ThumbnailGridControl`, `ZeroThumbnailGrid`)*: Lightroom-style light table photo browser grid with responsive wrap-panel card layout, Ctrl/Shift multi-selection, rating stars, color label badges, pick flags, and overlay badges.
-* **`ZDominantPalette`** *(Aliases: `DominantPaletteControl`, `ZeroDominantPalette`)*: Dominant color palette inspector with extracted swatches, percentage labels, click-to-copy hex codes, color theory harmonies, and contrast evaluation.
-* **`ZExifTelemetryCard`** *(Aliases: `ExifTelemetryCard`, `ZeroExifTelemetryCard`)*: Camera & exposure HUD metrics deck (Shutter, Aperture, ISO, Focal Length), device banner, GPS location link, and detailed collapsible EXIF table.
-* **`ZBatchTaskQueue`** *(Aliases: `BatchTaskQueueControl`)*: Production-grade background batch task queue controller with concurrency selection (1..8 workers), pause/resume orchestration, retry/remove item actions, and live visual progress bars.
-* **`ZTokenPatternEditor`** *(Aliases: `TokenPatternEditor`, `ZeroTokenPatternEditor`)*: Filename and dynamic text template pattern editor with interactive token insertion chips, caret placement, and live evaluated preview.
+* **`ZCompareViewer`**: Dual-image comparison inspection viewer featuring Split-Curtain (with draggable divider line), Side-by-Side (horizontal split), and Fade-Blend modes with synchronized panning and zoom.
+* **`ZCropBox`**: Non-destructive image cropping canvas with 8-point bounding box handles, aspect ratio locking, and dynamic rule overlays (Rule of Thirds, Golden Ratio, Diagonals, Grid, None).
+* **`ZHistogramScope`**: Real-time histogram and waveform scope supporting RGB Parade, Luminance curve, 5-zone parametric tonal range dragging (Blacks, Shadows, Midtones, Highlights, Whites), and clipping warnings.
+* **`ZCurveEditor` & `CurveMath`**: Monotone cubic spline curve editor supporting RGB and per-channel curves (Red, Green, Blue), 4x4 coordinate grid, interactive control point manipulation, delete, and evaluate.
+* **`ZColorWheel`**: 360° Hue/Saturation color grading wheel with pre-calculated antialiased gamut bitmap, smooth dragging crosshairs, and numeric degree/distance updates.
+* **`ZMiniMapNavigator`**: Floating / docking thumbnail canvas overview with an interactive translucent viewport box for fluid 2D pan/zoom navigation.
+* **`ZMaskGizmoOverlay`**: Non-destructive linear / radial gradient and brush mask gizmo with interactive origin pin, cardinal handles, feather boundary ellipses, and rotation arcs.
+* **`ZHistoryTimeline`**: Visual undo/redo history and snapshot tree timeline with step indexing, relative timestamps, state jumping, and snapshot curation.
+* **`ZFilmstripScroller`**: Horizontal smooth-scrolling thumbnail filmstrip with rating stars, color label flags, active badges, and multi-selection support.
+* **`ZThumbnailGrid`**: Lightroom-style light table photo browser grid with responsive wrap-panel card layout, Ctrl/Shift multi-selection, rating stars, color label badges, pick flags, and overlay badges.
+* **`ZDominantPalette`**: Dominant color palette inspector with extracted swatches, percentage labels, click-to-copy hex codes, color theory harmonies, and contrast evaluation.
+* **`ZExifTelemetryCard`**: Camera & exposure HUD metrics deck (Shutter, Aperture, ISO, Focal Length), device banner, GPS location link, and detailed collapsible EXIF table.
+* **`ZBatchTaskQueue`**: Production-grade background batch task queue controller with concurrency selection (1..8 workers), pause/resume orchestration, retry/remove item actions, and live visual progress bars.
+* **`ZTokenPatternEditor`**: Filename and dynamic text template pattern editor with interactive token insertion chips, caret placement, and live evaluated preview.
 
 ---
 
 ## 6. Layout, Docking, Reporting & Workflows
 
-* **`ZDockManager`** *(Aliases: `DockManager`, `ZeroDockManager`)*: Multi-zone docking system (Left/Right/Top/Bottom/Document) with splitters, auto-hide tabs, and `FloatingWindow` for detached multi-monitor workspaces.
-* **`ZWorkspaceSerializer`** *(Aliases: `WorkspaceSerializer`, `ZeroWorkspaceSerializer`)*: Pure zero-dependency JSON layout persistence engine capturing and restoring DockPanel and DataGrid column configurations.
-* **`ZWizardControl`** *(Aliases: `WizardControl`, `ZeroWizard`)*: Multi-step process workflow wizard with validation and step progress indicator.
-* **`ZProcessMap`** *(Aliases: `ProcessMap`)*: Interactive business process flowchart & workflow navigation map with customizable UserControl action triggers, orthogonal routing, and JSON serialization.
-* **`ZSpreadsheetControl`** *(Aliases: `SpreadsheetControl`)*: High-performance vector spreadsheet engine with formula evaluation (`SUM`, `AVERAGE`, `MIN`, `MAX`, `IF`), interactive formula bar, and in-place editing.
-* **`ZPdfViewerControl`** *(Aliases: `PdfViewerControl`)*: Vector CAD schematic and technical PDF document viewer with continuous vertical scrolling, zoom (Fit Width, 25%–400%), and full-text search highlights.
+* **`ZDockManager`**: Multi-zone docking system (Left/Right/Top/Bottom/Document) with splitters, auto-hide tabs, and `FloatingWindow` for detached multi-monitor workspaces.
+* **`ZWorkspaceSerializer`**: Pure zero-dependency JSON layout persistence engine capturing and restoring DockPanel and DataGrid column configurations.
+* **`ZWizardControl`**: Multi-step process workflow wizard with validation and step progress indicator.
+* **`ZProcessMap`**: Interactive business process flowchart & workflow navigation map with customizable UserControl action triggers, orthogonal routing, and JSON serialization.
+* **`ZSpreadsheetControl`**: High-performance vector spreadsheet engine with formula evaluation (`SUM`, `AVERAGE`, `MIN`, `MAX`, `IF`), interactive formula bar, and in-place editing.
+* **`ZPdfViewerControl`**: Vector CAD schematic and technical PDF document viewer with continuous vertical scrolling, zoom (Fit Width, 25%–400%), and full-text search highlights.
 * **`ZAiChatBox`** *(WinForms & WPF - Aliases: `AiChatBox`, `ZeroAiChatBox`, `ZCopilotBox`)*:
   * Enterprise AI chat box and copilot workstation control with streaming token display, speech-bubble styling, and dark theme synchronization.
   * Powered by `ZeroUI.Core.AiMl` models (`ChatMessage`, `ChatRole`, `ChatStreamingState`, `ChatPromptAction`).
@@ -197,17 +197,17 @@ All creative photo studio, inspection, color grading, and media controls reside 
 * **`ZTour`** *(WPF & WinForms - New in v1.10.0, Aliases: `ZeroTour`)*:
   * Enterprise interactive onboarding tour and product walkthrough engine matching Ant Design `Tour` standards.
   * Features spotlight target highlighting with dark backdrop cutout masking (`CombinedGeometry.Exclude` / GDI+ `Region.Exclude`), glowing animated bounding box, dynamic popover card with collision-free adaptive positioning (`TopMost = true`), directional arrows, step progress badges (`1/4`), dot indicators, and full keyboard navigation (`Escape`, `Right`, `Left`, `Enter`).
-* **`ZToolbarControl` & `ZSideNavControl`** *(Aliases: `ToolbarControl`, `SideNavControl`)*: Anti-aliased action toolbar with collision guard and collapsible vertical navigation bar.
-* **`ZTabControl` & `ZSplitContainer`** *(Aliases: `ZeroTabControl`, `ZeroSplitContainer`)*: Modern themed tab control and split container with custom splitter grip.
+* **`ZToolbarControl` & `ZSideNavControl`**: Anti-aliased action toolbar with collision guard and collapsible vertical navigation bar.
+* **`ZTabControl` & `ZSplitContainer`**: Modern themed tab control and split container with custom splitter grip.
 
 ---
 
 ## 7. Smart Warehouse & Logistics Subsystem (`ZeroUI.WinForms.Warehouse`)
 
-* **`ZBarcodeScanControl`** *(Aliases: `BarcodeScanControl`, `ZeroBarcodeScanControl`)*: Industrial USB wedge barcode/QR scanner workstation control with hardware timing delta auto-detection (<35ms), duplicate scan suppression, and parsed metadata cards.
-* **`ZWarehouseRack`** *(Aliases: `WarehouseRack`, `ZeroWarehouseRack`)*: 2D interactive storage rack visualizer (Bay x Level x Bin) with occupancy color coding and lot inspection.
-* **`ZInventoryCard`** *(Aliases: `InventoryCard`, `ZeroInventoryCard`)*: Industrial stock telemetry card featuring Available, Waiting, and Reserved segment distributions.
-* **`ZLotSelector`** *(Aliases: `LotSelector`, `ZeroLotSelector`)*: Automated FIFO/FEFO lot allocation selector with quarantine and expiry locks.
+* **`ZBarcodeScanControl`**: Industrial USB wedge barcode/QR scanner workstation control with hardware timing delta auto-detection (<35ms), duplicate scan suppression, and parsed metadata cards.
+* **`ZWarehouseRack`**: 2D interactive storage rack visualizer (Bay x Level x Bin) with occupancy color coding and lot inspection.
+* **`ZInventoryCard`**: Industrial stock telemetry card featuring Available, Waiting, and Reserved segment distributions.
+* **`ZLotSelector`**: Automated FIFO/FEFO lot allocation selector with quarantine and expiry locks.
 
 ---
 

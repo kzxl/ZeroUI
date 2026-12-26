@@ -3,10 +3,10 @@
 > **Ultra-High-Performance, Zero-Allocation Industrial UI & Runtime Ecosystem for .NET (WinForms, WPF, .NET 8/9 & Edge)**
 
 [![ZeroPlatform Tier](https://img.shields.io/badge/ZeroPlatform-Tier%205%20(Presentation%20%26%20Apps)-e11d48.svg)](https://github.com/kzxl/ZeroPlatform)
-[![NuGet Version](https://img.shields.io/badge/nuget-3.0.0%20published-blue.svg)](https://www.nuget.org/packages/ZeroUI.Core)
+[![NuGet Version](https://img.shields.io/badge/nuget-3.1.0%20%7C%20v4.0%20dev-blue.svg)](https://www.nuget.org/packages/ZeroUI.Core)
 [![GPU Acceleration](https://img.shields.io/badge/GPU%20Acceleration-Direct3D%2011%20%7C%20Direct2D-cyan.svg)](https://github.com/kzxl/ZeroGraphics)
-[![Unit Tests](https://img.shields.io/badge/tests-650%20Core%20passed%20(100%25)-brightgreen.svg)]()
-[![Target Frameworks](https://img.shields.io/badge/targets-netstandard2.0%20%7C%20net462%20%7C%20net8.0--windows-blue.svg)](#-package-matrix)
+[![Unit Tests](https://img.shields.io/badge/tests-681%20Core%20%7C%20441%20Desktop%20passed-brightgreen.svg)]()
+[![Target Frameworks](https://img.shields.io/badge/targets-netstandard2.0%20%7C%20net462%20%7C%20net8.0%20%7C%20net10.0-blue.svg)](#-package-matrix)
 [![UI Frame Latency](https://img.shields.io/badge/Frame%20Latency-%3C%204ms%20P95-brightgreen.svg)](docs/BENCHMARKS.md)
 [![GC Allocations](https://img.shields.io/badge/Hot%20Path%20Allocations-0%20B%20(Zero--Alloc)-brightgreen.svg)](docs/BENCHMARKS.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](#-license)
@@ -29,7 +29,7 @@
 
 Headless and interactive stress-test verified on `.NET 8.0` (x64, Intel Core i7 / 144Hz):
 
-| Metric | Standard DataGridView / WPF DataGrid | ZeroUI (`GridControl` / `ZeroGridControl`) | Real-World Advantage |
+| Metric | Standard DataGridView / WPF DataGrid | ZeroUI (`ZGrid`) | Real-World Advantage |
 | :--- | :---: | :---: | :--- |
 | **100K Rows Viewport Compute** | ~7,400 FPS (0.135 ms) | **24,716 FPS (0.040 ms)** | **3.3x Higher Throughput** |
 | **Hot Render Path GC Allocations** | Thousands of temporary cell objects | **0 B (Zero-Alloc)** | **100% Zero GC Pauses** |
@@ -70,8 +70,10 @@ In-depth technical specifications and architectural documentation are modularize
 
 | Document | Description |
 | :--- | :--- |
+| 🚀 **[v4.0 Migration Guide](docs/MIGRATION_V4.md)** | Complete v3.x -> v4.0 breaking changes and canonical `Z*` type replacement tables. |
+| 🏗️ **[v4.0 Master Restructure Plan](docs/architecture/v4-restructure-plan.md)** | Phased architecture, design system, parity, and performance roadmap (Waves 1–5). |
 | 📊 **[Verified Benchmarks](docs/BENCHMARKS.md)** | Frame budgets, 10M rows virtualization, GC allocations, and telemetry throughput. |
-| 🎛️ **[Controls Catalog](docs/CONTROLS_CATALOG.md)** | Full reference for 80+ controls (GridControl, PivotGrid, SCADA, Charts, Media Viewers, and Extended Editors). |
+| 🎛️ **[Controls Catalog](docs/CONTROLS_CATALOG.md)** | Full reference for 80+ canonical `Z*` controls (`ZGrid`, `ZPivotGrid`, SCADA, Charts, Media, Editors). |
 | 🎬 **[Visual Controls Guide & Tour](docs/ZEROUI_CONTROLS_GUIDE.md)** | Architectural guide, in-process live video recordings, and feature tour across all subsystems. |
 | 🎨 **[Theming & Styling](docs/THEMING_AND_STYLING.md)** | Obsidian Dark / Clean Light themes, High-DPI Per-Monitor V2, and single-HWND architecture. |
 | 🏛️ **[System Architecture](docs/architecture/system-architecture.md)** | Multi-tier pipeline coordination, lock-free TripleBuffer, decoupled runtime, and renderers. |
@@ -84,12 +86,12 @@ In-depth technical specifications and architectural documentation are modularize
 
 To prevent ambiguous reference collisions (`CS0104`) with native WinForms and WPF controls (such as `System.Windows.Forms.Panel`, `GroupBox`, `Button`, `Label`, `TextBox`), ZeroUI establishes a clean architectural separation:
 
-* **Foundational Engine & Infrastructure:** Prefixed with **`Zero`** (`ZeroTheme`, `ZeroDpi`, `ZeroFontCache`, `ZeroIcons`, `ZeroAnimationClock`, `ZeroLocalizer`).
+* **Foundational Engine & Infrastructure:** Prefixed with **`Zero`** (`ZeroTheme`, `ZeroDpi`, `ZeroFontCache`, `ZeroIcons`, `ZeroAnimationClock`, `Localizer`).
 * **Canonical UI Controls Suite:** Standard controls adopt the **`Z`** prefix (`ZPanel`, `ZGroupBox`, `ZMenuBar`, `ZButton`, `ZLabel`, `ZCheckBox`, `ZRadioButton`, `ZTextBox`, `ZProgressBar`, `ZTabControl`, `ZSplitContainer`, `ZGrid`, `ZChart`, `ZImageViewer`, `ZJsonEditor`, `ZTimeline`).
   * **Zero Collisions (`CS0104`):** Guarantees zero naming conflicts when developers import both `System.Windows.Forms` and ZeroUI namespaces.
   * **Instant IDE Discovery:** Simply typing `Z` in the IDE immediately surfaces the complete ZeroUI component palette.
   * **Full Theme Synchronization:** All `Z*` controls automatically inherit `ZeroTheme` dark/light modes, rounded corner styles, and High-DPI scaling.
-  * **5-Release Deprecation Wrappers:** Previous class names (`PanelControl`, `GroupControl`, `MenuBarControl`, `SimpleButton`, `TextEdit`, and legacy `Zero*` shims) are retained as backward-compatibility wrappers with `[Obsolete]` warnings and will be maintained across 5 minor release cycles before pruning.
+  * **v4.0 Clean Canonical Surface:** All 1,113 legacy `[Obsolete]` compatibility shims (`PanelControl`, `GroupControl`, `SimpleButton`, `TextEdit`, `GridControl`, and legacy `Zero*` control aliases) were removed in **Wave 1.5** alongside `<NoWarn>CS0618</NoWarn>`. See **[`docs/MIGRATION_V4.md`](docs/MIGRATION_V4.md)** for the full replacement tables.
 
 ---
 
@@ -97,8 +99,9 @@ To prevent ambiguous reference collisions (`CS0104`) with native WinForms and WP
 
 `ZeroUI` carries its own version line instead of following `ZeroPlatform`:
 
-- **Source of truth**: `<VersionPrefix>` in [`Directory.Build.props`](Directory.Build.props) (`3.1.0`), with `AssemblyVersion` frozen at `3.1.0.0` across the whole `3.x` line.
-- **Release trigger**: push a `ui-v<VersionPrefix>` tag (prereleases: `ui-v<VersionPrefix>-<suffix>`). Platform `v*` tags no longer publish `ZeroUI.*` packages.
+- **Source of truth**: `<VersionPrefix>` in [`Directory.Build.props`](Directory.Build.props) (`3.1.0` until `v4.0.0` release is cut), with `AssemblyVersion` frozen at `3.1.0.0` across the `3.x` line.
+- **Dual-Mode MSBuild**: `Directory.Build.props` automatically detects `UseLocalZeroPlatform=true` when built inside the `ZeroPlatform` submodule (`../ZeroPlatform.slnx` exists), and `false` standalone (consuming pinned NuGet packages).
+- **Release trigger**: push a `v<VersionPrefix>` tag (prereleases: `v<VersionPrefix>-<suffix>`) to `kzxl/ZeroUI` to invoke `.github/workflows/publish-packages.yml`.
 - **Ad-hoc packs**: `-p:UiVersion=X.Y.Z` changes only Tier 5; `-p:PlatformVersion=...` no longer moves Tier 5.
 - **Whole-family lockstep**: all 21 `ZeroUI.*` packages must publish at one version, because `ZeroUI.WinForms` and `ZeroUI.Wpf` pin their cluster packages at the release version. See [`CHANGELOG.md`](CHANGELOG.md) for the `3.0.0` partial-publish defect this scheme prevents.
 
@@ -132,8 +135,8 @@ To prevent ambiguous reference collisions (`CS0104`) with native WinForms and WP
 using System.Windows.Forms;
 using ZeroUI.WinForms.DataGrid;
 
-// Instantiate high-performance virtual grid (ZeroGridControl legacy alias also supported)
-var grid = new GridControl
+// Instantiate high-performance virtual grid
+var grid = new ZGrid
 {
     Dock = DockStyle.Fill,
     RowDensity = GridRowDensity.Normal,
@@ -142,9 +145,9 @@ var grid = new GridControl
 this.Controls.Add(grid);
 
 // Define strongly-typed columns
-grid.Columns.Add(new GridColumn("Id", "ID", 100));
-grid.Columns.Add(new GridColumn("Timestamp", "Timestamp", 180));
-grid.Columns.Add(new GridColumn("Temperature", "Temp (°C)", 140));
+grid.Columns.Add(new ZeroColumn("Id", "ID", 100));
+grid.Columns.Add(new ZeroColumn("Timestamp", "Timestamp", 180));
+grid.Columns.Add(new ZeroColumn("Temperature", "Temp (°C)", 140));
 
 // Bind 1,000,000 rows procedurally with 0 bytes GC allocation
 grid.SetProceduralDataSource(rowCount: 1000000, (rowIndex, colIndex) =>
@@ -165,7 +168,7 @@ grid.SetProceduralDataSource(rowCount: 1000000, (rowIndex, colIndex) =>
 ## 🧪 Testing & Quality Assurance
 
 ```bash
-# Run comprehensive automated test suites (804 tests, 100% pass across Core & Desktop UI)
+# Run comprehensive automated test suites (681 Core + 441 Desktop tests per TFM across net8.0/net10.0)
 dotnet test ZeroUI.slnx
 
 # Launch interactive demonstration suites via quick launcher

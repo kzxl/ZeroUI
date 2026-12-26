@@ -8,6 +8,21 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Performance & Security (Wave 1 — `6f49797`..`e95a3ed`)
+- **Core & Runtime**: Replaced reflection-based `ListSource<T>`/`DataFrameSource` cell access and sorting with compiled delegates and `ISpanFormattable` paths; eliminated duplicate timer spawning in `ZeroAnimationClock`; stopped idle 120 Hz wakeups and `timeBeginPeriod(1)` holding in `ZeroRuntime`; bounded `AsyncVirtualGridSource<T>` with LRU eviction and `CancellationToken` propagation; reduced boxing/locking in `ZeroTagEngine`; switched `ZeroTelemetryBus` to immutable copy-on-write subscriber snapshots.
+- **Security (`NU1903`)**: Upgraded `ZeroUI.Historian.Sqlite` to `Microsoft.Data.Sqlite 9.0.11` and pinned `SQLitePCLRaw.bundle_e_sqlite3 3.0.3` to eliminate `NU1903` (`GHSA-2m69-gcr7-jv3q` / `CVE-2025-6965`) across all 4 TFMs.
+- **WinForms**: Optimized `MemoryDIBSection` (`SetLastError = false`, `SetTextAlign`, 256 px block rounding/shrink, `SelectFont` dedup); added bounded LRU + `FontFamily` disposal + cached height to `ZeroFontCache`; synced `BaseForm` dark DWM titlebar; fixed `ZSideNav` DPI scaling & owned `Font` disposal; distinct `ZButton` Hover/Pressed states & `Region` disposal; optimized `ZGrid` (`_summariesDirty = false`, `CustomDrawCell` guard, in-place `_visibleColWidths` refill, Master-Detail binary search, `AllowCellMerge` ring buffer, deselect HFONT before `DeleteObject`, semantic palette tokens).
+- **WPF**: Cleared `_summariesDirty = false`, added `_isSorting` guard and CTS/snapshot safety in `ZGrid.DataOperations`; replaced full-clear `FormattedText` cache with bounded LRU (4,096) + frozen Brush/Pen/checkmark pool + in-place `_visibleColWidths` refill in `ZGrid.Rendering`; gated idle frame updates in `WpfVisualBase` and `ZeroWpfRenderMonitor`; fixed `ZButton` hover/pressed template overlay; added dedicated `ZTextBox` template; fixed `ZDockManager` `ThemeChanged` lifecycle; sealed shared styles in `ZeroWpfStyles.LoadStylesDictionary()` for safe cross-STA reuse.
+
+### Breaking Changes (Wave 1.5 — v4.0 Clean Slate, `a55694f`..`29b0030`)
+- Pruned **all 1,113 `[Obsolete]` compatibility shims** across `ZeroUI/src/` (`15` Core types + `5` overloads, `522` WinForms types + `5` `*BackwardCompatibility.cs` files, `512` WPF types + `13` members). See [`docs/MIGRATION_V4.md`](docs/MIGRATION_V4.md) for the complete replacement tables.
+- Removed `<NoWarn>$(NoWarn);CS0618</NoWarn>` from all 13 `.csproj` files.
+- Migrated `SearchFilterEngine` to `ZeroText.Normalization.VietnameseSearchNormalizer`.
+- Removed obsolete `ZeroWpfStyles` C# style aliases and duplicate XAML `<Style>` entries; updated `ZButtonEdit`, `ZIPAddressEdit`, `ZRangeSlider`, `ZTokenEdit`, `ZSpinEdit`, `ZTimeSpanEdit`, and `ZHyperlinkEdit` style targets.
+- Removed obsolete `ZSevenSegment` aliases (`ValueText` -> `Value`, `LedColor` -> `SegmentColor`, `Title` -> `Unit`).
+- Eliminated all `57` `CS0067` unused event warnings (`33` WinForms, `24` WPF) by adding `protected virtual void On<EventName>(...)` invokers while preserving public events, and removed `2` dead `CS0414` fields (`ZCommandPalette._selectedIndex`, `ZAiChatBox._isInternalScroll`).
+- Fixed `GridDesignerForm` XAML export to emit canonical `<z:ZGrid>`.
+
 ### Added
 - WinForms `ZTreeList`: `BeginUpdate`/`EndUpdate`, `FindNode`, clipboard TSV copy, CSV export, print preview, layout JSON round-trip.
 - WinForms `ZPivotGrid`: `BeginUpdate`/`EndUpdate`, CSV export, field layout JSON.

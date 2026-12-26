@@ -6,12 +6,25 @@ This document defines the phased restructuring plan to elevate **ZeroUI** into a
 
 Key objectives:
 
-1. **Wave 1 — P0 Performance, Resource Safety & Broken Flagship Visuals**: Eliminate frame-loop CPU waste, hot-path GC allocations, GDI/Font leaks, `NU1903` vulnerable transitive dependencies, and broken dark/light flagship visuals across Core, WinForms, and WPF.
-2. **Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning)**: Remove all deprecated compatibility shims and clean compiler warnings (`CS0067`, `CS0414`, uninitialized `CS8618` hotspots) to produce a lean, idiomatic `Z`-prefixed API surface.
+1. **Wave 1 — P0 Performance, Resource Safety & Broken Flagship Visuals — COMPLETED (`6f49797`..`e95a3ed`)**: Eliminated frame-loop CPU waste, hot-path GC allocations, GDI/Font leaks, `NU1903` vulnerable transitive dependencies (`SQLitePCLRaw.bundle_e_sqlite3 3.0.3`), and broken dark/light flagship visuals across Core, WinForms, and WPF.
+2. **Wave 1.5 — v4.0 Clean Slate (`[Obsolete]` Shim Pruning) — COMPLETED (`a55694f`..`29b0030`)**: Removed all 1,113 `[Obsolete]` shims (`10,670+` lines deleted), removed `<NoWarn>CS0618</NoWarn>` from all 13 `.csproj` files, eliminated all `57` `CS0067` and `2` `CS0414` warnings, canonicalized `ZeroWpfStyles` XAML, and published `docs/MIGRATION_V4.md`.
 3. **Wave 2 — Unified Design System, WCAG 2.1 AA, Vector Icons & Compiled XAML**: Expand semantic token palettes, fix contrast failures across all themes, eliminate hardcoded literals, replace chrome emoji with crisp vector icons, add keyboard focus rings in WinForms, and migrate inline XAML strings to compiled ResourceDictionaries.
 4. **Wave 3 — Core Engine Extraction & Monolith Decomposition**: Extract shared grid, layout, chart, and process-map view engines into `ZeroUI.Core` and split oversized files into cohesive, maintainable partial/module units.
 5. **Wave 4 — Full WinForms & WPF Parity (8 Clusters)**: Achieve feature and control parity across all 8 cluster packages (`Common`, `Design`, `Editors`, `Data`, `Charts`, `Industrial`, `Documents`, `Media`), including porting missing WPF-only creative/inspection `Media` editors to WinForms and hardening automated parity inspection tests.
 6. **Wave 5 — Modular Demos, CI Benchmarks & Release Readiness**: Decompose monolithic demo hosts into feature-area modules, add real CI regression benchmarks, and complete `v4.0.0` pre-release verification.
+
+### Wave 1 & Wave 1.5 Verified Outcomes
+
+| Metric | Baseline | After Wave 1 + 1.5 |
+| --- | --- | --- |
+| `[Obsolete]` declarations in `ZeroUI/src/` | 1,113 | **0** |
+| `<NoWarn>CS0618</NoWarn>` entries | 13 `.csproj` | **0** |
+| `CS0067` unused event warnings | 57 unique (342 across TFMs) | **0** |
+| `CS0414` unused field warnings | 2 unique (12 across TFMs) | **0** |
+| `NU1903` SQLite vulnerability | Active (`lib.e_sqlite3 2.1.6`) | **0** (`bundle_e_sqlite3 3.0.3`) |
+| `ZeroUI.Core.Tests` (`net8.0` / `net10.0`) | 656/656 | **681/681** & **681/681** |
+| `ZeroUI.Desktop.Tests` (`net8.0-windows` / `net10.0-windows`) | 401/401 | **441/441** & **441/441** |
+| Remaining `CS0618` | Masked | 10 upstream `ZeroPrimitives` parity tests + 67 `net462` WPF `FormattedText` |
 
 ## 2. Baseline Findings
 

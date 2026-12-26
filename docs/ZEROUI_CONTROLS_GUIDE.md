@@ -2,6 +2,9 @@
 
 This document introduces the architecture, technical capabilities, and operational guide for the entire **ZeroUI** (`ZeroPlatform`) control ecosystem, featuring live video animations and screenshots captured directly from the interactive benchmark demo application.
 
+> [!NOTE]
+> **v4.0 Canonical `Z*` Names:** All legacy `[Obsolete]` aliases (`GridControl`, `ZeroGridControl`, `SimpleButton`, `TextEdit`, `SevenSegment`, etc.) were removed in **Wave 1.5**. Use canonical `Z*` names (`ZGrid`, `ZButton`, `ZTextBox`, `ZSevenSegment`, etc.). See [`MIGRATION_V4.md`](MIGRATION_V4.md).
+
 ---
 
 ## 🎬 Live Motion Recordings & Video Demonstrations
