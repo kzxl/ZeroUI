@@ -105,7 +105,7 @@ Executed as 3 parallel disjoint worktrees:
 ### Wave 3.5 — ZeroUI AI Extensions & Agentic Controls Suite
 
 See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md) for the complete 3-layer design:
-- **Wave 3.5A (Core Foundation & Inspector MVP)**: `IZeroAiClient`, `ZeroAiGuardrailPipeline` (PII redaction, token budget, Human-in-the-Loop approval), `ZeroAiControlModels`, and WinForms/WPF `ZAgentRunInspector`.
+- **Wave 3.5A (Core Foundation & Inspector MVP — COMPLETED)**: Added pure-BCL `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, WinForms & WPF `ZAgentRunInspector` controls, and `Wave35AiCoreFoundationTests` / `Wave35AiControlsDesktopTests`.
 - **Wave 3.5B (Enterprise Behaviors & Diff Review)**: `ZSmartSearchBehavior`, `ZSmartPasteBehavior`, `ZAiDiffReviewOverlay`.
 - **Wave 3.5C (Document, Media & Industrial AI)**: `ZAiWritingBehavior`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, `ZPromptStudio`, `ZVoiceInputButton`.
 
