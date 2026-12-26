@@ -27,16 +27,35 @@ namespace ZeroUI.WinForms.Theme
         public Color Hover { get; set; }
         public Color HeaderBackground { get; set; }
 
+        // Extended full-parity tokens aligned with Core ZeroPaletteTokens & WPF ZeroWpfTheme
+        public Color BgActive { get; set; }
+        public Color BgDisabled { get; set; }
+        public Color BgInput { get; set; }
+        public Color BorderSubtle { get; set; }
+        public Color BorderFocus { get; set; }
+        public Color FocusRing { get; set; }
+        public Color TextMuted { get; set; }
+        public Color SecondaryAccent { get; set; }
+        public Color SelectionBackground { get; set; }
+        public Color SelectionForeground { get; set; }
+        public Color ScrollThumb { get; set; }
+        public Color ScrollThumbHover { get; set; }
+        public Color SurfaceElevated { get; set; }
+        public Color Divider { get; set; }
+        public Color OverlayBackdrop { get; set; }
+        public Color OnPrimary { get; set; }
+        public Color OnSuccess { get; set; }
+        public Color OnWarning { get; set; }
+        public Color OnDanger { get; set; }
+        public Color OnInfo { get; set; }
+
         // Token aliases aligned with Core/WPF design token names
         public Color PrimaryAccent => Primary;
         public Color PrimaryAccentDark => PrimaryHover;
         public Color BorderDefault => Border;
-        public Color BorderSubtle => Border;
-        public Color BorderFocused => Primary;
+        public Color BorderFocused => BorderFocus;
         public Color BgCard => CardBackground;
-        public Color BgInput => Surface;
         public Color BgPrimary => Background;
-        public Color TextMuted => TextSecondary;
     }
 
     /// <summary>
@@ -50,41 +69,9 @@ namespace ZeroUI.WinForms.Theme
 
         public static event EventHandler? ThemeChanged;
 
-        public static readonly ZeroThemePalette Light = new ZeroThemePalette
-        {
-            Background = Color.FromArgb(248, 249, 252),
-            Surface = Color.FromArgb(255, 255, 255),
-            CardBackground = Color.FromArgb(255, 255, 255),
-            TextPrimary = Color.FromArgb(15, 23, 42),
-            TextSecondary = Color.FromArgb(71, 85, 105),
-            Border = Color.FromArgb(220, 225, 238),
-            Primary = Color.FromArgb(79, 70, 229),
-            PrimaryHover = Color.FromArgb(67, 56, 202),
-            Success = Color.FromArgb(22, 163, 74),
-            Warning = Color.FromArgb(217, 119, 6),
-            Danger = Color.FromArgb(220, 38, 38),
-            Info = Color.FromArgb(2, 132, 199),
-            Hover = Color.FromArgb(232, 237, 248),
-            HeaderBackground = Color.FromArgb(241, 243, 249)
-        };
+        public static readonly ZeroThemePalette Light = CreatePaletteFromTokens(ZeroTokens.Light, false);
 
-        public static readonly ZeroThemePalette Dark = new ZeroThemePalette
-        {
-            Background = Color.FromArgb(17, 19, 31),
-            Surface = Color.FromArgb(24, 26, 40),
-            CardBackground = Color.FromArgb(24, 26, 40),
-            TextPrimary = Color.FromArgb(241, 245, 249),
-            TextSecondary = Color.FromArgb(148, 163, 184),
-            Border = Color.FromArgb(46, 52, 78),
-            Primary = Color.FromArgb(129, 140, 248),
-            PrimaryHover = Color.FromArgb(99, 102, 241),
-            Success = Color.FromArgb(166, 227, 161),
-            Warning = Color.FromArgb(249, 226, 175),
-            Danger = Color.FromArgb(243, 139, 168),
-            Info = Color.FromArgb(137, 220, 235),
-            Hover = Color.FromArgb(38, 42, 68),
-            HeaderBackground = Color.FromArgb(29, 32, 52)
-        };
+        public static readonly ZeroThemePalette Dark = CreatePaletteFromTokens(ZeroTokens.Dark, true);
 
         static ZeroTheme()
         {
@@ -131,23 +118,79 @@ namespace ZeroUI.WinForms.Theme
         public static ZeroThemePalette CreatePaletteFromTokens(ZeroPaletteTokens tokens, bool isDark)
         {
             if (tokens == null) throw new ArgumentNullException(nameof(tokens));
+            ZeroPaletteTokens fb = isDark ? ZeroTokens.Dark : ZeroTokens.Light;
+            Color primary = SafeColor(tokens.PrimaryAccent, SafeColor(fb.PrimaryAccent, Color.Indigo));
+            Color success = SafeColor(tokens.Success, SafeColor(fb.Success, Color.Green));
+            Color warning = SafeColor(tokens.Warning, SafeColor(fb.Warning, Color.Orange));
+            Color danger = SafeColor(tokens.Danger, SafeColor(fb.Danger, Color.Red));
+            Color info = SafeColor(tokens.Info, SafeColor(fb.Info, Color.SteelBlue));
+            Color border = SafeColor(tokens.BorderDefault, SafeColor(fb.BorderDefault, Color.Gray));
+            Color borderSubtle = SafeColor(tokens.BorderSubtle, border);
+            Color borderFocus = SafeColor(tokens.BorderFocus, primary);
+            Color textSecondary = SafeColor(tokens.TextSecondary, SafeColor(fb.TextSecondary, Color.Gray));
+            Color bgCard = SafeColor(tokens.BgCard, SafeColor(fb.BgCard, isDark ? Color.Black : Color.White));
+            Color bgInput = SafeColor(tokens.BgInput, SafeColor(fb.BgInput, bgCard));
+            Color selBg = SafeColor(tokens.SelectionBackground, SafeColor(fb.SelectionBackground, primary));
             return new ZeroThemePalette
             {
-                Background = SafeColor(tokens.BgPrimary, isDark ? Dark.Background : Light.Background),
-                Surface = SafeColor(tokens.BgCard, isDark ? Dark.Surface : Light.Surface),
-                CardBackground = SafeColor(tokens.BgCard, isDark ? Dark.CardBackground : Light.CardBackground),
-                TextPrimary = SafeColor(tokens.TextPrimary, isDark ? Dark.TextPrimary : Light.TextPrimary),
-                TextSecondary = SafeColor(tokens.TextSecondary, isDark ? Dark.TextSecondary : Light.TextSecondary),
-                Border = SafeColor(tokens.BorderDefault, isDark ? Dark.Border : Light.Border),
-                Primary = SafeColor(tokens.PrimaryAccent, isDark ? Dark.Primary : Light.Primary),
-                PrimaryHover = SafeColor(tokens.PrimaryAccentDark, isDark ? Dark.PrimaryHover : Light.PrimaryHover),
-                Success = SafeColor(tokens.Success, isDark ? Dark.Success : Light.Success),
-                Warning = SafeColor(tokens.Warning, isDark ? Dark.Warning : Light.Warning),
-                Danger = SafeColor(tokens.Danger, isDark ? Dark.Danger : Light.Danger),
-                Info = SafeColor(tokens.Info, isDark ? Dark.Info : Light.Info),
-                Hover = SafeColor(tokens.BgHover, isDark ? Dark.Hover : Light.Hover),
-                HeaderBackground = SafeColor(tokens.BgInput, isDark ? Dark.HeaderBackground : Light.HeaderBackground)
+                Background = SafeColor(tokens.BgPrimary, SafeColor(fb.BgPrimary, isDark ? Color.Black : Color.White)),
+                Surface = bgCard,
+                CardBackground = bgCard,
+                BgInput = bgInput,
+                BgActive = SafeColor(tokens.BgActive, SafeColor(fb.BgActive, bgInput)),
+                BgDisabled = SafeColor(tokens.BgDisabled, SafeColor(fb.BgDisabled, bgInput)),
+                TextPrimary = SafeColor(tokens.TextPrimary, SafeColor(fb.TextPrimary, isDark ? Color.White : Color.Black)),
+                TextSecondary = textSecondary,
+                TextMuted = SafeColor(tokens.TextMuted, SafeColor(fb.TextMuted, textSecondary)),
+                Border = border,
+                BorderSubtle = borderSubtle,
+                BorderFocus = borderFocus,
+                FocusRing = SafeColor(tokens.FocusRing, borderFocus),
+                Primary = primary,
+                PrimaryHover = SafeColor(tokens.PrimaryAccentDark, SafeColor(fb.PrimaryAccentDark, primary)),
+                SecondaryAccent = SafeColor(tokens.SecondaryAccent, SafeColor(fb.SecondaryAccent, primary)),
+                Success = success,
+                Warning = warning,
+                Danger = danger,
+                Info = info,
+                OnPrimary = SafeColor(tokens.OnPrimary, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.PrimaryAccent), Color.White)),
+                OnSuccess = SafeColor(tokens.OnSuccess, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.Success), Color.White)),
+                OnWarning = SafeColor(tokens.OnWarning, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.Warning), Color.Black)),
+                OnDanger = SafeColor(tokens.OnDanger, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.Danger), Color.White)),
+                OnInfo = SafeColor(tokens.OnInfo, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.Info), Color.White)),
+                Hover = SafeColor(tokens.BgHover, SafeColor(fb.BgHover, bgInput)),
+                HeaderBackground = bgInput,
+                SelectionBackground = selBg,
+                SelectionForeground = SafeColor(tokens.SelectionForeground, SafeColor(ZeroColorUtils.GetBestContrastTextColor(tokens.SelectionBackground), Color.White)),
+                ScrollThumb = SafeColor(tokens.ScrollThumb, SafeColor(fb.ScrollThumb, border)),
+                ScrollThumbHover = SafeColor(tokens.ScrollThumbHover, SafeColor(fb.ScrollThumbHover, textSecondary)),
+                SurfaceElevated = SafeColor(tokens.SurfaceElevated, bgCard),
+                Divider = SafeColor(tokens.Divider, borderSubtle),
+                OverlayBackdrop = SafeColorArgb(tokens.OverlayBackdrop, isDark ? Color.FromArgb(128, 11, 13, 22) : Color.FromArgb(102, 15, 23, 42))
             };
+        }
+
+        private static Color SafeColorArgb(string hex, Color fallback)
+        {
+            if (string.IsNullOrWhiteSpace(hex)) return fallback;
+            try
+            {
+                string clean = hex.Trim().TrimStart('#');
+                if (clean.Length == 8)
+                {
+                    byte a = Convert.ToByte(clean.Substring(0, 2), 16);
+                    byte r = Convert.ToByte(clean.Substring(2, 2), 16);
+                    byte g = Convert.ToByte(clean.Substring(4, 2), 16);
+                    byte b = Convert.ToByte(clean.Substring(6, 2), 16);
+                    return Color.FromArgb(a, r, g, b);
+                }
+                var rgb = ZeroColorUtils.ParseHex(hex);
+                return Color.FromArgb(rgb.R, rgb.G, rgb.B);
+            }
+            catch
+            {
+                return fallback;
+            }
         }
 
         public static ZeroThemePalette CreatePaletteFromSkin(ZeroSkin skin)

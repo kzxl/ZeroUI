@@ -206,13 +206,36 @@ namespace ZeroUI.Core.Theme
         }
 
         /// <summary>
-        /// Automatically returns either Crisp White (#FFFFFF) or Deep Navy (#0F172A)
-        /// to guarantee maximum contrast (> 8:1 WCAG AAA compliance).
+        /// Automatically returns either Crisp White (#FFFFFF) or Deep Navy (#0F172A),
+        /// choosing whichever produces the higher WCAG 2.1 contrast ratio against <paramref name="backgroundHex"/>.
         /// </summary>
         public static string GetBestContrastTextColor(string backgroundHex)
         {
-            double lum = GetRelativeLuminance(backgroundHex);
-            return lum > 0.45 ? "#0F172A" : "#FFFFFF";
+            double whiteRatio = GetContrastRatio("#FFFFFF", backgroundHex);
+            double darkRatio = GetContrastRatio("#0F172A", backgroundHex);
+            return darkRatio >= whiteRatio ? "#0F172A" : "#FFFFFF";
+        }
+
+        /// <summary>
+        /// Adjusts <paramref name="foregroundHex"/> lightness incrementally until it achieves at least
+        /// <paramref name="minRatio"/> contrast against <paramref name="backgroundHex"/>.
+        /// </summary>
+        public static string EnsureContrast(string foregroundHex, string backgroundHex, double minRatio = 4.5)
+        {
+            string current = ParseHex(foregroundHex).ToHex();
+            if (GetContrastRatio(current, backgroundHex) >= minRatio)
+                return current;
+
+            bool bgIsDark = GetRelativeLuminance(backgroundHex) < 0.3;
+            double step = bgIsDark ? 0.04 : -0.04;
+            for (int i = 0; i < 25; i++)
+            {
+                current = AdjustLightness(current, step);
+                if (GetContrastRatio(current, backgroundHex) >= minRatio)
+                    return current;
+            }
+
+            return GetBestContrastTextColor(backgroundHex);
         }
     }
 }

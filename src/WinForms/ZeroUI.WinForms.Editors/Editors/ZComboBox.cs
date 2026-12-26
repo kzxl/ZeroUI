@@ -369,18 +369,18 @@ namespace ZeroUI.WinForms.Editors
             }
             else if (_isDroppedDown || _isFocused)
             {
-                borderColor = palette.Primary;
-                bgColor = palette.Surface;
+                borderColor = palette.FocusRing;
+                bgColor = palette.BgInput;
             }
             else if (_isHovered)
             {
                 borderColor = palette.Primary;
-                bgColor = palette.Surface;
+                bgColor = palette.BgInput;
             }
             else
             {
                 borderColor = palette.Border;
-                bgColor = palette.Surface;
+                bgColor = palette.BgInput;
             }
 
             // Fill and Border

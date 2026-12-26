@@ -35,6 +35,15 @@ namespace ZeroUI.Wpf.Theme
         public static SolidColorBrush DangerAccent { get; private set; } = null!;
         public static SolidColorBrush WarningAccent { get; private set; } = null!;
         public static SolidColorBrush InfoAccent { get; private set; } = null!;
+        public static SolidColorBrush OnPrimary { get; private set; } = null!;
+        public static SolidColorBrush OnSuccess { get; private set; } = null!;
+        public static SolidColorBrush OnWarning { get; private set; } = null!;
+        public static SolidColorBrush OnDanger { get; private set; } = null!;
+        public static SolidColorBrush OnInfo { get; private set; } = null!;
+        public static SolidColorBrush SurfaceElevated { get; private set; } = null!;
+        public static SolidColorBrush FocusRing { get; private set; } = null!;
+        public static SolidColorBrush Divider { get; private set; } = null!;
+        public static SolidColorBrush OverlayBackdrop { get; private set; } = null!;
         public static SolidColorBrush SelectionBackground { get; private set; } = null!;
         public static SolidColorBrush SelectionForeground { get; private set; } = null!;
         public static SolidColorBrush ScrollThumb { get; private set; } = null!;
@@ -104,6 +113,18 @@ namespace ZeroUI.Wpf.Theme
             WarningAccent = CreateFrozen(tokens.Warning);
             DangerAccent = CreateFrozen(tokens.Danger);
             InfoAccent = CreateFrozen(string.IsNullOrEmpty(tokens.Info) ? tokens.PrimaryAccent : tokens.Info);
+            string onPrimaryHex = (!string.Equals(primaryHex, tokens.PrimaryAccent, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(tokens.OnPrimary))
+                ? ZeroColorUtils.GetBestContrastTextColor(primaryHex)
+                : tokens.OnPrimary;
+            OnPrimary = CreateFrozen(onPrimaryHex);
+            OnSuccess = CreateFrozen(string.IsNullOrEmpty(tokens.OnSuccess) ? ZeroColorUtils.GetBestContrastTextColor(tokens.Success) : tokens.OnSuccess);
+            OnWarning = CreateFrozen(string.IsNullOrEmpty(tokens.OnWarning) ? ZeroColorUtils.GetBestContrastTextColor(tokens.Warning) : tokens.OnWarning);
+            OnDanger = CreateFrozen(string.IsNullOrEmpty(tokens.OnDanger) ? ZeroColorUtils.GetBestContrastTextColor(tokens.Danger) : tokens.OnDanger);
+            OnInfo = CreateFrozen(string.IsNullOrEmpty(tokens.OnInfo) ? ZeroColorUtils.GetBestContrastTextColor(string.IsNullOrEmpty(tokens.Info) ? primaryHex : tokens.Info) : tokens.OnInfo);
+            SurfaceElevated = CreateFrozen(string.IsNullOrEmpty(tokens.SurfaceElevated) ? tokens.BgCard : tokens.SurfaceElevated);
+            FocusRing = CreateFrozen(string.IsNullOrEmpty(tokens.FocusRing) ? (string.IsNullOrEmpty(tokens.BorderFocus) ? primaryHex : tokens.BorderFocus) : tokens.FocusRing);
+            Divider = CreateFrozen(string.IsNullOrEmpty(tokens.Divider) ? tokens.BorderSubtle : tokens.Divider);
+            OverlayBackdrop = CreateFrozen(string.IsNullOrEmpty(tokens.OverlayBackdrop) ? (isDark ? "#800B0D16" : "#660F172A") : tokens.OverlayBackdrop);
 
             SelectionBackground = CreateFrozen(tokens.SelectionBackground);
             SelectionForeground = CreateFrozen(tokens.SelectionForeground);
@@ -197,6 +218,15 @@ namespace ZeroUI.Wpf.Theme
                     res["ZeroUI.Danger"] = DangerAccent;
                     res["ZeroUI.Warning"] = WarningAccent;
                     res["ZeroUI.InfoAccent"] = InfoAccent;
+                    res["ZeroUI.OnPrimary"] = OnPrimary;
+                    res["ZeroUI.OnSuccess"] = OnSuccess;
+                    res["ZeroUI.OnWarning"] = OnWarning;
+                    res["ZeroUI.OnDanger"] = OnDanger;
+                    res["ZeroUI.OnInfo"] = OnInfo;
+                    res["ZeroUI.SurfaceElevated"] = SurfaceElevated;
+                    res["ZeroUI.FocusRing"] = FocusRing;
+                    res["ZeroUI.Divider"] = Divider;
+                    res["ZeroUI.OverlayBackdrop"] = OverlayBackdrop;
                     res["ZeroUI.SelectionBackground"] = SelectionBackground;
                     res["ZeroUI.SelectionForeground"] = SelectionForeground;
                     res["ZeroUI.ScrollThumb"] = ScrollThumb;

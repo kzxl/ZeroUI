@@ -84,19 +84,26 @@ namespace ZeroUI.WinForms.Theme
         }
 
         /// <summary>
-        /// Draws an accessibility-compliant high-visibility focus ring.
+        /// Draws a crisp accessibility-compliant solid focus ring (WCAG 2.1 AA non-text contrast >= 3:1).
         /// </summary>
         public static void DrawFocusRing(Graphics g, Rectangle bounds, Color focusColor, int cornerRadius = 4)
         {
-            if (g == null || bounds.Width <= 0 || bounds.Height <= 0) return;
+            if (g == null || bounds.Width <= 2 || bounds.Height <= 2) return;
 
             var oldSmoothing = g.SmoothingMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             Rectangle focusRect = new Rectangle(bounds.X + 1, bounds.Y + 1, bounds.Width - 2, bounds.Height - 2);
-            using var path = CreateRoundedRectangle(focusRect, Math.Max(1, cornerRadius - 1));
-            using var pen = new Pen(focusColor, 1.5f) { DashStyle = DashStyle.Dash };
-            g.DrawPath(pen, path);
+            using var pen = new Pen(focusColor, 1.5f);
+            if (cornerRadius > 0)
+            {
+                using var path = CreateRoundedRectangle(focusRect, Math.Max(1, cornerRadius - 1));
+                g.DrawPath(pen, path);
+            }
+            else
+            {
+                g.DrawRectangle(pen, focusRect.X, focusRect.Y, focusRect.Width - 1, focusRect.Height - 1);
+            }
 
             g.SmoothingMode = oldSmoothing;
         }

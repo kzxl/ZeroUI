@@ -9,6 +9,7 @@ using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Native;
+using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
 {
@@ -210,10 +211,9 @@ namespace ZeroUI.WinForms.Editors
                 using var trackBrush = new SolidBrush(currentTrackColor);
                 g.FillPath(trackBrush, trackPath);
 
-                if (Focused)
+                if (Focused && ShowFocusCues && Enabled)
                 {
-                    using var focusPen = new Pen(Color.FromArgb(145, 202, 255), 2f);
-                    g.DrawPath(focusPen, trackPath);
+                    PaintHelper.DrawFocusRing(g, trackRect, CurrentPalette.FocusRing, radius);
                 }
             }
 
@@ -227,7 +227,7 @@ namespace ZeroUI.WinForms.Editors
                     _checkedText,
                     Font,
                     textRect,
-                    Color.White,
+                    CurrentPalette.OnPrimary,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             }
             else if (_thumbPosition <= 0.5f && !string.IsNullOrEmpty(_uncheckedText))

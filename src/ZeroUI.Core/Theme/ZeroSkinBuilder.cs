@@ -61,7 +61,7 @@ namespace ZeroUI.Core.Theme
 
                 builder.WithBackgrounds(bgPrimary, bgCard, bgInput, bgHover, bgActive, bgDisabled)
                        .WithBorders(borderDefault, borderSubtle, cleanSeed)
-                       .WithText("#F8FAFC", "#94A3B8", "#64748B")
+                       .WithText("#F8FAFC", "#94A3B8", "#8A97B0")
                        .WithPrimaryAccent(cleanSeed, ZeroColorUtils.AdjustLightness(cleanSeed, -0.10))
                        .WithSecondaryAccent(cleanSecondary)
                        .WithSelection(selectionBg, selectionFg)
@@ -86,7 +86,7 @@ namespace ZeroUI.Core.Theme
 
                 builder.WithBackgrounds(bgPrimary, bgCard, bgInput, bgHover, bgActive, bgDisabled)
                        .WithBorders(borderDefault, borderSubtle, cleanSeed)
-                       .WithText("#0F172A", "#475569", "#94A3B8")
+                       .WithText("#0F172A", "#475569", "#5B677B")
                        .WithPrimaryAccent(cleanSeed, ZeroColorUtils.AdjustLightness(cleanSeed, -0.12))
                        .WithSecondaryAccent(cleanSecondary)
                        .WithSelection(selectionBg, selectionFg)
@@ -178,6 +178,44 @@ namespace ZeroUI.Core.Theme
                 _tokens.SelectionBackground = _isDark ? "#1E3A8A" : "#DBEAFE";
             if (string.IsNullOrEmpty(_tokens.SelectionForeground))
                 _tokens.SelectionForeground = ZeroColorUtils.GetBestContrastTextColor(_tokens.SelectionBackground);
+            if (string.IsNullOrEmpty(_tokens.Success))
+                _tokens.Success = _isDark ? "#34D399" : "#16A34A";
+            if (string.IsNullOrEmpty(_tokens.Warning))
+                _tokens.Warning = _isDark ? "#FBBF24" : "#D97706";
+            if (string.IsNullOrEmpty(_tokens.Danger))
+                _tokens.Danger = _isDark ? "#F87171" : "#DC2626";
+            if (string.IsNullOrEmpty(_tokens.Info))
+                _tokens.Info = _isDark ? "#38BDF8" : "#0369A1";
+            if (string.IsNullOrEmpty(_tokens.BorderDefault))
+                _tokens.BorderDefault = _isDark ? "#334155" : "#DCE1EE";
+            if (string.IsNullOrEmpty(_tokens.BorderSubtle))
+                _tokens.BorderSubtle = _isDark ? "#1E293B" : "#EAEFF8";
+            if (string.IsNullOrEmpty(_tokens.BorderFocus))
+                _tokens.BorderFocus = _tokens.PrimaryAccent;
+            if (string.IsNullOrEmpty(_tokens.TextSecondary))
+                _tokens.TextSecondary = _isDark ? "#94A3B8" : "#475569";
+            if (string.IsNullOrEmpty(_tokens.TextMuted))
+                _tokens.TextMuted = _isDark ? "#8A97B0" : "#5B677B";
+            else
+                _tokens.TextMuted = ZeroColorUtils.EnsureContrast(_tokens.TextMuted, _tokens.BgInput, 4.5);
+            if (string.IsNullOrEmpty(_tokens.OnPrimary))
+                _tokens.OnPrimary = ZeroColorUtils.GetBestContrastTextColor(_tokens.PrimaryAccent);
+            if (string.IsNullOrEmpty(_tokens.OnSuccess))
+                _tokens.OnSuccess = ZeroColorUtils.GetBestContrastTextColor(_tokens.Success);
+            if (string.IsNullOrEmpty(_tokens.OnWarning))
+                _tokens.OnWarning = ZeroColorUtils.GetBestContrastTextColor(_tokens.Warning);
+            if (string.IsNullOrEmpty(_tokens.OnDanger))
+                _tokens.OnDanger = ZeroColorUtils.GetBestContrastTextColor(_tokens.Danger);
+            if (string.IsNullOrEmpty(_tokens.OnInfo))
+                _tokens.OnInfo = ZeroColorUtils.GetBestContrastTextColor(_tokens.Info);
+            if (string.IsNullOrEmpty(_tokens.SurfaceElevated))
+                _tokens.SurfaceElevated = _isDark ? ZeroColorUtils.AdjustLightness(_tokens.BgCard, 0.05) : "#FFFFFF";
+            if (string.IsNullOrEmpty(_tokens.FocusRing))
+                _tokens.FocusRing = ZeroColorUtils.EnsureContrast(_tokens.BorderFocus, _tokens.BgCard, 3.0);
+            if (string.IsNullOrEmpty(_tokens.Divider))
+                _tokens.Divider = _tokens.BorderSubtle;
+            if (string.IsNullOrEmpty(_tokens.OverlayBackdrop))
+                _tokens.OverlayBackdrop = _isDark ? "#800B0D16" : "#660F172A";
 
             return new ZeroSkin(_name, _displayName, _isDark, _tokens);
         }

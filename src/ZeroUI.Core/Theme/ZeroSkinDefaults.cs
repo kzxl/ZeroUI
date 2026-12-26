@@ -26,7 +26,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#818CF8",
                 TextPrimary = "#F1F5F9",
                 TextSecondary = "#94A3B8",
-                TextMuted = "#64748B",
+                TextMuted = "#8A97B0",
                 PrimaryAccent = "#818CF8",
                 PrimaryAccentDark = "#6366F1",
                 SecondaryAccent = "#A78BFA",
@@ -38,7 +38,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#334155",
                 ScrollThumbHover = "#64748B",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#22253A",
+                FocusRing = "#818CF8",
+                Divider = "#23273C",
+                OverlayBackdrop = "#800B0D16"
             });
 
         public static readonly ZeroSkin CleanLight = new ZeroSkin(
@@ -58,19 +67,28 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#4F46E5",
                 TextPrimary = "#0F172A",
                 TextSecondary = "#475569",
-                TextMuted = "#94A3B8",
+                TextMuted = "#5B677B",
                 PrimaryAccent = "#4F46E5",
                 PrimaryAccentDark = "#4338CA",
                 SecondaryAccent = "#7C3AED",
                 Success = "#16A34A",
                 Warning = "#D97706",
                 Danger = "#DC2626",
-                Info = "#0284C7",
+                Info = "#0369A1",
                 SelectionBackground = "#DBEAFE",
                 SelectionForeground = "#1E3A8A",
                 ScrollThumb = "#CBD5E1",
                 ScrollThumbHover = "#94A3B8",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#FFFFFF",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#FFFFFF",
+                OnInfo = "#FFFFFF",
+                SurfaceElevated = "#FFFFFF",
+                FocusRing = "#4F46E5",
+                Divider = "#E2E8F0",
+                OverlayBackdrop = "#660F172A"
             });
 
         public static readonly ZeroSkin NordicFrost = new ZeroSkin(
@@ -90,7 +108,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#38BDF8",
                 TextPrimary = "#F8FAFC",
                 TextSecondary = "#94A3B8",
-                TextMuted = "#64748B",
+                TextMuted = "#8BA0B8",
                 PrimaryAccent = "#38BDF8",
                 PrimaryAccentDark = "#0284C7",
                 SecondaryAccent = "#2DD4BF",
@@ -102,7 +120,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#475569",
                 ScrollThumbHover = "#64748B",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#253347",
+                FocusRing = "#38BDF8",
+                Divider = "#1E293B",
+                OverlayBackdrop = "#80090F1A"
             });
 
         public static readonly ZeroSkin CyberpunkNeon = new ZeroSkin(
@@ -122,7 +149,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#F43F5E",
                 TextPrimary = "#F8FAFC",
                 TextSecondary = "#C084FC",
-                TextMuted = "#7E22CE",
+                TextMuted = "#B784F7",
                 PrimaryAccent = "#F43F5E",
                 PrimaryAccentDark = "#E11D48",
                 SecondaryAccent = "#06B6D4",
@@ -134,7 +161,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#581C87",
                 ScrollThumbHover = "#7E22CE",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#241B4D",
+                FocusRing = "#F43F5E",
+                Divider = "#241849",
+                OverlayBackdrop = "#80090616"
             });
 
         public static readonly ZeroSkin EmeraldEnterprise = new ZeroSkin(
@@ -154,7 +190,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#10B981",
                 TextPrimary = "#ECFDF5",
                 TextSecondary = "#6EE7B7",
-                TextMuted = "#059669",
+                TextMuted = "#44BE94",
                 PrimaryAccent = "#10B981",
                 PrimaryAccentDark = "#059669",
                 SecondaryAccent = "#34D399",
@@ -166,7 +202,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#047857",
                 ScrollThumbHover = "#059669",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#143326",
+                FocusRing = "#10B981",
+                Divider = "#122E23",
+                OverlayBackdrop = "#80040E0A"
             });
 
         public static readonly ZeroSkin SolarAmber = new ZeroSkin(
@@ -186,7 +231,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#F59E0B",
                 TextPrimary = "#FFFBEB",
                 TextSecondary = "#FDE68A",
-                TextMuted = "#B45309",
+                TextMuted = "#DF9E38",
                 PrimaryAccent = "#F59E0B",
                 PrimaryAccentDark = "#D97706",
                 SecondaryAccent = "#FBBF24",
@@ -198,7 +243,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#451A03",
                 ScrollThumbHover = "#92400E",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#292316",
+                FocusRing = "#F59E0B",
+                Divider = "#262012",
+                OverlayBackdrop = "#800D0B07"
             });
 
         public static readonly ZeroSkin AmethystViolet = new ZeroSkin(
@@ -218,8 +272,8 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#8B5CF6",
                 TextPrimary = "#F5F3FF",
                 TextSecondary = "#C4B5FD",
-                TextMuted = "#7C3AED",
-                PrimaryAccent = "#8B5CF6",
+                TextMuted = "#B191FA",
+                PrimaryAccent = "#A78BFA",
                 PrimaryAccentDark = "#7C3AED",
                 SecondaryAccent = "#EC4899",
                 Success = "#10B981",
@@ -230,7 +284,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#4C1D95",
                 ScrollThumbHover = "#6D28D9",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#251742",
+                FocusRing = "#8B5CF6",
+                Divider = "#251642",
+                OverlayBackdrop = "#800B0615"
             });
 
         public static readonly ZeroSkin CrimsonRuby = new ZeroSkin(
@@ -250,7 +313,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#E11D48",
                 TextPrimary = "#FFF1F2",
                 TextSecondary = "#FECDD3",
-                TextMuted = "#BE123C",
+                TextMuted = "#EC7D99",
                 PrimaryAccent = "#E11D48",
                 PrimaryAccentDark = "#BE123C",
                 SecondaryAccent = "#F43F5E",
@@ -262,7 +325,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#4C0519",
                 ScrollThumbHover = "#9F1239",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#FFFFFF",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#30141C",
+                FocusRing = "#E11D48",
+                Divider = "#2E1018",
+                OverlayBackdrop = "#80100508"
             });
 
         public static readonly ZeroSkin OledMidnight = new ZeroSkin(
@@ -282,7 +354,7 @@ namespace ZeroUI.Core.Theme
                 BorderFocus = "#38BDF8",
                 TextPrimary = "#FFFFFF",
                 TextSecondary = "#A1A1AA",
-                TextMuted = "#71717A",
+                TextMuted = "#8B8B95",
                 PrimaryAccent = "#38BDF8",
                 PrimaryAccentDark = "#0284C7",
                 SecondaryAccent = "#818CF8",
@@ -294,7 +366,16 @@ namespace ZeroUI.Core.Theme
                 SelectionForeground = "#FFFFFF",
                 ScrollThumb = "#27272A",
                 ScrollThumbHover = "#3F3F46",
-                ScrollTrack = "Transparent"
+                ScrollTrack = "Transparent",
+                OnPrimary = "#0F172A",
+                OnSuccess = "#0F172A",
+                OnWarning = "#0F172A",
+                OnDanger = "#0F172A",
+                OnInfo = "#0F172A",
+                SurfaceElevated = "#141414",
+                FocusRing = "#38BDF8",
+                Divider = "#141414",
+                OverlayBackdrop = "#99000000"
             });
 
         public static IEnumerable<ZeroSkin> GetAllDefaults()
