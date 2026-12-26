@@ -10,6 +10,7 @@ using System.Windows.Media;
 using ZeroData.Core;
 using ZeroUI.Core.Common;
 using ZeroUI.Core.Data;
+using ZeroUI.Core.DataGrid;
 using ZeroUI.Core.Virtualization;
 using ZeroUI.Wpf.Theme;
 
@@ -705,9 +706,7 @@ namespace ZeroUI.Wpf.DataGrid
                 int mRow = isIdentity ? i : _rowIndexMap[i];
                 buf.Reset();
                 _dataSource.GetCellValue(mRow, colIndex, ref buf);
-                string s = buf.Text.ToString();
-                if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
-                    double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
+                if (GridSummaryEngine.TryParseNumericSpan(buf.Text, out double val))
                 {
                     sum += val;
                     if (val < min) min = val;
@@ -727,19 +726,7 @@ namespace ZeroUI.Wpf.DataGrid
                 _ => 0
             };
 
-            if (!string.IsNullOrEmpty(col.SummaryFormat))
-            {
-                return string.Format(CultureInfo.InvariantCulture, col.SummaryFormat, result);
-            }
-
-            return col.Summary switch
-            {
-                SummaryType.Sum => $"Σ {result:N0}",
-                SummaryType.Average => $"μ {result:N1}",
-                SummaryType.Min => $"Min {result:N0}",
-                SummaryType.Max => $"Max {result:N0}",
-                _ => result.ToString(CultureInfo.InvariantCulture)
-            };
+            return GridSummaryEngine.FormatValue(col.Summary, result, col.SummaryFormat);
         }
 
         private void TriggerBackgroundSummaryCalculation()
@@ -829,9 +816,7 @@ namespace ZeroUI.Wpf.DataGrid
                     if ((uint)mRow >= (uint)sourceRowCount) continue;
                     buf.Reset();
                     source.GetCellValue(mRow, item.ColIndex, ref buf);
-                    string s = buf.Text.ToString();
-                    if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
-                        double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
+                    if (GridSummaryEngine.TryParseNumericSpan(buf.Text, out double val))
                     {
                         sum += val;
                         if (val < min) min = val;
@@ -851,18 +836,7 @@ namespace ZeroUI.Wpf.DataGrid
                         _ => 0
                     };
 
-                    string formatted = !string.IsNullOrEmpty(item.Format)
-                        ? string.Format(CultureInfo.InvariantCulture, item.Format, result)
-                        : item.Summary switch
-                        {
-                            SummaryType.Sum => $"Σ {result:N0}",
-                            SummaryType.Average => $"μ {result:N1}",
-                            SummaryType.Min => $"Min {result:N0}",
-                            SummaryType.Max => $"Max {result:N0}",
-                            _ => result.ToString(CultureInfo.InvariantCulture)
-                        };
-
-                    computed[item.ColIndex] = formatted;
+                    computed[item.ColIndex] = GridSummaryEngine.FormatValue(item.Summary, result, item.Format);
                 }
                 else
                 {
