@@ -97,11 +97,4 @@ namespace ZeroUI.Wpf.Base
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="WpfControlBase"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use WpfControlBase instead.")]
-    public abstract class ZeroWpfControlBase : WpfControlBase
-    {
-    }
 }

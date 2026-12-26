@@ -65,8 +65,7 @@ namespace ZeroUI.Wpf.DataGrid
             set => _enableAdaptiveHighRefresh = value;
         }
 
-
-        public ObservableCollection<GridBand> Bands => _bands;
+public ObservableCollection<GridBand> Bands => _bands;
 
         public int EffectiveHeaderHeight
         {
@@ -83,8 +82,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
         }
 
-
-        // Interactive Group Panel & Summaries
+// Interactive Group Panel & Summaries
         private bool _showGroupPanel = false;
         private int _groupPanelHeight = 34;
         private readonly ObservableCollection<GroupSummaryItem> _groupSummaries = new ObservableCollection<GroupSummaryItem>();
@@ -200,13 +198,12 @@ namespace ZeroUI.Wpf.DataGrid
         private double _resizeStartX = 0;
         private int _resizeStartWidth = 0;
 
-
-        // In-Place Floating Editors (Pluggable)
+// In-Place Floating Editors (Pluggable)
         private readonly VisualCollection _visualChildren;
         private readonly TextBox _inPlaceEditor;
-        private readonly ZeroNumericBox _numericEditor;
-        private readonly ZeroDatePicker _dateEditor;
-        private readonly ZeroMaskedTextBox _maskedEditor;
+        private readonly ZSpinEdit _numericEditor;
+        private readonly ZDateEdit _dateEditor;
+        private readonly ZMaskBox _maskedEditor;
         private FrameworkElement? _activeEditor;
         private bool _isEditing = false;
         private int _editingVisualRow = -1;
@@ -367,8 +364,7 @@ namespace ZeroUI.Wpf.DataGrid
         public IReadOnlyList<GroupRowInfo> RootGroups => _groupedMap.RootGroups;
         public GroupedRowIndexMap GroupedMap => _groupedMap;
 
-
-        public ZeroGridSelectionMode SelectionMode
+public ZeroGridSelectionMode SelectionMode
         {
             get => _selectionMode;
             set
@@ -467,7 +463,7 @@ namespace ZeroUI.Wpf.DataGrid
             _inPlaceEditor.LostFocus += (s, e) => CommitEdit();
             _visualChildren.Add(_inPlaceEditor);
 
-            _numericEditor = new ZeroNumericBox
+            _numericEditor = new ZSpinEdit
             {
                 Visibility = Visibility.Collapsed,
                 BorderThickness = new Thickness(1),
@@ -478,7 +474,7 @@ namespace ZeroUI.Wpf.DataGrid
             _numericEditor.LostFocus += (s, e) => CommitEdit();
             _visualChildren.Add(_numericEditor);
 
-            _dateEditor = new ZeroDatePicker
+            _dateEditor = new ZDateEdit
             {
                 Visibility = Visibility.Collapsed,
                 BorderThickness = new Thickness(1),
@@ -493,7 +489,7 @@ namespace ZeroUI.Wpf.DataGrid
             };
             _visualChildren.Add(_dateEditor);
 
-            _maskedEditor = new ZeroMaskedTextBox
+            _maskedEditor = new ZMaskBox
             {
                 Visibility = Visibility.Collapsed,
                 BorderThickness = new Thickness(1),
@@ -555,26 +551,5 @@ namespace ZeroUI.Wpf.DataGrid
     /// </summary>
     public class ZGridControl : ZGrid { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGrid instead.")]
-    public class GridControl : ZGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZGrid instead.")]
-    public class ZeroGrid : ZGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGrid instead.")]
-    public class ZeroGridControl : ZGrid { }
-
-    #endregion
+#endregion
 }

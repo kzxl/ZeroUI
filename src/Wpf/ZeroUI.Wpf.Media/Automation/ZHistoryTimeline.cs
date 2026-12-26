@@ -672,22 +672,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistoryTimeline"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HistoryTimelineControl is deprecated. Use ZHistoryTimeline instead.")]
-    public class HistoryTimelineControl : ZHistoryTimeline
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistoryTimeline"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHistoryTimeline is deprecated. Use ZHistoryTimeline instead.")]
-    public class ZeroHistoryTimeline : ZHistoryTimeline
-    {
-    }
-    #endregion
+#endregion
 }

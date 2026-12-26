@@ -11,7 +11,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// </summary>
     public class ZRouteTracker : FrameworkElement
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> RoutePoints { get; set; } public ZeroUI.Core.Gis.GeoPoint CurrentPosition { get; set; } public bool ShowTrail { get; set; } public System.Windows.Media.Color TrailColor { get; set; } public string VehicleGlyph { get; set; } public event EventHandler PositionUpdated;
+        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> RoutePoints { get; set; } public ZeroUI.Core.Gis.GeoPoint CurrentPosition { get; set; } public bool ShowTrail { get; set; } public System.Windows.Media.Color TrailColor { get; set; } public string VehicleGlyph { get; set; } public event EventHandler PositionUpdated; protected virtual void OnPositionUpdated(EventArgs e) => PositionUpdated?.Invoke(this, e);
 
         public ZRouteTracker()
         {
@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Gis
         }
     }
 
-    [Obsolete("Use ZRouteTracker instead.")]
-    public class ZeroRouteTracker : ZRouteTracker { }
 }

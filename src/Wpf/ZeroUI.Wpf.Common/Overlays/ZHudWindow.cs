@@ -64,10 +64,3 @@ public class ZHudWindow : Window
     }
 }
 
-/// <summary>
-/// Backward-compatibility alias for <see cref="ZHudWindow"/>.
-/// </summary>
-[Obsolete("HudWindow is deprecated and will be removed in 5 release cycles. Please migrate to ZHudWindow instead.")]
-public class HudWindow : ZHudWindow
-{
-}

@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroFlareTower is deprecated.")]
-    public class ZeroFlareTower : ZFlareTower { }
-
-    [Obsolete("FlareTower is deprecated.")]
-    public class FlareTower : ZFlareTower { }
 }

@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Energy
     /// Displays operating spring charge mechanical flag, vacuum bottle contact wear gauge,
     /// trip coil continuous supervision LEDs, LOTO padlock interlock, and protection relay telemetry.
     /// </summary>
-    public class ZSwitchgearFaceplate : ZeroWpfVisualBase
+    public class ZSwitchgearFaceplate : WpfVisualBase
     {
         private readonly SwitchgearEngine _engine = new SwitchgearEngine();
         private string _breakerTag = "VCB-BAY-04 (110kV Incomer)";
@@ -193,8 +193,7 @@ namespace ZeroUI.Wpf.Energy
             dc.DrawText(lotoTxt, new Point(lotoRect.X + (lotoRect.Width - lotoTxt.Width) / 2, lotoRect.Y + (lotoRect.Height - lotoTxt.Height) / 2));
         }
 
-
-        private void DrawTripCoilRow(DrawingContext dc, double left, double right, double y, string label, TripCoilState state, double dpi)
+private void DrawTripCoilRow(DrawingContext dc, double left, double right, double y, string label, TripCoilState state, double dpi)
         {
             var lText = CreateFormattedText(label, ZeroWpfTheme.RegularTypeface, 10, ZeroWpfTheme.TextSecondary, dpi);
             dc.DrawText(lText, new Point(left, y));
@@ -214,20 +213,6 @@ namespace ZeroUI.Wpf.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSwitchgearFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SwitchgearFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZSwitchgearFaceplate instead.")]
-    public class SwitchgearFaceplate : ZSwitchgearFaceplate { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSwitchgearFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSwitchgearFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZSwitchgearFaceplate instead.")]
-    public class ZeroSwitchgearFaceplate : ZSwitchgearFaceplate { }
-
-    #endregion
+#endregion
 
 }

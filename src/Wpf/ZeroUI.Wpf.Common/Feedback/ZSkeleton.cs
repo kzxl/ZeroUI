@@ -15,15 +15,7 @@ namespace ZeroUI.Wpf.Feedback
         Circle
     }
 
-    [Obsolete("WpfSkeletonShape is deprecated. Use SkeletonShape instead.")]
-    public enum WpfSkeletonShape
-    {
-        Rectangle = SkeletonShape.Rectangle,
-        RoundedRectangle = SkeletonShape.RoundedRectangle,
-        Circle = SkeletonShape.Circle
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern hardware-accelerated animated Skeleton/Shimmer loading placeholder for ZeroUI WPF.
     /// Provides smooth gradient shimmer waves imitating UI cards, text, and avatars
     /// while asynchronous data requests resolve.
@@ -163,27 +155,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSkeleton"/>.
-    /// </summary>
-    [Obsolete("SkeletonControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSkeleton instead.")]
-    public class SkeletonControl : ZSkeleton
-    {
-        static SkeletonControl()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(SkeletonControl), new FrameworkPropertyMetadata(typeof(ZSkeleton)));
-        }
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSkeleton"/>.
-    /// </summary>
-    [Obsolete("ZeroSkeleton is deprecated and will be removed in 5 release cycles. Please migrate to ZSkeleton instead.")]
-    public class ZeroSkeleton : ZSkeleton
-    {
-        static ZeroSkeleton()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroSkeleton), new FrameworkPropertyMetadata(typeof(ZSkeleton)));
-        }
-    }
 }

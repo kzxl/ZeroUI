@@ -827,22 +827,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCurveEditor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CurveEditor is deprecated. Use ZCurveEditor instead.")]
-    public class CurveEditor : ZCurveEditor
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCurveEditor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCurveEditor is deprecated. Use ZCurveEditor instead.")]
-    public class ZeroCurveEditor : ZCurveEditor
-    {
-    }
-    #endregion
+#endregion
 }

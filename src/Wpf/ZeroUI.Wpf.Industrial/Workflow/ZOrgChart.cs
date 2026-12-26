@@ -15,6 +15,7 @@ namespace ZeroUI.Wpf.Workflow
         public int NodeSpacing { get; set; }
 
         public event EventHandler? NodeClicked;
+        protected virtual void OnNodeClicked(EventArgs e) => NodeClicked?.Invoke(this, e);
 
         public ZOrgChart()
         {
@@ -40,12 +41,6 @@ namespace ZeroUI.Wpf.Workflow
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("OrgChart is deprecated and will be removed in 5 release cycles. Please migrate to ZOrgChart instead.")]
-    public class OrgChart : ZOrgChart { }
-
-    [Obsolete("ZeroOrgChart is deprecated. Please use ZOrgChart instead.")]
-    public class ZeroOrgChart : ZOrgChart { }
 }

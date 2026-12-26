@@ -215,27 +215,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZBadge"/>.
-    /// </summary>
-    [Obsolete("Badge is deprecated and will be removed in 5 release cycles. Please migrate to ZBadge instead.")]
-    public class Badge : ZBadge
-    {
-        static Badge()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(Badge), new FrameworkPropertyMetadata(typeof(ZBadge)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBadge"/>.
-    /// </summary>
-    [Obsolete("ZeroBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZBadge instead.")]
-    public class ZeroBadge : ZBadge
-    {
-        static ZeroBadge()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroBadge), new FrameworkPropertyMetadata(typeof(ZBadge)));
-        }
-    }
 }

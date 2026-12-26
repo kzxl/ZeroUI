@@ -15,9 +15,7 @@ namespace ZeroUI.Wpf.Compliance
         public bool ShowDiff { get; set; }
         public int MaxEntries { get; set; }
 
-        
-
-        public ZAuditTrail()
+public ZAuditTrail()
         {
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -41,12 +39,6 @@ namespace ZeroUI.Wpf.Compliance
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("AuditTrail is deprecated and will be removed in 5 release cycles. Please migrate to ZAuditTrail instead.")]
-    public class AuditTrail : ZAuditTrail { }
-
-    [Obsolete("ZeroAuditTrail is deprecated. Please use ZAuditTrail instead.")]
-    public class ZeroAuditTrail : ZAuditTrail { }
 }

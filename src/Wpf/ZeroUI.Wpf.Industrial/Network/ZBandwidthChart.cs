@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroBandwidthChart is deprecated.")]
-    public class ZeroBandwidthChart : ZBandwidthChart { }
-
-    [Obsolete("BandwidthChart is deprecated.")]
-    public class BandwidthChart : ZBandwidthChart { }
 }

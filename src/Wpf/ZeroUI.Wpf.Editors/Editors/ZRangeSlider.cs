@@ -452,20 +452,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRangeSlider"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RangeSlider is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeSlider instead.")]
-    public class RangeSlider : ZRangeSlider { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRangeSlider"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRangeSlider is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeSlider instead.")]
-    public class ZeroRangeSlider : ZRangeSlider { }
-
-    #endregion
+#endregion
 
 }

@@ -25,9 +25,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroEnergyDashboard is deprecated.")]
-    public class ZeroEnergyDashboard : ZEnergyDashboard { }
-
-    [Obsolete("EnergyDashboard is deprecated.")]
-    public class EnergyDashboard : ZEnergyDashboard { }
 }

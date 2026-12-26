@@ -475,22 +475,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFilmstripScroller"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FilmstripScrollerControl is deprecated. Use ZFilmstripScroller instead.")]
-    public class FilmstripScrollerControl : ZFilmstripScroller
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFilmstripScroller"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroFilmstripScroller is deprecated. Use ZFilmstripScroller instead.")]
-    public class ZeroFilmstripScroller : ZFilmstripScroller
-    {
-    }
-    #endregion
+#endregion
 }

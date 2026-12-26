@@ -20,9 +20,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroFaceplatePalette is deprecated.")]
-    public class ZeroFaceplatePalette : ZFaceplatePalette { }
-
-    [Obsolete("FaceplatePalette is deprecated.")]
-    public class FaceplatePalette : ZFaceplatePalette { }
 }

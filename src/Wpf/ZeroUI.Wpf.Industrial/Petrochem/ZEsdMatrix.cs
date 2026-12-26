@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Petrochem
     /// Visualizes process trip initiators (Causes), final safety elements (Effects), SIL ratings,
     /// Maintenance Override Switch (MOS) bypass states, and live trip interlock propagation.
     /// </summary>
-    public class ZEsdMatrix : ZeroWpfVisualBase
+    public class ZEsdMatrix : WpfVisualBase
     {
         private readonly EsdEngine _engine = new EsdEngine();
         private double _pulsePhase;
@@ -285,20 +285,6 @@ namespace ZeroUI.Wpf.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEsdMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EsdMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZEsdMatrix instead.")]
-    public class EsdMatrix : ZEsdMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZEsdMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroEsdMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZEsdMatrix instead.")]
-    public class ZeroEsdMatrix : ZEsdMatrix { }
-
-    #endregion
+#endregion
 
 }

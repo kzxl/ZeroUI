@@ -188,9 +188,4 @@ namespace ZeroUI.Wpf.Documents
         }
     }
 
-    [Obsolete("CodeEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZCodeEditor instead.")]
-    public class CodeEditor : ZCodeEditor { }
-
-    [Obsolete("ZeroCodeEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZCodeEditor instead.")]
-    public class ZeroCodeEditor : ZCodeEditor { }
 }

@@ -27,8 +27,4 @@ namespace ZeroUI.Wpf.Charts
         }
     }
 
-    [Obsolete("ZeroMiniChart is deprecated and will be removed in 5 release cycles. Please migrate to ZMiniChart instead.")]
-    public class ZeroMiniChart : ZMiniChart
-    {
-    }
 }

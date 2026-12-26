@@ -359,30 +359,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="TimeEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroTimePicker is deprecated. Use TimeEdit instead.")]
-    public class ZeroTimePicker : TimeEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TimeEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeEdit instead.")]
-    public class TimeEdit : ZTimeEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTimeEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeEdit instead.")]
-    public class ZeroTimeEdit : ZTimeEdit { }
-
-    #endregion
+#endregion
 
 }

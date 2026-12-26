@@ -13,7 +13,7 @@ namespace ZeroUI.Wpf.Bms
     /// Central Chiller Plant schematic visualizer for WPF.
     /// Renders chillers, cooling towers, and live thermodynamic efficiency metrics (COP and kW/Ton).
     /// </summary>
-    public class ZChillerPlant : ZeroWpfVisualBase
+    public class ZChillerPlant : WpfVisualBase
     {
         private readonly ChillerPlantEngine _engine = new ChillerPlantEngine();
         private string _plantTitle = "Central Utility Plant";
@@ -205,20 +205,6 @@ namespace ZeroUI.Wpf.Bms
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChillerPlant"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChillerPlant is deprecated and will be removed in 5 release cycles. Please migrate to ZChillerPlant instead.")]
-    public class ChillerPlant : ZChillerPlant { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZChillerPlant"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroChillerPlant is deprecated and will be removed in 5 release cycles. Please migrate to ZChillerPlant instead.")]
-    public class ZeroChillerPlant : ZChillerPlant { }
-
-    #endregion
+#endregion
 
 }

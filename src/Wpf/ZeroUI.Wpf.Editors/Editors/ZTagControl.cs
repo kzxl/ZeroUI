@@ -222,30 +222,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="TagControl"/>.
-    /// </summary>
-    [Obsolete("ZeroTag is deprecated. Use TagControl instead.")]
-    public class ZeroTag : TagControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTagControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TagControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTagControl instead.")]
-    public class TagControl : ZTagControl { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTagControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTagControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTagControl instead.")]
-    public class ZeroTagControl : ZTagControl { }
-
-    #endregion
+#endregion
 
 }

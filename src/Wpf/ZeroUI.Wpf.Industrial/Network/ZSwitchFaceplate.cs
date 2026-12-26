@@ -17,7 +17,7 @@ namespace ZeroUI.Wpf.Network
     /// Ethernet packet burst activity LED blinking, speed-differentiated link indicators,
     /// and zero-allocation hardware drawing.
     /// </summary>
-    public class ZSwitchFaceplate : ZeroWpfVisualBase
+    public class ZSwitchFaceplate : WpfVisualBase
     {
         #region Dependency Properties
 
@@ -538,20 +538,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSwitchFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SwitchFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZSwitchFaceplate instead.")]
-    public class SwitchFaceplate : ZSwitchFaceplate { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSwitchFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSwitchFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZSwitchFaceplate instead.")]
-    public class ZeroSwitchFaceplate : ZSwitchFaceplate { }
-
-    #endregion
+#endregion
 
 }

@@ -353,8 +353,4 @@ namespace ZeroUI.Wpf.Navigation
         }
     }
 
-    [Obsolete("ZeroTreeView is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeView instead.")]
-    public class ZeroTreeView : ZTreeView
-    {
-    }
 }

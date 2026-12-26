@@ -593,11 +593,11 @@ namespace ZeroUI.Samples.WpfDemo
                     {
                         _simTaktSeconds = 300;
                         _simCycles++;
-                        CycleCounterDisplay.ValueText = $"{_simCycles}";
+                        CycleCounterDisplay.Value = $"{_simCycles}";
                     }
                     int min = _simTaktSeconds / 60;
                     int sec = _simTaktSeconds % 60;
-                    TaktTimerDisplay.ValueText = $"{min:00}:{sec:00}";
+                    TaktTimerDisplay.Value = $"{min:00}:{sec:00}";
                 }
 
                 // Random yellow warning alert on andon tower
@@ -724,7 +724,7 @@ namespace ZeroUI.Samples.WpfDemo
         private void BtnReloadStatsDemo_Click(object sender, RoutedEventArgs e)
         {
             SetupStatisticalCharts();
-            ToastNotification.Info(this, "Regenerated sample datasets for Histogram, Scatter, Sunburst, and Lollipop charts.");
+            ZToastNotification.Info(this, "Regenerated sample datasets for Histogram, Scatter, Sunburst, and Lollipop charts.");
         }
 
         private void ComboSkinSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -1358,12 +1358,12 @@ namespace ZeroUI.Samples.WpfDemo
 
         #region Dock Manager & P&ID Diagram Setup
 
-        private DiagramCanvas? _diagramCanvas;
+        private ZDiagramCanvas? _diagramCanvas;
 
         private void SetupDockAndDiagram()
         {
             // Left Toolbox Panel
-            var leftPanel = new DockPanelControl { Title = "Toolbox & Asset Library", DockPosition = DockPosition.Left, PanelKey = "ToolboxPanel" };
+            var leftPanel = new ZDockPanelControl { Title = "Toolbox & Asset Library", DockPosition = DockPosition.Left, PanelKey = "ToolboxPanel" };
             var toolboxStack = new StackPanel { Margin = new Thickness(12) };
             toolboxStack.Children.Add(new TextBlock { Text = "📐 Process Library", FontWeight = FontWeights.Bold, Foreground = ZeroWpfTheme.TextPrimary, Margin = new Thickness(0, 0, 0, 8) });
             toolboxStack.Children.Add(new TextBlock { Text = "• Primary Buffer Tank (TK-101)\n• Centrifugal Feed Pump (P-201)\n• Proportional Control Valve (XV-301)\n• Exothermic Reactor Vessel (RX-401)\n• RTD Temperature Sensor (TE-501)", Foreground = ZeroWpfTheme.TextSecondary, LineHeight = 20 });
@@ -1371,13 +1371,13 @@ namespace ZeroUI.Samples.WpfDemo
             DemoDockManager.AddPanel(leftPanel);
 
             // Center Document: DiagramCanvas
-            var centerDoc = new DockPanelControl { Title = "P&ID Process Diagram Loop", DockPosition = DockPosition.Document, PanelKey = "DiagramDoc" };
-            _diagramCanvas = new DiagramCanvas();
+            var centerDoc = new ZDockPanelControl { Title = "P&ID Process Diagram Loop", DockPosition = DockPosition.Document, PanelKey = "DiagramDoc" };
+            _diagramCanvas = new ZDiagramCanvas();
             centerDoc.Content = _diagramCanvas;
             DemoDockManager.AddPanel(centerDoc);
 
             // Bottom Output Panel
-            var bottomPanel = new DockPanelControl { Title = "Output & Fieldbus Telemetry", DockPosition = DockPosition.Bottom, PanelKey = "OutputPanel" };
+            var bottomPanel = new ZDockPanelControl { Title = "Output & Fieldbus Telemetry", DockPosition = DockPosition.Bottom, PanelKey = "OutputPanel" };
             var outputBox = new TextBox
             {
                 IsReadOnly = true,
@@ -1392,7 +1392,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoDockManager.AddPanel(bottomPanel);
 
             // Right Properties Panel
-            var rightPanel = new DockPanelControl { Title = "Node Inspector", DockPosition = DockPosition.Right, PanelKey = "InspectorPanel" };
+            var rightPanel = new ZDockPanelControl { Title = "Node Inspector", DockPosition = DockPosition.Right, PanelKey = "InspectorPanel" };
             var rightStack = new StackPanel { Margin = new Thickness(12) };
             var lblInspector = new TextBlock { Text = "Select a diagram node to inspect parameters", TextWrapping = TextWrapping.Wrap, Foreground = ZeroWpfTheme.TextMuted };
             rightStack.Children.Add(lblInspector);
@@ -1457,7 +1457,7 @@ namespace ZeroUI.Samples.WpfDemo
         private void BtnSaveDockLayout_Click(object sender, RoutedEventArgs e)
         {
             _savedWpfDockLayout = DemoDockManager.SaveLayoutToJson();
-            ToastNotification.Success(this, "Dock layout configuration saved to JSON.", 3000);
+            ZToastNotification.Success(this, "Dock layout configuration saved to JSON.", 3000);
         }
 
         private void BtnRestoreDockLayout_Click(object sender, RoutedEventArgs e)
@@ -1465,11 +1465,11 @@ namespace ZeroUI.Samples.WpfDemo
             if (!string.IsNullOrEmpty(_savedWpfDockLayout))
             {
                 DemoDockManager.RestoreLayoutFromJson(_savedWpfDockLayout);
-                ToastNotification.Success(this, "Dock layout restored from JSON configuration.", 3000);
+                ZToastNotification.Success(this, "Dock layout restored from JSON configuration.", 3000);
             }
             else
             {
-                ToastNotification.Warning(this, "No saved layout state found. Please click 'Save Layout' first.", 3500);
+                ZToastNotification.Warning(this, "No saved layout state found. Please click 'Save Layout' first.", 3500);
             }
         }
 
@@ -1745,7 +1745,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoGridLookup.SetDataSource(sampleMaterials);
             DemoGridLookup.ProcessNewValue += (s, e) =>
             {
-                ToastNotification.Success(this, $"Quick Add requested for new material: {e.DisplayText}");
+                ZToastNotification.Success(this, $"Quick Add requested for new material: {e.DisplayText}");
                 e.Handled = true;
             };
 
@@ -1757,7 +1757,7 @@ namespace ZeroUI.Samples.WpfDemo
             {
                 if (DemoSearchLookup.EditValue is DemoProduct prod)
                 {
-                    ToastNotification.Info(this, $"SearchLookUpEdit selected: {prod.Name} ({prod.Code})");
+                    ZToastNotification.Info(this, $"ZSearchLookUpEdit selected: {prod.Name} ({prod.Code})");
                 }
             };
 
@@ -1788,7 +1788,7 @@ namespace ZeroUI.Samples.WpfDemo
             };
 
             // 6. Setup ZeroWizard
-            var p1 = new WizardPage
+            var p1 = new ZWizardPage
             {
                 Title = "1. Work Order Parameters",
                 Subtitle = "Specify manufacturing lot code, scheduled unit quota, and line assignment.",
@@ -1799,7 +1799,7 @@ namespace ZeroUI.Samples.WpfDemo
             p1Stack.Children.Add(new TextBlock { Text = "Line: SMT Robotic Cell A  |  Operator: OP-492  |  Target: 2,500 Units", FontSize = 12, Foreground = ZeroWpfTheme.TextSecondary });
             p1.Content = p1Stack;
 
-            var p2 = new WizardPage
+            var p2 = new ZWizardPage
             {
                 Title = "2. Material Feeder Verification",
                 Subtitle = "Verify electronic reel lot barcodes and feeder reel alignment.",
@@ -1811,7 +1811,7 @@ namespace ZeroUI.Samples.WpfDemo
             p2Stack.Children.Add(new TextBlock { Text = "Feeder 03: MCU-STM32F4 (Tray #12) - OK", FontSize = 12, Foreground = ZeroWpfTheme.SuccessAccent });
             p2.Content = p2Stack;
 
-            var p3 = new WizardPage
+            var p3 = new ZWizardPage
             {
                 Title = "3. Quality & Safety Sign-Off",
                 Subtitle = "Inspect optical safety interlocks and electronic authorization signature.",
@@ -1827,7 +1827,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoInlineWizard.Pages.Add(p3);
             DemoInlineWizard.Finished += (s, e) =>
             {
-                ToastNotification.Success(this, "Production Order WO-2026-904 successfully launched!");
+                ZToastNotification.Success(this, "Production Order WO-2026-904 successfully launched!");
             };
 
             // 7. Setup BoxPlotChart
@@ -1964,14 +1964,14 @@ namespace ZeroUI.Samples.WpfDemo
             DemoRangeControl.SelectedStartDate = new DateTime(2026, 1, 1);
             DemoRangeControl.SelectedEndDate = new DateTime(2026, 12, 31);
             UpdateRangeReadout();
-            ToastNotification.Info(this, "RangeControl reset to full 2026 timeline.");
+            ZToastNotification.Info(this, "ZRangeControl reset to full 2026 timeline.");
         }
 
         private void BtnApplyFilter_Click(object sender, RoutedEventArgs e)
         {
             string sql = DemoFilterControl.RootGroup.ToSqlWhere();
             TxtGeneratedSql.Text = sql;
-            ToastNotification.Info(this, "Filter Criteria Compiled: " + sql);
+            ZToastNotification.Info(this, "Filter Criteria Compiled: " + sql);
         }
 
         private void BtnResetFilter_Click(object sender, RoutedEventArgs e)
@@ -1980,32 +1980,32 @@ namespace ZeroUI.Samples.WpfDemo
             DemoFilterControl.RootGroup.AddCondition("Status", FilterComparisonOperator.Equals, "Active");
             DemoFilterControl.RebuildTreeUI();
             TxtGeneratedSql.Text = DemoFilterControl.RootGroup.ToSqlWhere();
-            ToastNotification.Info(this, "Filter criteria reset to default.");
+            ZToastNotification.Info(this, "Filter criteria reset to default.");
         }
 
         private void BtnToastSuccess_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Success(this, "Production batch #8091 successfully released to shopfloor.");
+            ZToastNotification.Success(this, "Production batch #8091 successfully released to shopfloor.");
         }
 
         private void BtnToastInfo_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Info(this, "PLC connection synchronized at 10 ms cycle (Modbus TCP).");
+            ZToastNotification.Info(this, "PLC connection synchronized at 10 ms cycle (Modbus TCP).");
         }
 
         private void BtnToastWarning_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).");
+            ZToastNotification.Warning(this, "Thermal threshold approaching USL warning limit (82.5°C).");
         }
 
         private void BtnToastError_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!");
+            ZToastNotification.Error(this, "Emergency Stop circuit tripped on Conveyor CV-401!");
         }
 
         private void BtnToastAlarm_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Alarm(this, "Critical: High-temperature limit exceeded on Exothermic Reactor RX-401 (94.8°C)!", 4000);
+            ZToastNotification.Alarm(this, "Critical: High-temperature limit exceeded on Exothermic Reactor RX-401 (94.8°C)!", 4000);
         }
 
         private void ComboDeliveryMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -2015,7 +2015,7 @@ namespace ZeroUI.Samples.WpfDemo
                 ToastStackManager.DeliveryMode = mode;
                 if (IsLoaded)
                 {
-                    ToastNotification.Info(this, $"Notification delivery mode switched to: {mode}");
+                    ZToastNotification.Info(this, $"Notification delivery mode switched to: {mode}");
                 }
             }
         }
@@ -2036,7 +2036,7 @@ namespace ZeroUI.Samples.WpfDemo
                 ToastType.Alarm,
                 onClick: () =>
                 {
-                    ToastNotification.Info(this, "Operator activated window via Windows Action Center notification.");
+                    ZToastNotification.Info(this, "Operator activated window via Windows Action Center notification.");
                 });
         }
 
@@ -2044,13 +2044,13 @@ namespace ZeroUI.Samples.WpfDemo
         {
             DemoD3DCanvas.IsRenderingActive = !DemoD3DCanvas.IsRenderingActive;
             BtnToggleD3D.Content = DemoD3DCanvas.IsRenderingActive ? "⏸️ Pause GPU" : "▶️ Resume GPU";
-            ToastNotification.Info(this, DemoD3DCanvas.IsRenderingActive ? "DirectX 11 GPU rendering active (60-144 FPS)." : "DirectX 11 GPU rendering paused.");
+            ZToastNotification.Info(this, DemoD3DCanvas.IsRenderingActive ? "DirectX 11 GPU rendering active (60-144 FPS)." : "DirectX 11 GPU rendering paused.");
         }
 
         private void BtnTriggerD3DFrame_Click(object sender, RoutedEventArgs e)
         {
             DemoD3DCanvas.RenderCurrentFrame();
-            ToastNotification.Success(this, "Direct3D 11 GPU frame rendered & composited via D3DImage.");
+            ZToastNotification.Success(this, "Direct3D 11 GPU frame rendered & composited via D3DImage.");
         }
 
         private void BtnD3DStream1M_Click(object sender, RoutedEventArgs e)
@@ -2075,7 +2075,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoD3DCanvas.SetData(data);
             sw.Stop();
 
-            ToastNotification.Success(this, $"Streamed 1,000,000 points to GPU with MinMax Decimation in {sw.ElapsedMilliseconds} ms.");
+            ZToastNotification.Success(this, $"Streamed 1,000,000 points to GPU with MinMax Decimation in {sw.ElapsedMilliseconds} ms.");
         }
 
         private void BtnD3DStream100kLttb_Click(object sender, RoutedEventArgs e)
@@ -2096,7 +2096,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoD3DCanvas.SetData(data);
             sw.Stop();
 
-            ToastNotification.Success(this, $"Streamed 100,000 points to GPU with LTTB Decimation in {sw.ElapsedMilliseconds} ms.");
+            ZToastNotification.Success(this, $"Streamed 100,000 points to GPU with LTTB Decimation in {sw.ElapsedMilliseconds} ms.");
         }
 
         private void BtnD3DOscilloscope_Click(object sender, RoutedEventArgs e)
@@ -2104,7 +2104,7 @@ namespace ZeroUI.Samples.WpfDemo
             DemoD3DCanvas.SetData((float[]?)null);
             DemoD3DCanvas.EnableWaveformDemo = true;
             DemoD3DCanvas.TraceColor = System.Windows.Media.Color.FromRgb(0x00, 0xE5, 0xFF); // Neon cyan
-            ToastNotification.Info(this, "Switched to interactive animated multi-frequency oscilloscope demo.");
+            ZToastNotification.Info(this, "Switched to interactive animated multi-frequency oscilloscope demo.");
         }
 
         #region Automatic Render Optimizer Handlers
@@ -2146,7 +2146,7 @@ namespace ZeroUI.Samples.WpfDemo
             SliderGlow.Value = 0;
             CmbBatchCount.SelectedIndex = 0;
             CmbOptimizerMode.SelectedIndex = 0;
-            ToastNotification.Info(this, "Preset applied: Flat UI (Labels + Buttons). Routed to pure CPU DirectWrite!");
+            ZToastNotification.Info(this, "Preset applied: Flat UI (Labels + Buttons). Routed to pure CPU DirectWrite!");
         }
 
         private void BtnPresetElevated_Click(object sender, RoutedEventArgs e)
@@ -2156,7 +2156,7 @@ namespace ZeroUI.Samples.WpfDemo
             SliderGlow.Value = 0;
             CmbBatchCount.SelectedIndex = 0;
             CmbOptimizerMode.SelectedIndex = 0;
-            ToastNotification.Success(this, "Preset applied: Elevated Glass Card. Routed to Hybrid (GPU SDF Shadow + CPU subpixel text)!");
+            ZToastNotification.Success(this, "Preset applied: Elevated Glass Card. Routed to Hybrid (GPU SDF Shadow + CPU subpixel text)!");
         }
 
         private void BtnPresetNeon_Click(object sender, RoutedEventArgs e)
@@ -2166,7 +2166,7 @@ namespace ZeroUI.Samples.WpfDemo
             SliderGlow.Value = 1.0;
             CmbBatchCount.SelectedIndex = 0;
             CmbOptimizerMode.SelectedIndex = 0;
-            ToastNotification.Success(this, "Preset applied: Cyberpunk Neon Bloom. Routed to Live GPU NeonGlowSdf shader!");
+            ZToastNotification.Success(this, "Preset applied: Cyberpunk Neon Bloom. Routed to Live GPU NeonGlowSdf shader!");
         }
 
         private void BtnPresetBatch_Click(object sender, RoutedEventArgs e)
@@ -2176,14 +2176,14 @@ namespace ZeroUI.Samples.WpfDemo
             SliderGlow.Value = 0;
             CmbBatchCount.SelectedIndex = 3; // 32 Cards
             CmbOptimizerMode.SelectedIndex = 0;
-            ToastNotification.Success(this, "Preset applied: 32x Batched Cards. Routed to 9-Slice Atlas (95% draw calls saved)!");
+            ZToastNotification.Success(this, "Preset applied: 32x Batched Cards. Routed to 9-Slice Atlas (95% draw calls saved)!");
         }
 
         private void BtnFlushAtlas_Click(object sender, RoutedEventArgs e)
         {
             ZeroUI.Core.Rendering.Optimizer.ZeroShadowAtlas.Clear();
             UpdateAtlasTelemetry();
-            ToastNotification.Info(this, "9-Slice Shadow Atlas cache cleared.");
+            ZToastNotification.Info(this, "9-Slice Shadow Atlas cache cleared.");
         }
 
         private void UpdateOptimizerState()
@@ -2255,7 +2255,7 @@ namespace ZeroUI.Samples.WpfDemo
             int extra = Math.Min(count - 1, 30);
             for (int i = 0; i < extra; i++)
             {
-                var card = new ZeroUI.Wpf.Rendering.Optimizer.ZeroOptimizedCard
+                var card = new ZeroUI.Wpf.Rendering.Optimizer.ZOptimizedCard
                 {
                     Width = 260,
                     Height = 140,
@@ -2341,7 +2341,7 @@ namespace ZeroUI.Samples.WpfDemo
 
         private void BtnShowModalConfirm_Click(object sender, RoutedEventArgs e)
         {
-            bool confirmed = ModalDialog.Confirm(this,
+            bool confirmed = ZModalDialog.Confirm(this,
                 "Confirm Batch Release",
                 "Are you sure you want to dispatch Batch WO-2026-904 to Robotic Workcell A? All feeder allocations and safety interlocks have been verified.",
                 "Release Batch",
@@ -2349,11 +2349,11 @@ namespace ZeroUI.Samples.WpfDemo
 
             if (confirmed)
             {
-                ToastNotification.Success(this, "Batch dispatched successfully to manufacturing line!");
+                ZToastNotification.Success(this, "Batch dispatched successfully to manufacturing line!");
             }
             else
             {
-                ToastNotification.Warning(this, "Dispatch cancelled by operator.");
+                ZToastNotification.Warning(this, "Dispatch cancelled by operator.");
             }
         }
 
@@ -2377,19 +2377,19 @@ namespace ZeroUI.Samples.WpfDemo
             BtnToggleLoto.Content = _isLotoActive ? "🔓 Release OSHA LOTO" : "🔒 Toggle OSHA LOTO";
             if (_isLotoActive)
             {
-                ToastNotification.Alarm(this, "OSHA LOTO Padlock applied to Pump P-101A and Valve XV-101!", 4000);
+                ZToastNotification.Alarm(this, "OSHA LOTO Padlock applied to Pump P-101A and Valve XV-101!", 4000);
             }
             else
             {
-                ToastNotification.Success(this, "OSHA LOTO Padlock removed. System clear for operation.");
+                ZToastNotification.Success(this, "OSHA LOTO Padlock removed. System clear for operation.");
             }
         }
 
         private void BtnTunePid_Click(object sender, RoutedEventArgs e)
         {
             var screenPoint = PointToScreen(new Point(Math.Max(50, ActualWidth - 420), 100));
-            PidFlyout.ShowFlyout(this, screenPoint, "PIC-101", "Boiler Steam Header Pressure");
-            ToastNotification.Info(this, "PID Faceplate activated. Live 60 FPS loop tuning active.");
+            ZPidFlyout.ShowFlyout(this, screenPoint, "PIC-101", "Boiler Steam Header Pressure");
+            ZToastNotification.Info(this, "PID Faceplate activated. Live 60 FPS loop tuning active.");
         }
 
         private void BtnToggleCrosshair_Click(object sender, RoutedEventArgs e)
@@ -2398,7 +2398,7 @@ namespace ZeroUI.Samples.WpfDemo
             AreaChart.InvalidateVisual();
             BarChart.CrosshairMode = AreaChart.CrosshairMode;
             BarChart.InvalidateVisual();
-            ToastNotification.Info(this, $"Crosshair HUD mode: {AreaChart.CrosshairMode}");
+            ZToastNotification.Info(this, $"Crosshair HUD mode: {AreaChart.CrosshairMode}");
         }
 
         private void BtnToggleSpcBelts_Click(object sender, RoutedEventArgs e)
@@ -2407,7 +2407,7 @@ namespace ZeroUI.Samples.WpfDemo
             AreaChart.InvalidateVisual();
             BarChart.EnableSpcBelts = AreaChart.EnableSpcBelts;
             BarChart.InvalidateVisual();
-            ToastNotification.Info(this, AreaChart.EnableSpcBelts ? "SPC 3σ Limit Belts (UCL, CL, LCL) enabled." : "SPC 3σ Limit Belts hidden.");
+            ZToastNotification.Info(this, AreaChart.EnableSpcBelts ? "SPC 3σ Limit Belts (UCL, CL, LCL) enabled." : "SPC 3σ Limit Belts hidden.");
         }
 
         #endregion
@@ -2422,17 +2422,17 @@ namespace ZeroUI.Samples.WpfDemo
 
         private void BtnDrawerDispatch_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Success(this, $"Express dispatch requested for {DrawerItemCode.Text} ({DrawerQuantity.Text})!");
+            ZToastNotification.Success(this, $"Express dispatch requested for {DrawerItemCode.Text} ({DrawerQuantity.Text})!");
         }
 
         private void BtnDrawerPrintLabel_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Info(this, $"Print job queued for lot {DrawerLotNumber.Text} on Zebra Thermal Printer.");
+            ZToastNotification.Info(this, $"Print job queued for lot {DrawerLotNumber.Text} on Zebra Thermal Printer.");
         }
 
         private void BtnDrawerAuditLog_Click(object sender, RoutedEventArgs e)
         {
-            ToastNotification.Info(this, $"Audit trail verified: All quality check gates passed for {DrawerItemCode.Text}.");
+            ZToastNotification.Info(this, $"Audit trail verified: All quality check gates passed for {DrawerItemCode.Text}.");
         }
 
         private void UpdateWpfDrawerSelection()
@@ -2510,18 +2510,18 @@ namespace ZeroUI.Samples.WpfDemo
 
         private void OnLaunchZeroWindowClicked(object sender, RoutedEventArgs e)
         {
-            var win = new ZeroWindow
+            var win = new ZWindow
             {
-                Title = "ZeroWindow ⚡ Frameless Chrome Demo",
+                Title = "ZWindow ⚡ Frameless Chrome Demo",
                 Width = 640,
                 Height = 420,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Owner = this
             };
 
-            var titleBar = new ZeroTitleBar
+            var titleBar = new ZTitleBar
             {
-                Title = "ZeroWindow ⚡ Frameless Demo"
+                Title = "ZWindow ⚡ Frameless Demo"
             };
 
             var rootGrid = new Grid();
@@ -2534,7 +2534,7 @@ namespace ZeroUI.Samples.WpfDemo
             var contentPanel = new StackPanel { Margin = new Thickness(24) };
             contentPanel.Children.Add(new TextBlock
             {
-                Text = "Modern Frameless ZeroWindow Architecture",
+                Text = "Modern Frameless ZWindow Architecture",
                 FontSize = 16,
                 FontWeight = FontWeights.Bold,
                 Margin = new Thickness(0, 0, 0, 8)
@@ -2665,19 +2665,19 @@ namespace ZeroUI.Samples.WpfDemo
                 ZeroUI.Wpf.Design.Metadata.ZeroWpfMetadataProvider.Register();
                 PopulateDesignMockData();
                 TxtDesignCodeSnippet.Text = @"<!-- ZeroUI WPF Design-Time Telemetry Grid -->
-<datagrid:ZeroGridControl x:Name=""TelemetryGrid""
+<datagrid:ZGrid x:Name=""TelemetryGrid""
                           ShowAutoFilterRow=""True""
                           ShowGroupPanel=""True""
                           d:DataContext=""{d:DesignInstance Type=mock:DesignTelemetryRecord, IsDesignTimeCreatable=True}"">
-    <datagrid:ZeroGridControl.Columns>
+    <datagrid:ZGrid.Columns>
         <datagrid:ZeroColumn FieldName=""Id"" HeaderText=""ID"" Width=""60"" Alignment=""Right"" />
         <datagrid:ZeroColumn FieldName=""TagName"" HeaderText=""Tag Name"" Width=""140"" Alignment=""Left"" />
         <datagrid:ZeroColumn FieldName=""Value"" HeaderText=""Process Value"" Width=""120"" Alignment=""Right"" FormatString=""N2"" />
         <datagrid:ZeroColumn FieldName=""Unit"" HeaderText=""Eng Unit"" Width=""80"" Alignment=""Center"" />
         <datagrid:ZeroColumn FieldName=""Status"" HeaderText=""Health Status"" Width=""100"" Alignment=""Center"" />
         <datagrid:ZeroColumn FieldName=""Timestamp"" HeaderText=""Last Sample"" Width=""160"" Alignment=""Left"" />
-    </datagrid:ZeroGridControl.Columns>
-</datagrid:ZeroGridControl>";
+    </datagrid:ZGrid.Columns>
+</datagrid:ZGrid>";
             }
             catch { }
         }
@@ -2712,7 +2712,7 @@ namespace ZeroUI.Samples.WpfDemo
             }
             else
             {
-                _gridAdorner = new ZeroUI.Wpf.Design.Adorners.DesignOverlayAdorner(DesignSampleGrid, "ZeroGridControl (d:DataContext Active)");
+                _gridAdorner = new ZeroUI.Wpf.Design.Adorners.DesignOverlayAdorner(DesignSampleGrid, "ZGrid (d:DataContext Active)");
                 layer.Add(_gridAdorner);
                 _isAdornerVisible = true;
             }

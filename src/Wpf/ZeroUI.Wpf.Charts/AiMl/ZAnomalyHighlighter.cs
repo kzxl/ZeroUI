@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZAnomalyHighlighter instead.")]
-    public class ZeroAnomalyHighlighter : ZAnomalyHighlighter { }
 }

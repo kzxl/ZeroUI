@@ -269,30 +269,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => UpdateThemeColors(isFocused: _innerBox.IsFocused);
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="SearchControl"/>.
-    /// </summary>
-    [Obsolete("ZeroSearchBox is deprecated. Use SearchControl instead.")]
-    public class ZeroSearchBox : SearchControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SearchControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchControl instead.")]
-    public class SearchControl : ZSearchControl { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSearchControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchControl instead.")]
-    public class ZeroSearchControl : ZSearchControl { }
-
-    #endregion
+#endregion
 
 }

@@ -291,33 +291,8 @@ namespace ZeroUI.Wpf.Industrial
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="RadialGauge"/>.
-    /// </summary>
-    [Obsolete("ZeroGauge is deprecated. Use RadialGauge instead.")]
-    public class ZeroGauge : RadialGauge
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadialGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadialGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZRadialGauge instead.")]
-    public class RadialGauge : ZRadialGauge
-    {
-        internal new string FormatValue(double val) => base.FormatValue(val);
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadialGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRadialGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZRadialGauge instead.")]
-    public class ZeroRadialGauge : ZRadialGauge { }
-
-    #endregion
+#endregion
 
 }

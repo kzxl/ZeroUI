@@ -156,20 +156,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLedTower"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LedTower is deprecated and will be removed in 5 release cycles. Please migrate to ZLedTower instead.")]
-    public class LedTower : ZLedTower { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLedTower"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLedTower is deprecated and will be removed in 5 release cycles. Please migrate to ZLedTower instead.")]
-    public class ZeroLedTower : ZLedTower { }
-
-    #endregion
+#endregion
 
 }

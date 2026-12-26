@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Xunit;
 using ZeroUI.Core.Industrial;
-using WpfSevenSegment = ZeroUI.Wpf.Industrial.SevenSegment;
+using WpfSevenSegment = ZeroUI.Wpf.Industrial.ZSevenSegment;
 using WinFormsSevenSegment = ZeroUI.WinForms.Industrial.ZSevenSegment;
 
 namespace ZeroUI.Desktop.Tests
@@ -67,29 +67,21 @@ namespace ZeroUI.Desktop.Tests
         }
 
         [Fact]
-        public void WpfBackwardCompatibilityShims_PreserveLegacyCallers()
+        public void WpfSevenSegment_CanonicalProperties_RoundTripCleanly()
         {
             StaTestRunner.Run(() =>
             {
                 var wpf = new WpfSevenSegment();
 
-#pragma warning disable CS0618 // Type or member is obsolete
-                // Test ValueText forwards to Value
-                wpf.ValueText = "8888";
+                wpf.Value = "8888";
                 Assert.Equal("8888", wpf.Value);
-                Assert.Equal("8888", wpf.ValueText);
 
-                // Test Title forwards to Unit
-                wpf.Title = "RPM";
+                wpf.Unit = "RPM";
                 Assert.Equal("RPM", wpf.Unit);
-                Assert.Equal("RPM", wpf.Title);
 
-                // Test LedColor forwards to SegmentColor
                 var cyan = System.Windows.Media.Color.FromRgb(56, 189, 248);
-                wpf.LedColor = cyan;
+                wpf.SegmentColor = cyan;
                 Assert.Equal(cyan, wpf.SegmentColor);
-                Assert.Equal(cyan, wpf.LedColor);
-#pragma warning restore CS0618
             });
         }
 

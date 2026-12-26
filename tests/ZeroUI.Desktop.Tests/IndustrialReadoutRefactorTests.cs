@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 using Xunit;
-using WpfLinearGauge = ZeroUI.Wpf.Industrial.LinearGauge;
+using WpfLinearGauge = ZeroUI.Wpf.Industrial.ZLinearGauge;
 using WinFormsLinearGauge = ZeroUI.WinForms.Industrial.ZLinearGauge;
 using WinFormsProductionCounter = ZeroUI.WinForms.Industrial.ZProductionCounter;
 using WinFormsCircularGauge = ZeroUI.WinForms.Industrial.ZCircularGauge;

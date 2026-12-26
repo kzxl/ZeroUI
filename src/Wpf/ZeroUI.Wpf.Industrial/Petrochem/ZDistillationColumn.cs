@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Petrochem
     /// Visualizes vertical pressure vessel shell, tray-by-tray temperature/pressure gradients,
     /// overhead condenser &amp; reflux drum balance, thermosiphon reboiler loop, and vapor flooding/weeping risk.
     /// </summary>
-    public class ZDistillationColumn : ZeroWpfVisualBase
+    public class ZDistillationColumn : WpfVisualBase
     {
         private readonly DistillationEngine _engine = new DistillationEngine();
         private double _animationPhase;
@@ -305,20 +305,6 @@ namespace ZeroUI.Wpf.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDistillationColumn"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DistillationColumn is deprecated and will be removed in 5 release cycles. Please migrate to ZDistillationColumn instead.")]
-    public class DistillationColumn : ZDistillationColumn { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDistillationColumn"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDistillationColumn is deprecated and will be removed in 5 release cycles. Please migrate to ZDistillationColumn instead.")]
-    public class ZeroDistillationColumn : ZDistillationColumn { }
-
-    #endregion
+#endregion
 
 }

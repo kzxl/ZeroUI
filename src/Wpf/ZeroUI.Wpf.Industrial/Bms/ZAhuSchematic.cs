@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Bms
     /// Renders mixing dampers, filters, coils, and supply fans with real-time rotating blades,
     /// airflow vectors, and static pressure badges.
     /// </summary>
-    public class ZAhuSchematic : ZeroWpfVisualBase
+    public class ZAhuSchematic : WpfVisualBase
     {
         private readonly AhuEngine _engine = new AhuEngine();
         private string _unitTag = "AHU-01";
@@ -375,20 +375,6 @@ namespace ZeroUI.Wpf.Bms
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAhuSchematic"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AhuSchematic is deprecated and will be removed in 5 release cycles. Please migrate to ZAhuSchematic instead.")]
-    public class AhuSchematic : ZAhuSchematic { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAhuSchematic"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAhuSchematic is deprecated and will be removed in 5 release cycles. Please migrate to ZAhuSchematic instead.")]
-    public class ZeroAhuSchematic : ZAhuSchematic { }
-
-    #endregion
+#endregion
 
 }

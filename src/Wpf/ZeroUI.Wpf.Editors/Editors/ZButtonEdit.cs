@@ -114,7 +114,7 @@ namespace ZeroUI.Wpf.Editors
     /// Universal action slot text editor with configurable left and right embedded action buttons.
     /// Provides built-in support for File/Folder pickers, clipboard copy, and 1-click clear.
     /// </summary>
-    public class ZButtonEdit : TextEdit
+    public class ZButtonEdit : ZTextBox
     {
         public static readonly DependencyProperty FileFilterProperty =
             DependencyProperty.Register(
@@ -254,20 +254,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZButtonEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ButtonEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZButtonEdit instead.")]
-    public class ButtonEdit : ZButtonEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZButtonEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroButtonEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZButtonEdit instead.")]
-    public class ZeroButtonEdit : ZButtonEdit { }
-
-    #endregion
+#endregion
 
 }

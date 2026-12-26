@@ -11,7 +11,7 @@ namespace ZeroUI.Wpf.Industrial.Workflow
     /// </summary>
     public class ZFacetedFilterBar : FrameworkElement
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Workflow.Facet> Facets { get; set; } public event EventHandler FilterChanged;
+        public System.Collections.Generic.List<ZeroUI.Core.Workflow.Facet> Facets { get; set; } public event EventHandler FilterChanged; protected virtual void OnFilterChanged(EventArgs e) => FilterChanged?.Invoke(this, e);
 
         public ZFacetedFilterBar()
         {
@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Workflow
         }
     }
 
-    [Obsolete("Use ZFacetedFilterBar instead.")]
-    public class ZeroFacetedFilterBar : ZFacetedFilterBar { }
 }

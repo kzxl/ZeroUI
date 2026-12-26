@@ -14,6 +14,7 @@ namespace ZeroUI.Wpf.Scheduler
         public WorkOrderViewMode ViewMode { get; set; }
 
         public event EventHandler? WorkOrderClicked;
+        protected virtual void OnWorkOrderClicked(EventArgs e) => WorkOrderClicked?.Invoke(this, e);
 
         public ZMaintenancePlanner()
         {
@@ -39,12 +40,6 @@ namespace ZeroUI.Wpf.Scheduler
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("MaintenancePlanner is deprecated and will be removed in 5 release cycles. Please migrate to ZMaintenancePlanner instead.")]
-    public class MaintenancePlanner : ZMaintenancePlanner { }
-
-    [Obsolete("ZeroMaintenancePlanner is deprecated. Please use ZMaintenancePlanner instead.")]
-    public class ZeroMaintenancePlanner : ZMaintenancePlanner { }
 }

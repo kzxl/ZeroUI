@@ -385,20 +385,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBulletChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BulletChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBulletChart instead.")]
-    public class BulletChart : ZBulletChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBulletChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBulletChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBulletChart instead.")]
-    public class ZeroBulletChart : ZBulletChart { }
-
-    #endregion
+#endregion
 
 }

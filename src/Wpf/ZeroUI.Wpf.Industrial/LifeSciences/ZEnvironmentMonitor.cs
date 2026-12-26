@@ -25,9 +25,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroEnvironmentMonitor is deprecated.")]
-    public class ZeroEnvironmentMonitor : ZEnvironmentMonitor { }
-
-    [Obsolete("EnvironmentMonitor is deprecated.")]
-    public class EnvironmentMonitor : ZEnvironmentMonitor { }
 }

@@ -312,11 +312,4 @@ namespace ZeroUI.Wpf.Theme
         }
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="SkinStudioDialog"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use SkinStudioDialog instead.")]
-    public class ZeroSkinStudioDialog : SkinStudioDialog
-    {
-    }
 }

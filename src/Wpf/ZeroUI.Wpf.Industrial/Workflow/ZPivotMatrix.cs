@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Workflow
         }
     }
 
-    [Obsolete("Use ZPivotMatrix instead.")]
-    public class ZeroPivotMatrix : ZPivotMatrix { }
 }

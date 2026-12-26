@@ -54,26 +54,11 @@ namespace ZeroUI.Wpf.Theme
         public static Style ZBadgeStyle => (Style)Dictionary[typeof(ZeroUI.Wpf.Feedback.ZBadge)];
         public static Style ZFlyoutStyle => (Style)Dictionary[typeof(ZeroUI.Wpf.Overlays.ZFlyout)];
 
-        [Obsolete("Use ZTitleBarStyle instead.")]
-        public static Style TitleBarStyle => ZTitleBarStyle;
-
-        [Obsolete("Use ZWindowStyle instead.")]
-        public static Style ChromeWindowStyle => ZWindowStyle;
-
-        [Obsolete("Use ZInfoBarStyle instead.")]
-        public static Style InfoBarStyle => ZInfoBarStyle;
-
-        [Obsolete("Use ZBadgeStyle instead.")]
-        public static Style BadgeStyle => ZBadgeStyle;
-
-        [Obsolete("Use ZFlyoutStyle instead.")]
-        public static Style FlyoutControlStyle => ZFlyoutStyle;
-
-        public static Style? ButtonEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.ButtonEdit");
+        public static Style? ButtonEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.ZButtonEdit");
         public static Style? PictureEditStyle => GetStyleByName("ZeroUI.Wpf.Media.ZPictureEdit");
-        public static Style? IPAddressEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.IPAddressEdit");
-        public static Style? RangeSliderStyle => GetStyleByName("ZeroUI.Wpf.Editors.RangeSlider");
-        public static Style? TokenEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.TokenEdit");
+        public static Style? IPAddressEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.ZIPAddressEdit");
+        public static Style? RangeSliderStyle => GetStyleByName("ZeroUI.Wpf.Editors.ZRangeSlider");
+        public static Style? TokenEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.ZTokenEdit");
 
         /// <summary>
         /// Dedicated <see cref="ZeroUI.Wpf.Editors.ZButton"/> style whose hover/pressed states preserve the variant styling.
@@ -102,22 +87,7 @@ namespace ZeroUI.Wpf.Theme
 
         #region Obsolete Styles
 
-        [Obsolete("Use TitleBarStyle instead.")]
-        public static Style ZeroTitleBarStyle => TitleBarStyle;
-
-        [Obsolete("Use ChromeWindowStyle instead.")]
-        public static Style ZeroWindowStyle => ChromeWindowStyle;
-
-        [Obsolete("Use InfoBarStyle instead.")]
-        public static Style ZeroInfoBarStyle => InfoBarStyle;
-
-        [Obsolete("Use BadgeStyle instead.")]
-        public static Style ZeroBadgeStyle => BadgeStyle;
-
-        [Obsolete("Use FlyoutControlStyle instead.")]
-        public static Style ZeroFlyoutStyle => FlyoutControlStyle;
-
-        #endregion
+#endregion
 
         public static void ApplyStyles(Application? app = null)
         {
@@ -976,13 +946,9 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type edit:ZTextEdit}"" BasedOn=""{StaticResource {x:Type edit:ZTextBox}}"" />
-    <Style TargetType=""{x:Type edit:ZeroTextBox}"" BasedOn=""{StaticResource {x:Type edit:ZTextBox}}"">
-        <Setter Property=""Height"" Value=""32"" />
-    </Style>
 
-    <!-- 11. ZERONUMERICBOX STYLE -->
-    <Style TargetType=""{x:Type edit:ZeroNumericBox}"">
+    <!-- 11. ZSPINEDIT STYLE -->
+    <Style TargetType=""{x:Type edit:ZSpinEdit}"">
         <Setter Property=""SnapsToDevicePixels"" Value=""True"" />
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
@@ -992,7 +958,7 @@ namespace ZeroUI.Wpf.Theme
         <Setter Property=""Height"" Value=""32"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:ZeroNumericBox}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZSpinEdit}"">
                     <Border x:Name=""boxBorder""
                             Background=""{TemplateBinding Background}""
                             BorderBrush=""{TemplateBinding BorderBrush}""
@@ -1146,9 +1112,6 @@ namespace ZeroUI.Wpf.Theme
         </Setter>
     </Style>
 
-    <Style TargetType=""{x:Type ind:GridCard}"" BasedOn=""{StaticResource {x:Type ind:ZGridCard}}"" />
-    <Style TargetType=""{x:Type ind:ZeroGridCard}"" BasedOn=""{StaticResource {x:Type ind:ZGridCard}}"" />
-    <Style TargetType=""{x:Type ind:ZeroCard}"" BasedOn=""{StaticResource {x:Type ind:ZGridCard}}"" />
 
     <!-- 16. PASSWORDBOX STYLE -->
     <Style TargetType=""{x:Type PasswordBox}"">
@@ -2088,8 +2051,6 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type layout:TitleBar}"" BasedOn=""{StaticResource {x:Type layout:ZTitleBar}}"" />
-    <Style TargetType=""{x:Type layout:ZeroTitleBar}"" BasedOn=""{StaticResource {x:Type layout:ZTitleBar}}"" />
 
     <!-- 28. ZWINDOW STYLE -->
     <Style x:Key=""{x:Type layout:ZWindow}"" TargetType=""{x:Type layout:ZWindow}"">
@@ -2113,8 +2074,6 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type layout:ChromeWindow}"" BasedOn=""{StaticResource {x:Type layout:ZWindow}}"" />
-    <Style TargetType=""{x:Type layout:ZeroWindow}"" BasedOn=""{StaticResource {x:Type layout:ZWindow}}"" />
 
     <!-- 29. ZINFOBAR STYLE -->
     <Style x:Key=""{x:Type feed:ZInfoBar}"" TargetType=""{x:Type feed:ZInfoBar}"">
@@ -2207,8 +2166,6 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type feed:InfoBar}"" BasedOn=""{StaticResource {x:Type feed:ZInfoBar}}"" />
-    <Style TargetType=""{x:Type feed:ZeroInfoBar}"" BasedOn=""{StaticResource {x:Type feed:ZInfoBar}}"" />
 
     <!-- 30. ZBADGE STYLE -->
     <Style x:Key=""{x:Type feed:ZBadge}"" TargetType=""{x:Type feed:ZBadge}"">
@@ -2267,8 +2224,6 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type feed:Badge}"" BasedOn=""{StaticResource {x:Type feed:ZBadge}}"" />
-    <Style TargetType=""{x:Type feed:ZeroBadge}"" BasedOn=""{StaticResource {x:Type feed:ZBadge}}"" />
 
     <!-- 31. ZFLYOUT STYLE -->
     <Style x:Key=""{x:Type ovl:ZFlyout}"" TargetType=""{x:Type ovl:ZFlyout}"">
@@ -2331,8 +2286,6 @@ namespace ZeroUI.Wpf.Theme
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType=""{x:Type ovl:FlyoutControl}"" BasedOn=""{StaticResource {x:Type ovl:ZFlyout}}"" />
-    <Style TargetType=""{x:Type ovl:ZeroFlyout}"" BasedOn=""{StaticResource {x:Type ovl:ZFlyout}}"" />
 
     <!-- 32. EDITORBUTTON STYLE -->
     <Style TargetType=""{x:Type edit:EditorButton}"">
@@ -2375,7 +2328,7 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 33. BUTTONEDIT STYLE -->
-    <Style TargetType=""{x:Type edit:ButtonEdit}"">
+    <Style TargetType=""{x:Type edit:ZButtonEdit}"">
         <Setter Property=""SnapsToDevicePixels"" Value=""True"" />
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
@@ -2390,7 +2343,7 @@ namespace ZeroUI.Wpf.Theme
         <Setter Property=""Height"" Value=""32"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:ButtonEdit}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZButtonEdit}"">
                     <Border x:Name=""txtBorder""
                             Background=""{TemplateBinding Background}""
                             BorderBrush=""{TemplateBinding BorderBrush}""
@@ -2562,7 +2515,7 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 35. IPADDRESSEDIT STYLE -->
-    <Style TargetType=""{x:Type edit:IPAddressEdit}"">
+    <Style TargetType=""{x:Type edit:ZIPAddressEdit}"">
         <Setter Property=""SnapsToDevicePixels"" Value=""True"" />
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderDefault}"" />
@@ -2573,7 +2526,7 @@ namespace ZeroUI.Wpf.Theme
         <Setter Property=""FontSize"" Value=""12.5"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:IPAddressEdit}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZIPAddressEdit}"">
                     <Border x:Name=""ipBorder""
                             Background=""{TemplateBinding Background}""
                             BorderBrush=""{TemplateBinding BorderBrush}""
@@ -2667,14 +2620,14 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 36. RANGESLIDER STYLE -->
-    <Style TargetType=""{x:Type edit:RangeSlider}"">
+    <Style TargetType=""{x:Type edit:ZRangeSlider}"">
         <Setter Property=""Height"" Value=""32"" />
         <Setter Property=""Focusable"" Value=""True"" />
         <Setter Property=""ActiveRangeBrush"" Value=""{DynamicResource ZeroUI.PrimaryAccent}"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:RangeSlider}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZRangeSlider}"">
                     <Grid VerticalAlignment=""Center"">
                         <Grid.RowDefinitions>
                             <RowDefinition Height=""Auto"" />
@@ -2729,7 +2682,7 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 37. TOKENEDIT STYLE -->
-    <Style TargetType=""{x:Type edit:TokenEdit}"">
+    <Style TargetType=""{x:Type edit:ZTokenEdit}"">
         <Setter Property=""MinHeight"" Value=""32"" />
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderDefault}"" />
@@ -2738,7 +2691,7 @@ namespace ZeroUI.Wpf.Theme
         <Setter Property=""FontSize"" Value=""12"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:TokenEdit}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZTokenEdit}"">
                     <Grid>
                         <Border x:Name=""tokenBorder""
                                 Background=""{TemplateBinding Background}""
@@ -2829,7 +2782,7 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 43. TIMESPANEDIT STYLE -->
-    <Style TargetType=""{x:Type editors:TimeSpanEdit}"">
+    <Style TargetType=""{x:Type editors:ZTimeSpanEdit}"">
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderDefault}"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
@@ -2839,7 +2792,7 @@ namespace ZeroUI.Wpf.Theme
     </Style>
 
     <!-- 44. HYPERLINKEDIT STYLE -->
-    <Style TargetType=""{x:Type editors:HyperlinkEdit}"">
+    <Style TargetType=""{x:Type editors:ZHyperlinkEdit}"">
         <Setter Property=""Background"" Value=""Transparent"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.PrimaryAccent}"" />
         <Setter Property=""FontSize"" Value=""13"" />

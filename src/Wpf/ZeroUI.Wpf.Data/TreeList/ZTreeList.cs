@@ -421,19 +421,5 @@ namespace ZeroUI.Wpf.TreeList
     /// </summary>
     public class TreeListControl : ZTreeList { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreeList"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TreeList is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeList instead.")]
-    public class TreeList : ZTreeList { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreeList"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTreeList is deprecated and will be removed in 5 release cycles. Please migrate to ZTreeList instead.")]
-    public class ZeroTreeList : ZTreeList { }
-
-    #endregion
+#endregion
 }

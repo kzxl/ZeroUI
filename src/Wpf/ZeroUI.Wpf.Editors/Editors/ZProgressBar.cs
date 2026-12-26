@@ -97,35 +97,13 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ProgressBarControl"/>.
-    /// </summary>
-    [Obsolete("ZeroProgressBar is deprecated. Use ProgressBarControl instead.")]
-    public class ZeroProgressBar : ProgressBarControl
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
     /// <summary>
     /// Convenience alias for <see cref="ZProgressBar"/>.
     /// </summary>
     public class ZProgressBarControl : ZProgressBar { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZProgressBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ProgressBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZProgressBar instead.")]
-    public class ProgressBarControl : ZProgressBar { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZProgressBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroProgressBarControl is deprecated and will be removed in 5 release cycles. Please migrate to ZProgressBar instead.")]
-    public class ZeroProgressBarControl : ZProgressBar { }
-
-    #endregion
+#endregion
 
 }

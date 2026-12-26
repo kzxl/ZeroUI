@@ -283,19 +283,4 @@ namespace ZeroUI.Wpf.Layout
         #endregion
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZFlowLayout"/>.
-    /// </summary>
-    [Obsolete("FlowLayoutControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowLayout instead.")]
-    public class FlowLayoutControl : ZFlowLayout
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFlowLayout"/>.
-    /// </summary>
-    [Obsolete("ZeroFlowLayout is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowLayout instead.")]
-    public class ZeroFlowLayout : ZFlowLayout
-    {
-    }
 }

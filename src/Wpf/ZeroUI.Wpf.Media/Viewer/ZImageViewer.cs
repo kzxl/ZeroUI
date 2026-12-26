@@ -362,22 +362,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZImageViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ImageViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZImageViewer instead.")]
-    public class ImageViewerControl : ZImageViewer
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZImageViewer"/>.
-    /// </summary>
-    [Obsolete("ZeroImageViewer is deprecated. Please use ZImageViewer instead.")]
-    public class ZeroImageViewer : ZImageViewer
-    {
-    }
-
-    #endregion
+#endregion
 }

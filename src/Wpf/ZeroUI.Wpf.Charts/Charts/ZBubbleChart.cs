@@ -162,6 +162,4 @@ namespace ZeroUI.Wpf.Charts
         }
     }
 
-    [Obsolete("ZeroBubbleChart is deprecated. Use ZBubbleChart instead.")]
-    public class ZeroBubbleChart : ZBubbleChart { }
 }

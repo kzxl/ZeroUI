@@ -64,25 +64,25 @@ namespace ZeroUI.Wpf.Range
 
         public static readonly DependencyProperty SnapToIntervalProperty =
             DependencyProperty.Register(nameof(SnapToInterval), typeof(bool), typeof(ZRangeControl),
-                new FrameworkPropertyMetadata(false, (d, e) => ((RangeControl)d)._model.SnapToInterval = (bool)e.NewValue));
+                new FrameworkPropertyMetadata(false, (d, e) => ((ZRangeControl)d)._model.SnapToInterval = (bool)e.NewValue));
 
         public static readonly DependencyProperty TotalRangeStartProperty =
             DependencyProperty.Register(nameof(TotalRangeStart), typeof(double), typeof(ZRangeControl),
-                new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender, (d, e) => ((RangeControl)d)._model.TotalRangeStart = (double)e.NewValue));
+                new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender, (d, e) => ((ZRangeControl)d)._model.TotalRangeStart = (double)e.NewValue));
 
         public static readonly DependencyProperty TotalRangeEndProperty =
             DependencyProperty.Register(nameof(TotalRangeEnd), typeof(double), typeof(ZRangeControl),
-                new FrameworkPropertyMetadata(100.0, FrameworkPropertyMetadataOptions.AffectsRender, (d, e) => ((RangeControl)d)._model.TotalRangeEnd = (double)e.NewValue));
+                new FrameworkPropertyMetadata(100.0, FrameworkPropertyMetadataOptions.AffectsRender, (d, e) => ((ZRangeControl)d)._model.TotalRangeEnd = (double)e.NewValue));
 
         public static readonly DependencyProperty SelectedRangeStartProperty =
             DependencyProperty.Register(nameof(SelectedRangeStart), typeof(double), typeof(ZRangeControl),
                 new FrameworkPropertyMetadata(20.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault | FrameworkPropertyMetadataOptions.AffectsRender,
-                    (d, e) => ((RangeControl)d)._model.SelectedRangeStart = (double)e.NewValue));
+                    (d, e) => ((ZRangeControl)d)._model.SelectedRangeStart = (double)e.NewValue));
 
         public static readonly DependencyProperty SelectedRangeEndProperty =
             DependencyProperty.Register(nameof(SelectedRangeEnd), typeof(double), typeof(ZRangeControl),
                 new FrameworkPropertyMetadata(80.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault | FrameworkPropertyMetadataOptions.AffectsRender,
-                    (d, e) => ((RangeControl)d)._model.SelectedRangeEnd = (double)e.NewValue));
+                    (d, e) => ((ZRangeControl)d)._model.SelectedRangeEnd = (double)e.NewValue));
 
         #endregion
 
@@ -694,7 +694,7 @@ namespace ZeroUI.Wpf.Range
     /// <summary>
     /// Semantic alias specialized for temporal date and time interval sliding.
     /// </summary>
-    public class DateTimeRangeSlider : RangeControl
+    public class DateTimeRangeSlider : ZRangeControl
     {
         public DateTimeRangeSlider()
         {
@@ -705,20 +705,6 @@ namespace ZeroUI.Wpf.Range
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRangeControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RangeControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeControl instead.")]
-    public class RangeControl : ZRangeControl { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRangeControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRangeControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRangeControl instead.")]
-    public class ZeroRangeControl : ZRangeControl { }
-
-    #endregion
+#endregion
 
 }

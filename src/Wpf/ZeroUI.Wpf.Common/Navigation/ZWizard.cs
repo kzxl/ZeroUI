@@ -81,23 +81,7 @@ namespace ZeroUI.Wpf.Navigation
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZWizardPage"/>.
-    /// </summary>
-    [Obsolete("WizardPage is deprecated and will be removed in 5 release cycles. Please migrate to ZWizardPage instead.")]
-    public class WizardPage : ZWizardPage
-    {
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZWizardPage"/>.
-    /// </summary>
-    [Obsolete("ZeroWizardPage is deprecated and will be removed in 5 release cycles. Please migrate to ZWizardPage instead.")]
-    public class ZeroWizardPage : ZWizardPage
-    {
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern Enterprise Multi-Step Wizard container for ZeroUI WPF.
     /// Guides users through sequential configuration steps with step indicators,
     /// per-step validation, back/next/finish navigation, and dark/light theming.
@@ -477,27 +461,4 @@ namespace ZeroUI.Wpf.Navigation
     }
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZWizard"/>.
-    /// </summary>
-    [Obsolete("WizardControl is deprecated and will be removed in 5 release cycles. Please migrate to ZWizard instead.")]
-    public class WizardControl : ZWizard
-    {
-        static WizardControl()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(WizardControl), new FrameworkPropertyMetadata(typeof(ZWizard)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWizard"/>.
-    /// </summary>
-    [Obsolete("ZeroWizard is deprecated and will be removed in 5 release cycles. Please migrate to ZWizard instead.")]
-    public class ZeroWizard : ZWizard
-    {
-        static ZeroWizard()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroWizard), new FrameworkPropertyMetadata(typeof(ZWizard)));
-        }
-    }
 }

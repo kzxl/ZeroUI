@@ -10,7 +10,6 @@
     <Description>ZeroUI WPF Design-Time Metadata and Designer Provider Subsystem</Description>
     <Authors>Phong Võ</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <NoWarn>$(NoWarn);CS0618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

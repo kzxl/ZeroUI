@@ -416,22 +416,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMaskGizmoOverlay"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MaskGizmoOverlay is deprecated. Use ZMaskGizmoOverlay instead.")]
-    public class MaskGizmoOverlay : ZMaskGizmoOverlay
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMaskGizmoOverlay"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMaskGizmoOverlay is deprecated. Use ZMaskGizmoOverlay instead.")]
-    public class ZeroMaskGizmoOverlay : ZMaskGizmoOverlay
-    {
-    }
-    #endregion
+#endregion
 }

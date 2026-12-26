@@ -536,9 +536,4 @@ namespace ZeroUI.Wpf.Editors
         private void OnThemeChanged() => ApplyTheme();
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZAutoComplete"/>.
-    /// </summary>
-    [Obsolete("Use ZAutoComplete instead.")]
-    public class ZeroAutoComplete : ZAutoComplete { }
 }

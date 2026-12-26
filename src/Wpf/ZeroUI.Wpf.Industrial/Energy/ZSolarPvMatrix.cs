@@ -13,7 +13,7 @@ namespace ZeroUI.Wpf.Energy
     /// Solar Photovoltaic (PV) utility/commercial generation plant string matrix visualizer in WPF.
     /// Monitors real-time string currents, voltages, MPPT performance, and string mismatch/shading detection.
     /// </summary>
-    public class ZSolarPvMatrix : ZeroWpfVisualBase
+    public class ZSolarPvMatrix : WpfVisualBase
     {
         private readonly SolarPvEngine _engine = new SolarPvEngine();
 
@@ -95,8 +95,7 @@ namespace ZeroUI.Wpf.Energy
             DrawKpiCell(dc, new Rect(rect.X + colW * 4, rect.Y, rect.Right - (rect.X + colW * 4), rect.Height), "FLEET STRINGS", ratioStr, statBrush, dpi);
         }
 
-
-        private void DrawStringGrid(DrawingContext dc, Rect rect, SolarPvPlant plant, double dpi)
+private void DrawStringGrid(DrawingContext dc, Rect rect, SolarPvPlant plant, double dpi)
         {
             int cols = 4;
             int rows = 4;
@@ -154,20 +153,6 @@ namespace ZeroUI.Wpf.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSolarPvMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SolarPvMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZSolarPvMatrix instead.")]
-    public class SolarPvMatrix : ZSolarPvMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSolarPvMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSolarPvMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZSolarPvMatrix instead.")]
-    public class ZeroSolarPvMatrix : ZSolarPvMatrix { }
-
-    #endregion
+#endregion
 
 }

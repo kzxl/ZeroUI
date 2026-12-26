@@ -324,7 +324,7 @@ namespace ZeroUI.Wpf.Editors
 
         private static void OnEditValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is not IPAddressEdit edit || edit._isUpdating) return;
+            if (d is not ZIPAddressEdit edit || edit._isUpdating) return;
 
             if (e.NewValue is IPAddress ip)
             {
@@ -351,20 +351,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIPAddressEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IPAddressEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZIPAddressEdit instead.")]
-    public class IPAddressEdit : ZIPAddressEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIPAddressEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroIPAddressEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZIPAddressEdit instead.")]
-    public class ZeroIPAddressEdit : ZIPAddressEdit { }
-
-    #endregion
+#endregion
 
 }

@@ -33,15 +33,7 @@ namespace ZeroUI.Wpf.Navigation
         public override string ToString() => Title;
     }
 
-    [Obsolete("ZeroSideNavItem is deprecated. Use SideNavItem instead.")]
-    public class ZeroSideNavItem : SideNavItem
-    {
-        public ZeroSideNavItem() { }
-        public ZeroSideNavItem(string id, string title, string icon, string category = "", int badgeCount = 0, UIElement? view = null)
-            : base(id, title, icon, category, badgeCount, view) { }
-    }
-
-    public class SideNavEventArgs : EventArgs
+public class SideNavEventArgs : EventArgs
     {
         public SideNavItem Item { get; }
         public int Index { get; }
@@ -53,18 +45,12 @@ namespace ZeroUI.Wpf.Navigation
         }
     }
 
-    [Obsolete("ZeroSideNavEventArgs is deprecated. Use SideNavEventArgs instead.")]
-    public class ZeroSideNavEventArgs : SideNavEventArgs
-    {
-        public ZeroSideNavEventArgs(SideNavItem item, int index) : base(item, index) { }
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern Enterprise Sidebar Navigation control for WPF applications.
     /// Supports brand header, category section grouping, notification badges,
     /// collapsible rail mode (240px ⇄ 64px), and automatic view switching.
     /// </summary>
-    public class ZSideNav : ZeroWpfControlBase
+    public class ZSideNav : WpfControlBase
     {
         private readonly ObservableCollection<SideNavItem> _items = new ObservableCollection<SideNavItem>();
         private StackPanel? _itemsStack;
@@ -246,7 +232,7 @@ namespace ZeroUI.Wpf.Navigation
 
         private static void OnBrandPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is SideNav nav)
+            if (d is ZSideNav nav)
             {
                 nav.UpdateBrandUI();
             }
@@ -261,7 +247,7 @@ namespace ZeroUI.Wpf.Navigation
 
         private static void OnIsCollapsedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is SideNav nav)
+            if (d is ZSideNav nav)
             {
                 bool collapsed = (bool)e.NewValue;
                 nav.Width = collapsed ? 64 : 240;
@@ -478,27 +464,4 @@ namespace ZeroUI.Wpf.Navigation
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSideNav"/>.
-    /// </summary>
-    [Obsolete("SideNav is deprecated and will be removed in 5 release cycles. Please migrate to ZSideNav instead.")]
-    public class SideNav : ZSideNav
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSideNav"/>.
-    /// </summary>
-    [Obsolete("ZeroSideNav is deprecated and will be removed in 5 release cycles. Please migrate to ZSideNav instead.")]
-    public class ZeroSideNav : ZSideNav
-    {
-    }
-
-    /// <summary>
-    /// Alias for <see cref="ZSideNav"/> providing parity with WinForms SideNavControl.
-    /// </summary>
-    [Obsolete("SideNavControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSideNav instead.")]
-    public class SideNavControl : ZSideNav
-    {
-    }
 }

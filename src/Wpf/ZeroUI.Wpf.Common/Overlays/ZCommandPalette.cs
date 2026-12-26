@@ -17,7 +17,6 @@ namespace ZeroUI.Wpf.Overlays
         private static readonly List<CommandItem> _registeredCommands = new List<CommandItem>();
         private readonly List<CommandItem> _commands;
         private List<CommandItem> _filteredCommands;
-        private int _selectedIndex = 0;
 
         private TextBox _searchBox;
         private ListBox _listBox;
@@ -310,15 +309,7 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    [Obsolete("ZeroCommandPalette is deprecated. Please migrate to ZCommandPalette instead.")]
-    public class ZeroCommandPalette : ZCommandPalette
-    {
-        protected ZeroCommandPalette(IEnumerable<CommandItem> commands) : base(commands)
-        {
-        }
-    }
-
-    public class NullToVisibilityConverter : IValueConverter
+public class NullToVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {

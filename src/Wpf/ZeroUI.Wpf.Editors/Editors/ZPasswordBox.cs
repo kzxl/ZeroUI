@@ -286,6 +286,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    [Obsolete("ZeroPasswordBox is deprecated. Use ZPasswordBox instead.")]
-    public class ZeroPasswordBox : ZPasswordBox { }
 }

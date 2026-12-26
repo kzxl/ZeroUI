@@ -205,9 +205,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    /// <summary>
-    /// Backward compatibility shim.
-    /// </summary>
-    [Obsolete("Use ZRichTextEditor instead.")]
-    public class ZeroRichTextEditor : ZRichTextEditor { }
 }

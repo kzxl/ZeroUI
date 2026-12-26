@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroLoadProfileChart is deprecated.")]
-    public class ZeroLoadProfileChart : ZLoadProfileChart { }
-
-    [Obsolete("LoadProfileChart is deprecated.")]
-    public class LoadProfileChart : ZLoadProfileChart { }
 }

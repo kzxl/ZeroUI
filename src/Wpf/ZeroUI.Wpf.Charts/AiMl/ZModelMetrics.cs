@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZModelMetrics instead.")]
-    public class ZeroModelMetrics : ZModelMetrics { }
 }

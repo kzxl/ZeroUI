@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Editors
     /// Provides live swatch preview, standard enterprise palette matrix, and HEX input.
     /// Implements <see cref="IZeroEditor"/>.
     /// </summary>
-    public class ZColorPicker : ZeroWpfControlBase, IZeroEditor
+    public class ZColorPicker : WpfControlBase, IZeroEditor
     {
         private static readonly Color[] Palette = new[]
         {
@@ -475,7 +475,7 @@ namespace ZeroUI.Wpf.Editors
             };
             stack.Children.Add(lbl);
 
-            var picker = new ColorPickEdit
+            var picker = new ZColorPicker
             {
                 SelectedColor = initialColor,
                 Height = 34,
@@ -489,7 +489,7 @@ namespace ZeroUI.Wpf.Editors
                 HorizontalAlignment = HorizontalAlignment.Right
             };
 
-            var btnOk = new SimpleButton
+            var btnOk = new ZButton
             {
                 Content = "OK",
                 Variant = ButtonVariant.Primary,
@@ -498,7 +498,7 @@ namespace ZeroUI.Wpf.Editors
                 Margin = new Thickness(0, 0, 8, 0),
                 IsDefault = true
             };
-            var btnCancel = new SimpleButton
+            var btnCancel = new ZButton
             {
                 Content = "Cancel",
                 Variant = ButtonVariant.Secondary,
@@ -528,42 +528,13 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ColorPickEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroColorPicker is deprecated. Use ColorPickEdit instead.")]
-    public class ZeroColorPicker : ColorPickEdit
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
     /// <summary>
     /// Convenience alias for <see cref="ZColorPicker"/>.
     /// </summary>
     public class ZColorPickEdit : ZColorPicker { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorPicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColorPickEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZColorPicker instead.")]
-    public class ColorPickEdit : ZColorPicker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorPicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColorPickerEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZColorPicker instead.")]
-    public class ColorPickerEdit : ZColorPicker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorPicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroColorPickEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZColorPicker instead.")]
-    public class ZeroColorPickEdit : ZColorPicker { }
-
-    #endregion
+#endregion
 
 }

@@ -146,20 +146,6 @@ namespace ZeroUI.Wpf.Warehouse
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZInventoryCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("InventoryCard is deprecated and will be removed in 5 release cycles. Please migrate to ZInventoryCard instead.")]
-    public class InventoryCard : ZInventoryCard { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZInventoryCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroInventoryCard is deprecated and will be removed in 5 release cycles. Please migrate to ZInventoryCard instead.")]
-    public class ZeroInventoryCard : ZInventoryCard { }
-
-    #endregion
+#endregion
 
 }

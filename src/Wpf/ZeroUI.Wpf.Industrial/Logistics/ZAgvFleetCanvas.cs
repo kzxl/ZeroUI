@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Logistics
     /// Visualizes real-time robot footprints, orientation headings, safety zones,
     /// planned trajectory splines, battery SoC %, and automated dock stations.
     /// </summary>
-    public class ZAgvFleetCanvas : ZeroWpfVisualBase
+    public class ZAgvFleetCanvas : WpfVisualBase
     {
         private readonly AgvFleetEngine _engine = new AgvFleetEngine();
         private AgvVehicle? _selectedVehicle;
@@ -222,20 +222,6 @@ namespace ZeroUI.Wpf.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAgvFleetCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AgvFleetCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZAgvFleetCanvas instead.")]
-    public class AgvFleetCanvas : ZAgvFleetCanvas { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAgvFleetCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAgvFleetCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZAgvFleetCanvas instead.")]
-    public class ZeroAgvFleetCanvas : ZAgvFleetCanvas { }
-
-    #endregion
+#endregion
 
 }

@@ -265,20 +265,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="DeviceBadgeRenderer"/>.
-    /// Preserved for backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDeviceBadgeRenderer is deprecated. Please use DeviceBadgeRenderer instead.")]
-    public static class ZeroDeviceBadgeRenderer
-    {
-        public static void DrawBadges(
-            DrawingContext dc,
-            Rect bounds,
-            DeviceStatusFlags flags,
-            double dpi = 1.0)
-        {
-            DeviceBadgeRenderer.DrawBadges(dc, bounds, flags, dpi);
-        }
-    }
 }

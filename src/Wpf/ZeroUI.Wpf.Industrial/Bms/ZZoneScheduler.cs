@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Bms
     /// Visualizes weekly occupancy calendar windows, heating/cooling setpoint bands,
     /// and holiday overrides with interactive block inspection.
     /// </summary>
-    public class ZZoneScheduler : ZeroWpfVisualBase
+    public class ZZoneScheduler : WpfVisualBase
     {
         private readonly ZoneSchedulerEngine _engine = new ZoneSchedulerEngine();
         private int _selectedZoneIndex = 0;
@@ -67,9 +67,7 @@ namespace ZeroUI.Wpf.Bms
 
         #endregion
 
-
-
-        private void OnWpfMouseMove(object sender, MouseEventArgs e)
+private void OnWpfMouseMove(object sender, MouseEventArgs e)
         {
             _lastMousePos = e.GetPosition(this);
             var hit = HitTestBlock(_lastMousePos);
@@ -295,20 +293,6 @@ namespace ZeroUI.Wpf.Bms
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZZoneScheduler"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZoneScheduler is deprecated and will be removed in 5 release cycles. Please migrate to ZZoneScheduler instead.")]
-    public class ZoneScheduler : ZZoneScheduler { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZZoneScheduler"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroZoneScheduler is deprecated and will be removed in 5 release cycles. Please migrate to ZZoneScheduler instead.")]
-    public class ZeroZoneScheduler : ZZoneScheduler { }
-
-    #endregion
+#endregion
 
 }

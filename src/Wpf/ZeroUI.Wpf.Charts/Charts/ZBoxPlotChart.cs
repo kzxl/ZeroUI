@@ -334,20 +334,6 @@ namespace ZeroUI.Wpf.Charts
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBoxPlotChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BoxPlotChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBoxPlotChart instead.")]
-    public class BoxPlotChart : ZBoxPlotChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBoxPlotChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBoxPlotChart is deprecated and will be removed in 5 release cycles. Please migrate to ZBoxPlotChart instead.")]
-    public class ZeroBoxPlotChart : ZBoxPlotChart { }
-
-    #endregion
+#endregion
 
 }

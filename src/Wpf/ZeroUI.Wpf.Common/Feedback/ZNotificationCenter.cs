@@ -526,9 +526,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    [Obsolete("Use ZNotificationCenter instead.")]
-    public class NotificationCenterControl : ZNotificationCenter { }
-
-    [Obsolete("Use ZNotificationCenter instead.")]
-    public class ZeroNotificationCenter : ZNotificationCenter { }
 }

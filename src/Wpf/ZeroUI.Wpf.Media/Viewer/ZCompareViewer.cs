@@ -523,22 +523,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZCompareViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CompareViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZCompareViewer instead.")]
-    public class CompareViewerControl : ZCompareViewer
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCompareViewer"/>.
-    /// </summary>
-    [Obsolete("ZeroCompareViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZCompareViewer instead.")]
-    public class ZeroCompareViewer : ZCompareViewer
-    {
-    }
-
-    #endregion
+#endregion
 }

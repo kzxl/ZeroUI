@@ -122,27 +122,4 @@ namespace ZeroUI.Wpf.Layout
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZWindow"/>.
-    /// </summary>
-    [Obsolete("ChromeWindow is deprecated and will be removed in 5 release cycles. Please migrate to ZWindow instead.")]
-    public class ChromeWindow : ZWindow
-    {
-        static ChromeWindow()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ChromeWindow), new FrameworkPropertyMetadata(typeof(ZWindow)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZWindow"/>.
-    /// </summary>
-    [Obsolete("ZeroWindow is deprecated and will be removed in 5 release cycles. Please migrate to ZWindow instead.")]
-    public class ZeroWindow : ZWindow
-    {
-        static ZeroWindow()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroWindow), new FrameworkPropertyMetadata(typeof(ZWindow)));
-        }
-    }
 }

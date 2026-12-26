@@ -15,8 +15,11 @@ namespace ZeroUI.Wpf.Workflow
         public bool AllowEdit { get; set; }
 
         public event EventHandler? NodeAdded;
+        protected virtual void OnNodeAdded(EventArgs e) => NodeAdded?.Invoke(this, e);
         public event EventHandler? EdgeAdded;
+        protected virtual void OnEdgeAdded(EventArgs e) => EdgeAdded?.Invoke(this, e);
         public event EventHandler? SelectionChanged;
+        protected virtual void OnSelectionChanged(EventArgs e) => SelectionChanged?.Invoke(this, e);
 
         public ZFlowDesigner()
         {
@@ -42,12 +45,6 @@ namespace ZeroUI.Wpf.Workflow
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("FlowDesigner is deprecated and will be removed in 5 release cycles. Please migrate to ZFlowDesigner instead.")]
-    public class FlowDesigner : ZFlowDesigner { }
-
-    [Obsolete("ZeroFlowDesigner is deprecated. Please use ZFlowDesigner instead.")]
-    public class ZeroFlowDesigner : ZFlowDesigner { }
 }

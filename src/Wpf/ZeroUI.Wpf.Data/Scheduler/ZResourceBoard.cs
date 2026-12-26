@@ -15,6 +15,7 @@ namespace ZeroUI.Wpf.Scheduler
         public bool ShowConflicts { get; set; }
 
         public event EventHandler? SlotClicked;
+        protected virtual void OnSlotClicked(EventArgs e) => SlotClicked?.Invoke(this, e);
 
         public ZResourceBoard()
         {
@@ -40,12 +41,6 @@ namespace ZeroUI.Wpf.Scheduler
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("ResourceBoard is deprecated and will be removed in 5 release cycles. Please migrate to ZResourceBoard instead.")]
-    public class ResourceBoard : ZResourceBoard { }
-
-    [Obsolete("ZeroResourceBoard is deprecated. Please use ZResourceBoard instead.")]
-    public class ZeroResourceBoard : ZResourceBoard { }
 }

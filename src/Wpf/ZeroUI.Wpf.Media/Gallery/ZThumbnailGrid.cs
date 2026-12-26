@@ -709,22 +709,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZThumbnailGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ThumbnailGridControl is deprecated. Use ZThumbnailGrid instead.")]
-    public class ThumbnailGridControl : ZThumbnailGrid
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZThumbnailGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroThumbnailGrid is deprecated. Use ZThumbnailGrid instead.")]
-    public class ZeroThumbnailGrid : ZThumbnailGrid
-    {
-    }
-    #endregion
+#endregion
 }

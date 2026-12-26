@@ -226,6 +226,4 @@ namespace ZeroUI.Wpf.Data
         }
     }
 
-    [Obsolete("Use ZScheduler instead")]
-    public class ZeroSchedulerControl : ZScheduler { }
 }

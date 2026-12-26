@@ -277,20 +277,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTank3D"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("Tank3D is deprecated and will be removed in 5 release cycles. Please migrate to ZTank3D instead.")]
-    public class Tank3D : ZTank3D { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTank3D"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTank3D is deprecated and will be removed in 5 release cycles. Please migrate to ZTank3D instead.")]
-    public class ZeroTank3D : ZTank3D { }
-
-    #endregion
+#endregion
 
 }

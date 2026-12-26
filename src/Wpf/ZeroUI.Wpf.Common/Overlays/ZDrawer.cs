@@ -26,7 +26,7 @@ namespace ZeroUI.Wpf.Overlays
     /// to guarantee fluid 60-120 FPS sliding without triggering layout storms on sibling controls.
     /// </summary>
     [ContentProperty(nameof(ContentElement))]
-    public class ZDrawer : ZeroWpfControlBase
+    public class ZDrawer : WpfControlBase
     {
         private Grid? _rootGrid;
         private Border? _scrimBorder;
@@ -549,39 +549,4 @@ namespace ZeroUI.Wpf.Overlays
         #endregion
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZDrawer"/>.
-    /// </summary>
-    [Obsolete("DrawerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDrawer instead.")]
-    public class DrawerControl : ZDrawer
-    {
-        static DrawerControl()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(DrawerControl), new FrameworkPropertyMetadata(typeof(ZDrawer)));
-        }
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZDrawer"/>.
-    /// </summary>
-    [Obsolete("Drawer is deprecated and will be removed in 5 release cycles. Please migrate to ZDrawer instead.")]
-    public class Drawer : ZDrawer
-    {
-        static Drawer()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(Drawer), new FrameworkPropertyMetadata(typeof(ZDrawer)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDrawer"/>.
-    /// </summary>
-    [Obsolete("ZeroDrawer is deprecated and will be removed in 5 release cycles. Please migrate to ZDrawer instead.")]
-    public class ZeroDrawer : ZDrawer
-    {
-        static ZeroDrawer()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroDrawer), new FrameworkPropertyMetadata(typeof(ZDrawer)));
-        }
-    }
 }

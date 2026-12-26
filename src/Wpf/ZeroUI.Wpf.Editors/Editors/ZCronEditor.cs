@@ -244,9 +244,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    [Obsolete("CronEditor is deprecated. Use ZCronEditor instead.")]
-    public class CronEditor : ZCronEditor { }
-
-    [Obsolete("ZeroCronEditor is deprecated. Use ZCronEditor instead.")]
-    public class ZeroCronEditor : ZCronEditor { }
 }

@@ -430,30 +430,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => UpdateThemeColors(isFocused: _searchBox.IsFocused);
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="LookUpEdit"/>.
-    /// </summary>
-    [Obsolete("ZeroLookup is deprecated. Use LookUpEdit instead.")]
-    public class ZeroLookup : LookUpEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZLookUpEdit instead.")]
-    public class LookUpEdit : ZLookUpEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZLookUpEdit instead.")]
-    public class ZeroLookUpEdit : ZLookUpEdit { }
-
-    #endregion
+#endregion
 
 }

@@ -43,34 +43,8 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="GridCard"/>.
-    /// </summary>
-    [Obsolete("ZeroCard is deprecated. Use GridCard instead.")]
-    public class ZeroCard : GridCard
-    {
-        static ZeroCard()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroCard), new FrameworkPropertyMetadata(typeof(ZGridCard)));
-        }
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridCard is deprecated and will be removed in 5 release cycles. Please migrate to ZGridCard instead.")]
-    public class GridCard : ZGridCard { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGridCard is deprecated and will be removed in 5 release cycles. Please migrate to ZGridCard instead.")]
-    public class ZeroGridCard : ZGridCard { }
-
-    #endregion
+#endregion
 
 }

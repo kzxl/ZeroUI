@@ -284,11 +284,4 @@ namespace ZeroUI.Wpf.Rendering.Optimizer
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="RenderOptimizerHUD"/>.
-    /// </summary>
-    [Obsolete("ZeroRenderOptimizerHUD is deprecated. Use RenderOptimizerHUD instead.")]
-    public class ZeroRenderOptimizerHUD : RenderOptimizerHUD
-    {
-    }
 }

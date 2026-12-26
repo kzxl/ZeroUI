@@ -20,9 +20,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroRecipeBrowser is deprecated.")]
-    public class ZeroRecipeBrowser : ZRecipeBrowser { }
-
-    [Obsolete("RecipeBrowser is deprecated.")]
-    public class RecipeBrowser : ZRecipeBrowser { }
 }

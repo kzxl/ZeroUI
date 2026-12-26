@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.LifeSciences
     /// Monitors rotor spinning rotation, relative centrifugal force (RCF/g-force),
     /// dynamic bucket weight balance, chamber temperature, and vibration accelerometers.
     /// </summary>
-    public class ZCentrifugeMonitor : ZeroWpfVisualBase
+    public class ZCentrifugeMonitor : WpfVisualBase
     {
         private readonly CentrifugeEngine _engine = new CentrifugeEngine();
 
@@ -208,20 +208,6 @@ namespace ZeroUI.Wpf.LifeSciences
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCentrifugeMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CentrifugeMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZCentrifugeMonitor instead.")]
-    public class CentrifugeMonitor : ZCentrifugeMonitor { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCentrifugeMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCentrifugeMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZCentrifugeMonitor instead.")]
-    public class ZeroCentrifugeMonitor : ZCentrifugeMonitor { }
-
-    #endregion
+#endregion
 
 }

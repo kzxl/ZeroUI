@@ -530,22 +530,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCropBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CropBoxControl is deprecated. Use ZCropBox instead.")]
-    public class CropBoxControl : ZCropBox
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCropBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCropBox is deprecated. Use ZCropBox instead.")]
-    public class ZeroCropBox : ZCropBox
-    {
-    }
-    #endregion
+#endregion
 }

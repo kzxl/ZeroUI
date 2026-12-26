@@ -633,31 +633,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => UpdateThemeColors(isFocused: _dateBox.IsFocused);
 }
 
-    /// <summary>
-    /// Legacy alias for DateEdit.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroDatePicker is deprecated. Use DateEdit instead.")]
-    public class ZeroDatePicker : DateEdit
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DateEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZDateEdit instead.")]
-    public class DateEdit : ZDateEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDateEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZDateEdit instead.")]
-    public class ZeroDateEdit : ZDateEdit { }
-
-    #endregion
+#endregion
 
 }

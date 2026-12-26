@@ -10,7 +10,7 @@ using ZeroUI.Core.Editors;
 using ZeroUI.Core.Media;
 using ZeroUI.Core.Theme;
 using WinFormsImageViewer = ZeroUI.WinForms.Media.ZImageViewer;
-using WpfImageViewer = ZeroUI.Wpf.Media.ImageViewerControl;
+using WpfImageViewer = ZeroUI.Wpf.Media.ZImageViewer;
 
 namespace ZeroUI.Desktop.Tests
 {

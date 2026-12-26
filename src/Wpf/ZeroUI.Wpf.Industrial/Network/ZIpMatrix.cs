@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Network
     /// Renders a 16x16 grid (256 hosts for a /24 IPv4 subnet) with color-coded host states,
     /// conflict alert pulsing via <see cref="ZeroAnimationClock"/>, and an embedded ping RTT latency sparkline HUD.
     /// </summary>
-    public class ZIpMatrix : ZeroWpfVisualBase
+    public class ZIpMatrix : WpfVisualBase
     {
         private readonly IpSubnetEngine _engine = new IpSubnetEngine();
         private IpHostEntry? _selectedHost;
@@ -263,20 +263,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIpMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IpMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZIpMatrix instead.")]
-    public class IpMatrix : ZIpMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIpMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroIpMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZIpMatrix instead.")]
-    public class ZeroIpMatrix : ZIpMatrix { }
-
-    #endregion
+#endregion
 
 }

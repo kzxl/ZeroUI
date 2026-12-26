@@ -736,22 +736,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZExifTelemetryCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ExifTelemetryCard is deprecated. Use ZExifTelemetryCard instead.")]
-    public class ExifTelemetryCard : ZExifTelemetryCard
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZExifTelemetryCard"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroExifTelemetryCard is deprecated. Use ZExifTelemetryCard instead.")]
-    public class ZeroExifTelemetryCard : ZExifTelemetryCard
-    {
-    }
-    #endregion
+#endregion
 }

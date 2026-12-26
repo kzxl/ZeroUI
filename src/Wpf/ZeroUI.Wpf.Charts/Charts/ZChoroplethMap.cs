@@ -27,8 +27,4 @@ namespace ZeroUI.Wpf.Charts
         }
     }
 
-    [Obsolete("ZeroChoroplethMap is deprecated and will be removed in 5 release cycles. Please migrate to ZChoroplethMap instead.")]
-    public class ZeroChoroplethMap : ZChoroplethMap
-    {
-    }
 }

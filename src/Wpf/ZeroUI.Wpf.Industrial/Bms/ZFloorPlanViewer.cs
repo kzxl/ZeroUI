@@ -22,9 +22,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroFloorPlanViewer is deprecated.")]
-    public class ZeroFloorPlanViewer : ZFloorPlanViewer { }
-
-    [Obsolete("FloorPlanViewer is deprecated.")]
-    public class FloorPlanViewer : ZFloorPlanViewer { }
 }

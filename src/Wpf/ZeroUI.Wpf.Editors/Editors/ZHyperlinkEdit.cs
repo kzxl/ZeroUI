@@ -328,20 +328,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHyperlinkEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HyperlinkEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZHyperlinkEdit instead.")]
-    public class HyperlinkEdit : ZHyperlinkEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHyperlinkEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHyperlinkEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZHyperlinkEdit instead.")]
-    public class ZeroHyperlinkEdit : ZHyperlinkEdit { }
-
-    #endregion
+#endregion
 
 }

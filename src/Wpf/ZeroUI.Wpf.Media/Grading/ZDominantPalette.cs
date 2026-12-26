@@ -711,22 +711,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDominantPalette"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DominantPaletteControl is deprecated. Use ZDominantPalette instead.")]
-    public class DominantPaletteControl : ZDominantPalette
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDominantPalette"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDominantPalette is deprecated. Use ZDominantPalette instead.")]
-    public class ZeroDominantPalette : ZDominantPalette
-    {
-    }
-    #endregion
+#endregion
 }

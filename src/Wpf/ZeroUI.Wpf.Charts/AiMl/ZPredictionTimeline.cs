@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZPredictionTimeline instead.")]
-    public class ZeroPredictionTimeline : ZPredictionTimeline { }
 }

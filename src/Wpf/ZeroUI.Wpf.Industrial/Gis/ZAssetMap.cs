@@ -11,7 +11,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// </summary>
     public class ZAssetMap : FrameworkElement
     {
-        public System.Windows.Media.ImageSource BackgroundImage { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.AssetPin> Assets { get; set; } public bool ShowLabels { get; set; } public bool ShowStatusColor { get; set; } public event EventHandler AssetClicked;
+        public System.Windows.Media.ImageSource BackgroundImage { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.AssetPin> Assets { get; set; } public bool ShowLabels { get; set; } public bool ShowStatusColor { get; set; } public event EventHandler AssetClicked; protected virtual void OnAssetClicked(EventArgs e) => AssetClicked?.Invoke(this, e);
 
         public ZAssetMap()
         {
@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Gis
         }
     }
 
-    [Obsolete("Use ZAssetMap instead.")]
-    public class ZeroAssetMap : ZAssetMap { }
 }

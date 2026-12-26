@@ -23,9 +23,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroDataLogger is deprecated.")]
-    public class ZeroDataLogger : ZDataLogger { }
-
-    [Obsolete("DataLogger is deprecated.")]
-    public class DataLogger : ZDataLogger { }
 }

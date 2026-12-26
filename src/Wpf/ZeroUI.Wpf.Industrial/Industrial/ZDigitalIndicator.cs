@@ -274,20 +274,6 @@ namespace ZeroUI.Wpf.Industrial
     }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDigitalIndicator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DigitalIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZDigitalIndicator instead.")]
-    public class DigitalIndicator : ZDigitalIndicator { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDigitalIndicator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDigitalIndicator is deprecated and will be removed in 5 release cycles. Please migrate to ZDigitalIndicator instead.")]
-    public class ZeroDigitalIndicator : ZDigitalIndicator { }
-
-    #endregion
+#endregion
 
 }

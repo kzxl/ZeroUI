@@ -478,20 +478,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFacetedFilterBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FacetedFilterBar is deprecated and will be removed in 5 release cycles. Please migrate to ZFacetedFilterBar instead.")]
-    public class FacetedFilterBar : ZFacetedFilterBar { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFacetedFilterBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroFacetedFilterBar is deprecated and will be removed in 5 release cycles. Please migrate to ZFacetedFilterBar instead.")]
-    public class ZeroFacetedFilterBar : ZFacetedFilterBar { }
-
-    #endregion
+#endregion
 
 }

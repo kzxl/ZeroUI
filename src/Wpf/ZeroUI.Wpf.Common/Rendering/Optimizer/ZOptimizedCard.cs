@@ -397,19 +397,4 @@ namespace ZeroUI.Wpf.Rendering.Optimizer
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZOptimizedCard"/>.
-    /// </summary>
-    [Obsolete("OptimizedCard is deprecated and will be removed in 5 release cycles. Please migrate to ZOptimizedCard instead.")]
-    public class OptimizedCard : ZOptimizedCard
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZOptimizedCard"/>.
-    /// </summary>
-    [Obsolete("ZeroOptimizedCard is deprecated and will be removed in 5 release cycles. Please migrate to ZOptimizedCard instead.")]
-    public class ZeroOptimizedCard : ZOptimizedCard
-    {
-    }
 }

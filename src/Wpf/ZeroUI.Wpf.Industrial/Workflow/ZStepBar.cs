@@ -429,20 +429,6 @@ namespace ZeroUI.Wpf.Workflow
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZStepBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StepBar is deprecated and will be removed in 5 release cycles. Please migrate to ZStepBar instead.")]
-    public class StepBar : ZStepBar { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStepBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroStepBar is deprecated and will be removed in 5 release cycles. Please migrate to ZStepBar instead.")]
-    public class ZeroStepBar : ZStepBar { }
-
-    #endregion
+#endregion
 
 }

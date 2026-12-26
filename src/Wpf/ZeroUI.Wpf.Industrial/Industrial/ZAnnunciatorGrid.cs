@@ -410,20 +410,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAnnunciatorGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AnnunciatorGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAnnunciatorGrid instead.")]
-    public class AnnunciatorGrid : ZAnnunciatorGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAnnunciatorGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAnnunciatorGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAnnunciatorGrid instead.")]
-    public class ZeroAnnunciatorGrid : ZAnnunciatorGrid { }
-
-    #endregion
+#endregion
 
 }

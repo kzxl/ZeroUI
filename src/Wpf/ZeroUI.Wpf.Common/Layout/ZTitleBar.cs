@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Layout
     /// Provides drag support, double-click maximize toggle, customizable content slot,
     /// and theme-reactive system window buttons (Minimize, Maximize/Restore, Close).
     /// </summary>
-    public class ZTitleBar : ZeroWpfControlBase
+    public class ZTitleBar : WpfControlBase
     {
         public static readonly DependencyProperty TitleProperty =
             DependencyProperty.Register(nameof(Title), typeof(string), typeof(ZTitleBar), new PropertyMetadata(string.Empty));
@@ -172,27 +172,4 @@ namespace ZeroUI.Wpf.Layout
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZTitleBar"/>.
-    /// </summary>
-    [Obsolete("TitleBar is deprecated and will be removed in 5 release cycles. Please migrate to ZTitleBar instead.")]
-    public class TitleBar : ZTitleBar
-    {
-        static TitleBar()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(TitleBar), new FrameworkPropertyMetadata(typeof(ZTitleBar)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTitleBar"/>.
-    /// </summary>
-    [Obsolete("ZeroTitleBar is deprecated and will be removed in 5 release cycles. Please migrate to ZTitleBar instead.")]
-    public class ZeroTitleBar : ZTitleBar
-    {
-        static ZeroTitleBar()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroTitleBar), new FrameworkPropertyMetadata(typeof(ZTitleBar)));
-        }
-    }
 }

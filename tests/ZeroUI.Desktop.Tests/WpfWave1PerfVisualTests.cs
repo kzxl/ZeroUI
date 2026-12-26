@@ -53,9 +53,9 @@ namespace ZeroUI.Desktop.Tests
             return list;
         }
 
-        private static GridControl CreateGrid(int rowCount, bool withSummary = false, bool withBoolean = false)
+        private static ZGrid CreateGrid(int rowCount, bool withSummary = false, bool withBoolean = false)
         {
-            var grid = new GridControl();
+            var grid = new ZGrid();
             grid.Columns.Add(new ZeroColumn("Id", "ID", 60));
             grid.Columns.Add(new ZeroColumn("Price", "Price", 100) { Summary = withSummary ? SummaryType.Sum : SummaryType.None });
             grid.Columns.Add(new ZeroColumn("Name", "Name", 140));
@@ -597,6 +597,28 @@ namespace ZeroUI.Desktop.Tests
                         ZeroWpfTheme.SetTheme(originalDark);
                     }
                 }
+            });
+        }
+
+        [Fact]
+        public void ZeroWpfStyles_Dictionary_ParsesAndResolvesCanonicalStyles()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var dict = ZeroWpfStyles.Dictionary;
+                Assert.NotNull(dict);
+                Assert.NotNull(ZeroWpfStyles.ZButtonStyle);
+                Assert.NotNull(ZeroWpfStyles.ZTextBoxStyle);
+                Assert.NotNull(ZeroWpfStyles.ZTitleBarStyle);
+                Assert.NotNull(ZeroWpfStyles.ZWindowStyle);
+                Assert.NotNull(ZeroWpfStyles.ZInfoBarStyle);
+                Assert.NotNull(ZeroWpfStyles.ZBadgeStyle);
+                Assert.NotNull(ZeroWpfStyles.ZFlyoutStyle);
+                Assert.NotNull(ZeroWpfStyles.ButtonEditStyle);
+                Assert.NotNull(ZeroWpfStyles.PictureEditStyle);
+                Assert.NotNull(ZeroWpfStyles.IPAddressEditStyle);
+                Assert.NotNull(ZeroWpfStyles.RangeSliderStyle);
+                Assert.NotNull(ZeroWpfStyles.TokenEditStyle);
             });
         }
     }

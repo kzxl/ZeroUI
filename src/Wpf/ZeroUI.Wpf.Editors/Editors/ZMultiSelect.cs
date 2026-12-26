@@ -321,9 +321,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    [Obsolete("MultiSelect is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiSelect instead.")]
-    public class MultiSelect : ZMultiSelect { }
-
-    [Obsolete("ZeroMultiSelect is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiSelect instead.")]
-    public class ZeroMultiSelect : ZMultiSelect { }
 }

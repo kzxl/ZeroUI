@@ -25,9 +25,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroWaterQualityDashboard is deprecated.")]
-    public class ZeroWaterQualityDashboard : ZWaterQualityDashboard { }
-
-    [Obsolete("WaterQualityDashboard is deprecated.")]
-    public class WaterQualityDashboard : ZWaterQualityDashboard { }
 }

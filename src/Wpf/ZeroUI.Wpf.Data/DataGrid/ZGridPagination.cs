@@ -11,9 +11,9 @@ namespace ZeroUI.Wpf.DataGrid
     /// </summary>
     public class ZGridPagination : Border
     {
-        private readonly ComboBoxEdit _pageSizeCombo;
-        private readonly SimpleButton _prevBtn;
-        private readonly SimpleButton _nextBtn;
+        private readonly ZComboBox _pageSizeCombo;
+        private readonly ZButton _prevBtn;
+        private readonly ZButton _nextBtn;
         private readonly TextBlock _pageInfo;
         private readonly TextBlock _recordsSummary;
         private readonly TextBlock _sizeLabel;
@@ -63,7 +63,7 @@ namespace ZeroUI.Wpf.DataGrid
             };
             rightPanel.Children.Add(_sizeLabel);
 
-            _pageSizeCombo = new ComboBoxEdit
+            _pageSizeCombo = new ZComboBox
             {
                 Width = 78,
                 Height = 26,
@@ -94,7 +94,7 @@ namespace ZeroUI.Wpf.DataGrid
             };
             rightPanel.Children.Add(_pageSizeCombo);
 
-            _prevBtn = new SimpleButton
+            _prevBtn = new ZButton
             {
                 Variant = ButtonVariant.Secondary,
                 Content = "◀",
@@ -125,7 +125,7 @@ namespace ZeroUI.Wpf.DataGrid
             };
             rightPanel.Children.Add(_pageInfo);
 
-            _nextBtn = new SimpleButton
+            _nextBtn = new ZButton
             {
                 Variant = ButtonVariant.Secondary,
                 Content = "▶",
@@ -191,19 +191,5 @@ namespace ZeroUI.Wpf.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridPagination is deprecated and will be removed in 5 release cycles. Please migrate to ZGridPagination instead.")]
-    public class GridPagination : ZGridPagination { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGridPagination is deprecated and will be removed in 5 release cycles. Please migrate to ZGridPagination instead.")]
-    public class ZeroGridPagination : ZGridPagination { }
-
-    #endregion
+#endregion
 }

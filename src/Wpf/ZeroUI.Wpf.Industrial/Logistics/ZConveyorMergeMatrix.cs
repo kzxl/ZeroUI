@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Logistics
     /// Renders animated conveyor belts, infrared photo-eyes, moving parcels,
     /// divert chutes, and live sorting throughput (PPH).
     /// </summary>
-    public class ZConveyorMergeMatrix : ZeroWpfVisualBase
+    public class ZConveyorMergeMatrix : WpfVisualBase
     {
         private readonly ConveyorMergeEngine _engine = new ConveyorMergeEngine();
         private string _lineName = "Main Infeed & Merge Line 1";
@@ -222,20 +222,6 @@ namespace ZeroUI.Wpf.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZConveyorMergeMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ConveyorMergeMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZConveyorMergeMatrix instead.")]
-    public class ConveyorMergeMatrix : ZConveyorMergeMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZConveyorMergeMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroConveyorMergeMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZConveyorMergeMatrix instead.")]
-    public class ZeroConveyorMergeMatrix : ZConveyorMergeMatrix { }
-
-    #endregion
+#endregion
 
 }

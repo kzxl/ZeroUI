@@ -338,20 +338,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZStateExecutor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StateExecutor is deprecated and will be removed in 5 release cycles. Please migrate to ZStateExecutor instead.")]
-    public class StateExecutor : ZStateExecutor { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStateExecutor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroStateExecutor is deprecated and will be removed in 5 release cycles. Please migrate to ZStateExecutor instead.")]
-    public class ZeroStateExecutor : ZStateExecutor { }
-
-    #endregion
+#endregion
 
 }

@@ -11,7 +11,6 @@
     <PackageTags>wpf;charts;diagram;visualization;oscilloscope</PackageTags>
     <Authors>Phong Võ</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <NoWarn>$(NoWarn);CS0618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

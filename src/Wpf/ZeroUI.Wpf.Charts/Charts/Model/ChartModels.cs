@@ -18,22 +18,7 @@ namespace ZeroUI.Wpf.Charts.Model
         Donut
     }
 
-    [Obsolete("ZeroChartType is deprecated. Use ChartType instead.")]
-    public enum ZeroChartType
-    {
-        Column = ChartType.Column,
-        Bar = ChartType.Bar,
-        Line = ChartType.Line,
-        Spline = ChartType.Spline,
-        Area = ChartType.Area,
-        SplineArea = ChartType.SplineArea,
-        AreaSpline = ChartType.AreaSpline,
-        Candlestick = ChartType.Candlestick,
-        Pie = ChartType.Pie,
-        Donut = ChartType.Donut
-    }
-
-    /// <summary>
+/// <summary>
     /// Interactive Crosshair HUD operating modes for ZeroChart.
     /// </summary>
     public enum CrosshairMode
@@ -73,14 +58,7 @@ namespace ZeroUI.Wpf.Charts.Model
         public override string ToString() => $"{Label}: {Value}";
     }
 
-    [Obsolete("ZeroChartPoint is deprecated. Use ChartPoint instead.")]
-    public class ZeroChartPoint : ChartPoint
-    {
-        public ZeroChartPoint() { }
-        public ZeroChartPoint(string label, double value, Color? colorOverride = null) : base(label, value, colorOverride) { }
-    }
-
-    public class CandlePoint
+public class CandlePoint
     {
         public DateTime Time { get; set; }
         public double Open { get; set; }
@@ -102,14 +80,7 @@ namespace ZeroUI.Wpf.Charts.Model
         }
     }
 
-    [Obsolete("ZeroCandlePoint is deprecated. Use CandlePoint instead.")]
-    public class ZeroCandlePoint : CandlePoint
-    {
-        public ZeroCandlePoint(DateTime time, double open, double high, double low, double close, double volume = 0)
-            : base(time, open, high, low, close, volume) { }
-    }
-
-    public class ChartSeries
+public class ChartSeries
     {
         public string Name { get; set; } = "Series";
         public List<ChartPoint> Points { get; } = new List<ChartPoint>();
@@ -134,10 +105,4 @@ namespace ZeroUI.Wpf.Charts.Model
         }
     }
 
-    [Obsolete("ZeroChartSeries is deprecated. Use ChartSeries instead.")]
-    public class ZeroChartSeries : ChartSeries
-    {
-        public ZeroChartSeries() { }
-        public ZeroChartSeries(string name, Color color) : base(name, color) { }
-    }
 }

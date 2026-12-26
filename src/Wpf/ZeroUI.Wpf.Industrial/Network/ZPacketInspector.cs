@@ -22,9 +22,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroPacketInspector is deprecated.")]
-    public class ZeroPacketInspector : ZPacketInspector { }
-
-    [Obsolete("PacketInspector is deprecated.")]
-    public class PacketInspector : ZPacketInspector { }
 }

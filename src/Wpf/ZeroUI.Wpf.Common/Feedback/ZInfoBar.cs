@@ -21,7 +21,7 @@ namespace ZeroUI.Wpf.Feedback
     /// Supports Info, Success, Warning, and Error severity modes, custom action slot,
     /// dismiss button, and smooth collapse transition.
     /// </summary>
-    public class ZInfoBar : ZeroWpfControlBase
+    public class ZInfoBar : WpfControlBase
     {
         public static readonly DependencyProperty TitleProperty =
             DependencyProperty.Register(nameof(Title), typeof(string), typeof(ZInfoBar), new PropertyMetadata(string.Empty));
@@ -152,27 +152,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZInfoBar"/>.
-    /// </summary>
-    [Obsolete("InfoBar is deprecated. Use ZInfoBar instead.")]
-    public class InfoBar : ZInfoBar
-    {
-        static InfoBar()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(InfoBar), new FrameworkPropertyMetadata(typeof(ZInfoBar)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZInfoBar"/>.
-    /// </summary>
-    [Obsolete("ZeroInfoBar is deprecated. Use ZInfoBar instead.")]
-    public class ZeroInfoBar : ZInfoBar
-    {
-        static ZeroInfoBar()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroInfoBar), new FrameworkPropertyMetadata(typeof(ZInfoBar)));
-        }
-    }
 }

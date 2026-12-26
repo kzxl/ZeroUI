@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Water
     /// Visualizes ground topography, pipe invert/crown profile, water column head, booster pump lifts,
     /// and negative pressure cavitation risk detection with interactive chainage inspection.
     /// </summary>
-    public class ZHydraulicGradientChart : ZeroWpfVisualBase
+    public class ZHydraulicGradientChart : WpfVisualBase
     {
         private readonly HydraulicGradientEngine _engine = new HydraulicGradientEngine();
         private string _pipelineTag = "TRANSMISSION-MAIN-01";
@@ -331,20 +331,6 @@ namespace ZeroUI.Wpf.Water
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHydraulicGradientChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HydraulicGradientChart is deprecated and will be removed in 5 release cycles. Please migrate to ZHydraulicGradientChart instead.")]
-    public class HydraulicGradientChart : ZHydraulicGradientChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHydraulicGradientChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHydraulicGradientChart is deprecated and will be removed in 5 release cycles. Please migrate to ZHydraulicGradientChart instead.")]
-    public class ZeroHydraulicGradientChart : ZHydraulicGradientChart { }
-
-    #endregion
+#endregion
 
 }

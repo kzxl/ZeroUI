@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroProtectionRelay is deprecated.")]
-    public class ZeroProtectionRelay : ZProtectionRelay { }
-
-    [Obsolete("ProtectionRelay is deprecated.")]
-    public class ProtectionRelay : ZProtectionRelay { }
 }

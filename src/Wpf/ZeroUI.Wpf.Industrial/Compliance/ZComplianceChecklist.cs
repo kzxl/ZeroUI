@@ -11,7 +11,7 @@ namespace ZeroUI.Wpf.Industrial.Compliance
     /// </summary>
     public class ZComplianceChecklist : FrameworkElement
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Compliance.ChecklistItem> Items { get; set; } public double CompletionPercent { get { return 0; } } public bool ShowProgress { get; set; } public event EventHandler ItemChecked; public event EventHandler ChecklistCompleted;
+        public System.Collections.Generic.List<ZeroUI.Core.Compliance.ChecklistItem> Items { get; set; } public double CompletionPercent { get { return 0; } } public bool ShowProgress { get; set; } public event EventHandler ItemChecked; protected virtual void OnItemChecked(EventArgs e) => ItemChecked?.Invoke(this, e); public event EventHandler ChecklistCompleted; protected virtual void OnChecklistCompleted(EventArgs e) => ChecklistCompleted?.Invoke(this, e);
 
         public ZComplianceChecklist()
         {
@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Compliance
         }
     }
 
-    [Obsolete("Use ZComplianceChecklist instead.")]
-    public class ZeroComplianceChecklist : ZComplianceChecklist { }
 }

@@ -13,7 +13,7 @@ namespace ZeroUI.Wpf.Energy
     /// Battery Energy Storage System (BESS) high-voltage rack and module health visualizer in WPF.
     /// Features SoC/SoH gauges, 16-cell module balancing heatmaps, and early thermal runaway precursor detection.
     /// </summary>
-    public class ZBessRackMonitor : ZeroWpfVisualBase
+    public class ZBessRackMonitor : WpfVisualBase
     {
         private readonly BessEngine _engine = new BessEngine();
 
@@ -105,8 +105,7 @@ namespace ZeroUI.Wpf.Energy
             DrawKpiCell(dc, new Rect(rect.X + colW * 4, rect.Y, rect.Right - (rect.X + colW * 4), rect.Height), "MAX CELL DELTA", $"{maxDelta:F1} mV", deltaBrush, dpi);
         }
 
-
-        private void DrawModuleList(DrawingContext dc, Rect rect, BessRack rack, double dpi)
+private void DrawModuleList(DrawingContext dc, Rect rect, BessRack rack, double dpi)
         {
             dc.DrawRoundedRectangle(ZeroWpfTheme.BgCard, ZeroWpfTheme.BorderPen, rect, 6, 6);
 
@@ -188,20 +187,6 @@ namespace ZeroUI.Wpf.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBessRackMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BessRackMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZBessRackMonitor instead.")]
-    public class BessRackMonitor : ZBessRackMonitor { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBessRackMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBessRackMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZBessRackMonitor instead.")]
-    public class ZeroBessRackMonitor : ZBessRackMonitor { }
-
-    #endregion
+#endregion
 
 }

@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Logistics
     /// Renders high-bay racking matrix, traveling crane mast, hoist carriage,
     /// telescopic fork extension, pallet payload status, and live PPH throughput metrics.
     /// </summary>
-    public class ZAsrsCraneVisualizer : ZeroWpfVisualBase
+    public class ZAsrsCraneVisualizer : WpfVisualBase
     {
         private readonly AsrsEngine _engine = new AsrsEngine();
         private string _aisleTag = "AISLE-04";
@@ -87,9 +87,7 @@ namespace ZeroUI.Wpf.Logistics
 
         #endregion
 
-
-
-        protected override void OnRender(DrawingContext dc)
+protected override void OnRender(DrawingContext dc)
         {
             base.OnRender(dc);
 
@@ -241,20 +239,6 @@ namespace ZeroUI.Wpf.Logistics
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAsrsCraneVisualizer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AsrsCraneVisualizer is deprecated and will be removed in 5 release cycles. Please migrate to ZAsrsCraneVisualizer instead.")]
-    public class AsrsCraneVisualizer : ZAsrsCraneVisualizer { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAsrsCraneVisualizer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAsrsCraneVisualizer is deprecated and will be removed in 5 release cycles. Please migrate to ZAsrsCraneVisualizer instead.")]
-    public class ZeroAsrsCraneVisualizer : ZAsrsCraneVisualizer { }
-
-    #endregion
+#endregion
 
 }

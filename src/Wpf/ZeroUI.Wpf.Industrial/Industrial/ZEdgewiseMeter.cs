@@ -456,20 +456,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEdgewiseMeter"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EdgewiseMeter is deprecated and will be removed in 5 release cycles. Please migrate to ZEdgewiseMeter instead.")]
-    public class EdgewiseMeter : ZEdgewiseMeter { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZEdgewiseMeter"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroEdgewiseMeter is deprecated and will be removed in 5 release cycles. Please migrate to ZEdgewiseMeter instead.")]
-    public class ZeroEdgewiseMeter : ZEdgewiseMeter { }
-
-    #endregion
+#endregion
 
 }

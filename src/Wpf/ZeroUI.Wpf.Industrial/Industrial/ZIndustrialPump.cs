@@ -242,20 +242,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialPump"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialPump is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialPump instead.")]
-    public class IndustrialPump : ZIndustrialPump { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialPump"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroIndustrialPump is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialPump instead.")]
-    public class ZeroIndustrialPump : ZIndustrialPump { }
-
-    #endregion
+#endregion
 
 }

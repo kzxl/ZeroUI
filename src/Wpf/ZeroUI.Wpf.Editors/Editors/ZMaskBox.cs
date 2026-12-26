@@ -80,7 +80,7 @@ namespace ZeroUI.Wpf.Editors
         static ZMaskBox()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ZMaskBox),
-                new FrameworkPropertyMetadata(typeof(TextEdit)));
+                new FrameworkPropertyMetadata(typeof(ZTextBox)));
         }
 
         public ZMaskBox()
@@ -230,20 +230,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZMaskedTextBox : ZMaskBox { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMaskBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MaskedTextBox is deprecated and will be removed in 5 release cycles. Please migrate to ZMaskBox instead.")]
-    public class MaskedTextBox : ZMaskBox { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMaskBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMaskedTextBox is deprecated and will be removed in 5 release cycles. Please migrate to ZMaskBox instead.")]
-    public class ZeroMaskedTextBox : ZMaskBox { }
-
-    #endregion
+#endregion
 
 }

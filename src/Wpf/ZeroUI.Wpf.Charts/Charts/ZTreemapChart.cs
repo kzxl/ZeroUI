@@ -242,20 +242,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreemapChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TreemapChart is deprecated and will be removed in 5 release cycles. Please migrate to ZTreemapChart instead.")]
-    public class TreemapChart : ZTreemapChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTreemapChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTreemapChart is deprecated and will be removed in 5 release cycles. Please migrate to ZTreemapChart instead.")]
-    public class ZeroTreemapChart : ZTreemapChart { }
-
-    #endregion
+#endregion
 
 }

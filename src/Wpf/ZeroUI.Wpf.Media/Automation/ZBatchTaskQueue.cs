@@ -805,22 +805,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBatchTaskQueue"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BatchTaskQueueControl is deprecated. Use ZBatchTaskQueue instead.")]
-    public class BatchTaskQueueControl : ZBatchTaskQueue
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBatchTaskQueue"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBatchTaskQueue is deprecated. Use ZBatchTaskQueue instead.")]
-    public class ZeroBatchTaskQueue : ZBatchTaskQueue
-    {
-    }
-    #endregion
+#endregion
 }

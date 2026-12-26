@@ -371,12 +371,5 @@ namespace ZeroUI.Wpf.Base
         #endregion
     }
 
-    /// <summary>
-    /// Obsolete alias for <see cref="WpfVisualBase"/> to maintain backward compatibility.
-    /// </summary>
-    [Obsolete("Use WpfVisualBase instead.")]
-    public abstract class ZeroWpfVisualBase : WpfVisualBase
-    {
-    }
 }
 

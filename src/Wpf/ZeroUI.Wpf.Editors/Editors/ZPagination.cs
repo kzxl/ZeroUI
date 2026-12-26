@@ -384,20 +384,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZPaginationControl : ZPagination { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PaginationControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPagination instead.")]
-    public class PaginationControl : ZPagination { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPagination"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPaginationControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPagination instead.")]
-    public class ZeroPaginationControl : ZPagination { }
-
-    #endregion
+#endregion
 
 }

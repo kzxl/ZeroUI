@@ -24,7 +24,7 @@ namespace ZeroUI.Samples.WpfDemo
             WpfChatControl.PromptSuggestions.Add("⚡ Analyze SCADA Telemetry Anomalies");
             WpfChatControl.PromptSuggestions.Add("📑 Extract Invoice OCR Summary");
             WpfChatControl.PromptSuggestions.Add("🔄 Query ISA-88 Batch State");
-            WpfChatControl.PromptSuggestions.Add("🚀 Benchmark ZeroGrid 10M Virtualization");
+            WpfChatControl.PromptSuggestions.Add("🚀 Benchmark ZGrid 10M Virtualization");
 
             // Seed initial greeting
             var welcome = WpfChatControl.AppendAssistantMessage(
@@ -147,7 +147,7 @@ namespace ZeroUI.Samples.WpfDemo
                        "- **Invoice No**: `INV-2026-09-881` (Confidence: 98.5%)\n" +
                        "- **Customer**: ACME Industrial Automation Corp\n" +
                        "- **Line Items Detected**:\n" +
-                       "  1. ZeroGrid High-Performance Engine 10M — $4,200.00\n" +
+                       "  1. ZGrid High-Performance Engine 10M — $4,200.00\n" +
                        "  2. SCADA Edge Telemetry Gateway — $1,850.00\n" +
                        "  3. ZeroOCR Vision & Deskew Processor — $1,500.00\n" +
                        "- **Total Payable**: **$8,305.00 USD** (Subtotal: $7,550.00, VAT 10%: $755.00)\n\n" +
@@ -166,7 +166,7 @@ namespace ZeroUI.Samples.WpfDemo
 
             if (p.Contains("zerogrid") || p.Contains("grid") || p.Contains("10m") || p.Contains("benchmark"))
             {
-                return "🚀 **ZeroGrid 10M Virtualization Benchmark Metrics**:\n\n" +
+                return "🚀 **ZGrid 10M Virtualization Benchmark Metrics**:\n\n" +
                        "- **Total Dataset Size**: 10,000,000 rows x 15 columns in memory.\n" +
                        "- **Visible Viewport Window**: 28 items dynamically rendered.\n" +
                        "- **Allocation Rate**: **0 bytes/frame** during continuous 100K row scrolls.\n" +
@@ -355,7 +355,7 @@ namespace ZeroUI.Samples.WpfDemo
                 DrawDocText(dc, "AMOUNT", 580, 144, typefaceBold, 11, new SolidColorBrush(Color.FromRgb(71, 85, 105)));
 
                 // Items
-                DrawDocText(dc, "ZeroGrid High-Performance Engine 10M", 40, 178, typefaceBody, 12, Brushes.Black);
+                DrawDocText(dc, "ZGrid High-Performance Engine 10M", 40, 178, typefaceBody, 12, Brushes.Black);
                 DrawDocText(dc, "1", 390, 178, typefaceBody, 12, Brushes.Black);
                 DrawDocText(dc, "$4,200.00", 465, 178, typefaceBody, 12, Brushes.Black);
                 DrawDocText(dc, "$4,200.00", 585, 178, typefaceBold, 12, Brushes.Black);
@@ -419,10 +419,10 @@ namespace ZeroUI.Samples.WpfDemo
             lines.Add(new OcrLine("DATE: 2026-09-30", new[] { wDate1, wDate2 }));
 
             // Line 4: Item 1
-            var wItm1 = new OcrWord("ZeroGrid", new OcrRect(40, 178, 65, 18), 0.95f);
+            var wItm1 = new OcrWord("ZGrid", new OcrRect(40, 178, 65, 18), 0.95f);
             var wItm2 = new OcrWord("High-Performance", new OcrRect(110, 178, 120, 18), 0.92f);
             var wItm3 = new OcrWord("$4,200.00", new OcrRect(585, 178, 75, 18), 0.98f);
-            lines.Add(new OcrLine("ZeroGrid High-Performance $4,200.00", new[] { wItm1, wItm2, wItm3 }));
+            lines.Add(new OcrLine("ZGrid High-Performance $4,200.00", new[] { wItm1, wItm2, wItm3 }));
 
             // Line 5: Item 2
             var wScada1 = new OcrWord("SCADA", new OcrRect(40, 212, 55, 18), 0.94f);

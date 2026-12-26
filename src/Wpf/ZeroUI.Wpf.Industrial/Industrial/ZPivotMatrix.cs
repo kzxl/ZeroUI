@@ -295,30 +295,8 @@ namespace ZeroUI.Wpf.Industrial
     }
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="PivotMatrix"/>.
-    /// </summary>
-    [Obsolete("ZeroPivotGrid in Industrial is deprecated. Use PivotMatrix or ZeroUI.Wpf.PivotGrid.PivotGridControl instead.")]
-    public class ZeroPivotGrid : PivotMatrix
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPivotMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PivotMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotMatrix instead.")]
-    public class PivotMatrix : ZPivotMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPivotMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPivotMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotMatrix instead.")]
-    public class ZeroPivotMatrix : ZPivotMatrix { }
-
-    #endregion
+#endregion
 
 }

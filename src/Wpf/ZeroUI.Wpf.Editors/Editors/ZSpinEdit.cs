@@ -207,7 +207,7 @@ namespace ZeroUI.Wpf.Editors
         static ZSpinEdit()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ZSpinEdit),
-                new FrameworkPropertyMetadata(typeof(ZeroNumericBox)));
+                new FrameworkPropertyMetadata(typeof(ZSpinEdit)));
         }
 
         public ZSpinEdit()
@@ -315,7 +315,7 @@ namespace ZeroUI.Wpf.Editors
 
         private static void OnValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var box = (SpinEdit)d;
+            var box = (ZSpinEdit)d;
             if (!Equals(box.EditValue, e.NewValue))
             {
                 box.EditValue = e.NewValue;
@@ -328,7 +328,7 @@ namespace ZeroUI.Wpf.Editors
 
         private static object CoerceValue(DependencyObject d, object baseValue)
         {
-            var box = (SpinEdit)d;
+            var box = (ZSpinEdit)d;
             if (baseValue is decimal val)
             {
                 return Math.Max(box.MinValue, Math.Min(box.MaxValue, val));
@@ -338,13 +338,13 @@ namespace ZeroUI.Wpf.Editors
 
         private static void OnMinMaxChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var box = (SpinEdit)d;
+            var box = (ZSpinEdit)d;
             box.CoerceValue(ValueProperty);
         }
 
         private static void OnFormattingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var box = (SpinEdit)d;
+            var box = (ZSpinEdit)d;
             box.UpdateFormattedText();
         }
 
@@ -495,27 +495,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpinEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SpinEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSpinEdit instead.")]
-    public class SpinEdit : ZSpinEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpinEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSpinEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSpinEdit instead.")]
-    public class ZeroSpinEdit : ZSpinEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpinEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroNumericBox is deprecated and will be removed in 5 release cycles. Please migrate to ZSpinEdit instead.")]
-    public class ZeroNumericBox : ZSpinEdit { }
-
-    #endregion
+#endregion
 
 }

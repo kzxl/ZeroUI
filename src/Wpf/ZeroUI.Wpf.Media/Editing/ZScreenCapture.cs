@@ -14,6 +14,7 @@ namespace ZeroUI.Wpf.Media
         public object? LastCapture { get; set; }
 
         public event EventHandler? CaptureCompleted;
+        protected virtual void OnCaptureCompleted(EventArgs e) => CaptureCompleted?.Invoke(this, e);
 
         public ZScreenCapture()
         {
@@ -42,9 +43,4 @@ namespace ZeroUI.Wpf.Media
         public void StartCapture() { }
     }
 
-    [Obsolete("ScreenCapture is deprecated and will be removed in 5 release cycles. Please migrate to ZScreenCapture instead.")]
-    public class ScreenCapture : ZScreenCapture { }
-
-    [Obsolete("ZeroScreenCapture is deprecated. Please use ZScreenCapture instead.")]
-    public class ZeroScreenCapture : ZScreenCapture { }
 }

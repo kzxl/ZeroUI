@@ -233,21 +233,4 @@ namespace ZeroUI.Wpf.DataGrid
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ColumnFilterPopup"/>.
-    /// </summary>
-    [Obsolete("ZeroColumnFilterPopup is deprecated. Use ColumnFilterPopup instead.")]
-    public class ZeroColumnFilterPopup : ColumnFilterPopup
-    {
-        public ZeroColumnFilterPopup(
-            UIElement placementTarget,
-            int columnIndex,
-            string columnName,
-            IEnumerable<string> distinctValues,
-            HashSet<string>? currentSelectedValues,
-            Action<int, HashSet<string>?> applyFilterCallback)
-            : base(placementTarget, columnIndex, columnName, distinctValues, currentSelectedValues, applyFilterCallback)
-        {
-        }
-    }
 }

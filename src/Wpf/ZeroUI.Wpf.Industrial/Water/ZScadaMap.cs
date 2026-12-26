@@ -23,9 +23,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroScadaMap is deprecated.")]
-    public class ZeroScadaMap : ZScadaMap { }
-
-    [Obsolete("ScadaMap is deprecated.")]
-    public class ScadaMap : ZScadaMap { }
 }

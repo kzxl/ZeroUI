@@ -444,23 +444,7 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="SliderControl"/>.
-    /// </summary>
-    [Obsolete("ZeroSlider is deprecated. Use SliderControl instead.")]
-    public class ZeroSlider : SliderControl
-    {
-    }
-
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="SliderControl"/>.
-    /// </summary>
-    [Obsolete("TrackBarControl is deprecated. Use SliderControl instead.")]
-    public class TrackBarControl : SliderControl
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
     /// <summary>
     /// Convenience alias for <see cref="ZTrackBar"/>.
@@ -472,20 +456,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZSliderControl : ZTrackBar { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrackBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SliderControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTrackBar instead.")]
-    public class SliderControl : ZTrackBar { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTrackBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSliderControl is deprecated and will be removed in 5 release cycles. Please migrate to ZTrackBar instead.")]
-    public class ZeroSliderControl : ZTrackBar { }
-
-    #endregion
+#endregion
 
 }

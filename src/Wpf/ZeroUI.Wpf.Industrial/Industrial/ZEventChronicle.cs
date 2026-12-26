@@ -20,9 +20,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroEventChronicle is deprecated.")]
-    public class ZeroEventChronicle : ZEventChronicle { }
-
-    [Obsolete("EventChronicle is deprecated.")]
-    public class EventChronicle : ZEventChronicle { }
 }

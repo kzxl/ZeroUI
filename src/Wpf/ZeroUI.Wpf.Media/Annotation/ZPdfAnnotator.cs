@@ -15,6 +15,7 @@ namespace ZeroUI.Wpf.Media
         public PdfAnnotationMode AnnotationMode { get; set; }
 
         public event EventHandler? AnnotationAdded;
+        protected virtual void OnAnnotationAdded(EventArgs e) => AnnotationAdded?.Invoke(this, e);
 
         public ZPdfAnnotator()
         {
@@ -40,12 +41,6 @@ namespace ZeroUI.Wpf.Media
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("PdfAnnotator is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfAnnotator instead.")]
-    public class PdfAnnotator : ZPdfAnnotator { }
-
-    [Obsolete("ZeroPdfAnnotator is deprecated. Please use ZPdfAnnotator instead.")]
-    public class ZeroPdfAnnotator : ZPdfAnnotator { }
 }

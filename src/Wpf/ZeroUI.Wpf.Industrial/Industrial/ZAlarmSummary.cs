@@ -356,11 +356,5 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims
 
-    [Obsolete("AlarmSummary is deprecated. Please migrate to ZAlarmSummary instead.")]
-    public class AlarmSummary : ZAlarmSummary { }
-
-    [Obsolete("ZeroAlarmSummary is deprecated. Please migrate to ZAlarmSummary instead.")]
-    public class ZeroAlarmSummary : ZAlarmSummary { }
-
-    #endregion
+#endregion
 }

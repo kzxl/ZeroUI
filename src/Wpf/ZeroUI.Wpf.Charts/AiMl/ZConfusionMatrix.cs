@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZConfusionMatrix instead.")]
-    public class ZeroConfusionMatrix : ZConfusionMatrix { }
 }

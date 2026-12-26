@@ -173,27 +173,4 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZFlyout"/>.
-    /// </summary>
-    [Obsolete("FlyoutControl is deprecated and will be removed in 5 release cycles. Please migrate to ZFlyout instead.")]
-    public class FlyoutControl : ZFlyout
-    {
-        static FlyoutControl()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(FlyoutControl), new FrameworkPropertyMetadata(typeof(ZFlyout)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFlyout"/>.
-    /// </summary>
-    [Obsolete("ZeroFlyout is deprecated and will be removed in 5 release cycles. Please migrate to ZFlyout instead.")]
-    public class ZeroFlyout : ZFlyout
-    {
-        static ZeroFlyout()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroFlyout), new FrameworkPropertyMetadata(typeof(ZFlyout)));
-        }
-    }
 }

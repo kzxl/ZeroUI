@@ -437,20 +437,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMultiStateLed"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MultiStateLed is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiStateLed instead.")]
-    public class MultiStateLed : ZMultiStateLed { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMultiStateLed"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMultiStateLed is deprecated and will be removed in 5 release cycles. Please migrate to ZMultiStateLed instead.")]
-    public class ZeroMultiStateLed : ZMultiStateLed { }
-
-    #endregion
+#endregion
 
 }

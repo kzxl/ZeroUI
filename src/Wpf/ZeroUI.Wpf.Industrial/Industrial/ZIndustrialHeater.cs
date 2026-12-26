@@ -264,20 +264,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialHeater"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("IndustrialHeater is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialHeater instead.")]
-    public class IndustrialHeater : ZIndustrialHeater { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZIndustrialHeater"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroIndustrialHeater is deprecated and will be removed in 5 release cycles. Please migrate to ZIndustrialHeater instead.")]
-    public class ZeroIndustrialHeater : ZIndustrialHeater { }
-
-    #endregion
+#endregion
 
 }

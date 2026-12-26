@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Energy
     /// Visualizes voltage busbars with standard coloring, transformers, circuit breakers,
     /// and animated active/reactive power flows.
     /// </summary>
-    public class ZSingleLineDiagram : ZeroWpfVisualBase
+    public class ZSingleLineDiagram : WpfVisualBase
     {
         private readonly SldEngine _engine = new SldEngine();
         private string _substationName = "110kV / 22kV Primary Substation";
@@ -177,20 +177,6 @@ namespace ZeroUI.Wpf.Energy
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSingleLineDiagram"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SingleLineDiagram is deprecated and will be removed in 5 release cycles. Please migrate to ZSingleLineDiagram instead.")]
-    public class SingleLineDiagram : ZSingleLineDiagram { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSingleLineDiagram"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSingleLineDiagram is deprecated and will be removed in 5 release cycles. Please migrate to ZSingleLineDiagram instead.")]
-    public class ZeroSingleLineDiagram : ZSingleLineDiagram { }
-
-    #endregion
+#endregion
 
 }

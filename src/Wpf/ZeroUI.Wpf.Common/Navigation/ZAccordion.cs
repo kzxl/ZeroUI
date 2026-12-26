@@ -37,15 +37,7 @@ namespace ZeroUI.Wpf.Navigation
         internal void RaiseClick() => Click?.Invoke(this, EventArgs.Empty);
     }
 
-    [Obsolete("ZeroAccordionItem is deprecated. Use AccordionItem instead.")]
-    public class ZeroAccordionItem : AccordionItem
-    {
-        public ZeroAccordionItem() { }
-        public ZeroAccordionItem(string text, string? glyph = null, EventHandler? onClick = null, string? badge = null)
-            : base(text, glyph, onClick, badge) { }
-    }
-
-    public class AccordionGroup
+public class AccordionGroup
     {
         public string Text { get; set; } = string.Empty;
         public string? Glyph { get; set; }
@@ -71,15 +63,7 @@ namespace ZeroUI.Wpf.Navigation
         }
     }
 
-    [Obsolete("ZeroAccordionGroup is deprecated. Use AccordionGroup instead.")]
-    public class ZeroAccordionGroup : AccordionGroup
-    {
-        public ZeroAccordionGroup() { }
-        public ZeroAccordionGroup(string text, string? glyph = null, bool isExpanded = true)
-            : base(text, glyph, isExpanded) { }
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern Enterprise Accordion navigation container for ZeroUI WPF.
     /// Supports nested collapsible groups, glyph icons, notification badges,
     /// and SingleGroup or MultipleGroups expansion modes.
@@ -378,27 +362,4 @@ namespace ZeroUI.Wpf.Navigation
     }
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZAccordion"/>.
-    /// </summary>
-    [Obsolete("AccordionControl is deprecated and will be removed in 5 release cycles. Please migrate to ZAccordion instead.")]
-    public class AccordionControl : ZAccordion
-    {
-        static AccordionControl()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(AccordionControl), new FrameworkPropertyMetadata(typeof(ZAccordion)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAccordion"/>.
-    /// </summary>
-    [Obsolete("ZeroAccordion is deprecated and will be removed in 5 release cycles. Please migrate to ZAccordion instead.")]
-    public class ZeroAccordion : ZAccordion
-    {
-        static ZeroAccordion()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroAccordion), new FrameworkPropertyMetadata(typeof(ZAccordion)));
-        }
-    }
 }

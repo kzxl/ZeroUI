@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Process
     /// Visualizes active procedural steps, countdown timers, holding interlocks, and
     /// 21 CFR Part 11 electronic signature checkpoints.
     /// </summary>
-    public class ZSfcBatchTracker : ZeroWpfVisualBase
+    public class ZSfcBatchTracker : WpfVisualBase
     {
         private readonly SfcRecipeExecutionEngine _engine = new SfcRecipeExecutionEngine();
 
@@ -256,20 +256,6 @@ namespace ZeroUI.Wpf.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSfcBatchTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SfcBatchTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZSfcBatchTracker instead.")]
-    public class SfcBatchTracker : ZSfcBatchTracker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSfcBatchTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSfcBatchTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZSfcBatchTracker instead.")]
-    public class ZeroSfcBatchTracker : ZSfcBatchTracker { }
-
-    #endregion
+#endregion
 
 }

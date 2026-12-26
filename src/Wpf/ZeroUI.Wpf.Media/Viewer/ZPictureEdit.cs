@@ -400,22 +400,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPictureEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PictureEdit is deprecated. Use ZPictureEdit instead.")]
-    public class PictureEdit : ZPictureEdit
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPictureEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPictureEdit is deprecated. Use ZPictureEdit instead.")]
-    public class ZeroPictureEdit : ZPictureEdit
-    {
-    }
-    #endregion
+#endregion
 }

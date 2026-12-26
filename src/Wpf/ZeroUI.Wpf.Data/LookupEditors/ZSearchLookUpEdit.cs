@@ -19,7 +19,7 @@ namespace ZeroUI.Wpf.Editors
     /// Hosts an embedded virtual DataGrid within a Popup, enabling multi-column search,
     /// pagination, and instant selection for complex enterprise entities.
     /// </summary>
-    public class ZSearchLookUpEdit : ZeroWpfControlBase, IZeroEditor
+    public class ZSearchLookUpEdit : WpfControlBase, IZeroEditor
     {
         private Border? _border;
         private TextBlock? _iconBlock;
@@ -326,7 +326,7 @@ namespace ZeroUI.Wpf.Editors
             Grid.SetColumn(_searchBox, 0);
             searchHeader.Children.Add(_searchBox);
 
-            var btnFind = new SimpleButton
+            var btnFind = new ZButton
             {
                 Content = "Find",
                 Height = 28,
@@ -341,7 +341,7 @@ namespace ZeroUI.Wpf.Editors
             Grid.SetColumn(btnFind, 1);
             searchHeader.Children.Add(btnFind);
 
-            var btnClear = new SimpleButton
+            var btnClear = new ZButton
             {
                 Content = "Clear",
                 Height = 28,
@@ -396,7 +396,7 @@ namespace ZeroUI.Wpf.Editors
 
             if (ShowAddNewButton)
             {
-                var btnAddNew = new SimpleButton
+                var btnAddNew = new ZButton
                 {
                     Content = AddNewButtonText,
                     Height = 22,
@@ -518,33 +518,5 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SearchLookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchLookUpEdit instead.")]
-    public class SearchLookUpEdit : ZSearchLookUpEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridLookupEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchLookUpEdit instead.")]
-    public class GridLookupEdit : ZSearchLookUpEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGridLookup is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchLookUpEdit instead.")]
-    public class ZeroGridLookup : ZSearchLookUpEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSearchLookUpEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSearchLookUpEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZSearchLookUpEdit instead.")]
-    public class ZeroSearchLookUpEdit : ZSearchLookUpEdit { }
-
-    #endregion
+#endregion
 }

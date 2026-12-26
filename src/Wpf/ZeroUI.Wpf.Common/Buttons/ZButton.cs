@@ -16,17 +16,7 @@ namespace ZeroUI.Wpf.Editors
         Ghost
     }
 
-    [Obsolete("ZeroButtonVariant is deprecated. Use ButtonVariant instead.")]
-    public enum ZeroButtonVariant
-    {
-        Primary = ButtonVariant.Primary,
-        Secondary = ButtonVariant.Secondary,
-        Success = ButtonVariant.Success,
-        Danger = ButtonVariant.Danger,
-        Ghost = ButtonVariant.Ghost
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern styled button adhering to AgentOption WPF UI standards.
     /// </summary>
     public class ZButton : Button
@@ -145,20 +135,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZButton"/>.
-    /// </summary>
-    [Obsolete("SimpleButton is deprecated and will be removed in 5 release cycles. Please migrate to ZButton instead.")]
-    public class SimpleButton : ZButton
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZButton"/>.
-    /// Preserved for 100% backward compatibility.
-    /// </summary>
-    [Obsolete("ZeroButton is deprecated and will be removed in 5 release cycles. Please migrate to ZButton instead.")]
-    public class ZeroButton : ZButton
-    {
-    }
 }

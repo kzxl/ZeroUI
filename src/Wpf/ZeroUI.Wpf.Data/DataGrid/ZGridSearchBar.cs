@@ -16,8 +16,8 @@ namespace ZeroUI.Wpf.DataGrid
     {
         private readonly TextBox _searchTextBox;
         private readonly TextBlock _matchCounter;
-        private readonly SimpleButton _densityBtn;
-        private readonly SimpleButton _exportBtn;
+        private readonly ZButton _densityBtn;
+        private readonly ZButton _exportBtn;
         private readonly DispatcherTimer _debounceTimer;
 
         private GridDensity _currentDensity = GridDensity.Middle;
@@ -163,9 +163,9 @@ namespace ZeroUI.Wpf.DataGrid
             DensityChanged?.Invoke(this, _currentDensity);
         }
 
-        private SimpleButton CreateToolbarButton(string title)
+        private ZButton CreateToolbarButton(string title)
         {
-            var btn = new SimpleButton
+            var btn = new ZButton
             {
                 Variant = ButtonVariant.Secondary,
                 Content = title,
@@ -189,19 +189,5 @@ namespace ZeroUI.Wpf.DataGrid
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridSearchBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GridSearchBar is deprecated and will be removed in 5 release cycles. Please migrate to ZGridSearchBar instead.")]
-    public class GridSearchBar : ZGridSearchBar { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGridSearchBar"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGridSearchBar is deprecated and will be removed in 5 release cycles. Please migrate to ZGridSearchBar instead.")]
-    public class ZeroGridSearchBar : ZGridSearchBar { }
-
-    #endregion
+#endregion
 }

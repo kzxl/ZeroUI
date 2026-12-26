@@ -25,9 +25,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroPowerQualityMeter is deprecated.")]
-    public class ZeroPowerQualityMeter : ZPowerQualityMeter { }
-
-    [Obsolete("PowerQualityMeter is deprecated.")]
-    public class PowerQualityMeter : ZPowerQualityMeter { }
 }

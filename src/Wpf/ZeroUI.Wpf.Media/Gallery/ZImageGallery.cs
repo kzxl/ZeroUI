@@ -16,6 +16,7 @@ namespace ZeroUI.Wpf.Media
         public int SlideShowInterval { get; set; }
 
         public event EventHandler? ImageChanged;
+        protected virtual void OnImageChanged(EventArgs e) => ImageChanged?.Invoke(this, e);
 
         public ZImageGallery()
         {
@@ -41,12 +42,6 @@ namespace ZeroUI.Wpf.Media
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("ImageGallery is deprecated and will be removed in 5 release cycles. Please migrate to ZImageGallery instead.")]
-    public class ImageGallery : ZImageGallery { }
-
-    [Obsolete("ZeroImageGallery is deprecated. Please use ZImageGallery instead.")]
-    public class ZeroImageGallery : ZImageGallery { }
 }

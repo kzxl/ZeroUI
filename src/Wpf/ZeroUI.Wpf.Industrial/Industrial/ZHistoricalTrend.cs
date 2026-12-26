@@ -22,9 +22,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroHistoricalTrend is deprecated.")]
-    public class ZeroHistoricalTrend : ZHistoricalTrend { }
-
-    [Obsolete("HistoricalTrend is deprecated.")]
-    public class HistoricalTrend : ZHistoricalTrend { }
 }

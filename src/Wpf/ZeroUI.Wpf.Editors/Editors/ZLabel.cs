@@ -291,27 +291,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZLabelControl : ZLabel { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLabel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LabelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZLabel instead.")]
-    public class LabelControl : ZLabel { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLabel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLabelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZLabel instead.")]
-    public class ZeroLabelControl : ZLabel { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLabel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLabel is deprecated and will be removed in 5 release cycles. Please migrate to ZLabel instead.")]
-    public class ZeroLabel : ZLabel { }
-
-    #endregion
+#endregion
 
 }

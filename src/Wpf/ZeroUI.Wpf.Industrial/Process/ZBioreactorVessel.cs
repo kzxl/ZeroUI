@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Process
     /// Visualizes stainless steel dished vessel geometry, thermal jacket, rotating Rushton turbine impellers,
     /// ascending sparging aeration micro-bubbles, and critical DO / pH / Temp process telemetry.
     /// </summary>
-    public class ZBioreactorVessel : ZeroWpfVisualBase
+    public class ZBioreactorVessel : WpfVisualBase
     {
         private readonly BioreactorEngine _engine = new BioreactorEngine();
 
@@ -263,20 +263,6 @@ namespace ZeroUI.Wpf.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBioreactorVessel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BioreactorVessel is deprecated and will be removed in 5 release cycles. Please migrate to ZBioreactorVessel instead.")]
-    public class BioreactorVessel : ZBioreactorVessel { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBioreactorVessel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBioreactorVessel is deprecated and will be removed in 5 release cycles. Please migrate to ZBioreactorVessel instead.")]
-    public class ZeroBioreactorVessel : ZBioreactorVessel { }
-
-    #endregion
+#endregion
 
 }

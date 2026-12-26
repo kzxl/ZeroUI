@@ -205,13 +205,4 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZTour"/>.
-    /// </summary>
-    [Obsolete("ZeroTour is deprecated. Please migrate to ZTour instead.")]
-    public class ZeroTour : ZTour
-    {
-        public ZeroTour(Window owner) : base(owner) { }
-        public ZeroTour(Window owner, IEnumerable<ZTourStep> steps) : base(owner, steps) { }
-    }
 }

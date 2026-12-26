@@ -200,6 +200,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    [Obsolete("ZeroAvatar is deprecated and will be removed in 5 release cycles. Please migrate to ZAvatar instead.")]
-    public class ZeroAvatar : ZAvatar { }
 }

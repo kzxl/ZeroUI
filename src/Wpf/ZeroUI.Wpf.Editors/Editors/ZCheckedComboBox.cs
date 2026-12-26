@@ -78,7 +78,7 @@ namespace ZeroUI.Wpf.Editors
     /// Features drop-down list with check boxes, "Select All" toggle, live search filter,
     /// and dynamic summary formatting. Implements <see cref="IZeroEditor"/>.
     /// </summary>
-    public class ZCheckedComboBox : ZeroWpfControlBase, IZeroEditor
+    public class ZCheckedComboBox : WpfControlBase, IZeroEditor
     {
         private readonly ObservableCollection<CheckedComboItem> _items = new ObservableCollection<CheckedComboItem>();
         private readonly ObservableCollection<CheckedComboItem> _filteredItems = new ObservableCollection<CheckedComboItem>();
@@ -497,20 +497,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZCheckedComboBoxEdit : ZCheckedComboBox { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCheckedComboBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CheckedComboBoxEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckedComboBox instead.")]
-    public class CheckedComboBoxEdit : ZCheckedComboBox { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCheckedComboBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCheckedComboBox is deprecated and will be removed in 5 release cycles. Please migrate to ZCheckedComboBox instead.")]
-    public class ZeroCheckedComboBox : ZCheckedComboBox { }
-
-    #endregion
+#endregion
 
 }

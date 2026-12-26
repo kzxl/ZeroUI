@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Network
     /// Supports canvas pan and zoom, device node dragging, multi-type links (Fiber, Copper, Bus, Wireless),
     /// and zero-allocation animated packet pulse wave flows driven by <see cref="ZeroAnimationClock"/>.
     /// </summary>
-    public class ZNetworkTopology : ZeroWpfVisualBase
+    public class ZNetworkTopology : WpfVisualBase
     {
         private readonly TopologyGraphEngine _engine = new TopologyGraphEngine();
         private double _zoom = 1.0;
@@ -389,20 +389,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZNetworkTopology"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("NetworkTopology is deprecated and will be removed in 5 release cycles. Please migrate to ZNetworkTopology instead.")]
-    public class NetworkTopology : ZNetworkTopology { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZNetworkTopology"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroNetworkTopology is deprecated and will be removed in 5 release cycles. Please migrate to ZNetworkTopology instead.")]
-    public class ZeroNetworkTopology : ZNetworkTopology { }
-
-    #endregion
+#endregion
 
 }

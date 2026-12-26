@@ -447,20 +447,6 @@ namespace ZeroUI.Wpf.Industrial
     /// </summary>
     public class ZeroEmergencyStop : ZEmergencyStop { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZEmergencyStop"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("EmergencyStopControl is deprecated and will be removed in 5 release cycles. Please migrate to ZEmergencyStop instead.")]
-    public class EmergencyStopControl : ZEmergencyStop { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZEmergencyStop"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroEmergencyStopControl is deprecated and will be removed in 5 release cycles. Please migrate to ZEmergencyStop instead.")]
-    public class ZeroEmergencyStopControl : ZEmergencyStop { }
-
-    #endregion
+#endregion
 
 }

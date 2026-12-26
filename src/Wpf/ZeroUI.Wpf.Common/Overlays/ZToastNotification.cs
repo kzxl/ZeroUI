@@ -23,17 +23,7 @@ namespace ZeroUI.Wpf.Overlays
         Alarm
     }
 
-    [Obsolete("WpfToastType is deprecated. Use ToastType instead.")]
-    public enum WpfToastType
-    {
-        Info = ToastType.Info,
-        Success = ToastType.Success,
-        Warning = ToastType.Warning,
-        Error = ToastType.Error,
-        Alarm = ToastType.Alarm
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern lightweight non-blocking floating Toast notification for ZeroUI WPF.
     /// Slides in from anchor corner, displays state glyph, supports title + message, close button, pause on hover, and smooth stacking animations.
     /// </summary>
@@ -577,58 +567,7 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ToastNotification"/>.
-    /// </summary>
-    [Obsolete("ZeroToast is deprecated. Use ToastNotification instead.")]
-    public class ZeroToast : ToastNotification
-    {
-        public ZeroToast(Window? owner, string message, ToastType type, int durationMs = 3000)
-            : base(owner, message, string.Empty, type, durationMs) { }
-
-        public ZeroToast(Window? owner, string message, WpfToastType type, int durationMs = 3000)
-            : base(owner, message, string.Empty, (ToastType)type, durationMs) { }
-
-        public new static void Success(Window? owner, string message, int durationMs = 3000) =>
-            ToastNotification.Success(owner, message, string.Empty, durationMs);
-
-        public new static void Warning(Window? owner, string message, int durationMs = 3500) =>
-            ToastNotification.Warning(owner, message, string.Empty, durationMs);
-
-        public new static void Error(Window? owner, string message, int durationMs = 4000) =>
-            ToastNotification.Error(owner, message, string.Empty, durationMs);
-
-        public new static void Info(Window? owner, string message, int durationMs = 3000) =>
-            ToastNotification.Info(owner, message, string.Empty, durationMs);
-
-        public new static void Alarm(Window? owner, string message, int durationMs = 4000) =>
-            ToastNotification.Alarm(owner, message, string.Empty, durationMs);
-    }
-
-    /// <summary>
-    /// Canonical Z-prefixed alias for <see cref="ToastNotification"/>.
-    /// </summary>
-    /// <summary>
-    /// Legacy shim for ToastNotification.
-    /// </summary>
-    [Obsolete("ToastNotification is deprecated and will be removed in 5 release cycles. Please migrate to ZToastNotification instead.")]
-    public class ToastNotification : ZToastNotification
-    {
-        public ToastNotification(
-            Window? owner,
-            string message,
-            string title = "",
-            ToastType type = ToastType.Info,
-            int durationMs = 3000,
-            Action? onClick = null,
-            ToastStackPosition position = ToastStackPosition.TopRight)
-            : base(owner, message, title, type, durationMs, onClick, position) { }
-
-        public ToastNotification(Window? owner, string message, ToastType type = ToastType.Info, int durationMs = 3000)
-            : base(owner, message, type, durationMs) { }
-    }
-
-    /// <summary>
+/// <summary>
     /// Canonical Z-prefixed short alias for <see cref="ZToastNotification"/>.
     /// </summary>
     public class ZToast : ZToastNotification

@@ -18,9 +18,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroBatchRecord is deprecated.")]
-    public class ZeroBatchRecord : ZBatchRecord { }
-
-    [Obsolete("BatchRecord is deprecated.")]
-    public class BatchRecord : ZBatchRecord { }
 }

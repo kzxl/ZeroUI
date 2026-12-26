@@ -27,8 +27,4 @@ namespace ZeroUI.Wpf.Charts
         }
     }
 
-    [Obsolete("ZeroStackedAreaChart is deprecated and will be removed in 5 release cycles. Please migrate to ZStackedAreaChart instead.")]
-    public class ZeroStackedAreaChart : ZStackedAreaChart
-    {
-    }
 }

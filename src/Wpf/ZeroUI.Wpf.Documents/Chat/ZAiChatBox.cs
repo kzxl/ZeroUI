@@ -34,7 +34,6 @@ namespace ZeroUI.Wpf.Documents
         private TextBlock _contextBarTextBlock = null!;
         private Button _clearContextButton = null!;
         private TextBlock _modelNameTextBlock = null!;
-        private bool _isInternalScroll = false;
 
         private IChatFlowProvider? _flowProvider;
         private ChatContextState _sessionContext = new ChatContextState();
@@ -1064,14 +1063,5 @@ namespace ZeroUI.Wpf.Documents
 
     #region Backward Compatibility Shims
 
-    [Obsolete("AiChatBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    public class AiChatBox : ZAiChatBox { }
-
-    [Obsolete("ZeroAiChatBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    public class ZeroAiChatBox : ZAiChatBox { }
-
-    [Obsolete("ZCopilotBox is deprecated. Please migrate to ZAiChatBox instead.")]
-    public class ZCopilotBox : ZAiChatBox { }
-
-    #endregion
+#endregion
 }

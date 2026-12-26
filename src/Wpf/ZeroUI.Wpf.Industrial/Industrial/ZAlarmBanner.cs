@@ -331,20 +331,6 @@ namespace ZeroUI.Wpf.Industrial
     /// </summary>
     public class ZeroAlarmBanner : ZAlarmBanner { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlarmBanner"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AlarmBannerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZAlarmBanner instead.")]
-    public class AlarmBannerControl : ZAlarmBanner { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlarmBanner"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAlarmBannerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZAlarmBanner instead.")]
-    public class ZeroAlarmBannerControl : ZAlarmBanner { }
-
-    #endregion
+#endregion
 
 }

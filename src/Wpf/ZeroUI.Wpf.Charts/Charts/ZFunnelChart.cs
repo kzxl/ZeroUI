@@ -358,20 +358,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFunnelChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FunnelChart is deprecated and will be removed in 5 release cycles. Please migrate to ZFunnelChart instead.")]
-    public class FunnelChart : ZFunnelChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFunnelChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroFunnelChart is deprecated and will be removed in 5 release cycles. Please migrate to ZFunnelChart instead.")]
-    public class ZeroFunnelChart : ZFunnelChart { }
-
-    #endregion
+#endregion
 
 }

@@ -608,19 +608,4 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZButtonGroup"/>.
-    /// </summary>
-    [Obsolete("ButtonGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZButtonGroup instead.")]
-    public class ButtonGroup : ZButtonGroup
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZButtonGroup"/>.
-    /// </summary>
-    [Obsolete("ZeroButtonGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZButtonGroup instead.")]
-    public class ZeroButtonGroup : ZButtonGroup
-    {
-    }
 }

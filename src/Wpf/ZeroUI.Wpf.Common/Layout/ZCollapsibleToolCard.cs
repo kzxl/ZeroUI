@@ -342,27 +342,4 @@ namespace ZeroUI.Wpf.Layout
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZCollapsibleToolCard"/>.
-    /// </summary>
-    [Obsolete("CollapsibleToolCard is deprecated and will be removed in 5 release cycles. Please migrate to ZCollapsibleToolCard instead.")]
-    public class CollapsibleToolCard : ZCollapsibleToolCard
-    {
-        static CollapsibleToolCard()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(CollapsibleToolCard), new FrameworkPropertyMetadata(typeof(ZCollapsibleToolCard)));
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCollapsibleToolCard"/>.
-    /// </summary>
-    [Obsolete("ZeroCollapsibleToolCard is deprecated and will be removed in 5 release cycles. Please migrate to ZCollapsibleToolCard instead.")]
-    public class ZeroCollapsibleToolCard : ZCollapsibleToolCard
-    {
-        static ZeroCollapsibleToolCard()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZeroCollapsibleToolCard), new FrameworkPropertyMetadata(typeof(ZCollapsibleToolCard)));
-        }
-    }
 }

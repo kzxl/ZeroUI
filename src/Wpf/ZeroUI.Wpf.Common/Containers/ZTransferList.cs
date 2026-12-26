@@ -274,6 +274,4 @@ namespace ZeroUI.Wpf.Containers
         }
     }
 
-    [Obsolete("ZeroTransferList is deprecated and will be removed in 5 release cycles. Please migrate to ZTransferList instead.")]
-    public class ZeroTransferList : ZTransferList { }
 }

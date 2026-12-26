@@ -171,9 +171,9 @@ namespace ZeroUI.Wpf.Industrial
             Show();
         }
 
-        public static PidFlyout ShowFlyout(Window owner, Point screenLocation, string tag = "PIC-101", string description = "Boiler Steam Header Pressure")
+        public static ZPidFlyout ShowFlyout(Window owner, Point screenLocation, string tag = "PIC-101", string description = "Boiler Steam Header Pressure")
         {
-            var flyout = new PidFlyout
+            var flyout = new ZPidFlyout
             {
                 Owner = owner,
                 LoopTag = tag,
@@ -468,20 +468,6 @@ namespace ZeroUI.Wpf.Industrial
     }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFlyout"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PidFlyout is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFlyout instead.")]
-    public class PidFlyout : ZPidFlyout { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPidFlyout"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPidFlyout is deprecated and will be removed in 5 release cycles. Please migrate to ZPidFlyout instead.")]
-    public class ZeroPidFlyout : ZPidFlyout { }
-
-    #endregion
+#endregion
 
 }

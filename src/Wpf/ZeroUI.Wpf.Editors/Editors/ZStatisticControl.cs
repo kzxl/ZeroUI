@@ -214,34 +214,12 @@ namespace ZeroUI.Wpf.Editors
     /// <summary>
     /// KPI card metric alias for <see cref="StatisticControl"/>.
     /// </summary>
-    public class StatisticCard : StatisticControl
+    public class StatisticCard : ZStatisticControl
     {
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="StatisticControl"/>.
-    /// </summary>
-    [Obsolete("ZeroStatistic is deprecated. Use StatisticControl or StatisticCard instead.")]
-    public class ZeroStatistic : StatisticControl
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatisticControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StatisticControl is deprecated and will be removed in 5 release cycles. Please migrate to ZStatisticControl instead.")]
-    public class StatisticControl : ZStatisticControl { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatisticControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroStatisticControl is deprecated and will be removed in 5 release cycles. Please migrate to ZStatisticControl instead.")]
-    public class ZeroStatisticControl : ZStatisticControl { }
-
-    #endregion
+#endregion
 
 }

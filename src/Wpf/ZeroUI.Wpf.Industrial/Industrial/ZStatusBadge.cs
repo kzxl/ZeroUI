@@ -14,16 +14,7 @@ namespace ZeroUI.Wpf.Industrial
         Offline
     }
 
-    [Obsolete("ZeroStatusLevel is deprecated. Use StatusLevel instead.")]
-    public enum ZeroStatusLevel
-    {
-        Running = StatusLevel.Running,
-        Standby = StatusLevel.Standby,
-        Fault = StatusLevel.Fault,
-        Offline = StatusLevel.Offline
-    }
-
-    /// <summary>
+/// <summary>
     /// Modern industrial status badge pill with LED indicator dot.
     /// </summary>
     public class ZStatusBadge : FrameworkElement
@@ -124,20 +115,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatusBadge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("StatusBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZStatusBadge instead.")]
-    public class StatusBadge : ZStatusBadge { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZStatusBadge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroStatusBadge is deprecated and will be removed in 5 release cycles. Please migrate to ZStatusBadge instead.")]
-    public class ZeroStatusBadge : ZStatusBadge { }
-
-    #endregion
+#endregion
 
 }

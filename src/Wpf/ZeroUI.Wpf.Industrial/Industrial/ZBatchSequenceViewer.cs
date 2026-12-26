@@ -20,9 +20,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroBatchSequenceViewer is deprecated.")]
-    public class ZeroBatchSequenceViewer : ZBatchSequenceViewer { }
-
-    [Obsolete("BatchSequenceViewer is deprecated.")]
-    public class BatchSequenceViewer : ZBatchSequenceViewer { }
 }

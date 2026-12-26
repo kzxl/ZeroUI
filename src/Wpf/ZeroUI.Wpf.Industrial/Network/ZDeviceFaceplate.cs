@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Network
     /// Displays dual redundant PSU failover status, fan tachometer gauges with rotating blades,
     /// and SFP digital optical monitoring (DDM) power budget meters.
     /// </summary>
-    public class ZDeviceFaceplate : ZeroWpfVisualBase
+    public class ZDeviceFaceplate : WpfVisualBase
     {
         private readonly ChassisHealthProfile _profile = new ChassisHealthProfile();
         private double _fanBladeAngle = 0.0;
@@ -236,20 +236,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DeviceFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceFaceplate instead.")]
-    public class DeviceFaceplate : ZDeviceFaceplate { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceFaceplate"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDeviceFaceplate is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceFaceplate instead.")]
-    public class ZeroDeviceFaceplate : ZDeviceFaceplate { }
-
-    #endregion
+#endregion
 
 }

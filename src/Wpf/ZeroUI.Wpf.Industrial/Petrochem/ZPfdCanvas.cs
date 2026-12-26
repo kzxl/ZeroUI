@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroPfdCanvas is deprecated.")]
-    public class ZeroPfdCanvas : ZPfdCanvas { }
-
-    [Obsolete("PfdCanvas is deprecated.")]
-    public class PfdCanvas : ZPfdCanvas { }
 }

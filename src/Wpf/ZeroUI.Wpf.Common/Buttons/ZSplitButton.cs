@@ -307,19 +307,4 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZSplitButton"/>.
-    /// </summary>
-    [Obsolete("SplitButton is deprecated and will be removed in 5 release cycles. Please migrate to ZSplitButton instead.")]
-    public class SplitButton : ZSplitButton
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSplitButton"/>.
-    /// </summary>
-    [Obsolete("ZeroSplitButton is deprecated and will be removed in 5 release cycles. Please migrate to ZSplitButton instead.")]
-    public class ZeroSplitButton : ZSplitButton
-    {
-    }
 }

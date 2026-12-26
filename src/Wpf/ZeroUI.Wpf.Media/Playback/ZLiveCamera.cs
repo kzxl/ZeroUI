@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ZeroUI.Wpf.Theme;
 
-
 namespace ZeroUI.Wpf.Media
 {
     public class ZLiveCamera : FrameworkElement
@@ -14,9 +13,7 @@ namespace ZeroUI.Wpf.Media
         public bool IsPlaying { get; set; }
         public bool ShowControls { get; set; }
 
-        
-
-        public ZLiveCamera()
+public ZLiveCamera()
         {
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -45,9 +42,4 @@ namespace ZeroUI.Wpf.Media
         public void TakeSnapshot() { }
     }
 
-    [Obsolete("LiveCamera is deprecated and will be removed in 5 release cycles. Please migrate to ZLiveCamera instead.")]
-    public class LiveCamera : ZLiveCamera { }
-
-    [Obsolete("ZeroLiveCamera is deprecated. Please use ZLiveCamera instead.")]
-    public class ZeroLiveCamera : ZLiveCamera { }
 }

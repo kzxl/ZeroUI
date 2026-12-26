@@ -20,8 +20,4 @@ namespace ZeroUI.Wpf.Overlays
         private void OnThemeChanged() { }
     }
 
-    [Obsolete("ZeroPopover is deprecated and will be removed in 5 release cycles. Please migrate to ZPopover instead.")]
-    public class ZeroPopover : ZPopover
-    {
-    }
 }

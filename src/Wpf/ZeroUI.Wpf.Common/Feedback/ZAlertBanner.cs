@@ -25,22 +25,5 @@ namespace ZeroUI.Wpf.Feedback
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlertBanner"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AlertBanner is deprecated and will be removed in 5 release cycles. Please migrate to ZAlertBanner instead.")]
-    public class AlertBanner : ZAlertBanner
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlertBanner"/>.
-    /// </summary>
-    [Obsolete("ZeroAlertBanner is deprecated. Please use ZAlertBanner instead.")]
-    public class ZeroAlertBanner : ZAlertBanner
-    {
-    }
-
-    #endregion
+#endregion
 }

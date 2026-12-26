@@ -586,17 +586,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims
 
-    /// <summary>
-    /// Backward compatibility alias for <see cref="ZOcrViewer"/> (OcrRoiBoxControl).
-    /// </summary>
-    [Obsolete("OcrRoiBoxControl is deprecated. Please migrate to ZOcrViewer instead.")]
-    public class OcrRoiBoxControl : ZOcrViewer { }
-
-    /// <summary>
-    /// Backward compatibility alias for <see cref="ZOcrViewer"/> (ZeroOcrViewer).
-    /// </summary>
-    [Obsolete("ZeroOcrViewer is deprecated. Please migrate to ZOcrViewer instead.")]
-    public class ZeroOcrViewer : ZOcrViewer { }
-
-    #endregion
+#endregion
 }

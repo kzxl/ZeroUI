@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Network
     /// Renders standard EIA-310 vertical mounting rails, blade servers, switches, PDUs,
     /// with real-time thermal gradient overlays and power/weight load rollups.
     /// </summary>
-    public class ZDeviceRack : ZeroWpfVisualBase
+    public class ZDeviceRack : WpfVisualBase
     {
         private readonly RackLayoutEngine _engine = new RackLayoutEngine();
         private bool _showThermalOverlay = false;
@@ -409,20 +409,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceRack"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DeviceRack is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceRack instead.")]
-    public class DeviceRack : ZDeviceRack { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDeviceRack"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDeviceRack is deprecated and will be removed in 5 release cycles. Please migrate to ZDeviceRack instead.")]
-    public class ZeroDeviceRack : ZDeviceRack { }
-
-    #endregion
+#endregion
 
 }

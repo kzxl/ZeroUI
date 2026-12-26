@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Process
     /// Visualizes Time, Action (turbulent scouring velocity), Chemical concentration (conductivity),
     /// and Temperature parameters alongside the FDA thermal sterilization equivalent lethality (F0 value).
     /// </summary>
-    public class ZCipValidationMatrix : ZeroWpfVisualBase
+    public class ZCipValidationMatrix : WpfVisualBase
     {
         private readonly CipValidationEngine _engine = new CipValidationEngine();
 
@@ -213,20 +213,6 @@ namespace ZeroUI.Wpf.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCipValidationMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CipValidationMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZCipValidationMatrix instead.")]
-    public class CipValidationMatrix : ZCipValidationMatrix { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCipValidationMatrix"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCipValidationMatrix is deprecated and will be removed in 5 release cycles. Please migrate to ZCipValidationMatrix instead.")]
-    public class ZeroCipValidationMatrix : ZCipValidationMatrix { }
-
-    #endregion
+#endregion
 
 }

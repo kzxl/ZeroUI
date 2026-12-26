@@ -397,20 +397,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZParetoChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ParetoChart is deprecated and will be removed in 5 release cycles. Please migrate to ZParetoChart instead.")]
-    public class ParetoChart : ZParetoChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZParetoChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroParetoChart is deprecated and will be removed in 5 release cycles. Please migrate to ZParetoChart instead.")]
-    public class ZeroParetoChart : ZParetoChart { }
-
-    #endregion
+#endregion
 
 }

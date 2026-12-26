@@ -369,22 +369,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMiniMapNavigator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MiniMapNavigator is deprecated. Use ZMiniMapNavigator instead.")]
-    public class MiniMapNavigator : ZMiniMapNavigator
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMiniMapNavigator"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMiniMapNavigator is deprecated. Use ZMiniMapNavigator instead.")]
-    public class ZeroMiniMapNavigator : ZMiniMapNavigator
-    {
-    }
-    #endregion
+#endregion
 }

@@ -502,20 +502,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSignalScope"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SignalScope is deprecated and will be removed in 5 release cycles. Please migrate to ZSignalScope instead.")]
-    public class SignalScope : ZSignalScope { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSignalScope"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSignalScope is deprecated and will be removed in 5 release cycles. Please migrate to ZSignalScope instead.")]
-    public class ZeroSignalScope : ZSignalScope { }
-
-    #endregion
+#endregion
 
 }

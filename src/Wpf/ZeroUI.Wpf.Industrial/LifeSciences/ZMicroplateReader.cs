@@ -16,7 +16,7 @@ namespace ZeroUI.Wpf.LifeSciences
     /// Features optical density (OD) absorbance heatmaps, standard curve dilution series,
     /// well selection, replicate statistics, and outlier detection.
     /// </summary>
-    public class ZMicroplateReader : ZeroWpfVisualBase
+    public class ZMicroplateReader : WpfVisualBase
     {
         private readonly MicroplateEngine _engine;
         private MicroplateWell? _selectedWell;
@@ -259,20 +259,6 @@ namespace ZeroUI.Wpf.LifeSciences
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMicroplateReader"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MicroplateReader is deprecated and will be removed in 5 release cycles. Please migrate to ZMicroplateReader instead.")]
-    public class MicroplateReader : ZMicroplateReader { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMicroplateReader"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMicroplateReader is deprecated and will be removed in 5 release cycles. Please migrate to ZMicroplateReader instead.")]
-    public class ZeroMicroplateReader : ZMicroplateReader { }
-
-    #endregion
+#endregion
 
 }

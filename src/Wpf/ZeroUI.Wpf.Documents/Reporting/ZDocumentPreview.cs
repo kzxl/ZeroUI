@@ -382,28 +382,7 @@ namespace ZeroUI.Wpf.Reporting
     /// </summary>
     public class ZDocumentPreviewControl : ZDocumentPreview { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDocumentPreview"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DocumentPreviewControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDocumentPreview instead.")]
-    public class DocumentPreviewControl : ZDocumentPreview { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDocumentPreview"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPrintPreview is deprecated and will be removed in 5 release cycles. Please migrate to ZDocumentPreview instead.")]
-    public class ZeroPrintPreview : ZDocumentPreview { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDocumentPreview"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDocumentPreview is deprecated and will be removed in 5 release cycles. Please migrate to ZDocumentPreview instead.")]
-    public class ZeroDocumentPreview : ZDocumentPreview { }
-
-    #endregion
+#endregion
 
     internal static class PanelExtensions
     {

@@ -341,19 +341,5 @@ namespace ZeroUI.Wpf.PivotGrid
     /// </summary>
     public class ZPivotGridControl : ZPivotGrid { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPivotGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PivotGridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotGrid instead.")]
-    public class PivotGridControl : ZPivotGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPivotGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPivotGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZPivotGrid instead.")]
-    public class ZeroPivotGrid : ZPivotGrid { }
-
-    #endregion
+#endregion
 }

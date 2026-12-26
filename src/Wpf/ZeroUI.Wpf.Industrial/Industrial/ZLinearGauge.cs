@@ -279,23 +279,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZLinearGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("LinearGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZLinearGauge instead.")]
-    public class LinearGauge : ZLinearGauge
-    {
-        internal new string FormatValue(double val) => base.FormatValue(val);
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZLinearGauge"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroLinearGauge is deprecated and will be removed in 5 release cycles. Please migrate to ZLinearGauge instead.")]
-    public class ZeroLinearGauge : ZLinearGauge { }
-
-    #endregion
+#endregion
 
 }

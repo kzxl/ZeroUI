@@ -402,20 +402,5 @@ namespace ZeroUI.Wpf.Rendering
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZD3DCanvas"/>.
-    /// </summary>
-    [Obsolete("D3DCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZD3DCanvas instead.")]
-    public class D3DCanvas : ZD3DCanvas
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZD3DCanvas"/>.
-    /// </summary>
-    [Obsolete("ZeroD3DCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZD3DCanvas instead.")]
-    public class ZeroD3DCanvas : ZD3DCanvas
-    {
-    }
 }
 

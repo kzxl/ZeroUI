@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.Charts
         }
     }
 
-    [Obsolete("Use ZGanttChart instead.")]
-    public class ZeroGanttChart : ZGanttChart { }
 }

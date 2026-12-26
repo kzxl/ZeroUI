@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Water
     /// Visualizes bulk storage day-tank with fluid level, duty/standby diaphragm metering pumps
     /// with animated reciprocating stroke pulse, discharge piping, and flow-proportional pacing HUD.
     /// </summary>
-    public class ZChemicalDosingSkid : ZeroWpfVisualBase
+    public class ZChemicalDosingSkid : WpfVisualBase
     {
         private readonly ChemicalDosingEngine _engine = new ChemicalDosingEngine();
         private string _skidTag = "CHEM-SKID-01";
@@ -310,20 +310,6 @@ namespace ZeroUI.Wpf.Water
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChemicalDosingSkid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChemicalDosingSkid is deprecated and will be removed in 5 release cycles. Please migrate to ZChemicalDosingSkid instead.")]
-    public class ChemicalDosingSkid : ZChemicalDosingSkid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZChemicalDosingSkid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroChemicalDosingSkid is deprecated and will be removed in 5 release cycles. Please migrate to ZChemicalDosingSkid instead.")]
-    public class ZeroChemicalDosingSkid : ZChemicalDosingSkid { }
-
-    #endregion
+#endregion
 
 }

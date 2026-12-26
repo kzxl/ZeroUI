@@ -318,35 +318,13 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="SegmentedControl"/>.
-    /// </summary>
-    [Obsolete("ZeroSegmented is deprecated. Use SegmentedControl instead.")]
-    public class ZeroSegmented : SegmentedControl
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
     /// <summary>
     /// Convenience alias for <see cref="ZSegmented"/>.
     /// </summary>
     public class ZSegmentedControl : ZSegmented { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSegmented"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SegmentedControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSegmented instead.")]
-    public class SegmentedControl : ZSegmented { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSegmented"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSegmentedControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSegmented instead.")]
-    public class ZeroSegmentedControl : ZSegmented { }
-
-    #endregion
+#endregion
 
 }

@@ -202,6 +202,4 @@ namespace ZeroUI.Wpf.Feedback
         }
     }
 
-    [Obsolete("ZeroEmptyState is deprecated and will be removed in 5 release cycles. Please migrate to ZEmptyState instead.")]
-    public class ZeroEmptyState : ZEmptyState { }
 }

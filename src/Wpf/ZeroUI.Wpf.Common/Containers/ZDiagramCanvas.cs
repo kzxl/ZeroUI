@@ -40,6 +40,4 @@ namespace ZeroUI.Wpf.Common.Containers
         }
     }
 
-    [Obsolete("Use ZDiagramCanvas instead.")]
-    public class ZeroDiagramCanvas : ZDiagramCanvas { }
 }

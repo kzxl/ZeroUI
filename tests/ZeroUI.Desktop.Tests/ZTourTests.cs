@@ -125,7 +125,7 @@ namespace ZeroUI.Desktop.Tests
             {
                 var window = new Window();
 #pragma warning disable CS0618
-                var wpfLegacyTour = new ZeroUI.Wpf.Overlays.ZeroTour(window);
+                var wpfLegacyTour = new ZeroUI.Wpf.Overlays.ZTour(window);
                 Assert.NotNull(wpfLegacyTour);
                 Assert.IsAssignableFrom<ZeroUI.Wpf.Overlays.ZTour>(wpfLegacyTour);
 

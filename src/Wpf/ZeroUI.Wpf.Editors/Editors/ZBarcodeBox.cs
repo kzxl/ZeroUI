@@ -282,28 +282,14 @@ namespace ZeroUI.Wpf.Editors
 }
 
     /// <summary>
-    /// Alias for <see cref="BarcodeBox"/> matching the BarcodeEdit naming convention.
+    /// Alias for <see cref="ZBarcodeBox"/> matching the BarcodeEdit naming convention.
     /// </summary>
-    public class BarcodeEdit : BarcodeBox
+    public class BarcodeEdit : ZBarcodeBox
     {
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("BarcodeBox is deprecated and will be removed in 5 release cycles. Please migrate to ZBarcodeBox instead.")]
-    public class BarcodeBox : ZBarcodeBox { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBarcodeBox"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroBarcodeBox is deprecated and will be removed in 5 release cycles. Please migrate to ZBarcodeBox instead.")]
-    public class ZeroBarcodeBox : ZBarcodeBox { }
-
-    #endregion
+#endregion
 
 }

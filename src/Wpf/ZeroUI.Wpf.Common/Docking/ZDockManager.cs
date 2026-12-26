@@ -18,17 +18,7 @@ namespace ZeroUI.Wpf.Docking
         Document
     }
 
-    [Obsolete("ZeroDockPosition is deprecated. Use DockPosition instead.")]
-    public enum ZeroDockPosition
-    {
-        Left = DockPosition.Left,
-        Right = DockPosition.Right,
-        Top = DockPosition.Top,
-        Bottom = DockPosition.Bottom,
-        Document = DockPosition.Document
-    }
-
-    /// <summary>
+/// <summary>
     /// Represents an individual docking panel with headers, pin toggle, and hosted content.
     /// </summary>
     public class ZDockPanelControl : HeaderedContentControl
@@ -70,23 +60,7 @@ namespace ZeroUI.Wpf.Docking
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZDockPanelControl"/>.
-    /// </summary>
-    [Obsolete("DockPanelControl is deprecated and will be removed in 5 release cycles. Please migrate to ZDockPanelControl instead.")]
-    public class DockPanelControl : ZDockPanelControl
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDockPanelControl"/>.
-    /// </summary>
-    [Obsolete("ZeroDockPanel is deprecated and will be removed in 5 release cycles. Please migrate to ZDockPanelControl instead.")]
-    public class ZeroDockPanel : ZDockPanelControl
-    {
-    }
-
-    /// <summary>
+/// <summary>
     /// Visual Studio-style multi-region dock manager hosting Left, Right, Top, Bottom,
     /// and Document tab panels with interactive splitters, pin toggles, and layout serialization.
     /// </summary>
@@ -523,19 +497,4 @@ namespace ZeroUI.Wpf.Docking
         #endregion
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZDockManager"/>.
-    /// </summary>
-    [Obsolete("DockManager is deprecated and will be removed in 5 release cycles. Please migrate to ZDockManager instead.")]
-    public class DockManager : ZDockManager
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDockManager"/>.
-    /// </summary>
-    [Obsolete("ZeroDockManager is deprecated and will be removed in 5 release cycles. Please migrate to ZDockManager instead.")]
-    public class ZeroDockManager : ZDockManager
-    {
-    }
 }

@@ -42,7 +42,7 @@ namespace ZeroUI.Wpf.Editors
 
         public static readonly DependencyProperty ShowPresetsProperty =
             DependencyProperty.Register(nameof(ShowPresets), typeof(bool), typeof(ZDateRangePicker),
-                new FrameworkPropertyMetadata(true, (d, e) => ((DateRangePicker)d)._popupContent.Refresh()));
+                new FrameworkPropertyMetadata(true, (d, e) => ((ZDateRangePicker)d)._popupContent.Refresh()));
 
         public static readonly DependencyProperty ViewModeProperty =
             DependencyProperty.Register(nameof(ViewMode), typeof(DateRangeViewMode), typeof(ZDateRangePicker),
@@ -898,20 +898,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateRangePicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("DateRangePicker is deprecated and will be removed in 5 release cycles. Please migrate to ZDateRangePicker instead.")]
-    public class DateRangePicker : ZDateRangePicker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZDateRangePicker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroDateRangePicker is deprecated and will be removed in 5 release cycles. Please migrate to ZDateRangePicker instead.")]
-    public class ZeroDateRangePicker : ZDateRangePicker { }
-
-    #endregion
+#endregion
 
 }

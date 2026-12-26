@@ -698,27 +698,6 @@ namespace ZeroUI.Wpf.Reporting
     /// </summary>
     public class ZPdfViewerControl : ZPdfViewer { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPdfViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PdfViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfViewer instead.")]
-    public class PdfViewerControl : ZPdfViewer { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPdfViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPdfViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfViewer instead.")]
-    public class ZeroPdfViewer : ZPdfViewer { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPdfViewer"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPdfViewerControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPdfViewer instead.")]
-    public class ZeroPdfViewerControl : ZPdfViewer { }
-
-    #endregion
+#endregion
 
 }

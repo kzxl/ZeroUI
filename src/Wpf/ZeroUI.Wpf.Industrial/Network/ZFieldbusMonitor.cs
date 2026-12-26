@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.Network
     /// Monitors industrial networks (Profinet MRP, EtherCAT, Modbus RTU), calculates cable break localization,
     /// and renders line jitter telemetry with alert flashing driven by <see cref="ZeroAnimationClock"/>.
     /// </summary>
-    public class ZFieldbusMonitor : ZeroWpfVisualBase
+    public class ZFieldbusMonitor : WpfVisualBase
     {
         private readonly FieldbusNetwork _network = new FieldbusNetwork();
         private bool _blinkState = false;
@@ -197,20 +197,6 @@ namespace ZeroUI.Wpf.Network
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZFieldbusMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("FieldbusMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZFieldbusMonitor instead.")]
-    public class FieldbusMonitor : ZFieldbusMonitor { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZFieldbusMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroFieldbusMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZFieldbusMonitor instead.")]
-    public class ZeroFieldbusMonitor : ZFieldbusMonitor { }
-
-    #endregion
+#endregion
 
 }

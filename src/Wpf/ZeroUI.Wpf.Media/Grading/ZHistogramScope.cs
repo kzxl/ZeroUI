@@ -519,22 +519,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistogramScope"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HistogramScopeControl is deprecated. Use ZHistogramScope instead.")]
-    public class HistogramScopeControl : ZHistogramScope
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistogramScope"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHistogramScope is deprecated. Use ZHistogramScope instead.")]
-    public class ZeroHistogramScope : ZHistogramScope
-    {
-    }
-    #endregion
+#endregion
 }

@@ -214,9 +214,4 @@ namespace ZeroUI.Wpf.Editors
         }
     }
 
-    [Obsolete("SignaturePad is deprecated and will be removed in 5 release cycles. Please migrate to ZSignaturePad instead.")]
-    public class SignaturePad : ZSignaturePad { }
-
-    [Obsolete("ZeroSignaturePad is deprecated and will be removed in 5 release cycles. Please migrate to ZSignaturePad instead.")]
-    public class ZeroSignaturePad : ZSignaturePad { }
 }

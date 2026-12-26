@@ -584,22 +584,5 @@ namespace ZeroUI.Wpf.Media
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTokenPatternEditor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TokenPatternEditor is deprecated. Use ZTokenPatternEditor instead.")]
-    public class TokenPatternEditor : ZTokenPatternEditor
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTokenPatternEditor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTokenPatternEditor is deprecated. Use ZTokenPatternEditor instead.")]
-    public class ZeroTokenPatternEditor : ZTokenPatternEditor
-    {
-    }
-    #endregion
+#endregion
 }

@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ZeroUI.Wpf.Theme;
 
-
 namespace ZeroUI.Wpf.Media
 {
     public class Z3DModelViewer : FrameworkElement
@@ -18,9 +17,7 @@ namespace ZeroUI.Wpf.Media
         public bool ShowWireframe { get; set; }
         public Color BackgroundColor { get; set; }
 
-        
-
-        public Z3DModelViewer()
+public Z3DModelViewer()
         {
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -44,12 +41,6 @@ namespace ZeroUI.Wpf.Media
             // drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         }
 
-        
-    }
+}
 
-    [Obsolete("ThreeDModelViewer is deprecated and will be removed in 5 release cycles. Please migrate to Z3DModelViewer instead.")]
-    public class ThreeDModelViewer : Z3DModelViewer { }
-
-    [Obsolete("Zero3DModelViewer is deprecated. Please use Z3DModelViewer instead.")]
-    public class Zero3DModelViewer : Z3DModelViewer { }
 }

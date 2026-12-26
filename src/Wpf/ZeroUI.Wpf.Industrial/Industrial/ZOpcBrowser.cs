@@ -22,9 +22,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroOpcBrowser is deprecated.")]
-    public class ZeroOpcBrowser : ZOpcBrowser { }
-
-    [Obsolete("OpcBrowser is deprecated.")]
-    public class OpcBrowser : ZOpcBrowser { }
 }

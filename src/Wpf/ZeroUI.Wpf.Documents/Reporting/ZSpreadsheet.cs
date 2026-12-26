@@ -999,27 +999,6 @@ namespace ZeroUI.Wpf.Reporting
     /// </summary>
     public class ZSpreadsheetControl : ZSpreadsheet { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpreadsheet"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SpreadsheetControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSpreadsheet instead.")]
-    public class SpreadsheetControl : ZSpreadsheet { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpreadsheet"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSpreadsheet is deprecated and will be removed in 5 release cycles. Please migrate to ZSpreadsheet instead.")]
-    public class ZeroSpreadsheet : ZSpreadsheet { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSpreadsheet"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSpreadsheetControl is deprecated and will be removed in 5 release cycles. Please migrate to ZSpreadsheet instead.")]
-    public class ZeroSpreadsheetControl : ZSpreadsheet { }
-
-    #endregion
+#endregion
 
 }

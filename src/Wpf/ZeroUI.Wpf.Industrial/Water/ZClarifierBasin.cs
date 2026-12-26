@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Water
     /// Renders circular basin geometry, perimeter V-notch effluent weir, animated rotating
     /// scraper bridge truss, sludge blanket depth gauge, and hydraulic loading rate HUD.
     /// </summary>
-    public class ZClarifierBasin : ZeroWpfVisualBase
+    public class ZClarifierBasin : WpfVisualBase
     {
         private readonly ClarifierEngine _engine = new ClarifierEngine();
         private string _basinTag = "SEC-CLAR-01";
@@ -289,20 +289,6 @@ namespace ZeroUI.Wpf.Water
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZClarifierBasin"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ClarifierBasin is deprecated and will be removed in 5 release cycles. Please migrate to ZClarifierBasin instead.")]
-    public class ClarifierBasin : ZClarifierBasin { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZClarifierBasin"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroClarifierBasin is deprecated and will be removed in 5 release cycles. Please migrate to ZClarifierBasin instead.")]
-    public class ZeroClarifierBasin : ZClarifierBasin { }
-
-    #endregion
+#endregion
 
 }

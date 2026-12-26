@@ -539,19 +539,5 @@ namespace ZeroUI.Wpf.PropertyGrid
     /// </summary>
     public class ZPropertyGridControl : ZPropertyGrid { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPropertyGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PropertyGridControl is deprecated and will be removed in 5 release cycles. Please migrate to ZPropertyGrid instead.")]
-    public class PropertyGridControl : ZPropertyGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPropertyGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPropertyGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZPropertyGrid instead.")]
-    public class ZeroPropertyGrid : ZPropertyGrid { }
-
-    #endregion
+#endregion
 }

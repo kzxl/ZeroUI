@@ -319,20 +319,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlarmGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("AlarmGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAlarmGrid instead.")]
-    public class AlarmGrid : ZAlarmGrid { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZAlarmGrid"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroAlarmGrid is deprecated and will be removed in 5 release cycles. Please migrate to ZAlarmGrid instead.")]
-    public class ZeroAlarmGrid : ZAlarmGrid { }
-
-    #endregion
+#endregion
 
 }

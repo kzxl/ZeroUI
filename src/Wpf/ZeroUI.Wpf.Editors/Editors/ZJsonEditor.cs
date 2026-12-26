@@ -500,11 +500,5 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims
 
-    [Obsolete("JsonEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZJsonEditor instead.")]
-    public class JsonEditor : ZJsonEditor { }
-
-    [Obsolete("ZeroJsonEditor is deprecated and will be removed in 5 release cycles. Please migrate to ZJsonEditor instead.")]
-    public class ZeroJsonEditor : ZJsonEditor { }
-
-    #endregion
+#endregion
 }

@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Scheduling
         }
     }
 
-    [Obsolete("Use ZMaintenancePlanner instead.")]
-    public class ZeroMaintenancePlanner : ZMaintenancePlanner { }
 }

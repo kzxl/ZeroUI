@@ -11,7 +11,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// </summary>
     public class ZGeoFence : FrameworkElement
     {
-        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Windows.Media.Color FillColor { get; set; } public System.Windows.Media.Color BorderColor { get; set; } public event EventHandler PolygonChanged;
+        public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Windows.Media.Color FillColor { get; set; } public System.Windows.Media.Color BorderColor { get; set; } public event EventHandler PolygonChanged; protected virtual void OnPolygonChanged(EventArgs e) => PolygonChanged?.Invoke(this, e);
 
         public ZGeoFence()
         {
@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Industrial.Gis
         }
     }
 
-    [Obsolete("Use ZGeoFence instead.")]
-    public class ZeroGeoFence : ZGeoFence { }
 }

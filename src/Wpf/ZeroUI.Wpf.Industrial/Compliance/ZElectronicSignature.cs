@@ -12,9 +12,4 @@ namespace ZeroUI.Wpf.Compliance
         }
     }
 
-    [Obsolete("ElectronicSignature is deprecated and will be removed in 5 release cycles. Please migrate to ZElectronicSignature instead.")]
-    public class ElectronicSignature : ZElectronicSignature { }
-
-    [Obsolete("ZeroElectronicSignature is deprecated. Please use ZElectronicSignature instead.")]
-    public class ZeroElectronicSignature : ZElectronicSignature { }
 }

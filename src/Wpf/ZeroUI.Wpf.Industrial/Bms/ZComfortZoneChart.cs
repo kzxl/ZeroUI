@@ -21,9 +21,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroComfortZoneChart is deprecated.")]
-    public class ZeroComfortZoneChart : ZComfortZoneChart { }
-
-    [Obsolete("ComfortZoneChart is deprecated.")]
-    public class ComfortZoneChart : ZComfortZoneChart { }
 }

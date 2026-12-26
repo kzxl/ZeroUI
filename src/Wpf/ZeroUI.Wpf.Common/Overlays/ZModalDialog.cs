@@ -233,43 +233,4 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZModalDialog"/>.
-    /// </summary>
-    [Obsolete("ModalDialog is deprecated and will be removed in 5 release cycles. Please migrate to ZModalDialog instead.")]
-    public class ModalDialog : ZModalDialog
-    {
-        public ModalDialog(
-            Window owner,
-            string title,
-            UIElement contentElement,
-            string okText = "OK",
-            string cancelText = "Cancel",
-            bool showCancel = true,
-            double cardWidth = 500,
-            double cardHeight = 320)
-            : base(owner, title, contentElement, okText, cancelText, showCancel, cardWidth, cardHeight)
-        {
-        }
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZModalDialog"/>.
-    /// </summary>
-    [Obsolete("ZeroModal is deprecated and will be removed in 5 release cycles. Please migrate to ZModalDialog instead.")]
-    public class ZeroModal : ZModalDialog
-    {
-        public ZeroModal(
-            Window owner,
-            string title,
-            UIElement contentElement,
-            string okText = "OK",
-            string cancelText = "Cancel",
-            bool showCancel = true,
-            double cardWidth = 500,
-            double cardHeight = 320)
-            : base(owner, title, contentElement, okText, cancelText, showCancel, cardWidth, cardHeight)
-        {
-        }
-    }
 }

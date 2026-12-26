@@ -663,20 +663,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlantMimicCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PlantMimicCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZPlantMimicCanvas instead.")]
-    public class PlantMimicCanvas : ZPlantMimicCanvas { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPlantMimicCanvas"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPlantMimicCanvas is deprecated and will be removed in 5 release cycles. Please migrate to ZPlantMimicCanvas instead.")]
-    public class ZeroPlantMimicCanvas : ZPlantMimicCanvas { }
-
-    #endregion
+#endregion
 
 }

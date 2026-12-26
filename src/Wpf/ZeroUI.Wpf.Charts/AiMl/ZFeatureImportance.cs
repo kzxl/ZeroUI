@@ -35,6 +35,4 @@ namespace ZeroUI.Wpf.Charts.AiMl
         }
     }
 
-    [Obsolete("Use ZFeatureImportance instead.")]
-    public class ZeroFeatureImportance : ZFeatureImportance { }
 }

@@ -408,20 +408,6 @@ namespace ZeroUI.Wpf.Editors
     /// </summary>
     public class ZRatingControl : ZRating { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRating"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RatingControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRating instead.")]
-    public class RatingControl : ZRating { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRating"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRatingControl is deprecated and will be removed in 5 release cycles. Please migrate to ZRating instead.")]
-    public class ZeroRatingControl : ZRating { }
-
-    #endregion
+#endregion
 
 }

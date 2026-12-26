@@ -14,7 +14,7 @@ namespace ZeroUI.Wpf.LifeSciences
     /// Features Mean Kinetic Temperature (MKT) calculations, temperature excursion thresholds,
     /// door open cycle tracking, and backup LN2 safety indicators.
     /// </summary>
-    public class ZColdChainTracker : ZeroWpfVisualBase
+    public class ZColdChainTracker : WpfVisualBase
     {
         private readonly ColdChainEngine _engine = new ColdChainEngine();
 
@@ -102,8 +102,7 @@ namespace ZeroUI.Wpf.LifeSciences
             DrawKpiCell(dc, new Rect(rect.X + colW * 4, rect.Y, rect.Right - (rect.X + colW * 4), rect.Height), "BACKUP SYSTEMS", backupStr, ZeroWpfTheme.SuccessAccent, dpi);
         }
 
-
-        private void DrawRibbonCanvas(DrawingContext dc, Rect rect, ColdChainTelemetry tele, double dpi)
+private void DrawRibbonCanvas(DrawingContext dc, Rect rect, ColdChainTelemetry tele, double dpi)
         {
             dc.DrawRoundedRectangle(ZeroWpfTheme.BgCard, ZeroWpfTheme.BorderPen, rect, 6, 6);
 
@@ -200,20 +199,6 @@ namespace ZeroUI.Wpf.LifeSciences
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZColdChainTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColdChainTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZColdChainTracker instead.")]
-    public class ColdChainTracker : ZColdChainTracker { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColdChainTracker"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroColdChainTracker is deprecated and will be removed in 5 release cycles. Please migrate to ZColdChainTracker instead.")]
-    public class ZeroColdChainTracker : ZColdChainTracker { }
-
-    #endregion
+#endregion
 
 }

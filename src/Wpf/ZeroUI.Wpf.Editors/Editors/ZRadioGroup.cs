@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Editors
     {
         private readonly SelectionModel<string> _selection = new SelectionModel<string>();
         private readonly StackPanel _panel = new StackPanel();
-        private readonly List<RadioEdit> _radioButtons = new List<RadioEdit>();
+        private readonly List<ZRadioButton> _radioButtons = new List<ZRadioButton>();
         private bool _isUpdating = false;
 
         #region Dependency Properties
@@ -190,7 +190,7 @@ namespace ZeroUI.Wpf.Editors
             for (int i = 0; i < items.Length; i++)
             {
                 int index = i;
-                var rb = new RadioEdit
+                var rb = new ZRadioButton
                 {
                     Text = items[i],
                     GroupName = groupName,
@@ -255,20 +255,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadioGroup"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("RadioGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioGroup instead.")]
-    public class RadioGroup : ZRadioGroup { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZRadioGroup"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroRadioGroup is deprecated and will be removed in 5 release cycles. Please migrate to ZRadioGroup instead.")]
-    public class ZeroRadioGroup : ZRadioGroup { }
-
-    #endregion
+#endregion
 
 }

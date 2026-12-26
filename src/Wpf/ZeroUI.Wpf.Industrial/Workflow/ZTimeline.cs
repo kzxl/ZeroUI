@@ -186,34 +186,5 @@ namespace ZeroUI.Wpf.Workflow
 
     #region Backward Compatibility Shims
 
-    [Obsolete("ZeroTimelineStatus is deprecated. Please use TimelineStatus instead.")]
-    public enum ZeroTimelineStatus
-    {
-        Completed = TimelineStatus.Completed,
-        InProgress = TimelineStatus.InProgress,
-        Pending = TimelineStatus.Pending,
-        Error = TimelineStatus.Error
-    }
-
-    [Obsolete("ZeroTimelineItem is deprecated. Please use TimelineItem instead.")]
-    public class ZeroTimelineItem : TimelineItem
-    {
-        public ZeroTimelineItem() : base() { }
-        public ZeroTimelineItem(string title, string timestamp, string? description = null, ZeroTimelineStatus status = ZeroTimelineStatus.Completed)
-            : base(title, timestamp, description, (TimelineStatus)status) { }
-    }
-
-    [Obsolete("ZeroTimeline is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeline instead.")]
-    public class ZeroTimeline : ZTimeline
-    {
-        public void Add(string title, string timestamp, string? description = null, ZeroTimelineStatus status = ZeroTimelineStatus.Completed)
-            => base.Add(title, timestamp, description, (TimelineStatus)status);
-    }
-
-    [Obsolete("Timeline is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeline instead.")]
-    public class Timeline : ZTimeline
-    {
-    }
-
-    #endregion
+#endregion
 }

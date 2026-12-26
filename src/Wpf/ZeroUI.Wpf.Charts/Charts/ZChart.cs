@@ -540,20 +540,6 @@ namespace ZeroUI.Wpf.Charts
     /// </summary>
     public class ZeroChartControl : ZChart { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ChartControl is deprecated and will be removed in 5 release cycles. Please migrate to ZChart instead.")]
-    public class ChartControl : ZChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroChart is deprecated and will be removed in 5 release cycles. Please migrate to ZChart instead.")]
-    public class ZeroChart : ZChart { }
-
-    #endregion
+#endregion
 
 }

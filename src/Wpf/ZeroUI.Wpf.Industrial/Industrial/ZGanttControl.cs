@@ -415,35 +415,13 @@ namespace ZeroUI.Wpf.Industrial
     }
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="GanttControl"/>.
-    /// </summary>
-    [Obsolete("ZeroGanttChart is deprecated. Use GanttControl instead.")]
-    public class ZeroGanttChart : GanttControl
-    {
-    }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
     /// <summary>
     /// Convenience alias for <see cref="ZGanttControl"/>.
     /// </summary>
     public class ZGantt : ZGanttControl { }
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZGanttControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("GanttControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGanttControl instead.")]
-    public class GanttControl : ZGanttControl { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZGanttControl"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroGanttControl is deprecated and will be removed in 5 release cycles. Please migrate to ZGanttControl instead.")]
-    public class ZeroGanttControl : ZGanttControl { }
-
-    #endregion
+#endregion
 
 }

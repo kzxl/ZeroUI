@@ -435,20 +435,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeSpanEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("TimeSpanEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeSpanEdit instead.")]
-    public class TimeSpanEdit : ZTimeSpanEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZTimeSpanEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroTimeSpanEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZTimeSpanEdit instead.")]
-    public class ZeroTimeSpanEdit : ZTimeSpanEdit { }
-
-    #endregion
+#endregion
 
 }

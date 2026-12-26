@@ -15,7 +15,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new HistogramChart
+                var chart = new ZHistogramChart
                 {
                     Width = 550,
                     Height = 350,
@@ -40,7 +40,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new ScatterChart
+                var chart = new ZScatterChart
                 {
                     Width = 600,
                     Height = 400,
@@ -67,7 +67,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new SunburstChart
+                var chart = new ZSunburstChart
                 {
                     Width = 450,
                     Height = 450
@@ -94,7 +94,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new LollipopChart
+                var chart = new ZLollipopChart
                 {
                     Width = 520,
                     Height = 340,

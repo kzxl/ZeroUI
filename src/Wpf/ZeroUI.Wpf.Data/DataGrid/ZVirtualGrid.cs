@@ -156,9 +156,4 @@ namespace ZeroUI.Wpf.Data
         }
     }
 
-    [Obsolete("VirtualGrid is deprecated. Use ZVirtualGrid instead.")]
-    public class VirtualGrid : ZVirtualGrid { }
-
-    [Obsolete("ZeroVirtualGrid is deprecated. Use ZVirtualGrid instead.")]
-    public class ZeroVirtualGrid : ZVirtualGrid { }
 }

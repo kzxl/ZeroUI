@@ -264,19 +264,4 @@ namespace ZeroUI.Wpf.Overlays
         }
     }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZReticleLoupe"/>.
-    /// </summary>
-    [Obsolete("ReticleLoupeControl is deprecated and will be removed in 5 release cycles. Please migrate to ZReticleLoupe instead.")]
-    public class ReticleLoupeControl : ZReticleLoupe
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZReticleLoupe"/>.
-    /// </summary>
-    [Obsolete("ZeroReticleLoupe is deprecated and will be removed in 5 release cycles. Please migrate to ZReticleLoupe instead.")]
-    public class ZeroReticleLoupe : ZReticleLoupe
-    {
-    }
 }

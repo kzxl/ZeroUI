@@ -15,7 +15,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new TreemapChart
+                var chart = new ZTreemapChart
                 {
                     Width = 600,
                     Height = 400
@@ -42,7 +42,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new SankeyChart
+                var chart = new ZSankeyChart
                 {
                     Width = 700,
                     Height = 450
@@ -78,7 +78,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new BulletChart
+                var chart = new ZBulletChart
                 {
                     Width = 600,
                     Height = 300
@@ -101,7 +101,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var chart = new ParetoChart
+                var chart = new ZParetoChart
                 {
                     Width = 650,
                     Height = 350,

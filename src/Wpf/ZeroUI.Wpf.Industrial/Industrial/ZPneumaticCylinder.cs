@@ -244,20 +244,6 @@ namespace ZeroUI.Wpf.Industrial
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPneumaticCylinder"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PneumaticCylinder is deprecated and will be removed in 5 release cycles. Please migrate to ZPneumaticCylinder instead.")]
-    public class PneumaticCylinder : ZPneumaticCylinder { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPneumaticCylinder"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPneumaticCylinder is deprecated and will be removed in 5 release cycles. Please migrate to ZPneumaticCylinder instead.")]
-    public class ZeroPneumaticCylinder : ZPneumaticCylinder { }
-
-    #endregion
+#endregion
 
 }

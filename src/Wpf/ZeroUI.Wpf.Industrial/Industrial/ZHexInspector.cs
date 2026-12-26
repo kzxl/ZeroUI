@@ -287,20 +287,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHexInspector"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HexInspector is deprecated and will be removed in 5 release cycles. Please migrate to ZHexInspector instead.")]
-    public class HexInspector : ZHexInspector { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHexInspector"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHexInspector is deprecated and will be removed in 5 release cycles. Please migrate to ZHexInspector instead.")]
-    public class ZeroHexInspector : ZHexInspector { }
-
-    #endregion
+#endregion
 
 }

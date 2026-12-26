@@ -87,7 +87,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var seg = new SegmentedControl();
+                var seg = new ZSegmented();
                 Assert.NotNull(seg.Items);
                 Assert.True(seg.Items.Length > 0);
                 Assert.Equal(0, seg.SelectedIndex);
@@ -105,7 +105,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var seg = new SegmentedControl();
+                var seg = new ZSegmented();
 
                 // Custom items
                 seg.Items = new[] { "Option A", "Option B", "Option C" };
@@ -128,7 +128,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var filter = new FilterControl();
+                var filter = new ZFilterControl();
                 Assert.NotNull(filter.RootGroup);
                 Assert.True(filter.RootGroup.Children.Count > 0);
 
@@ -147,7 +147,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var card = new ZeroUI.Wpf.Layout.CollapsibleToolCard
+                var card = new ZeroUI.Wpf.Layout.ZCollapsibleToolCard
                 {
                     HeaderGlyph = "⚙️",
                     Header = "FUSION STRATEGY",
@@ -183,7 +183,7 @@ namespace ZeroUI.Desktop.Tests
         {
             StaTestRunner.Run(() =>
             {
-                var loupe = new ZeroUI.Wpf.Overlays.ReticleLoupeControl();
+                var loupe = new ZeroUI.Wpf.Overlays.ZReticleLoupe();
 
                 Assert.True(loupe.IsActive);
                 Assert.Equal(90.0, loupe.Radius);

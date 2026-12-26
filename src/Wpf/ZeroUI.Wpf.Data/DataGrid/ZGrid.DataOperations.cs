@@ -191,7 +191,7 @@ namespace ZeroUI.Wpf.DataGrid
             var distinctValues = GetDistinctColumnValues(columnIndex);
             _columnDistinctFilters.TryGetValue(columnIndex, out var currentSelection);
 
-            var popup = new ZeroColumnFilterPopup(this, columnIndex, col.HeaderText, distinctValues, currentSelection, (colIdx, selected) =>
+            var popup = new ColumnFilterPopup(this, columnIndex, col.HeaderText, distinctValues, currentSelection, (colIdx, selected) =>
             {
                 ApplyDistinctColumnFilter(colIdx, selected);
             });

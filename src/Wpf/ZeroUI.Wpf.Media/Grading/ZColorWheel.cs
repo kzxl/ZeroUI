@@ -652,35 +652,7 @@ namespace ZeroUI.Wpf.Media
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorWheel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColorWheelEdit is deprecated. Use ZColorWheel instead.")]
-    public class ColorWheelEdit : ZColorWheel
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorWheel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ColorWheel is deprecated. Use ZColorWheel instead.")]
-    public class ColorWheel : ZColorWheel
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZColorWheel"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroColorWheel is deprecated. Use ZColorWheel instead.")]
-    public class ZeroColorWheel : ZColorWheel
-    {
-    }
-    #endregion
+#endregion
 }

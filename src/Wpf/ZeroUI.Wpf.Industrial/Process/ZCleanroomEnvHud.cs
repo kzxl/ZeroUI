@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Process
     /// Visualizes multi-zone positive pressure cascade gradients, airborne non-viable particulate meters,
     /// and air change rate (ACH) compliance to prevent aseptic cross-contamination.
     /// </summary>
-    public class ZCleanroomEnvHud : ZeroWpfVisualBase
+    public class ZCleanroomEnvHud : WpfVisualBase
     {
         private readonly CleanroomEngine _engine = new CleanroomEngine();
         private string _facilityTag = "ASEPTIC-SUITE-B";
@@ -189,20 +189,6 @@ namespace ZeroUI.Wpf.Process
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZCleanroomEnvHud"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("CleanroomEnvHud is deprecated and will be removed in 5 release cycles. Please migrate to ZCleanroomEnvHud instead.")]
-    public class CleanroomEnvHud : ZCleanroomEnvHud { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZCleanroomEnvHud"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroCleanroomEnvHud is deprecated and will be removed in 5 release cycles. Please migrate to ZCleanroomEnvHud instead.")]
-    public class ZeroCleanroomEnvHud : ZCleanroomEnvHud { }
-
-    #endregion
+#endregion
 
 }

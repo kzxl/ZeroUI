@@ -346,20 +346,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistogramChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("HistogramChart is deprecated and will be removed in 5 release cycles. Please migrate to ZHistogramChart instead.")]
-    public class HistogramChart : ZHistogramChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZHistogramChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroHistogramChart is deprecated and will be removed in 5 release cycles. Please migrate to ZHistogramChart instead.")]
-    public class ZeroHistogramChart : ZHistogramChart { }
-
-    #endregion
+#endregion
 
 }

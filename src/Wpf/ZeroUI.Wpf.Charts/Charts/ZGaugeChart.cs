@@ -199,6 +199,4 @@ namespace ZeroUI.Wpf.Charts
         }
     }
 
-    [Obsolete("ZeroGaugeChart is deprecated. Use ZGaugeChart instead.")]
-    public class ZeroGaugeChart : ZGaugeChart { }
 }

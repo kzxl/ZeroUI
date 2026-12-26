@@ -300,19 +300,4 @@ namespace ZeroUI.Wpf.Navigation
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ZBreadcrumb"/>.
-    /// </summary>
-    [Obsolete("BreadcrumbControl is deprecated and will be removed in 5 release cycles. Please migrate to ZBreadcrumb instead.")]
-    public class BreadcrumbControl : ZBreadcrumb
-    {
-    }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZBreadcrumb"/>.
-    /// </summary>
-    [Obsolete("ZeroBreadcrumb is deprecated and will be removed in 5 release cycles. Please migrate to ZBreadcrumb instead.")]
-    public class ZeroBreadcrumb : ZBreadcrumb
-    {
-    }
 }

@@ -46,6 +46,7 @@ namespace ZeroUI.Wpf.Documents
         private bool _isToggleHovered = false;
 
         public event EventHandler? LinkClicked;
+        protected virtual void OnLinkClicked(EventArgs e) => LinkClicked?.Invoke(this, e);
         public event EventHandler? MarkdownChanged;
 
         public IReadOnlyList<MarkdownBlock> Blocks => _blocks;
@@ -413,9 +414,4 @@ namespace ZeroUI.Wpf.Documents
         }
     }
 
-    [Obsolete("MarkdownViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZMarkdownViewer instead.")]
-    public class MarkdownViewer : ZMarkdownViewer { }
-
-    [Obsolete("ZeroMarkdownViewer is deprecated and will be removed in 5 release cycles. Please migrate to ZMarkdownViewer instead.")]
-    public class ZeroMarkdownViewer : ZMarkdownViewer { }
 }

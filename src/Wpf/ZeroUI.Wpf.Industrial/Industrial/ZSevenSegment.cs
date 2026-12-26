@@ -275,28 +275,7 @@ namespace ZeroUI.Wpf.Industrial
             set => SetValue(UnitColorProperty, value);
         }
 
-        [Obsolete("ValueText is deprecated. Use Value instead.")]
-        public string ValueText
-        {
-            get => Value;
-            set => Value = value;
-        }
-
-        [Obsolete("LedColor is deprecated. Use SegmentColor instead.")]
-        public Color LedColor
-        {
-            get => SegmentColor;
-            set => SegmentColor = value;
-        }
-
-        [Obsolete("Title is deprecated. Use Unit instead.")]
-        public string Title
-        {
-            get => Unit;
-            set => Unit = value;
-        }
-
-        #endregion
+#endregion
 
         private readonly DispatcherTimer _blinkTimer;
         private bool _blinkPhase = true;
@@ -506,20 +485,6 @@ namespace ZeroUI.Wpf.Industrial
 }
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSevenSegment"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SevenSegment is deprecated and will be removed in 5 release cycles. Please migrate to ZSevenSegment instead.")]
-    public class SevenSegment : ZSevenSegment { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSevenSegment"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSevenSegment is deprecated and will be removed in 5 release cycles. Please migrate to ZSevenSegment instead.")]
-    public class ZeroSevenSegment : ZSevenSegment { }
-
-    #endregion
+#endregion
 
 }

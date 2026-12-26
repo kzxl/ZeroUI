@@ -19,9 +19,4 @@ namespace ZeroUI.Wpf.Industrial
         }
     }
 
-    [Obsolete("ZeroProtocolDecoder is deprecated.")]
-    public class ZeroProtocolDecoder : ZProtocolDecoder { }
-
-    [Obsolete("ProtocolDecoder is deprecated.")]
-    public class ProtocolDecoder : ZProtocolDecoder { }
 }

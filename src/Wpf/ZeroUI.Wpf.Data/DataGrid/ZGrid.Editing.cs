@@ -186,7 +186,7 @@ namespace ZeroUI.Wpf.DataGrid
 
             var col = _columns[colIndex];
             string newText = string.Empty;
-            if (_activeEditor is ZeroMaskedTextBox mtb)
+            if (_activeEditor is ZMaskBox mtb)
             {
                 newText = mtb.Text;
             }
@@ -194,11 +194,11 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 newText = tb.Text;
             }
-            else if (_activeEditor is ZeroNumericBox nb)
+            else if (_activeEditor is ZSpinEdit nb)
             {
                 newText = nb.Value.ToString(CultureInfo.InvariantCulture);
             }
-            else if (_activeEditor is ZeroDatePicker dp)
+            else if (_activeEditor is ZDateEdit dp)
             {
                 newText = dp.SelectedDate.ToString(dp.DateFormat);
             }

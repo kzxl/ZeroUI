@@ -37,7 +37,7 @@ namespace ZeroUI.Wpf.Editors
 
         public static readonly DependencyProperty ReadOnlyProperty =
             DependencyProperty.Register(nameof(ReadOnly), typeof(bool), typeof(ZMemoEdit),
-                new PropertyMetadata(false, (d, e) => ((MemoEdit)d).IsReadOnly = (bool)e.NewValue));
+                new PropertyMetadata(false, (d, e) => ((ZMemoEdit)d).IsReadOnly = (bool)e.NewValue));
 
         #endregion
 
@@ -88,7 +88,7 @@ namespace ZeroUI.Wpf.Editors
         static ZMemoEdit()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ZMemoEdit),
-                new FrameworkPropertyMetadata(typeof(TextEdit)));
+                new FrameworkPropertyMetadata(typeof(ZTextBox)));
         }
 
         private static void OnEditValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -202,20 +202,6 @@ namespace ZeroUI.Wpf.Editors
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZMemoEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("MemoEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZMemoEdit instead.")]
-    public class MemoEdit : ZMemoEdit { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZMemoEdit"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroMemoEdit is deprecated and will be removed in 5 release cycles. Please migrate to ZMemoEdit instead.")]
-    public class ZeroMemoEdit : ZMemoEdit { }
-
-    #endregion
+#endregion
 
 }

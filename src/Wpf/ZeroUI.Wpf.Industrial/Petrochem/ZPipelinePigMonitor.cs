@@ -12,7 +12,7 @@ namespace ZeroUI.Wpf.Petrochem
     /// Visualizes long-distance pipeline transit, above-ground acoustic markers (AGM),
     /// pig speed/driving differential pressure, and MFL wall loss defect ribbons.
     /// </summary>
-    public class ZPipelinePigMonitor : ZeroWpfVisualBase
+    public class ZPipelinePigMonitor : WpfVisualBase
     {
         private readonly PipelinePigEngine _engine = new PipelinePigEngine();
         private double _pulsePhase;
@@ -260,20 +260,6 @@ namespace ZeroUI.Wpf.Petrochem
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZPipelinePigMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("PipelinePigMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZPipelinePigMonitor instead.")]
-    public class PipelinePigMonitor : ZPipelinePigMonitor { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZPipelinePigMonitor"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroPipelinePigMonitor is deprecated and will be removed in 5 release cycles. Please migrate to ZPipelinePigMonitor instead.")]
-    public class ZeroPipelinePigMonitor : ZPipelinePigMonitor { }
-
-    #endregion
+#endregion
 
 }

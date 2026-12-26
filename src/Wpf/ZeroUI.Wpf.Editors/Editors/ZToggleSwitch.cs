@@ -163,30 +163,8 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Backward-compatibility alias for <see cref="ToggleSwitch"/>.
-    /// </summary>
-    [Obsolete("ZeroSwitch is deprecated. Use ToggleSwitch instead.")]
-    public class ZeroSwitch : ToggleSwitch
-    {
-    }
+#region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZToggleSwitch"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ToggleSwitch is deprecated and will be removed in 5 release cycles. Please migrate to ZToggleSwitch instead.")]
-    public class ToggleSwitch : ZToggleSwitch { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZToggleSwitch"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroToggleSwitch is deprecated and will be removed in 5 release cycles. Please migrate to ZToggleSwitch instead.")]
-    public class ZeroToggleSwitch : ZToggleSwitch { }
-
-    #endregion
+#endregion
 
 }

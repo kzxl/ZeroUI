@@ -1,7 +1,7 @@
 using System.Drawing;
 using Xunit;
 using WfLabel = ZeroUI.WinForms.Editors.ZLabel;
-using WpfLabel = ZeroUI.Wpf.Editors.LabelControl;
+using WpfLabel = ZeroUI.Wpf.Editors.ZLabel;
 
 namespace ZeroUI.Desktop.Tests
 {

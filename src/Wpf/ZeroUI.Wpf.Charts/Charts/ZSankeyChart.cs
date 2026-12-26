@@ -296,20 +296,6 @@ namespace ZeroUI.Wpf.Charts
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Legacy alias for <see cref="ZSankeyChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("SankeyChart is deprecated and will be removed in 5 release cycles. Please migrate to ZSankeyChart instead.")]
-    public class SankeyChart : ZSankeyChart { }
-
-    /// <summary>
-    /// Legacy alias for <see cref="ZSankeyChart"/>.
-    /// Preserved for backward compatibility across 5 release cycles.
-    /// </summary>
-    [Obsolete("ZeroSankeyChart is deprecated and will be removed in 5 release cycles. Please migrate to ZSankeyChart instead.")]
-    public class ZeroSankeyChart : ZSankeyChart { }
-
-    #endregion
+#endregion
 
 }
