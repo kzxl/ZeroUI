@@ -1,0 +1,690 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:edit="clr-namespace:ZeroUI.Wpf.Editors"
+                    xmlns:editors="clr-namespace:ZeroUI.Wpf.Editors">
+
+<!-- 10. ZTEXTBOX STYLE (shared by every ZTextBox alias) -->
+    <Style x:Key="{x:Type edit:ZTextBox}" TargetType="{x:Type edit:ZTextBox}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,0,10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="CaretBrush" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource ZeroUI.SelectionBackground}" />
+        <Setter Property="SelectionOpacity" Value="0.6" />
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZTextBox}">
+                    <Border x:Name="txtBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            SnapsToDevicePixels="True">
+                        <Grid x:Name="contentGrid" Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="PART_Leading"
+                                       Grid.Column="0"
+                                       Text="{TemplateBinding LeadingText}"
+                                       Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                       Margin="0,0,6,0"
+                                       IsHitTestVisible="False"
+                                       Visibility="Visible" />
+
+                            <Grid Grid.Column="1">
+                                <TextBlock x:Name="PART_Placeholder"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{DynamicResource ZeroUI.TextMuted}"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed" />
+
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Focusable="False"
+                                              HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                              VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Grid>
+
+                            <Button x:Name="PART_ClearButton"
+                                    Grid.Column="2"
+                                    Content="&#x2715;"
+                                    Focusable="False"
+                                    IsTabStop="False"
+                                    Cursor="Arrow"
+                                    FontSize="10"
+                                    Width="18"
+                                    Height="18"
+                                    Margin="6,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource ZeroUI.TextMuted}"
+                                    ToolTip="Clear"
+                                    Visibility="Collapsed">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+                                        <Border x:Name="clearBorder"
+                                                Background="Transparent"
+                                                CornerRadius="9"
+                                                SnapsToDevicePixels="True">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="clearBorder" Property="Background" Value="{DynamicResource ZeroUI.BgHover}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="clearBorder" Property="Background" Value="{DynamicResource ZeroUI.BgActive}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- Clear button: visible only when enabled by the property, editable and non-empty. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="ShowClearButton" Value="True" />
+                                <Condition Property="IsReadOnly" Value="False" />
+                                <Condition Property="IsEnabled" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="LeadingText" Value="">
+                            <Setter TargetName="PART_Leading" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="LeadingText" Value="{x:Null}">
+                            <Setter TargetName="PART_Leading" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <!-- Multiline: stretch the scroll host and pin placeholder/leading text to the first line. -->
+                        <Trigger Property="AcceptsReturn" Value="True">
+                            <Setter TargetName="PART_ContentHost" Property="VerticalAlignment" Value="Stretch" />
+                            <Setter TargetName="PART_Placeholder" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="PART_Leading" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="PART_ClearButton" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="contentGrid" Property="Margin" Value="10,6,10,6" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="txtBorder" Property="Background" Value="{DynamicResource ZeroUI.BgDisabled}" />
+                            <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderSubtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextMuted}" />
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 11. ZSPINEDIT STYLE -->
+    <Style TargetType="{x:Type edit:ZSpinEdit}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZSpinEdit}">
+                    <Border x:Name="boxBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="24" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="PART_TextBox"
+                                     Grid.Column="0"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Padding="10,0,8,0"
+                                     VerticalContentAlignment="Center"
+                                     TextAlignment="{TemplateBinding TextAlignment}"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}"
+                                     IsReadOnly="{TemplateBinding IsReadOnly}" />
+
+                            <Border Grid.Column="1"
+                                    BorderBrush="{DynamicResource ZeroUI.BorderSubtle}"
+                                    BorderThickness="1,0,0,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <RepeatButton x:Name="PART_UpButton"
+                                                  Grid.Row="0"
+                                                  Interval="60"
+                                                  Delay="250"
+                                                  Focusable="False"
+                                                  Background="Transparent"
+                                                  BorderThickness="0"
+                                                  Cursor="Hand">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border x:Name="upBorder" Background="{TemplateBinding Background}">
+                                                    <Path Data="M 0 3 L 3 0 L 6 3 Z"
+                                                          Fill="{DynamicResource ZeroUI.TextSecondary}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="upBorder" Property="Background" Value="{DynamicResource ZeroUI.BgHover}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="upBorder" Property="Background" Value="{DynamicResource ZeroUI.BgActive}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+
+                                    <RepeatButton x:Name="PART_DownButton"
+                                                  Grid.Row="1"
+                                                  Interval="60"
+                                                  Delay="250"
+                                                  Focusable="False"
+                                                  Background="Transparent"
+                                                  BorderThickness="0"
+                                                  Cursor="Hand">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border x:Name="downBorder" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ZeroUI.BorderSubtle}" BorderThickness="0,1,0,0">
+                                                    <Path Data="M 0 0 L 3 3 L 6 0 Z"
+                                                          Fill="{DynamicResource ZeroUI.TextSecondary}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="downBorder" Property="Background" Value="{DynamicResource ZeroUI.BgHover}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="downBorder" Property="Background" Value="{DynamicResource ZeroUI.BgActive}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="boxBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="boxBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="boxBorder" Property="Background" Value="{DynamicResource ZeroUI.BgDisabled}" />
+                            <Setter TargetName="boxBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderSubtle}" />
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- 32. EDITORBUTTON STYLE -->
+    <Style TargetType="{x:Type edit:EditorButton}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextSecondary}" />
+        <Setter Property="Width" Value="26" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Margin" Value="2,0,2,0" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:EditorButton}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                        <Grid>
+                            <Path x:Name="glyphPath"
+                                  Data="{Binding GlyphData, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Fill="{TemplateBinding Foreground}"
+                                  Stretch="Uniform"
+                                  Width="13" Height="13"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ZeroUI.BgHover}" />
+                            <Setter Property="Foreground" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ZeroUI.BgCard}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 33. BUTTONEDIT STYLE -->
+    <Style TargetType="{x:Type edit:ZButtonEdit}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,0,10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="CaretBrush" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource ZeroUI.SelectionBackground}" />
+        <Setter Property="SelectionOpacity" Value="0.6" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZButtonEdit}">
+                    <Border x:Name="txtBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            SnapsToDevicePixels="True">
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left embedded buttons -->
+                            <ItemsControl Grid.Column="0" ItemsSource="{Binding LeftButtons, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+
+                            <!-- Leading Text -->
+                            <TextBlock x:Name="PART_Leading"
+                                       Grid.Column="1"
+                                       Text="{TemplateBinding LeadingText}"
+                                       Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,6,0"
+                                       Visibility="Collapsed" />
+
+                            <!-- Main Input & Placeholder -->
+                            <Grid Grid.Column="2">
+                                <TextBlock x:Name="PART_Placeholder"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{DynamicResource ZeroUI.TextMuted}"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed" />
+
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              VerticalAlignment="Center"
+                                              VerticalContentAlignment="Center"
+                                              Focusable="False"
+                                              HorizontalScrollBarVisibility="Hidden"
+                                              VerticalScrollBarVisibility="Hidden" />
+                            </Grid>
+
+                            <!-- Right embedded buttons -->
+                            <ItemsControl Grid.Column="3" ItemsSource="{Binding RightButtons, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="txtBorder" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- 35. IPADDRESSEDIT STYLE -->
+    <Style TargetType="{x:Type edit:ZIPAddressEdit}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZIPAddressEdit}">
+                    <Border x:Name="ipBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="PART_Octet1" Grid.Column="0"
+                                     Width="34" Height="24"
+                                     MaxLength="3"
+                                     TextAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}" />
+
+                            <TextBlock Grid.Column="1" Text="."
+                                       Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Margin="2,0,2,0" />
+
+                            <TextBox x:Name="PART_Octet2" Grid.Column="2"
+                                     Width="34" Height="24"
+                                     MaxLength="3"
+                                     TextAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}" />
+
+                            <TextBlock Grid.Column="3" Text="."
+                                       Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Margin="2,0,2,0" />
+
+                            <TextBox x:Name="PART_Octet3" Grid.Column="4"
+                                     Width="34" Height="24"
+                                     MaxLength="3"
+                                     TextAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}" />
+
+                            <TextBlock Grid.Column="5" Text="."
+                                       Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Margin="2,0,2,0" />
+
+                            <TextBox x:Name="PART_Octet4" Grid.Column="6"
+                                     Width="34" Height="24"
+                                     MaxLength="3"
+                                     TextAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="ipBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ipBorder" Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 36. RANGESLIDER STYLE -->
+    <Style TargetType="{x:Type edit:ZRangeSlider}">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="ActiveRangeBrush" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZRangeSlider}">
+                    <Grid VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="20" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Range Info Text -->
+                        <TextBlock Grid.Row="0"
+                                   HorizontalAlignment="Right"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                   Margin="0,0,0,4"
+                                   Text="{Binding FormattedRangeText, RelativeSource={RelativeSource TemplatedParent}}" />
+
+                        <!-- Slider Track & Thumbs Area -->
+                        <Canvas x:Name="PART_Track" Grid.Row="1" Height="20" Background="Transparent">
+                            <!-- Background Groove -->
+                            <Border Canvas.Top="8" Height="4" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}"
+                                    Background="{DynamicResource ZeroUI.BorderDefault}" CornerRadius="2" />
+
+                            <!-- Active Span Bar -->
+                            <Border x:Name="PART_ActiveRange" Canvas.Top="7" Height="6"
+                                    Background="{TemplateBinding ActiveRangeBrush}" CornerRadius="3"
+                                    Cursor="SizeWE" />
+
+                            <!-- Lower Thumb -->
+                            <Thumb x:Name="PART_LowerThumb" Canvas.Top="2" Width="16" Height="16" Cursor="Hand">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="{x:Type Thumb}">
+                                        <Ellipse Fill="{DynamicResource ZeroUI.BgCard}"
+                                                 Stroke="{DynamicResource ZeroUI.PrimaryAccent}"
+                                                 StrokeThickness="2.5" />
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+
+                            <!-- Upper Thumb -->
+                            <Thumb x:Name="PART_UpperThumb" Canvas.Top="2" Width="16" Height="16" Cursor="Hand">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="{x:Type Thumb}">
+                                        <Ellipse Fill="{DynamicResource ZeroUI.BgCard}"
+                                                 Stroke="{DynamicResource ZeroUI.PrimaryAccent}"
+                                                 StrokeThickness="2.5" />
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Canvas>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 37. TOKENEDIT STYLE -->
+    <Style TargetType="{x:Type edit:ZTokenEdit}">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type edit:ZTokenEdit}">
+                    <Grid>
+                        <Border x:Name="tokenBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="4,3,4,3"
+                                SnapsToDevicePixels="True">
+                            <WrapPanel Orientation="Horizontal">
+                                <!-- Tokens List -->
+                                <ItemsControl ItemsSource="{Binding Tokens, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource ZeroUI.BgCard}"
+                                                    BorderBrush="{DynamicResource ZeroUI.BorderDefault}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="12"
+                                                    Padding="8,2,6,2"
+                                                    Margin="0,0,6,3">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Text}"
+                                                               Foreground="{DynamicResource ZeroUI.TextPrimary}"
+                                                               FontSize="11.5"
+                                                               VerticalAlignment="Center" />
+                                                    <Button Content="×"
+                                                            CommandParameter="{Binding}"
+                                                            Margin="5,-1,0,0"
+                                                            Padding="0"
+                                                            Width="14" Height="14"
+                                                            FontSize="12"
+                                                            FontWeight="Bold"
+                                                            Foreground="{DynamicResource ZeroUI.TextSecondary}"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Inline Input TextBox -->
+                                <TextBox x:Name="PART_Input"
+                                         MinWidth="80"
+                                         Height="24"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         FontSize="{TemplateBinding FontSize}"
+                                         VerticalContentAlignment="Center"
+                                         CaretBrush="{DynamicResource ZeroUI.PrimaryAccent}"
+                                         Margin="2,0,0,0" />
+                            </WrapPanel>
+                        </Border>
+
+                        <!-- Suggestions Popup -->
+                        <Popup x:Name="PART_Popup"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade"
+                               Placement="Bottom">
+                            <Border Background="{DynamicResource ZeroUI.BgCard}"
+                                    BorderBrush="{DynamicResource ZeroUI.BorderDefault}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="4"
+                                    MinWidth="160"
+                                    MaxHeight="180">
+                                <ListBox x:Name="PART_SuggestionsList"
+                                         Background="Transparent"
+                                         BorderThickness="0" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="tokenBorder" Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderFocus}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- 43. TIMESPANEDIT STYLE -->
+    <Style TargetType="{x:Type editors:ZTimeSpanEdit}">
+        <Setter Property="Background" Value="{DynamicResource ZeroUI.BgInput}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ZeroUI.BorderDefault}" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.TextPrimary}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <!-- 44. HYPERLINKEDIT STYLE -->
+    <Style TargetType="{x:Type editors:ZHyperlinkEdit}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource ZeroUI.PrimaryAccent}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+</ResourceDictionary>

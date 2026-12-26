@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/ZeroUI.Wpf.Common;component/Theme/Styles/BaseControls.xaml" />
+        <ResourceDictionary Source="/ZeroUI.Wpf.Common;component/Theme/Styles/ButtonsAndInputs.xaml" />
+        <ResourceDictionary Source="/ZeroUI.Wpf.Common;component/Theme/Styles/ListsAndNavigation.xaml" />
+        <ResourceDictionary Source="/ZeroUI.Wpf.Common;component/Theme/Styles/ShellAndOverlays.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
