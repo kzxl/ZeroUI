@@ -256,12 +256,6 @@ namespace ZeroUI.Wpf.Editors
 }
 
 #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZRadioButton"/>.
-    /// </summary>
-    public class ZRadioEdit : ZRadioButton { }
-
 #endregion
 
 }

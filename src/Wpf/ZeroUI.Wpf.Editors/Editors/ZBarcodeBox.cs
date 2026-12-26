@@ -281,12 +281,4 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// Alias for <see cref="ZBarcodeBox"/> matching the BarcodeEdit naming convention.
-    /// </summary>
-    public class BarcodeEdit : ZBarcodeBox
-    {
-    }
-
-
 }

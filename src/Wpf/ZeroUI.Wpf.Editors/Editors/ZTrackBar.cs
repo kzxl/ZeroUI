@@ -445,17 +445,6 @@ namespace ZeroUI.Wpf.Editors
 }
 
 #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZTrackBar"/>.
-    /// </summary>
-    public class ZSlider : ZTrackBar { }
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZTrackBar"/>.
-    /// </summary>
-    public class ZSliderControl : ZTrackBar { }
-
 #endregion
 
 }

@@ -376,12 +376,6 @@ namespace ZeroUI.Wpf.Reporting
 }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZDocumentPreview"/>.
-    /// </summary>
-    public class ZDocumentPreviewControl : ZDocumentPreview { }
-
 #endregion
 
     internal static class PanelExtensions

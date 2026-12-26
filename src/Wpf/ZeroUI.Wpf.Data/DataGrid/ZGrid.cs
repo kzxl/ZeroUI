@@ -545,11 +545,5 @@ public ZeroGridSelectionMode SelectionMode
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZGrid"/>.
-    /// </summary>
-    public class ZGridControl : ZGrid { }
-
 #endregion
 }

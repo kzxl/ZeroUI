@@ -319,12 +319,6 @@ namespace ZeroUI.Wpf.Editors
 }
 
 #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZSegmented"/>.
-    /// </summary>
-    public class ZSegmentedControl : ZSegmented { }
-
 #endregion
 
 }

@@ -533,11 +533,5 @@ namespace ZeroUI.Wpf.PropertyGrid
 }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZPropertyGrid"/>.
-    /// </summary>
-    public class ZPropertyGridControl : ZPropertyGrid { }
-
 #endregion
 }

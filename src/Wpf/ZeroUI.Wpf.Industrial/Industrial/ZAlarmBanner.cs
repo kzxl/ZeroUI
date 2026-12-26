@@ -320,17 +320,6 @@ namespace ZeroUI.Wpf.Industrial
 }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZAlarmBanner"/>.
-    /// </summary>
-    public class ZAlarmBannerControl : ZAlarmBanner { }
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZAlarmBanner"/>.
-    /// </summary>
-    public class ZeroAlarmBanner : ZAlarmBanner { }
-
 #endregion
 
 }

@@ -15,7 +15,7 @@ namespace ZeroUI.Wpf.Industrial
     /// Eliminates WPF Visual Tree overhead by rendering task bars, dependencies,
     /// and milestones directly via single-visual DrawingContext.
     /// </summary>
-    public class ZGanttControl : FrameworkElement
+    public class ZGantt : FrameworkElement
     {
         private readonly ObservableCollection<GanttTaskItem> _tasks = new ObservableCollection<GanttTaskItem>();
         private DateTime _projectStart = DateTime.Today.AddDays(-2);
@@ -57,7 +57,7 @@ namespace ZeroUI.Wpf.Industrial
             set { _pixelsPerDay = Math.Max(10.0, Math.Min(120.0, value)); InvalidateVisual(); }
         }
 
-        public ZGanttControl()
+        public ZGantt()
         {
             ClipToBounds = true;
             Focusable = true;
@@ -417,10 +417,6 @@ namespace ZeroUI.Wpf.Industrial
 
 #region Backward Compatibility Shims (5-Release Deprecation Policy)
 
-    /// <summary>
-    /// Convenience alias for <see cref="ZGanttControl"/>.
-    /// </summary>
-    public class ZGantt : ZGanttControl { }
 
 #endregion
 

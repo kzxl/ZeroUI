@@ -436,17 +436,6 @@ namespace ZeroUI.Wpf.Industrial
     }
 
     #region Backward Compatibility Shims (5-Release Deprecation Policy)
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZEmergencyStop"/>.
-    /// </summary>
-    public class ZEmergencyStopControl : ZEmergencyStop { }
-
-    /// <summary>
-    /// Convenience alias for <see cref="ZEmergencyStop"/>.
-    /// </summary>
-    public class ZeroEmergencyStop : ZEmergencyStop { }
-
 #endregion
 
 }

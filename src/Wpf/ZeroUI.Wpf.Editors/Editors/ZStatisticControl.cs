@@ -211,12 +211,4 @@ namespace ZeroUI.Wpf.Editors
     private void OnThemeChanged() => InvalidateVisual();
 }
 
-    /// <summary>
-    /// KPI card metric alias for <see cref="StatisticControl"/>.
-    /// </summary>
-    public class StatisticCard : ZStatisticControl
-    {
-    }
-
-
 }

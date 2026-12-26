@@ -538,7 +538,7 @@ treeDesigner.ShowDialog();"
                 @"// ZeroUI Components & Editors Suite
 var btnEdit = new ZButtonEdit();
 var calc = new ZCalcEdit { Value = 18450.75m };
-var rating = new ZRatingControl { Value = 4.5m };
+var rating = new ZRating { Value = 4.5m };
 var propGrid = new ZPropertyGrid();
 var pivotGrid = new ZPivotGrid();"
             ));
