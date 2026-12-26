@@ -5408,7 +5408,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             return pnl;
         }
 
-        private void CountCheckedNodes(ZeroTreeNode node, ref int count)
+        private void CountCheckedNodes(ZeroUI.WinForms.Data.ZTreeNode node, ref int count)
         {
             if (node.CheckState == CheckState.Checked) count++;
             foreach (var child in node.Children)

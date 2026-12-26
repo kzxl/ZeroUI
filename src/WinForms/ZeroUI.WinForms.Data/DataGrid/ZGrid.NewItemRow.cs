@@ -154,7 +154,7 @@ namespace ZeroUI.WinForms.DataGrid
             return true;
         }
 
-        partial void PaintNewItemRowIfEnabled(int width, int height, int topOffset, int footerH, int textHeight)
+        private void PaintNewItemRowIfEnabled(int width, int height, int topOffset, int footerH, int textHeight)
         {
             if (!_showNewItemRow) return;
 

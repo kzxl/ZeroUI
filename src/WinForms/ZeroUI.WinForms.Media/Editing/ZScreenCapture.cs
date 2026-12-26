@@ -13,7 +13,7 @@ namespace ZeroUI.WinForms.Media
     [DefaultEvent("CaptureCompleted")]
     public class ZScreenCapture : Control
     {
-        public ScreenCaptureMode CaptureMode { get; set; }
+        public ZeroUI.Core.Media.ScreenCaptureMode CaptureMode { get; set; }
         public Image? LastCapture { get; set; }
 
         public event EventHandler? CaptureCompleted;
