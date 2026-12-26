@@ -840,12 +840,14 @@ public void InvalidateRouteCache()
 
         public PointF ScreenToWorld(PointF screen)
         {
-            return new PointF((screen.X - _panOffset.X) / _zoom, (screen.Y - _panOffset.Y) / _zoom);
+            var pt = ProcessMapEngine.ScreenToWorld(screen.X, screen.Y, _panOffset.X, _panOffset.Y, _zoom);
+            return new PointF((float)pt.X, (float)pt.Y);
         }
 
         public PointF WorldToScreen(PointF world)
         {
-            return new PointF(world.X * _zoom + _panOffset.X, world.Y * _zoom + _panOffset.Y);
+            var pt = ProcessMapEngine.WorldToScreen(world.X, world.Y, _panOffset.X, _panOffset.Y, _zoom);
+            return new PointF((float)pt.X, (float)pt.Y);
         }
 
         public RectangleF WorldToScreen(RectangleF world)
@@ -1793,25 +1795,8 @@ public void InvalidateRouteCache()
 
         public PointF GetPortLocation(ProcessFlowNode node, ProcessPortPosition port)
         {
-            float x = (float)node.X;
-            float y = (float)node.Y;
-            float w = (float)node.Width;
-            float h = (float)node.Height;
-
-            switch (port)
-            {
-                case ProcessPortPosition.Top:
-                    return new PointF(x + w / 2, y);
-                case ProcessPortPosition.Bottom:
-                    return new PointF(x + w / 2, y + h);
-                case ProcessPortPosition.Left:
-                    return new PointF(x, y + h / 2);
-                case ProcessPortPosition.Right:
-                    return new PointF(x + w, y + h / 2);
-                case ProcessPortPosition.Center:
-                default:
-                    return new PointF(x + w / 2, y + h / 2);
-            }
+            var pt = ProcessMapEngine.GetPortLocation(node, port);
+            return new PointF((float)pt.X, (float)pt.Y);
         }
 
         private static GraphicsPath GetRoundedRectPath(RectangleF rect, float radius)

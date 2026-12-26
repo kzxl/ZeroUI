@@ -382,12 +382,14 @@ namespace ZeroUI.Wpf.Process
 
         public Point ScreenToWorld(Point screen)
         {
-            return new Point((screen.X - _panOffset.X) / _zoom, (screen.Y - _panOffset.Y) / _zoom);
+            var pt = ProcessMapEngine.ScreenToWorld(screen.X, screen.Y, _panOffset.X, _panOffset.Y, _zoom);
+            return new Point(pt.X, pt.Y);
         }
 
         public Point WorldToScreen(Point world)
         {
-            return new Point(world.X * _zoom + _panOffset.X, world.Y * _zoom + _panOffset.Y);
+            var pt = ProcessMapEngine.WorldToScreen(world.X, world.Y, _panOffset.X, _panOffset.Y, _zoom);
+            return new Point(pt.X, pt.Y);
         }
 
         #endregion
@@ -1405,25 +1407,8 @@ namespace ZeroUI.Wpf.Process
 
         public Point GetPortLocation(ProcessFlowNode node, ProcessPortPosition port)
         {
-            double x = node.X;
-            double y = node.Y;
-            double w = node.Width;
-            double h = node.Height;
-
-            switch (port)
-            {
-                case ProcessPortPosition.Top:
-                    return new Point(x + w / 2, y);
-                case ProcessPortPosition.Bottom:
-                    return new Point(x + w / 2, y + h);
-                case ProcessPortPosition.Left:
-                    return new Point(x, y + h / 2);
-                case ProcessPortPosition.Right:
-                    return new Point(x + w, y + h / 2);
-                case ProcessPortPosition.Center:
-                default:
-                    return new Point(x + w / 2, y + h / 2);
-            }
+            var pt = ProcessMapEngine.GetPortLocation(node, port);
+            return new Point(pt.X, pt.Y);
         }
 
         private static Color ParseColor(string hex, Color fallback)

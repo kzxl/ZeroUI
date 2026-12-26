@@ -1079,13 +1079,13 @@ public int ScrollY
             if (_dataSource == null) return;
 
             int total = _dataSource.TotalRowCount;
-            var active = new List<KeyValuePair<int, ParsedFilter>>();
+            var active = new List<KeyValuePair<int, ParsedGridFilter>>();
             foreach (var kvp in _columnFilters)
             {
                 if (!string.IsNullOrWhiteSpace(kvp.Value))
                 {
                     // Criteria are parsed once per filter pass instead of once per cell.
-                    active.Add(new KeyValuePair<int, ParsedFilter>(kvp.Key, ParsedFilter.Parse(kvp.Value)));
+                    active.Add(new KeyValuePair<int, ParsedGridFilter>(kvp.Key, ParsedGridFilter.Parse(kvp.Value)));
                 }
             }
 
@@ -1106,7 +1106,7 @@ public int ScrollY
                         int c = active[i].Key;
                         buf.Reset();
                         GetCellValueResolved(mRow, c, ref buf);
-                        if (!MatchesFilter(buf.Text, active[i].Value))
+                        if (!GridFilterEngine.Matches(buf.Text, active[i].Value))
                         {
                             match = false;
                             break;
@@ -1133,132 +1133,8 @@ public int ScrollY
             NotifyFilterPanelChanged();
         }
 
-        /// <summary>
-        /// Pre-parsed auto filter criterion. Parsing (trim, operator detection, numeric conversion) happens once per
-        /// filter pass so the per-cell match only performs span comparisons.
-        /// </summary>
-        private readonly struct ParsedFilter
-        {
-            public readonly string Query;
-            public readonly bool IsNumeric;
-            public readonly char Operator;
-            public readonly bool HasEqual;
-            public readonly double Target;
-
-            private ParsedFilter(string query, bool isNumeric, char op, bool hasEqual, double target)
-            {
-                Query = query;
-                IsNumeric = isNumeric;
-                Operator = op;
-                HasEqual = hasEqual;
-                Target = target;
-            }
-
-            public static ParsedFilter Parse(string? raw)
-            {
-                string query = (raw ?? string.Empty).Trim();
-
-                // Numeric comparison prefixes: >, <, >=, <=, =
-                if (query.Length > 1 && (query[0] == '>' || query[0] == '<' || query[0] == '='))
-                {
-                    bool hasEqual = query[1] == '=';
-                    char op = query[0];
-                    string numStr = query.Substring(hasEqual ? 2 : 1).Trim();
-                    if (double.TryParse(numStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double target))
-                    {
-                        return new ParsedFilter(query, true, op, hasEqual, target);
-                    }
-                }
-
-                return new ParsedFilter(query, false, '\0', false, 0d);
-            }
-        }
-
-        private static bool MatchesFilter(ReadOnlySpan<char> cellText, in ParsedFilter filter)
-        {
-            if (filter.Query.Length == 0) return true;
-            if (cellText.IsEmpty) return false;
-
-            if (filter.IsNumeric && TryParseCellNumber(cellText, out double cellNum))
-            {
-                char op = filter.Operator;
-                double targetNum = filter.Target;
-                if (op == '>' && filter.HasEqual) return cellNum >= targetNum;
-                if (op == '>') return cellNum > targetNum;
-                if (op == '<' && filter.HasEqual) return cellNum <= targetNum;
-                if (op == '<') return cellNum < targetNum;
-                if (op == '=') return Math.Abs(cellNum - targetNum) < 0.00001;
-            }
-
-            // Substring case-insensitive match
-            return cellText.IndexOf(filter.Query.AsSpan(), StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
-        /// <summary>
-        /// Parses a numeric cell value for filter comparison: group separators are removed and the
-        /// currency / unit decorations '$', ' ', 'p', 'c', 's' are trimmed from both ends.
-        /// </summary>
-        private static bool TryParseCellNumber(ReadOnlySpan<char> text, out double value)
-        {
-            // Group separators are logically removed before trimming, so commas are transparent at the edges.
-            int start = 0;
-            int end = text.Length - 1;
-            while (start <= end && (text[start] == ',' || IsFilterTrimChar(text[start]))) start++;
-            while (end >= start && (text[end] == ',' || IsFilterTrimChar(text[end]))) end--;
-
-            if (start > end)
-            {
-                value = 0d;
-                return false;
-            }
-
-            return TryParseInvariantNumber(text.Slice(start, end - start + 1), stripGroupSeparators: true, out value);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static bool IsFilterTrimChar(char ch) => ch == '$' || ch == ' ' || ch == 'p' || ch == 'c' || ch == 's';
-
-        /// <summary>
-        /// Parses an invariant-culture number from a span without allocating on modern runtimes.
-        /// When <paramref name="stripGroupSeparators"/> is set, ',' characters are removed first.
-        /// </summary>
-        private static bool TryParseInvariantNumber(ReadOnlySpan<char> text, bool stripGroupSeparators, out double value)
-        {
-            if (text.IsEmpty)
-            {
-                value = 0d;
-                return false;
-            }
-
-            if (stripGroupSeparators && text.IndexOf(',') >= 0)
-            {
-                if (text.Length <= 128)
-                {
-                    Span<char> scratch = stackalloc char[text.Length];
-                    int len = 0;
-                    for (int i = 0; i < text.Length; i++)
-                    {
-                        char ch = text[i];
-                        if (ch != ',') scratch[len++] = ch;
-                    }
-                    return TryParseInvariantSpan(scratch.Slice(0, len), out value);
-                }
-
-                return TryParseInvariantSpan(text.ToString().Replace(",", string.Empty).AsSpan(), out value);
-            }
-
-            return TryParseInvariantSpan(text, out value);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static bool TryParseInvariantSpan(ReadOnlySpan<char> text, out double value)
-        {
-#if NETFRAMEWORK
-            return double.TryParse(text.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out value);
-#else
-            return double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out value);
-#endif
-        }
+        private static bool MatchesFilter(ReadOnlySpan<char> cellText, in ParsedGridFilter filter)
+            => GridFilterEngine.Matches(cellText, filter);
 
         private void AutoFilterEditor_TextChanged(object? sender, EventArgs e)
         {
@@ -1470,87 +1346,14 @@ public int ScrollY
             }
         }
 
-        public string SaveLayoutToJson()
-        {
-            var sb = new System.Text.StringBuilder(1024);
-            sb.Append("{\"Columns\":[");
-            for (int i = 0; i < _columns.Count; i++)
-            {
-                if (i > 0) sb.Append(",");
-                var col = _columns[i];
-                sb.Append("{");
-                sb.AppendFormat("\"FieldName\":\"{0}\",", EscapeJson(col.FieldName));
-                sb.AppendFormat("\"HeaderText\":\"{0}\",", EscapeJson(col.HeaderText));
-                sb.AppendFormat("\"Width\":{0},", col.Width);
-                sb.AppendFormat("\"IsVisible\":{0},", col.IsVisible ? "true" : "false");
-                sb.AppendFormat("\"IsPinned\":{0},", col.IsPinned ? "true" : "false");
-                sb.AppendFormat("\"SortOrder\":{0}", (int)col.SortOrder);
-                sb.Append("}");
-            }
-            sb.Append("]}");
-            return sb.ToString();
-        }
+        public string SaveLayoutToJson() => GridLayoutSerializer.SerializeToJson(_columns);
 
         public void RestoreLayoutFromJson(string json)
         {
-            if (string.IsNullOrEmpty(json)) return;
-
-            try
+            if (GridLayoutSerializer.ApplyFromJson(json, _columns))
             {
-                var entries = ExtractJsonObjects(json);
-                if (entries.Count == 0) return;
-
-                var reordered = new List<ZeroColumn>();
-                var remaining = new List<ZeroColumn>(_columns);
-
-                foreach (var dict in entries)
-                {
-                    dict.TryGetValue("FieldName", out string? fieldName);
-                    dict.TryGetValue("HeaderText", out string? headerText);
-
-                    ZeroColumn? matched = null;
-                    if (!string.IsNullOrEmpty(fieldName))
-                    {
-                        matched = remaining.Find(c => string.Equals(c.FieldName, fieldName, StringComparison.OrdinalIgnoreCase));
-                    }
-                    if (matched == null && !string.IsNullOrEmpty(headerText))
-                    {
-                        matched = remaining.Find(c => string.Equals(c.HeaderText, headerText, StringComparison.OrdinalIgnoreCase));
-                    }
-
-                    if (matched != null)
-                    {
-                        if (dict.TryGetValue("Width", out string? wStr) && int.TryParse(wStr, out int w))
-                        {
-                            matched.Width = Math.Max(matched.MinWidth, Math.Min(matched.MaxWidth, w));
-                        }
-                        if (dict.TryGetValue("IsVisible", out string? visStr) && bool.TryParse(visStr, out bool vis))
-                        {
-                            matched.IsVisible = vis;
-                        }
-                        if (dict.TryGetValue("IsPinned", out string? pinStr) && bool.TryParse(pinStr, out bool pin))
-                        {
-                            matched.IsPinned = pin;
-                        }
-                        if (dict.TryGetValue("SortOrder", out string? sortStr) && int.TryParse(sortStr, out int sortVal))
-                        {
-                            matched.SortOrder = (SortDirection)sortVal;
-                        }
-
-                        remaining.Remove(matched);
-                        reordered.Add(matched);
-                    }
-                }
-
-                reordered.AddRange(remaining);
-                _columns.Clear();
-                _columns.AddRange(reordered);
                 UpdateScrollBars();
                 Invalidate();
-            }
-            catch
-            {
-                // Fallback gracefully on parsing errors
             }
         }
 
@@ -1580,32 +1383,7 @@ public int ScrollY
             }
         }
 
-        public void SaveLayoutToXml(Stream stream)
-        {
-            if (stream == null) throw new ArgumentNullException(nameof(stream));
-            using (var writer = System.Xml.XmlWriter.Create(stream, new System.Xml.XmlWriterSettings { Indent = true, Encoding = System.Text.Encoding.UTF8 }))
-            {
-                writer.WriteStartDocument();
-                writer.WriteStartElement("GridLayout");
-                writer.WriteAttributeString("Version", "1");
-                writer.WriteStartElement("Columns");
-                for (int i = 0; i < _columns.Count; i++)
-                {
-                    var col = _columns[i];
-                    writer.WriteStartElement("Column");
-                    writer.WriteAttributeString("FieldName", col.FieldName);
-                    writer.WriteAttributeString("HeaderText", col.HeaderText);
-                    writer.WriteAttributeString("Width", col.Width.ToString());
-                    writer.WriteAttributeString("IsVisible", col.IsVisible.ToString());
-                    writer.WriteAttributeString("IsPinned", col.IsPinned.ToString());
-                    writer.WriteAttributeString("SortOrder", ((int)col.SortOrder).ToString());
-                    writer.WriteEndElement();
-                }
-                writer.WriteEndElement(); // Columns
-                writer.WriteEndElement(); // GridLayout
-                writer.WriteEndDocument();
-            }
-        }
+        public void SaveLayoutToXml(Stream stream) => GridLayoutSerializer.SerializeToXml(stream, _columns);
 
         public void SaveLayoutToXml(string filePath)
         {
@@ -1617,64 +1395,11 @@ public int ScrollY
 
         public void RestoreLayoutFromXml(Stream stream)
         {
-            if (stream == null) throw new ArgumentNullException(nameof(stream));
-            try
+            if (GridLayoutSerializer.ApplyFromXml(stream, _columns))
             {
-                var doc = new System.Xml.XmlDocument();
-                doc.Load(stream);
-                var colNodes = doc.SelectNodes("/GridLayout/Columns/Column");
-                if (colNodes == null || colNodes.Count == 0) return;
-
-                var reordered = new List<ZeroColumn>();
-                var remaining = new List<ZeroColumn>(_columns);
-
-                foreach (System.Xml.XmlNode node in colNodes)
-                {
-                    if (node.Attributes == null) continue;
-                    string fieldName = node.Attributes["FieldName"]?.Value ?? "";
-                    string headerText = node.Attributes["HeaderText"]?.Value ?? "";
-
-                    ZeroColumn? matched = null;
-                    if (!string.IsNullOrEmpty(fieldName))
-                    {
-                        matched = remaining.Find(c => string.Equals(c.FieldName, fieldName, StringComparison.OrdinalIgnoreCase));
-                    }
-                    if (matched == null && !string.IsNullOrEmpty(headerText))
-                    {
-                        matched = remaining.Find(c => string.Equals(c.HeaderText, headerText, StringComparison.OrdinalIgnoreCase));
-                    }
-
-                    if (matched != null)
-                    {
-                        if (int.TryParse(node.Attributes["Width"]?.Value, out int w))
-                        {
-                            matched.Width = Math.Max(matched.MinWidth, Math.Min(matched.MaxWidth, w));
-                        }
-                        if (bool.TryParse(node.Attributes["IsVisible"]?.Value, out bool vis))
-                        {
-                            matched.IsVisible = vis;
-                        }
-                        if (bool.TryParse(node.Attributes["IsPinned"]?.Value, out bool pin))
-                        {
-                            matched.IsPinned = pin;
-                        }
-                        if (int.TryParse(node.Attributes["SortOrder"]?.Value, out int sortVal))
-                        {
-                            matched.SortOrder = (SortDirection)sortVal;
-                        }
-
-                        remaining.Remove(matched);
-                        reordered.Add(matched);
-                    }
-                }
-
-                reordered.AddRange(remaining);
-                _columns.Clear();
-                _columns.AddRange(reordered);
                 UpdateScrollBars();
                 Invalidate();
             }
-            catch { }
         }
 
         public void RestoreLayoutFromXml(string filePath)
@@ -1684,42 +1409,6 @@ public int ScrollY
             {
                 RestoreLayoutFromXml(fs);
             }
-        }
-
-        private static List<Dictionary<string, string>> ExtractJsonObjects(string json)
-        {
-            var list = new List<Dictionary<string, string>>();
-            int idx = 0;
-            while ((idx = json.IndexOf('{', idx)) >= 0)
-            {
-                int end = json.IndexOf('}', idx);
-                if (end < 0) break;
-                string block = json.Substring(idx + 1, end - idx - 1);
-                var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                var pairs = block.Split(',');
-                foreach (var p in pairs)
-                {
-                    var kv = p.Split(new[] { ':' }, 2);
-                    if (kv.Length == 2)
-                    {
-                        string key = kv[0].Trim().Trim('"', ' ');
-                        string val = kv[1].Trim().Trim('"', ' ');
-                        dict[key] = val;
-                    }
-                }
-                if (dict.Count > 0 && (dict.ContainsKey("FieldName") || dict.ContainsKey("HeaderText")))
-                {
-                    list.Add(dict);
-                }
-                idx = end + 1;
-            }
-            return list;
-        }
-
-        private static string EscapeJson(string str)
-        {
-            if (string.IsNullOrEmpty(str)) return "";
-            return str.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "\\n");
         }
 
         [Category("Appearance")]
@@ -5481,28 +5170,14 @@ protected override void OnKeyDown(KeyEventArgs e)
 
             if (!string.IsNullOrEmpty(col.SummaryFormat))
             {
-                return string.Format(CultureInfo.InvariantCulture, col.SummaryFormat, result);
+                return GridSummaryEngine.FormatValue(col.Summary, result, col.SummaryFormat);
             }
 
-            return col.Summary switch
-            {
-                SummaryType.Sum => $"Σ {result:N0}",
-                SummaryType.Average => $"μ {result:N1}",
-                SummaryType.Min => $"Min {result:N0}",
-                SummaryType.Max => $"Max {result:N0}",
-                _ => result.ToString(CultureInfo.InvariantCulture)
-            };
+            return GridSummaryEngine.FormatValue(col.Summary, result);
         }
 
-        /// <summary>
-        /// Parses a summary operand from a cell span: the raw text first, then with group separators removed.
-        /// Allocation-free on modern runtimes.
-        /// </summary>
         private static bool TryParseSummaryValue(ReadOnlySpan<char> text, out double value)
-        {
-            if (TryParseInvariantSpan(text, out value)) return true;
-            return text.IndexOf(',') >= 0 && TryParseInvariantNumber(text, stripGroupSeparators: true, out value);
-        }
+            => GridSummaryEngine.TryParseNumericSpan(text, out value);
 
         private void CancelAndDisposeSummaryCts()
         {
@@ -5582,16 +5257,7 @@ protected override void OnKeyDown(KeyEventArgs e)
                             _ => 0
                         };
 
-                        string formatted = !string.IsNullOrEmpty(item.Format)
-                            ? string.Format(CultureInfo.InvariantCulture, item.Format, result)
-                            : item.Summary switch
-                            {
-                                SummaryType.Sum => $"Σ {result:N0}",
-                                SummaryType.Average => $"μ {result:N1}",
-                                SummaryType.Min => $"Min {result:N0}",
-                                SummaryType.Max => $"Max {result:N0}",
-                                _ => result.ToString(CultureInfo.InvariantCulture)
-                            };
+                        string formatted = GridSummaryEngine.FormatValue(item.Summary, result, item.Format);
 
                         computed[item.ColIndex] = formatted;
                     }
