@@ -3,8 +3,10 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using ZeroUI.Core.Icons;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
+using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
@@ -21,7 +23,7 @@ namespace ZeroUI.WinForms.Feedback
     [Description("Empty state placeholder with glyph, description, and action button")]
     public class ZEmptyState : ControlBase
     {
-        private string _glyph = "📭";
+        private string _glyph = string.Empty;
         private string _title = "No Data Available";
         private string _description = "There are no records to display at this time.";
         private string _actionText = "Refresh";
@@ -32,8 +34,8 @@ namespace ZeroUI.WinForms.Feedback
         public event EventHandler? ActionClicked;
 
         [Category("Appearance")]
-        [DefaultValue("📭")]
-        [Description("Emoji or glyph icon character displayed prominently.")]
+        [DefaultValue("")]
+        [Description("Optional icon key or glyph; defaults to a crisp vector folder icon.")]
         public string Glyph
         {
             get => _glyph;
@@ -123,8 +125,20 @@ namespace ZeroUI.WinForms.Feedback
             int totalContentH = 48 + 24 + 32 + (ShowAction ? 36 : 0);
             int startY = Math.Max(10, (bounds.Height - totalContentH) / 2);
 
-            // 1. Glyph
-            if (!string.IsNullOrEmpty(_glyph))
+            // 1. Vector icon (or custom glyph fallback)
+            if (string.IsNullOrEmpty(_glyph))
+            {
+                float iconSz = 36f;
+                ZeroVectorIcons.Draw(g, IconKey.Folder, new RectangleF(centerX - iconSz / 2f, startY + 4f, iconSz, iconSz), c.TextMuted);
+                startY += 48;
+            }
+            else if (MenuIcons.TryGetIconKey(_glyph, out IconKey mappedKey) || IconKeyExtensions.TryParseKey(_glyph, out mappedKey))
+            {
+                float iconSz = 36f;
+                ZeroVectorIcons.Draw(g, mappedKey, new RectangleF(centerX - iconSz / 2f, startY + 4f, iconSz, iconSz), c.TextMuted);
+                startY += 48;
+            }
+            else
             {
                 var glyphFont = ZeroFontCache.Get(28f);
                 var glyphSize = g.MeasureString(_glyph, glyphFont);

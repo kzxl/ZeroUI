@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using ZeroUI.Core.Icons;
+using ZeroUI.Wpf.Icons;
 using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Feedback
@@ -14,7 +16,7 @@ namespace ZeroUI.Wpf.Feedback
     /// </summary>
     public class ZEmptyState : Control
     {
-        private string _glyph = "📭";
+        private string _glyph = string.Empty;
         private string _title = "No Data Available";
         private string _description = "There are no records to display at this time.";
         private string _actionText = "Refresh";
@@ -125,8 +127,18 @@ namespace ZeroUI.Wpf.Feedback
             var typeface = new Typeface(FontFamily, FontStyle, FontWeight, FontStretch);
             double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
 
-            // 1. Glyph
-            if (!string.IsNullOrEmpty(_glyph))
+            // 1. Vector icon (or custom glyph fallback)
+            if (string.IsNullOrEmpty(_glyph))
+            {
+                ZeroWpfVectorIcons.Draw(dc, IconKey.Folder, new Rect(centerX - 18.0, startY + 4.0, 36.0, 36.0), ZeroWpfTheme.TextMuted, 1.5);
+                startY += 48;
+            }
+            else if (MenuIcons.TryGetIconKey(_glyph, out IconKey mappedKey) || IconKeyExtensions.TryParseKey(_glyph, out mappedKey))
+            {
+                ZeroWpfVectorIcons.Draw(dc, mappedKey, new Rect(centerX - 18.0, startY + 4.0, 36.0, 36.0), ZeroWpfTheme.TextMuted, 1.5);
+                startY += 48;
+            }
+            else
             {
                 var glyphFormatted = new FormattedText(
                     _glyph,

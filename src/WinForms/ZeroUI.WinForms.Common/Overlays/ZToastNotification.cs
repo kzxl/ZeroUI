@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using ZeroUI.Core.Icons;
 using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
@@ -251,14 +252,14 @@ namespace ZeroUI.WinForms.Overlays
                 g.DrawPath(borderPen, path);
             }
 
-            // 2. Resolve Accent Color & Glyph
-            var (accentColor, iconChar) = _type switch
+            // 2. Resolve Accent Color & Vector Icon
+            var (accentColor, iconKey) = _type switch
             {
-                ToastType.Success => (palette.Success, "✔"),
-                ToastType.Warning => (palette.Warning, "⚠"),
-                ToastType.Error => (palette.Danger, "✕"),
-                ToastType.Alarm => (Color.FromArgb(220, 38, 38), "⚡"),
-                _ => (palette.Primary, "ℹ")
+                ToastType.Success => (palette.Success, IconKey.Success),
+                ToastType.Warning => (palette.Warning, IconKey.Warning),
+                ToastType.Error => (palette.Danger, IconKey.Error),
+                ToastType.Alarm => (palette.Danger, IconKey.Warning),
+                _ => (palette.Primary, IconKey.Info)
             };
 
             // Left vertical accent strip
@@ -268,27 +269,14 @@ namespace ZeroUI.WinForms.Overlays
                 g.FillPath(stripBrush, stripPath);
             }
 
-            // 3. Draw Type Icon
-            Rectangle iconRect = new Rectangle(16, 0, 24, Height);
-            TextRenderer.DrawText(
-                g,
-                iconChar,
-                ZeroFontCache.Get("Segoe UI", 12f, FontStyle.Bold),
-                iconRect,
-                accentColor,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+            // 3. Draw Type Vector Icon (18px)
+            ZeroVectorIcons.Draw(g, iconKey, new RectangleF(16f, (Height - 18f) / 2f, 18f, 18f), accentColor);
 
-            // 4. Draw Close Button (✕)
+            // 4. Draw Close Button (14px vector icon)
             int closeSize = 16;
             _closeButtonRect = new Rectangle(Width - closeSize - 10, 10, closeSize, closeSize);
             Color closeColor = _isCloseHovered ? palette.TextPrimary : palette.TextSecondary;
-            TextRenderer.DrawText(
-                g,
-                "✕",
-                ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Bold),
-                _closeButtonRect,
-                closeColor,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            ZeroVectorIcons.Draw(g, IconKey.Close, new RectangleF(_closeButtonRect.X + 2f, _closeButtonRect.Y + 2f, 12f, 12f), closeColor);
 
             // 5. Draw Title & Message
             int textX = 46;

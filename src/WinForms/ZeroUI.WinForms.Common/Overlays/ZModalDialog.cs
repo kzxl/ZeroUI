@@ -1,10 +1,11 @@
 using System;
-
-using System.ComponentModel;using ZeroUI.WinForms.Icons;
+using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using ZeroUI.Core.Icons;
 using ZeroUI.WinForms.Editors;
+using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
@@ -289,13 +290,8 @@ namespace ZeroUI.WinForms.Overlays
                 g.FillPath(bBrush, bPath);
             }
 
-            TextRenderer.DrawText(
-                g,
-                "✕",
-                ZeroFontCache.Get("Segoe UI", 9.5f, FontStyle.Bold),
-                _closeRect,
-                _isCloseHovered ? theme.TextPrimary : theme.TextSecondary,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+            var closeIconRect = new RectangleF(_closeRect.X + 5f, _closeRect.Y + 5f, _closeRect.Width - 10f, _closeRect.Height - 10f);
+            ZeroVectorIcons.Draw(g, IconKey.Close, closeIconRect, _isCloseHovered ? theme.TextPrimary : theme.TextSecondary);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
@@ -375,15 +371,6 @@ namespace ZeroUI.WinForms.Overlays
                     _ => palette.Info
                 };
 
-                string glyph = _iconType switch
-                {
-                    ModalIconType.Success => "✔",
-                    ModalIconType.Warning => "⚠",
-                    ModalIconType.Error => "✕",
-                    ModalIconType.Confirm => "?",
-                    _ => "ℹ"
-                };
-
                 // 2. Draw 52px Circular Icon Badge
                 int iconSz = 52;
                 var iconRect = new Rectangle(8, (Height - iconSz) / 2, iconSz, iconSz);
@@ -398,11 +385,26 @@ namespace ZeroUI.WinForms.Overlays
                     g.DrawEllipse(penBadge, iconRect);
                 }
 
-                using (var fontGlyph = new Font("Segoe UI", 18f, FontStyle.Bold))
-                using (var brushGlyph = new SolidBrush(badgeColor))
+                if (_iconType == ModalIconType.Confirm)
                 {
-                    var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                    g.DrawString(glyph, fontGlyph, brushGlyph, iconRect, sf);
+                    using (var fontGlyph = new Font("Segoe UI", 18f, FontStyle.Bold))
+                    using (var brushGlyph = new SolidBrush(badgeColor))
+                    using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                    {
+                        g.DrawString("?", fontGlyph, brushGlyph, iconRect, sf);
+                    }
+                }
+                else
+                {
+                    IconKey iconKey = _iconType switch
+                    {
+                        ModalIconType.Success => IconKey.Success,
+                        ModalIconType.Warning => IconKey.Warning,
+                        ModalIconType.Error => IconKey.Error,
+                        _ => IconKey.Info
+                    };
+                    var glyphRect = new RectangleF(iconRect.X + 12f, iconRect.Y + 12f, iconRect.Width - 24f, iconRect.Height - 24f);
+                    ZeroVectorIcons.Draw(g, iconKey, glyphRect, badgeColor);
                 }
 
                 // 3. Draw Message Text with Auto-Wrap
@@ -470,12 +472,8 @@ namespace ZeroUI.WinForms.Overlays
 
                 var palette = ZeroTheme.Colors;
 
-                // Prompt Icon (✏️)
-                using (var iconFont = new Font("Segoe UI Emoji", 14f))
-                using (var brushIcon = new SolidBrush(palette.Primary))
-                {
-                    g.DrawString("✏️", iconFont, brushIcon, 8, 8);
-                }
+                // Prompt Icon
+                ZeroVectorIcons.Draw(g, IconKey.Edit, new RectangleF(10f, 10f, 20f, 20f), palette.Primary);
 
                 // Prompt Message
                 var msgRect = new Rectangle(40, 8, Width - 50, Height - 48);

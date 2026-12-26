@@ -13,7 +13,7 @@ namespace ZeroUI.Wpf.Navigation
     {
         public string Id { get; set; } = string.Empty;
         public string Title { get; set; } = "Nav Item";
-        public string Icon { get; set; } = "📌";
+        public string Icon { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;
         public int BadgeCount { get; set; } = 0;
         public UIElement? AssociatedView { get; set; }
@@ -74,7 +74,7 @@ public class SideNavEventArgs : EventArgs
             DependencyProperty.Register(nameof(BrandSubtitle), typeof(string), typeof(ZSideNav), new PropertyMetadata("Enterprise Station", OnBrandPropertyChanged));
 
         public static readonly DependencyProperty BrandLogoProperty =
-            DependencyProperty.Register(nameof(BrandLogo), typeof(string), typeof(ZSideNav), new PropertyMetadata("⚡", OnBrandPropertyChanged));
+            DependencyProperty.Register(nameof(BrandLogo), typeof(string), typeof(ZSideNav), new PropertyMetadata("Z", OnBrandPropertyChanged));
 
         public bool IsCollapsed
         {

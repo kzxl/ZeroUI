@@ -215,11 +215,71 @@ namespace ZeroUI.Core.Icons
         /// </summary>
         /// <param name="icon">The icon glyph.</param>
         /// <param name="text">The descriptive item text.</param>
-        /// <returns>A formatted string such as "➕ Add New Item" or "Text" if icon is empty.</returns>
+        /// <returns>A formatted string such as "Add New Item" or "Text" if icon is empty.</returns>
         public static string Format(string? icon, string text)
         {
             if (string.IsNullOrWhiteSpace(icon)) return text ?? string.Empty;
             return $"{icon} {text}".Trim();
+        }
+
+        /// <summary>
+        /// Maps a legacy Unicode/emoji <see cref="MenuIcons"/> glyph to its canonical <see cref="IconKey"/> vector identifier.
+        /// </summary>
+        public static bool TryGetIconKey(string? glyph, out IconKey key)
+        {
+            key = IconKey.Document;
+            if (string.IsNullOrWhiteSpace(glyph)) return false;
+            switch (glyph!.Trim())
+            {
+                case Add: key = IconKey.Add; return true;
+                case Edit: key = IconKey.Edit; return true;
+                case Delete: key = IconKey.Delete; return true;
+                case Save: key = IconKey.Save; return true;
+                case Refresh: key = IconKey.Refresh; return true;
+                case Search: key = IconKey.Search; return true;
+                case Clear: key = IconKey.Close; return true;
+                case Copy: key = IconKey.Copy; return true;
+                case Cut: key = IconKey.Cut; return true;
+                case Paste: key = IconKey.Paste; return true;
+                case Duplicate: key = IconKey.Duplicate; return true;
+                case Undo: key = IconKey.Undo; return true;
+                case Redo: key = IconKey.Redo; return true;
+                case Folder: key = IconKey.Folder; return true;
+                case Export: key = IconKey.Export; return true;
+                case Import: key = IconKey.Import; return true;
+                case Print: key = IconKey.Print; return true;
+                case Download: key = IconKey.Download; return true;
+                case Upload: key = IconKey.Upload; return true;
+                case Frame: key = IconKey.Swimlane; return true;
+                case FitToContent: key = IconKey.ZoomFit; return true;
+                case AutoLayout: key = IconKey.AutoLayout; return true;
+                case Connect: key = IconKey.Connect; return true;
+                case Unlink: key = IconKey.Unlink; return true;
+                case Shape: key = IconKey.Shape; return true;
+                case Palette: key = IconKey.Palette; return true;
+                case AlignLeft: key = IconKey.AlignLeft; return true;
+                case AlignCenter: key = IconKey.AlignCenter; return true;
+                case AlignRight: key = IconKey.AlignRight; return true;
+                case AlignTop: key = IconKey.AlignTop; return true;
+                case AlignMiddle: key = IconKey.AlignMiddle; return true;
+                case AlignBottom: key = IconKey.AlignBottom; return true;
+                case DistributeHorizontal: key = IconKey.DistributeHorizontal; return true;
+                case DistributeVertical: key = IconKey.DistributeVertical; return true;
+                case ZoomOut: key = IconKey.ZoomOut; return true;
+                case Fullscreen: key = IconKey.Fullscreen; return true;
+                case Settings: key = IconKey.Settings; return true;
+                case Info: key = IconKey.Info; return true;
+                case Warning: key = IconKey.Warning; return true;
+                case Success: key = IconKey.Success; return true;
+                case Lock: key = IconKey.Lock; return true;
+                case Unlock: key = IconKey.Unlock; return true;
+                case ArrowRight: key = IconKey.ArrowRight; return true;
+                case ArrowLeft: key = IconKey.ArrowLeft; return true;
+                case ArrowUp: key = IconKey.ArrowUp; return true;
+                case ArrowDown: key = IconKey.ArrowDown; return true;
+                case DropDown: key = IconKey.ArrowDown; return true;
+                default: return false;
+            }
         }
 
         #endregion
