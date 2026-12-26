@@ -193,7 +193,7 @@ namespace ZeroUI.WinForms.Documents
                 ? "Bạn"
                 : msg.SenderName!;
 
-            string senderTitle = isUser ? $"👤  {userDisplayName}" : $"✦  {(string.IsNullOrWhiteSpace(msg.ModelName) ? _assistantName : msg.ModelName)}";
+            string senderTitle = isUser ? userDisplayName : $"{(string.IsNullOrWhiteSpace(msg.ModelName) ? _assistantName : msg.ModelName)}";
 
             var senderLabel = new Label
             {
@@ -219,7 +219,7 @@ namespace ZeroUI.WinForms.Documents
                 {
                     var latencyLabel = new Label
                     {
-                        Text = $"⚡ {msg.LatencyMs.Value:F0}ms",
+                        Text = $"{msg.LatencyMs.Value:F0}ms",
                         Font = new Font("Segoe UI", 7.5f, FontStyle.Bold),
                         ForeColor = isDark ? Color.FromArgb(56, 189, 248) : Color.FromArgb(2, 132, 199),
                         AutoSize = true,
@@ -247,7 +247,7 @@ namespace ZeroUI.WinForms.Documents
 
                 var reasoningLabel = new Label
                 {
-                    Text = $"🧠 {firstLine}",
+                    Text = firstLine,
                     Font = new Font("Segoe UI", 8f, FontStyle.Italic),
                     ForeColor = isDark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(100, 116, 139),
                     BackColor = isDark ? Color.FromArgb(24, 34, 52) : Color.FromArgb(241, 245, 249),
@@ -326,7 +326,7 @@ namespace ZeroUI.WinForms.Documents
                         ? $" [{string.Join("|", action.AllowedModes)}]"
                         : (!string.IsNullOrWhiteSpace(action.BadgeText) ? $" [{action.BadgeText}]" : string.Empty);
 
-                    string btnText = $"🔗 {action.Label}{modesBadge}";
+                    string btnText = $"{action.Label}{modesBadge}";
                     var actBtn = new Button
                     {
                         Text = btnText,
@@ -417,7 +417,7 @@ namespace ZeroUI.WinForms.Documents
 
                 var copyBtn = new Button
                 {
-                    Text = "📋 Sao chép",
+                    Text = "Sao chép",
                     Font = new Font("Segoe UI", 8f),
                     ForeColor = copyBtnFore,
                     BackColor = copyBtnBg,
@@ -435,11 +435,11 @@ namespace ZeroUI.WinForms.Documents
                     if (!string.IsNullOrEmpty(msg.Content))
                     {
                         try { Clipboard.SetText(msg.Content); } catch { }
-                        copyBtn.Text = "✓ Đã chép!";
+                        copyBtn.Text = "Đã chép!";
                         var resetTimer = new System.Windows.Forms.Timer { Interval = 1500 };
                         resetTimer.Tick += (ts, te) =>
                         {
-                            copyBtn.Text = "📋 Sao chép";
+                            copyBtn.Text = "Sao chép";
                             resetTimer.Stop();
                             resetTimer.Dispose();
                         };
@@ -452,7 +452,7 @@ namespace ZeroUI.WinForms.Documents
                 {
                     var copyTableBtn = new Button
                     {
-                        Text = "📊 Copy bảng",
+                        Text = "Copy bảng",
                         Font = new Font("Segoe UI", 8f),
                         ForeColor = copyBtnFore,
                         BackColor = copyBtnBg,
@@ -471,11 +471,11 @@ namespace ZeroUI.WinForms.Documents
                         if (!string.IsNullOrEmpty(tableTsv))
                         {
                             try { Clipboard.SetText(tableTsv); } catch { }
-                            copyTableBtn.Text = "✓ Đã chép!";
+                            copyTableBtn.Text = "Đã chép!";
                             var resetTimer = new System.Windows.Forms.Timer { Interval = 1500 };
                             resetTimer.Tick += (ts, te) =>
                             {
-                                copyTableBtn.Text = "📊 Copy bảng";
+                                copyTableBtn.Text = "Copy bảng";
                                 resetTimer.Stop();
                                 resetTimer.Dispose();
                             };

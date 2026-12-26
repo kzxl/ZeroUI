@@ -108,7 +108,7 @@ namespace ZeroUI.WinForms.Reporting
                     _bookmarksSplitter.Visible = value;
                     if (_btnBookmarks != null)
                     {
-                        _btnBookmarks.Text = value ? "📑 Hide Outline" : "📑 Outline";
+                        _btnBookmarks.Text = value ? "Hide Outline" : "Outline";
                     }
                     RefreshDocumentLayout();
                     _canvasHost.Invalidate();
@@ -143,7 +143,7 @@ namespace ZeroUI.WinForms.Reporting
 
         private ZTreeNode CreateBookmarkNode(PdfBookmarkModel bm)
         {
-            var node = new ZTreeNode(bm.Title, "📑", $"Page {bm.PageIndex + 1}")
+            var node = new ZTreeNode(bm.Title, string.Empty, $"Page {bm.PageIndex + 1}")
             {
                 Tag = bm,
                 IsExpanded = true
@@ -183,7 +183,7 @@ namespace ZeroUI.WinForms.Reporting
                 if (_viewMode != value)
                 {
                     _viewMode = value;
-                    _btnViewMode.Text = _viewMode == PdfViewMode.ContinuousScroll ? "📜 Continuous" : "📄 Single Page";
+                    _btnViewMode.Text = _viewMode == PdfViewMode.ContinuousScroll ? "Continuous" : "Single Page";
                     RefreshDocumentLayout();
                     _canvasHost.Invalidate();
                 }
@@ -239,17 +239,17 @@ namespace ZeroUI.WinForms.Reporting
             const int btnH = 28;
 
             // Open Document
-            _btnOpen = new ZButton { Text = "📂 Open", Left = btnX, Top = btnY, Width = 78, Height = btnH };
+            _btnOpen = new ZButton { Text = "Open", Left = btnX, Top = btnY, Width = 78, Height = btnH };
             _btnOpen.Click += (s, e) => OpenFileDialogPrompt();
             btnX += 84;
 
             // Print Document
-            _btnPrint = new ZButton { Text = "🖨️ Print", Left = btnX, Top = btnY, Width = 78, Height = btnH };
+            _btnPrint = new ZButton { Text = "Print", Left = btnX, Top = btnY, Width = 78, Height = btnH };
             _btnPrint.Click += (s, e) => PrintDocument();
             btnX += 84;
 
             // Bookmarks / Outline Sidebar Toggle
-            _btnBookmarks = new ZButton { Text = "📑 Outline", Left = btnX, Top = btnY, Width = 112, Height = btnH };
+            _btnBookmarks = new ZButton { Text = "Outline", Left = btnX, Top = btnY, Width = 112, Height = btnH };
             _btnBookmarks.Click += (s, e) => ToggleBookmarksSidebar();
             btnX += 118;
 
@@ -284,7 +284,7 @@ namespace ZeroUI.WinForms.Reporting
             btnX += 42;
 
             // View Mode Toggle
-            _btnViewMode = new ZButton { Text = "📜 Continuous", Left = btnX, Top = btnY, Width = 116, Height = btnH };
+            _btnViewMode = new ZButton { Text = "Continuous", Left = btnX, Top = btnY, Width = 116, Height = btnH };
             _btnViewMode.Click += (s, e) => ViewMode = (_viewMode == PdfViewMode.ContinuousScroll) ? PdfViewMode.SinglePage : PdfViewMode.ContinuousScroll;
             btnX += 122;
 
@@ -317,7 +317,7 @@ namespace ZeroUI.WinForms.Reporting
             _btnFitWidth.Click += (s, e) => ApplyFitWidth();
             btnX += 94;
 
-            _btnFitPage = new ZButton { Text = "⛶ Fit Page", Left = btnX, Top = btnY, Width = 82, Height = btnH };
+            _btnFitPage = new ZButton { Text = "Fit Page", Left = btnX, Top = btnY, Width = 82, Height = btnH };
             _btnFitPage.Click += (s, e) => ApplyFitPage();
             btnX += 88;
 
@@ -386,7 +386,7 @@ namespace ZeroUI.WinForms.Reporting
 
             _lblOutline = new Label
             {
-                Text = "📑 Document Outline",
+                Text = "Document Outline",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Font = new Font("Segoe UI", 9f, FontStyle.Bold),
@@ -396,7 +396,7 @@ namespace ZeroUI.WinForms.Reporting
 
             var btnCloseBookmarks = new ZButton
             {
-                Text = "✕",
+                Text = "×",
                 Dock = DockStyle.Right,
                 Width = 28,
                 Height = 28

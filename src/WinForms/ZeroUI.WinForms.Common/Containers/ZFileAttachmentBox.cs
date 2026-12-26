@@ -139,7 +139,7 @@ namespace ZeroUI.WinForms.Containers
 
             _btnPaste = new ZButton
             {
-                Text = "📋 Paste",
+                Text = "Paste",
                 ButtonStyle = ZeroButtonStyle.Secondary,
                 Width = 80,
                 Height = 28,
@@ -533,7 +533,7 @@ namespace ZeroUI.WinForms.Containers
             // Action: Open / View
             var btnOpen = new Button
             {
-                Text = "👁",
+                Text = "View",
                 Size = new Size(20, 20),
                 Location = new Point(164, 6),
                 FlatStyle = FlatStyle.Flat,
@@ -547,7 +547,7 @@ namespace ZeroUI.WinForms.Containers
             {
                 var btnDelete = new Button
                 {
-                    Text = "✕",
+                    Text = "×",
                     Size = new Size(20, 20),
                     Location = new Point(186, 6),
                     FlatStyle = FlatStyle.Flat,
@@ -588,13 +588,13 @@ namespace ZeroUI.WinForms.Containers
         {
             return ext switch
             {
-                ".pdf" => "📄",
-                ".xls" or ".xlsx" or ".csv" => "📊",
-                ".doc" or ".docx" => "📝",
-                ".png" or ".jpg" or ".jpeg" or ".bmp" or ".gif" => "🖼",
-                ".zip" or ".rar" or ".7z" => "🗜",
-                ".dwg" or ".dxf" => "📐",
-                _ => "📎"
+                ".pdf" => "PDF",
+                ".xls" or ".xlsx" or ".csv" => "XLS",
+                ".doc" or ".docx" => "DOC",
+                ".png" or ".jpg" or ".jpeg" or ".bmp" or ".gif" => "IMG",
+                ".zip" or ".rar" or ".7z" => "ZIP",
+                ".dwg" or ".dxf" => "CAD",
+                _ => "FILE"
             };
         }
 

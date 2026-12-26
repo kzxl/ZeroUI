@@ -109,7 +109,7 @@ namespace ZeroUI.WinForms.DataGrid
 
             _searchBox = new ZSearchControl
             {
-                PlaceholderText = "🔍 Search all columns (live filter)...",
+                PlaceholderText = "Search all columns (live filter)...",
                 Location = new Point(12, 7),
                 Width = 320,
                 DebounceIntervalMs = 150
@@ -127,7 +127,7 @@ namespace ZeroUI.WinForms.DataGrid
 
             _btnDensity = new ZButton
             {
-                Text = "📏 Density: Normal",
+                Text = "Density: Normal",
                 ButtonStyle = ZeroButtonStyle.Ghost,
                 Size = new Size(135, 32),
                 BorderRadius = 4,
@@ -148,16 +148,16 @@ namespace ZeroUI.WinForms.DataGrid
                 _grid.Density = next;
                 _btnDensity.Text = next switch
                 {
-                    ZeroUI.Core.Common.GridDensity.Compact => "📏 Density: Compact",
-                    ZeroUI.Core.Common.GridDensity.Middle => "📏 Density: Normal",
-                    ZeroUI.Core.Common.GridDensity.Loose => "📏 Density: Comfortable",
-                    _ => "📏 Density"
+                    ZeroUI.Core.Common.GridDensity.Compact => "Density: Compact",
+                    ZeroUI.Core.Common.GridDensity.Middle => "Density: Normal",
+                    ZeroUI.Core.Common.GridDensity.Loose => "Density: Comfortable",
+                    _ => "Density"
                 };
             };
 
             _btnExport = new ZButton
             {
-                Text = "📊 Export CSV",
+                Text = "Export CSV",
                 ButtonStyle = ZeroButtonStyle.Secondary,
                 Size = new Size(110, 32),
                 BorderRadius = 4,
