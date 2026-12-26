@@ -4,9 +4,26 @@ ZeroUI provides an enterprise theme engine, high-density industrial color palett
 
 ---
 
-## 1. Unified Theme Engine: Obsidian Dark & Clean Light
+## 1. Unified Theme Engine: 33 Semantic Tokens & WCAG 2.1 AA
 
-ZeroUI includes two meticulously designed industrial themes with instantaneous reactive switching across all controls:
+ZeroUI ships **9 built-in skins** (dark and light families, anchored by **Obsidian Dark** and **Clean Light**) backed by a single **33-token `ZeroPaletteTokens` contract** in `ZeroUI.Core.Theme`:
+
+| Group | Tokens |
+| :--- | :--- |
+| **Surfaces & Chrome** | `BgPrimary`, `BgCard`, `BgInput`, `BgHover`, `BgActive`, `BgDisabled`, `SurfaceElevated`, `OverlayBackdrop` |
+| **Borders & Dividers** | `BorderDefault`, `BorderSubtle`, `BorderFocus`, `Divider`, `FocusRing` |
+| **Accents** | `PrimaryAccent`, `PrimaryAccentDark`, `SecondaryAccent`, `Success`, `Warning`, `Danger`, `Info` |
+| **Typography & On-Colors** | `TextPrimary`, `TextSecondary`, `TextMuted`, `OnPrimary`, `OnSuccess`, `OnWarning`, `OnDanger`, `OnInfo` |
+| **Selection & Scrollbars** | `SelectionBackground`, `SelectionForeground`, `ScrollThumb`, `ScrollThumbHover`, `ScrollTrack` |
+
+All 9 built-in skins enforce **WCAG 2.1 AA contrast** (`>= 4.5:1` for text, `>= 3:1` for controls/non-text UI) via `ZeroColorUtils.GetBestContrastTextColor` and `EnsureContrast`. `ZeroDesignMetrics` in `ZeroUI.Core.Theme` centralizes shared spacing, radii, control heights, and icon dimensions across both frameworks.
+
+### Key Theme Highlights (Wave 2)
+- **WinForms & WPF Parity:** `ZeroThemePalette` and `ZeroWpfTheme` expose all 33 semantic tokens, with automatic `OnPrimary` recomputation when an accent falls back to `SecondaryAccent`.
+- **Single-Fire Theme Notifications:** `ControlBase` listens through a single theme subscription path to prevent redundant double invalidations on skin changes.
+- **Compiled WPF BAML Styles:** `ZeroWpfStyles` loads compiled BAML `ResourceDictionary` files from `ZeroUI.Wpf.Common/Theme/Styles/` and optional cluster assemblies (`Editors`, `Industrial`, `Media`) with `PackUriHelper.UriSchemePack` registration and recursive `Style.Seal()` for headless STA safety.
+- **Flat Elevation & Vector Icons:** Elevation drop-shadow opacity is capped at `<= 0.16` for popups/menus/flyouts; chrome icons render from normalized 16x16 SVG paths in `ZeroSvgPaths` (`ZeroVectorIcons` on WinForms, cached frozen `Geometry` in `ZeroWpfVectorIcons` on WPF) with zero emoji in flagship chrome.
+- **Keyboard Focus Rings:** WinForms `PaintHelper.DrawFocusRing` paints a solid 1.5px anti-aliased ring using `FocusRing` tokens across buttons, checkboxes, radios, toggles, inputs, combos, and grids.
 
 | Theme | Background | Surface / Cards | Primary Accent | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
@@ -32,7 +49,7 @@ ZeroThemeManager.SetTheme(ZeroThemeMode.CleanLight);
 
 Standard WinForms controls suffer from GDI handle churn caused by repeatedly recreating `Font`, `Pen`, and `Brush` instances inside `OnPaint`. ZeroUI eliminates this completely:
 
-* **`ZeroFontCache`**: Thread-safe binary-keyed font memoization. Fonts are leased and reused indefinitely across paint cycles.
+* **`ZeroFontCache`**: Thread-safe bounded LRU font memoization with cached height metrics. Callers **must not** dispose font instances returned by `ZeroFontCache.Get(...)`.
 * **`ZeroStringFormats`**: Immutable singleton instances for standard alignments (Center, Left, Right, Ellipsis) eliminating GDI string format handle allocations.
 * **Win32 Memory DC DIBSection Engine**: Offscreen unmanaged bitmap buffer with zero-copy `BitBlt` presentation. Completely flicker-free and 100% resilient across Remote Desktop (RDP), Citrix, and virtual machine sessions.
 
