@@ -7,7 +7,7 @@ using System.Windows.Media;
 using ZeroUI.Core.Data;
 using ZeroUI.Wpf.Theme;
 
-namespace ZeroUI.Wpf.Editors
+namespace ZeroUI.Wpf.Navigation
 {
     internal enum WpfPagerButtonKind
     {

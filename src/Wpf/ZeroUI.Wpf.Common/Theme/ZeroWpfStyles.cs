@@ -15,7 +15,6 @@ namespace ZeroUI.Wpf.Theme
         private static readonly string[] OptionalClusterDictionaries =
         {
             "/ZeroUI.Wpf.Editors;component/Themes/ZeroWpfEditorStyles.xaml",
-            "/ZeroUI.Wpf.Industrial;component/Themes/ZeroWpfIndustrialStyles.xaml",
             "/ZeroUI.Wpf.Media;component/Themes/ZeroWpfMediaStyles.xaml"
         };
 

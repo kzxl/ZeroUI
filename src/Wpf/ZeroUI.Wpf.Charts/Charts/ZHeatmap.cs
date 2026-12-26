@@ -5,7 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using ZeroUI.Wpf.Theme;
 
-namespace ZeroUI.Wpf.Industrial
+namespace ZeroUI.Wpf.Charts
 {
     /// <summary>
     /// Industrial 2D Matrix Heatmap for machine throughput, thermal maps, and load distribution.
