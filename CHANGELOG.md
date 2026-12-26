@@ -8,7 +8,12 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
-### AI Extensions Foundation & Inspector (Wave 3.5A)
+### API & Cluster Standardization (Wave 3.6 — PR #17, #18 + Wave 3.6C)
+- **Legacy Alias Cleanup (PR #17, `7bc6171`)**: Pruned 44 remaining empty subclass aliases across 37 files, canonicalized WPF `ZGanttControl` -> `ZGantt` (`ZGantt.cs`), updated demo callers, and appended a Wave 3.6A addendum to [`docs/MIGRATION_V4.md`](docs/MIGRATION_V4.md).
+- **Cluster Realignment & 8-Cluster Parity Tests (PR #18, `95a48a1`)**: Realigned all 5 misplaced controls so WinForms and WPF match by package (`ZGridCard` & `ZPagination` -> `Common`, `ZHeatmap` -> `Charts`, `ZRangeControl` & `ZFacetedFilterBar` -> `Editors`), moved the `ZGridCard` BAML style into `ShellAndOverlays.xaml`, deleted the duplicate WPF `ZFacetedFilterBar` stub and `ZeroWpfIndustrialStyles.xaml`, and upgraded `ControlParityInspectionTests` to cover all 7 runtime clusters + `Design` with hard naming/placement assertions.
+- **Chrome Emoji Cleanup & `.gitattributes` (Wave 3.6C)**: Replaced chrome emoji glyphs with clean labels across flagship `ZPdfViewer`, `ZAiChatBox`, `ZFileAttachmentBox`, and `ZGridSearchBar` controls (WinForms & WPF), and added `.gitattributes` enforcing LF across source/XAML/docs/project files.
+
+### AI Extensions Foundation & Inspector (Wave 3.5A — PR #16)
 - **Core Foundation (`ZeroUI.Core.AiMl`, pure BCL)**: Added `IZeroAiClient` (callback-based `StreamAsync` for `netstandard2.0;net462;net8.0;net10.0`), `ZeroAiGuardrailPipeline` (`ZeroAiPiiRedactionGuardrail`, `ZeroAiTokenBudgetGuardrail`, `ZeroAiApprovalPolicy`), and `ZeroAiControlModels` (`SmartPaste*`, `SmartSearchTranslation`, `AiDiffItem`, `AgentRunStep`, `AgentRunTrace`).
 - **`ZAgentRunInspector` (WinForms & WPF Parity)**: Added single-HWND owner-drawn WinForms and WPF `ZAgentRunInspector` controls in `ZeroUI.*.Documents` displaying execution steps, latency/token totals, vector status icons, and inline Human-in-the-Loop Approve/Reject actions using 100% Wave 2 semantic tokens. Added `Wave35AiCoreFoundationTests` and `Wave35AiControlsDesktopTests`.
 

@@ -105,9 +105,15 @@ Executed as 3 parallel disjoint worktrees:
 ### Wave 3.5 — ZeroUI AI Extensions & Agentic Controls Suite
 
 See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md) for the complete 3-layer design:
-- **Wave 3.5A (Core Foundation & Inspector MVP — COMPLETED)**: Added pure-BCL `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, WinForms & WPF `ZAgentRunInspector` controls, and `Wave35AiCoreFoundationTests` / `Wave35AiControlsDesktopTests`.
+- **Wave 3.5A (Core Foundation & Inspector MVP — COMPLETED, PR #16, `9a12c89`)**: Added pure-BCL `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, WinForms & WPF `ZAgentRunInspector` controls, and `Wave35AiCoreFoundationTests` / `Wave35AiControlsDesktopTests`.
 - **Wave 3.5B (Enterprise Behaviors & Diff Review)**: `ZSmartSearchBehavior`, `ZSmartPasteBehavior`, `ZAiDiffReviewOverlay`.
 - **Wave 3.5C (Document, Media & Industrial AI)**: `ZAiWritingBehavior`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, `ZPromptStudio`, `ZVoiceInputButton`.
+
+### Wave 3.6 — Final API Hygiene, Cluster Realignment & Repo Normalization (COMPLETED)
+
+- **Wave 3.6A — Legacy Subclass Alias Cleanup (PR #17, `7bc6171`)**: Removed 44 empty subclass aliases across 37 files, canonicalized WPF `ZGanttControl` -> `ZGantt`, and updated `docs/MIGRATION_V4.md`.
+- **Wave 3.6B — Cluster Realignment & 8-Cluster Parity Tests (PR #18, `95a48a1`)**: Moved `ZGridCard` & `ZPagination` -> `Common`, `ZHeatmap` -> `Charts`, `ZRangeControl` & `ZFacetedFilterBar` -> `Editors`, relocated `ZGridCard` BAML style into `ShellAndOverlays.xaml`, removed duplicate WPF `ZFacetedFilterBar` stub, and added hard naming/placement regression assertions to `ControlParityInspectionTests` (`451/451` Desktop tests).
+- **Wave 3.6C — Chrome Emoji Cleanup & `.gitattributes` (`refactor/wave36c-chrome-emoji-and-gitattributes`)**: Removed chrome emoji across flagship `ZPdfViewer`, `ZAiChatBox`, `ZFileAttachmentBox`, and `ZGridSearchBar` controls (WinForms & WPF), and standardized EOLs via `.gitattributes`.
 
 ### Wave 4 — Full WinForms & WPF Parity (All 8 Clusters)
 
