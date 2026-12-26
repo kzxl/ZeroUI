@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using ZeroUI.Core.AiMl;
@@ -188,9 +189,15 @@ namespace ZeroUI.WinForms.Documents
 
             var timeColor = isDark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(100, 116, 139);
 
+            string userDisplayName = string.IsNullOrWhiteSpace(msg.SenderName) || string.Equals(msg.SenderName, "Operator", StringComparison.OrdinalIgnoreCase)
+                ? "Bạn"
+                : msg.SenderName!;
+
+            string senderTitle = isUser ? $"👤  {userDisplayName}" : $"✦  {(string.IsNullOrWhiteSpace(msg.ModelName) ? _assistantName : msg.ModelName)}";
+
             var senderLabel = new Label
             {
-                Text = isUser ? (msg.SenderName ?? "Operator") : (string.IsNullOrWhiteSpace(msg.ModelName) ? _assistantName : msg.ModelName),
+                Text = senderTitle,
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
                 ForeColor = senderColor,
                 AutoSize = true,
@@ -198,17 +205,30 @@ namespace ZeroUI.WinForms.Documents
             };
             bubble.Controls.Add(senderLabel);
 
-            var timeLabel = new Label
-            {
-                Text = msg.Timestamp.ToLocalTime().ToString("HH:mm:ss"),
-                Font = new Font("Segoe UI", 8f),
-                ForeColor = timeColor,
-                AutoSize = true,
-                Location = new Point(senderLabel.Right + 8, 8)
-            };
-            bubble.Controls.Add(timeLabel);
+                var timeLabel = new Label
+                {
+                    Text = msg.Timestamp.ToLocalTime().ToString("HH:mm:ss"),
+                    Font = new Font("Segoe UI", 8f),
+                    ForeColor = timeColor,
+                    AutoSize = true,
+                    Location = new Point(senderLabel.Right + 8, 8)
+                };
+                bubble.Controls.Add(timeLabel);
 
-            // 2. Multi-Block Content (Rich Text + Data Tables)
+                if (!isUser && msg.LatencyMs.HasValue && msg.LatencyMs.Value > 0)
+                {
+                    var latencyLabel = new Label
+                    {
+                        Text = $"⚡ {msg.LatencyMs.Value:F0}ms",
+                        Font = new Font("Segoe UI", 7.5f, FontStyle.Bold),
+                        ForeColor = isDark ? Color.FromArgb(56, 189, 248) : Color.FromArgb(2, 132, 199),
+                        AutoSize = true,
+                        Location = new Point(timeLabel.Right + 8, 8)
+                    };
+                    bubble.Controls.Add(latencyLabel);
+                }
+
+            // 2. Multi-Block Content (Reasoning + Rich Text + Data Tables + Action Chips)
             Color textFore = isUser
                 ? (isDark ? Color.FromArgb(241, 245, 249) : Color.FromArgb(30, 27, 75))
                 : (isDark ? Color.FromArgb(226, 232, 240) : Color.FromArgb(15, 23, 42));
@@ -218,9 +238,30 @@ namespace ZeroUI.WinForms.Documents
                 : (isDark ? Color.FromArgb(56, 189, 248) : Color.FromArgb(2, 132, 199));
 
             int contentWidth = Math.Max(120, maxBubbleWidth - 28);
-            var blocks = ParseMarkdownBlocks(msg.Content ?? "");
-
             int currentY = 28;
+
+            if (!isUser && _showReasoning && !string.IsNullOrWhiteSpace(msg.Reasoning))
+            {
+                string firstLine = msg.Reasoning!.Replace("\r\n", "\n").Split('\n')[0].Trim();
+                if (firstLine.Length > 90) firstLine = firstLine.Substring(0, 87) + "...";
+
+                var reasoningLabel = new Label
+                {
+                    Text = $"🧠 {firstLine}",
+                    Font = new Font("Segoe UI", 8f, FontStyle.Italic),
+                    ForeColor = isDark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(100, 116, 139),
+                    BackColor = isDark ? Color.FromArgb(24, 34, 52) : Color.FromArgb(241, 245, 249),
+                    AutoSize = false,
+                    Size = new Size(contentWidth, 22),
+                    TextAlign = ContentAlignment.MiddleLeft,
+                    Padding = new Padding(6, 0, 6, 0),
+                    Location = new Point(12, currentY)
+                };
+                bubble.Controls.Add(reasoningLabel);
+                currentY += 26;
+            }
+
+            var blocks = ParseMarkdownBlocks(msg.Content ?? "");
             RichTextBox? primaryRtb = null;
 
             if (blocks.Count == 0)
@@ -257,6 +298,69 @@ namespace ZeroUI.WinForms.Documents
                         currentY += tableControl.Height + 8;
                     }
                 }
+            }
+
+            // 2.5 Interactive Action Chips (Generic ChatActionItem)
+            if (!isUser && msg.Actions != null && msg.Actions.Count > 0)
+            {
+                var actionsFlow = new FlowLayoutPanel
+                {
+                    Location = new Point(12, currentY),
+                    Width = contentWidth,
+                    AutoSize = true,
+                    AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                    MaximumSize = new Size(contentWidth, 0),
+                    BackColor = Color.Transparent,
+                    WrapContents = true,
+                    Margin = Padding.Empty,
+                    Padding = new Padding(0, 2, 0, 2)
+                };
+
+                Color actBg = isDark ? Color.FromArgb(23, 37, 84) : Color.FromArgb(239, 246, 255);
+                Color actFore = isDark ? Color.FromArgb(147, 197, 253) : Color.FromArgb(29, 78, 216);
+                Color actBorder = isDark ? Color.FromArgb(59, 130, 246) : Color.FromArgb(147, 197, 253);
+
+                foreach (var action in msg.Actions)
+                {
+                    string modesBadge = action.AllowedModes != null && action.AllowedModes.Count > 0
+                        ? $" [{string.Join("|", action.AllowedModes)}]"
+                        : (!string.IsNullOrWhiteSpace(action.BadgeText) ? $" [{action.BadgeText}]" : string.Empty);
+
+                    string btnText = $"🔗 {action.Label}{modesBadge}";
+                    var actBtn = new Button
+                    {
+                        Text = btnText,
+                        Font = new Font("Segoe UI", 8.25f, FontStyle.Bold),
+                        ForeColor = actFore,
+                        BackColor = actBg,
+                        FlatStyle = FlatStyle.Flat,
+                        AutoSize = true,
+                        Height = 26,
+                        Padding = new Padding(6, 0, 6, 0),
+                        Margin = new Padding(0, 0, 6, 4),
+                        Cursor = Cursors.Hand,
+                        Tag = action
+                    };
+                    actBtn.FlatAppearance.BorderColor = actBorder;
+                    actBtn.FlatAppearance.BorderSize = 1;
+                    actBtn.MouseEnter += (s, e) =>
+                    {
+                        actBtn.BackColor = Color.FromArgb(37, 99, 235);
+                        actBtn.ForeColor = Color.White;
+                    };
+                    actBtn.MouseLeave += (s, e) =>
+                    {
+                        actBtn.BackColor = actBg;
+                        actBtn.ForeColor = actFore;
+                    };
+                    var capturedAction = action;
+                    actBtn.Click += (s, e) => ActionItemClicked?.Invoke(this, capturedAction);
+                    actionsFlow.Controls.Add(actBtn);
+                }
+
+                bubble.Controls.Add(actionsFlow);
+                var prefSize = actionsFlow.GetPreferredSize(new Size(contentWidth, 0));
+                currentY += Math.Max(30, prefSize.Height) + 6;
             }
 
             outRtb = primaryRtb ?? CreateRichTextBox(contentWidth, bubble.BackColor, textFore);
@@ -330,10 +434,56 @@ namespace ZeroUI.WinForms.Documents
                 {
                     if (!string.IsNullOrEmpty(msg.Content))
                     {
-                        Clipboard.SetText(msg.Content);
+                        try { Clipboard.SetText(msg.Content); } catch { }
+                        copyBtn.Text = "✓ Đã chép!";
+                        var resetTimer = new System.Windows.Forms.Timer { Interval = 1500 };
+                        resetTimer.Tick += (ts, te) =>
+                        {
+                            copyBtn.Text = "📋 Sao chép";
+                            resetTimer.Stop();
+                            resetTimer.Dispose();
+                        };
+                        resetTimer.Start();
                     }
                 };
                 footerPanel.Controls.Add(copyBtn);
+
+                if (!string.IsNullOrEmpty(msg.Content) && msg.Content.Contains("|"))
+                {
+                    var copyTableBtn = new Button
+                    {
+                        Text = "📊 Copy bảng",
+                        Font = new Font("Segoe UI", 8f),
+                        ForeColor = copyBtnFore,
+                        BackColor = copyBtnBg,
+                        FlatStyle = FlatStyle.Flat,
+                        Size = new Size(95, 24),
+                        Location = new Point(Math.Max(10, totalBubbleWidth - 192), 3),
+                        Cursor = Cursors.Hand
+                    };
+                    copyTableBtn.FlatAppearance.BorderColor = copyBtnBorder;
+                    copyTableBtn.FlatAppearance.BorderSize = 1;
+                    copyTableBtn.MouseEnter += (s, e) => { copyTableBtn.ForeColor = isDark ? Color.White : Color.FromArgb(15, 23, 42); copyTableBtn.BackColor = isDark ? Color.FromArgb(51, 65, 85) : Color.FromArgb(226, 232, 240); };
+                    copyTableBtn.MouseLeave += (s, e) => { copyTableBtn.ForeColor = copyBtnFore; copyTableBtn.BackColor = copyBtnBg; };
+                    copyTableBtn.Click += (s, e) =>
+                    {
+                        string tableTsv = ExtractMarkdownTableAsTsv(msg.Content);
+                        if (!string.IsNullOrEmpty(tableTsv))
+                        {
+                            try { Clipboard.SetText(tableTsv); } catch { }
+                            copyTableBtn.Text = "✓ Đã chép!";
+                            var resetTimer = new System.Windows.Forms.Timer { Interval = 1500 };
+                            resetTimer.Tick += (ts, te) =>
+                            {
+                                copyTableBtn.Text = "📊 Copy bảng";
+                                resetTimer.Stop();
+                                resetTimer.Dispose();
+                            };
+                            resetTimer.Start();
+                        }
+                    };
+                    footerPanel.Controls.Add(copyTableBtn);
+                }
                 bubble.Controls.Add(footerPanel);
             }
             outFooterPanel = footerPanel;
@@ -350,7 +500,10 @@ namespace ZeroUI.WinForms.Documents
                     : (isDark ? Color.FromArgb(51, 65, 85) : Color.FromArgb(226, 232, 240));
 
                 using var p = new Pen(penColor, 1f);
-                e.Graphics.DrawRectangle(p, 0, 0, bubble.Width - 1, bubble.Height - 1);
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                var rect = new Rectangle(0, 0, bubble.Width - 1, bubble.Height - 1);
+                using var path = CreateRoundedBubblePath(rect, 8);
+                e.Graphics.DrawPath(p, path);
             };
 
             return bubble;
@@ -579,6 +732,39 @@ namespace ZeroUI.WinForms.Documents
                 _messagesContainer.Controls.Remove(emptyLabel);
                 emptyLabel.Dispose();
             }
+        }
+
+        private static GraphicsPath CreateRoundedBubblePath(Rectangle rect, int radius)
+        {
+            var path = new GraphicsPath();
+            int d = radius * 2;
+            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        private static string ExtractMarkdownTableAsTsv(string markdown)
+        {
+            if (string.IsNullOrWhiteSpace(markdown)) return string.Empty;
+            var lines = markdown.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
+            var sb = new System.Text.StringBuilder();
+            foreach (var rawLine in lines)
+            {
+                string line = rawLine.Trim();
+                if (line.StartsWith("|") && line.EndsWith("|"))
+                {
+                    var parts = line.Split('|');
+                    if (parts.Length <= 2) continue;
+                    var cells = parts.Skip(1).Take(parts.Length - 2).Select(c => c.Trim()).ToList();
+                    if (cells.All(c => c.All(ch => ch == '-' || ch == ':' || ch == ' ')))
+                        continue;
+                    sb.AppendLine(string.Join("\t", cells));
+                }
+            }
+            return sb.ToString().TrimEnd();
         }
 
         public void ScrollToBottom()

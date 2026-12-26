@@ -22,6 +22,8 @@ namespace ZeroUI.Core.Data
         public string? SummaryFormat { get; set; }
         public GridColumnType ColumnType { get; set; } = GridColumnType.Text;
         public string? Mask { get; set; }
+        public string? AccessibleName { get; set; }
+        public string? AccessibleDescription { get; set; }
         public Func<string, (bool IsValid, string? ErrorMessage)>? CustomValidator { get; set; }
 
         // Advanced Enterprise Extensions
@@ -36,6 +38,18 @@ namespace ZeroUI.Core.Data
         public int BandRow { get; set; } = 0;
         public int BandRowSpan { get; set; } = 1;
         public object? ColumnEdit { get; set; }
+
+        /// <summary>
+        /// When true the grid does not read this column from the bound source; use
+        /// <see cref="UnboundExpression"/> and/or the host's CustomUnboundColumnData handler.
+        /// </summary>
+        public bool IsUnbound { get; set; }
+
+        /// <summary>
+        /// Optional simple expression for unbound display text. Supports literal text and
+        /// <c>{FieldName}</c> placeholders resolved from sibling bound columns of the same row.
+        /// </summary>
+        public string? UnboundExpression { get; set; }
 
         public ZeroColumn() { }
 

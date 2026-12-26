@@ -11,11 +11,72 @@ using ZeroUI.WinForms.Theme;
 namespace ZeroUI.WinForms.Media.Ocr
 {
     /// <summary>
+    /// Localizable string resources for <see cref="ZOcrRoiDialog"/>.
+    /// Default values strictly adhere to anti-slop standards with clean typography and zero emojis.
+    /// </summary>
+    public class ZOcrRoiDialogStrings
+    {
+        public string Title { get; set; } = "ZeroUI - Region of Interest (ROI) Document Selector";
+        public string PrevPage { get; set; } = "Previous";
+        public string NextPage { get; set; } = "Next";
+        public string PageIndicatorFormat { get; set; } = "Page {0} / {1}";
+        public string ZoomFit { get; set; } = "Fit Page";
+        public string ZoomActual { get; set; } = "100%";
+        public string ClearRoi { get; set; } = "Clear ROI";
+        public string HintDragToSelect { get; set; } = "Drag on document to select region of interest (ROI)";
+        public string StatusNoSelection { get; set; } = "No region selected (entire page will be extracted by default)";
+        public string StatusSelectedFormat { get; set; } = "Selected ROI: [X={0}, Y={1}, W={2}px, H={3}px]";
+        public string ScanAll { get; set; } = "Extract Full Page";
+        public string ScanRoi { get; set; } = "Extract ROI";
+        public string ScanRoiWithDimsFormat { get; set; } = "Extract ROI ({0}x{1})";
+        public string Cancel { get; set; } = "Cancel";
+
+        public string ToolTipZoomOut { get; set; } = "Zoom Out (Ctrl + Wheel Down)";
+        public string ToolTipZoomIn { get; set; } = "Zoom In (Ctrl + Wheel Up)";
+        public string ToolTipZoomFit { get; set; } = "Fit to window";
+        public string ToolTipZoomActual { get; set; } = "Actual size (100%)";
+        public string ToolTipClearRoi { get; set; } = "Clear current ROI (Delete key)";
+
+        public static ZOcrRoiDialogStrings English => new ZOcrRoiDialogStrings();
+
+        public static ZOcrRoiDialogStrings Vietnamese => new ZOcrRoiDialogStrings
+        {
+            Title = "ZeroUI - Chọn vùng bóc tách dữ liệu (ROI Document Selector)",
+            PrevPage = "Trang trước",
+            NextPage = "Trang sau",
+            PageIndicatorFormat = "Trang {0} / {1}",
+            ZoomFit = "Vừa trang",
+            ZoomActual = "100%",
+            ClearRoi = "Xóa vùng chọn",
+            HintDragToSelect = "Kéo chuột trên tài liệu để khoanh vùng bảng hàng hóa",
+            StatusNoSelection = "Chưa chọn vùng (mặc định sẽ trích xuất toàn bộ trang)",
+            StatusSelectedFormat = "Vùng chọn ROI: [X={0}, Y={1}, Rộng={2}px, Cao={3}px]",
+            ScanAll = "Quét toàn bộ trang",
+            ScanRoi = "Quét vùng chọn ROI",
+            ScanRoiWithDimsFormat = "Quét vùng chọn ROI ({0}x{1})",
+            Cancel = "Hủy bỏ",
+            ToolTipZoomOut = "Thu nhỏ (Ctrl + Cuộn chuột xuống)",
+            ToolTipZoomIn = "Phóng to (Ctrl + Cuộn chuột lên)",
+            ToolTipZoomFit = "Thu phóng vừa cửa sổ",
+            ToolTipZoomActual = "Kích thước gốc 100%",
+            ToolTipClearRoi = "Xóa vùng chọn ROI hiện tại (Phím Delete)"
+        };
+    }
+
+    /// <summary>
     /// Interactive dialog for inspecting document pages (images or multi-page documents),
     /// panning/zooming, and visually selecting a Region of Interest (ROI) for targeted OCR/LLM extraction.
     /// </summary>
     public class ZOcrRoiDialog : Form
     {
+        /// <summary>
+        /// Global default localized strings across all dialog instances.
+        /// Defaults to Standard English.
+        /// </summary>
+        public static ZOcrRoiDialogStrings DefaultStrings { get; set; } = new ZOcrRoiDialogStrings();
+
+        private ZOcrRoiDialogStrings _strings = DefaultStrings;
+
         private readonly ZOcrViewer _ocrViewer;
         private readonly Func<int, Bitmap>? _pageLoader;
         private readonly IReadOnlyList<Bitmap>? _staticPages;
@@ -35,6 +96,7 @@ namespace ZeroUI.WinForms.Media.Ocr
         private ZButton _btnZoom100 = null!;
         private ZButton _btnClearRoi = null!;
         private Label _lblHint = null!;
+        private ToolTip? _topToolTips;
 
         // Bottom Toolbar Controls
         private Panel _bottomBar = null!;
@@ -44,6 +106,20 @@ namespace ZeroUI.WinForms.Media.Ocr
         private ZButton _btnScanRoi = null!;
 
         #region Public Properties
+
+        /// <summary>
+        /// Gets or sets the localized string set for this dialog instance.
+        /// Setting this automatically reloads and refreshes all UI text.
+        /// </summary>
+        public ZOcrRoiDialogStrings Strings
+        {
+            get => _strings;
+            set
+            {
+                _strings = value ?? new ZOcrRoiDialogStrings();
+                ReloadStrings();
+            }
+        }
 
         /// <summary>
         /// Current 1-based page index.
@@ -78,17 +154,19 @@ namespace ZeroUI.WinForms.Media.Ocr
         /// <summary>
         /// Initializes an ROI dialog for a single bitmap document.
         /// </summary>
-        public ZOcrRoiDialog(Bitmap image) : this(new[] { image }, 1)
+        public ZOcrRoiDialog(Bitmap image, ZOcrRoiDialogStrings? strings = null) : this(new[] { image }, 1, strings)
         {
         }
 
         /// <summary>
         /// Initializes an ROI dialog for an in-memory list of document page bitmaps.
         /// </summary>
-        public ZOcrRoiDialog(IReadOnlyList<Bitmap> pages, int initialPage = 1)
+        public ZOcrRoiDialog(IReadOnlyList<Bitmap> pages, int initialPage = 1, ZOcrRoiDialogStrings? strings = null)
         {
             if (pages == null || pages.Count == 0)
-                throw new ArgumentException("Danh sách trang tài liệu không được rỗng.", nameof(pages));
+                throw new ArgumentException("Document page list cannot be empty.", nameof(pages));
+
+            if (strings != null) _strings = strings;
 
             _staticPages = pages;
             _totalPages = pages.Count;
@@ -103,6 +181,7 @@ namespace ZeroUI.WinForms.Media.Ocr
             };
 
             InitializeComponent();
+            ReloadStrings();
             LoadCurrentPage();
         }
 
@@ -112,9 +191,12 @@ namespace ZeroUI.WinForms.Media.Ocr
         /// <param name="pageLoader">Delegate taking 1-based page number and returning page Bitmap.</param>
         /// <param name="totalPages">Total page count.</param>
         /// <param name="initialPage">Initial 1-based page index.</param>
-        public ZOcrRoiDialog(Func<int, Bitmap> pageLoader, int totalPages, int initialPage = 1)
+        /// <param name="strings">Optional custom localized string resources.</param>
+        public ZOcrRoiDialog(Func<int, Bitmap> pageLoader, int totalPages, int initialPage = 1, ZOcrRoiDialogStrings? strings = null)
         {
             _pageLoader = pageLoader ?? throw new ArgumentNullException(nameof(pageLoader));
+            if (strings != null) _strings = strings;
+
             _totalPages = Math.Max(1, totalPages);
             _currentPage = Math.Max(1, Math.Min(initialPage, _totalPages));
 
@@ -127,7 +209,45 @@ namespace ZeroUI.WinForms.Media.Ocr
             };
 
             InitializeComponent();
+            ReloadStrings();
             LoadCurrentPage();
+        }
+
+        #endregion
+
+        #region Localization & Dynamic Reload
+
+        /// <summary>
+        /// Applies and reloads localized string resources into all controls.
+        /// </summary>
+        public void ReloadStrings(ZOcrRoiDialogStrings? customStrings = null)
+        {
+            if (customStrings != null)
+            {
+                _strings = customStrings;
+            }
+
+            Text = _strings.Title;
+            if (_btnPrevPage != null) _btnPrevPage.Text = _strings.PrevPage;
+            if (_btnNextPage != null) _btnNextPage.Text = _strings.NextPage;
+            if (_lblPageIndicator != null) _lblPageIndicator.Text = string.Format(_strings.PageIndicatorFormat, _currentPage, _totalPages);
+            if (_btnZoomFit != null) _btnZoomFit.Text = _strings.ZoomFit;
+            if (_btnZoom100 != null) _btnZoom100.Text = _strings.ZoomActual;
+            if (_btnClearRoi != null) _btnClearRoi.Text = _strings.ClearRoi;
+            if (_lblHint != null) _lblHint.Text = _strings.HintDragToSelect;
+            if (_btnScanAll != null) _btnScanAll.Text = _strings.ScanAll;
+            if (_btnCancel != null) _btnCancel.Text = _strings.Cancel;
+
+            if (_topToolTips != null)
+            {
+                if (_btnZoomOut != null) _topToolTips.SetToolTip(_btnZoomOut, _strings.ToolTipZoomOut);
+                if (_btnZoomIn != null) _topToolTips.SetToolTip(_btnZoomIn, _strings.ToolTipZoomIn);
+                if (_btnZoomFit != null) _topToolTips.SetToolTip(_btnZoomFit, _strings.ToolTipZoomFit);
+                if (_btnZoom100 != null) _topToolTips.SetToolTip(_btnZoom100, _strings.ToolTipZoomActual);
+                if (_btnClearRoi != null) _topToolTips.SetToolTip(_btnClearRoi, _strings.ToolTipClearRoi);
+            }
+
+            UpdateRoiStatus();
         }
 
         #endregion
@@ -136,97 +256,130 @@ namespace ZeroUI.WinForms.Media.Ocr
 
         private void InitializeComponent()
         {
-            Text = "ZeroUI - Chọn vùng bóc tách dữ liệu (ROI Document Selector)";
+            Text = _strings.Title;
             StartPosition = FormStartPosition.CenterParent;
             Size = new Size(1100, 800);
             MinimumSize = new Size(820, 600);
             DoubleBuffered = true;
             Font = new Font("Segoe UI", 9f, FontStyle.Regular);
             BackColor = ZeroTheme.Palette.Background;
+            KeyPreview = true;
+            KeyDown += ZOcrRoiDialog_KeyDown;
 
-            // 1. Top Toolbar (Height: 46px)
+            // 1. Top Toolbar (Height: 44px) - Clean FlowLayout without slop emojis
             _topBar = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 48,
-                Padding = new Padding(10, 6, 10, 6),
+                Height = 44,
+                Padding = new Padding(8, 6, 8, 6),
                 BackColor = ZeroTheme.Palette.Surface
+            };
+
+            var topActions = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Left,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                BackColor = Color.Transparent,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
             };
 
             _btnPrevPage = new ZButton
             {
-                Text = "◀ Trước",
+                Text = _strings.PrevPage,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(72, 32),
-                Location = new Point(10, 8),
+                Size = new Size(68, 30),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 4, 0),
                 Enabled = _currentPage > 1
             };
             _btnPrevPage.Click += (s, e) => NavigatePage(_currentPage - 1);
 
             _lblPageIndicator = new Label
             {
-                Text = $"Trang {_currentPage} / {_totalPages}",
+                Text = string.Format(_strings.PageIndicatorFormat, _currentPage, _totalPages),
                 TextAlign = ContentAlignment.MiddleCenter,
-                Size = new Size(100, 32),
-                Location = new Point(_btnPrevPage.Right + 4, 8),
+                Size = new Size(88, 30),
+                Margin = new Padding(0, 0, 4, 0),
                 ForeColor = ZeroTheme.Palette.TextPrimary,
-                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold)
+                Font = new Font("Segoe UI", 9f, FontStyle.Bold)
             };
 
             _btnNextPage = new ZButton
             {
-                Text = "Sau ▶",
+                Text = _strings.NextPage,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(72, 32),
-                Location = new Point(_lblPageIndicator.Right + 4, 8),
+                Size = new Size(68, 30),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 8, 0),
                 Enabled = _currentPage < _totalPages
             };
             _btnNextPage.Click += (s, e) => NavigatePage(_currentPage + 1);
 
-            int zoomLeft = _btnNextPage.Right + 16;
+            var sep1 = new Panel
+            {
+                Size = new Size(1, 20),
+                BackColor = ZeroTheme.Palette.Border,
+                Margin = new Padding(2, 5, 8, 5)
+            };
 
             _btnZoomOut = new ZButton
             {
-                Text = "🔍 ➖",
+                Text = "-",
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(58, 32),
-                Location = new Point(zoomLeft, 8)
+                Size = new Size(32, 30),
+                Font = new Font("Segoe UI", 11f, FontStyle.Bold),
+                Margin = new Padding(0, 0, 4, 0)
             };
             _btnZoomOut.Click += (s, e) => _ocrViewer.Zoom /= 1.25;
 
             _btnZoomIn = new ZButton
             {
-                Text = "🔍 ➕",
+                Text = "+",
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(58, 32),
-                Location = new Point(_btnZoomOut.Right + 4, 8)
+                Size = new Size(32, 30),
+                Font = new Font("Segoe UI", 11f, FontStyle.Bold),
+                Margin = new Padding(0, 0, 4, 0)
             };
             _btnZoomIn.Click += (s, e) => _ocrViewer.Zoom *= 1.25;
 
             _btnZoomFit = new ZButton
             {
-                Text = "⛶ Vừa trang",
+                Text = _strings.ZoomFit,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(88, 32),
-                Location = new Point(_btnZoomIn.Right + 4, 8)
+                Size = new Size(88, 30),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 4, 0)
             };
             _btnZoomFit.Click += (s, e) => _ocrViewer.ZoomToFit();
 
             _btnZoom100 = new ZButton
             {
-                Text = "1:1",
+                Text = _strings.ZoomActual,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(48, 32),
-                Location = new Point(_btnZoomFit.Right + 4, 8)
+                Size = new Size(54, 30),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 8, 0)
             };
             _btnZoom100.Click += (s, e) => _ocrViewer.Zoom = 1.0;
 
+            var sep2 = new Panel
+            {
+                Size = new Size(1, 20),
+                BackColor = ZeroTheme.Palette.Border,
+                Margin = new Padding(2, 5, 8, 5)
+            };
+
             _btnClearRoi = new ZButton
             {
-                Text = "✖ Bỏ chọn vùng",
+                Text = _strings.ClearRoi,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(110, 32),
-                Location = new Point(_btnZoom100.Right + 16, 8)
+                Size = new Size(100, 30),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 8, 0)
             };
             _btnClearRoi.Click += (s, e) =>
             {
@@ -234,63 +387,71 @@ namespace ZeroUI.WinForms.Media.Ocr
                 UpdateRoiStatus();
             };
 
-            _lblHint = new Label
-            {
-                Text = "💡 Giữ chuột trái & kéo trên văn bản để khoanh vùng bảng hàng hóa cần trích xuất",
-                TextAlign = ContentAlignment.MiddleRight,
-                Dock = DockStyle.Right,
-                AutoSize = false,
-                Width = 420,
-                ForeColor = ZeroTheme.Palette.TextSecondary,
-                Font = new Font("Segoe UI", 8.5f, FontStyle.Italic)
-            };
-
-            _topBar.Controls.AddRange(new Control[]
+            topActions.Controls.AddRange(new Control[]
             {
                 _btnPrevPage, _lblPageIndicator, _btnNextPage,
+                sep1,
                 _btnZoomOut, _btnZoomIn, _btnZoomFit, _btnZoom100,
-                _btnClearRoi, _lblHint
+                sep2,
+                _btnClearRoi
             });
 
-            // 2. Bottom Action Bar (Height: 52px)
+            _topToolTips = new ToolTip();
+            _topToolTips.SetToolTip(_btnZoomOut, _strings.ToolTipZoomOut);
+            _topToolTips.SetToolTip(_btnZoomIn, _strings.ToolTipZoomIn);
+            _topToolTips.SetToolTip(_btnZoomFit, _strings.ToolTipZoomFit);
+            _topToolTips.SetToolTip(_btnZoom100, _strings.ToolTipZoomActual);
+            _topToolTips.SetToolTip(_btnClearRoi, _strings.ToolTipClearRoi);
+
+            _lblHint = new Label
+            {
+                Text = _strings.HintDragToSelect,
+                TextAlign = ContentAlignment.MiddleRight,
+                Dock = DockStyle.Fill,
+                ForeColor = ZeroTheme.Palette.TextSecondary,
+                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular)
+            };
+
+            _topBar.Controls.Add(_lblHint);
+            _topBar.Controls.Add(topActions);
+
+            // 2. Bottom Action Bar (Height: 48px) - Crisp spaced buttons
             _bottomBar = new Panel
             {
                 Dock = DockStyle.Bottom,
-                Height = 54,
-                Padding = new Padding(12, 10, 12, 10),
+                Height = 48,
+                Padding = new Padding(12, 8, 12, 8),
                 BackColor = ZeroTheme.Palette.Surface
             };
 
             _lblStatus = new Label
             {
-                Text = "Chưa chọn vùng (Mặc định sẽ trích xuất toàn bộ trang tài liệu)",
+                Text = _strings.StatusNoSelection,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Dock = DockStyle.Left,
-                AutoSize = false,
-                Width = 450,
+                Dock = DockStyle.Fill,
                 ForeColor = ZeroTheme.Palette.TextSecondary,
                 Font = new Font("Segoe UI", 9f, FontStyle.Regular)
             };
 
-            _btnCancel = new ZButton
+            var bottomActions = new FlowLayoutPanel
             {
-                Text = "Hủy bỏ",
-                ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(95, 36),
-                Dock = DockStyle.Right
-            };
-            _btnCancel.Click += (s, e) =>
-            {
-                DialogResult = DialogResult.Cancel;
-                Close();
+                Dock = DockStyle.Right,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                BackColor = Color.Transparent,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
             };
 
             _btnScanAll = new ZButton
             {
-                Text = "Quét toàn bộ trang",
+                Text = _strings.ScanAll,
                 ButtonStyle = ZeroButtonStyle.Secondary,
-                Size = new Size(140, 36),
-                Dock = DockStyle.Right
+                Size = new Size(130, 32),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = new Padding(0, 0, 8, 0)
             };
             _btnScanAll.Click += (s, e) =>
             {
@@ -312,10 +473,11 @@ namespace ZeroUI.WinForms.Media.Ocr
 
             _btnScanRoi = new ZButton
             {
-                Text = "⚡ Quét vùng chọn [ROI]",
+                Text = _strings.ScanRoi,
                 ButtonStyle = ZeroButtonStyle.Primary,
-                Size = new Size(170, 36),
-                Dock = DockStyle.Right,
+                Size = new Size(135, 32),
+                Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+                Margin = new Padding(0, 0, 8, 0),
                 Enabled = false
             };
             _btnScanRoi.Click += (s, e) =>
@@ -328,11 +490,29 @@ namespace ZeroUI.WinForms.Media.Ocr
                 }
             };
 
-            // Order docked right controls: Cancel (far right), ScanAll, ScanRoi
+            _btnCancel = new ZButton
+            {
+                Text = _strings.Cancel,
+                ButtonStyle = ZeroButtonStyle.Secondary,
+                Size = new Size(76, 32),
+                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
+                Margin = Padding.Empty
+            };
+            _btnCancel.Click += (s, e) =>
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
+            };
+
+            bottomActions.Controls.AddRange(new Control[]
+            {
+                _btnScanAll,
+                _btnScanRoi,
+                _btnCancel
+            });
+
             _bottomBar.Controls.Add(_lblStatus);
-            _bottomBar.Controls.Add(_btnScanRoi);
-            _bottomBar.Controls.Add(_btnScanAll);
-            _bottomBar.Controls.Add(_btnCancel);
+            _bottomBar.Controls.Add(bottomActions);
 
             // 3. Center OcrViewer Canvas
             _ocrViewer.RoiSelected += (s, roi) =>
@@ -373,7 +553,7 @@ namespace ZeroUI.WinForms.Media.Ocr
                 _ocrViewer.Image = _staticPages[_currentPage - 1];
             }
 
-            _lblPageIndicator.Text = $"Trang {_currentPage} / {_totalPages}";
+            _lblPageIndicator.Text = string.Format(_strings.PageIndicatorFormat, _currentPage, _totalPages);
             _btnPrevPage.Enabled = _currentPage > 1;
             _btnNextPage.Enabled = _currentPage < _totalPages;
 
@@ -385,17 +565,17 @@ namespace ZeroUI.WinForms.Media.Ocr
             if (HasSelectedRoi && _ocrViewer.SelectedRoi.HasValue)
             {
                 var r = _ocrViewer.SelectedRoi.Value;
-                _lblStatus.Text = $"✅ Đã khoanh vùng ROI: [X={(int)r.X}, Y={(int)r.Y}, Rộng={(int)r.Width}px, Cao={(int)r.Height}px]";
+                _lblStatus.Text = string.Format(_strings.StatusSelectedFormat, (int)r.X, (int)r.Y, (int)r.Width, (int)r.Height);
                 _lblStatus.ForeColor = ZeroTheme.Palette.Primary;
                 _btnScanRoi.Enabled = true;
-                _btnScanRoi.Text = $"⚡ Quét vùng chọn [ROI: {(int)r.Width}x{(int)r.Height}]";
+                _btnScanRoi.Text = string.Format(_strings.ScanRoiWithDimsFormat, (int)r.Width, (int)r.Height);
             }
             else
             {
-                _lblStatus.Text = "Chưa chọn vùng (Mặc định sẽ trích xuất toàn bộ trang tài liệu)";
+                _lblStatus.Text = _strings.StatusNoSelection;
                 _lblStatus.ForeColor = ZeroTheme.Palette.TextSecondary;
                 _btnScanRoi.Enabled = false;
-                _btnScanRoi.Text = "⚡ Quét vùng chọn [ROI]";
+                _btnScanRoi.Text = _strings.ScanRoi;
             }
         }
 
@@ -436,6 +616,42 @@ namespace ZeroUI.WinForms.Media.Ocr
         }
 
         #endregion
+
+        private void ZOcrRoiDialog_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                e.Handled = true;
+                _btnCancel.PerformClick();
+            }
+            else if (e.KeyCode == Keys.Enter)
+            {
+                e.Handled = true;
+                if (HasSelectedRoi)
+                {
+                    _btnScanRoi.PerformClick();
+                }
+                else
+                {
+                    _btnScanAll.PerformClick();
+                }
+            }
+            else if (e.KeyCode == Keys.Delete || e.KeyCode == Keys.Back)
+            {
+                e.Handled = true;
+                _btnClearRoi.PerformClick();
+            }
+            else if (e.KeyCode == Keys.PageUp)
+            {
+                e.Handled = true;
+                NavigatePage(_currentPage - 1);
+            }
+            else if (e.KeyCode == Keys.PageDown)
+            {
+                e.Handled = true;
+                NavigatePage(_currentPage + 1);
+            }
+        }
 
         #region Cleanup
 

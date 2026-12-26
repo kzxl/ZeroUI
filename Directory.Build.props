@@ -1,24 +1,19 @@
 <Project>
+  <!-- Must precede the root import: root Directory.Build.props only assigns VersionPrefix when still empty. -->
   <PropertyGroup>
-    <Version>1.16.2</Version>
-    <AssemblyVersion>1.16.2.0</AssemblyVersion>
-    <FileVersion>1.16.2.0</FileVersion>
-    <InformationalVersion>1.16.2</InformationalVersion>
-    <Authors>Phong Võ</Authors>
-    <Company>ZeroPlatform</Company>
-    <Copyright>Copyright © 2026 Phong Võ</Copyright>
-    <ZeroTier>5</ZeroTier>
-    <ZeroTierName>PresentationOrchestration</ZeroTierName>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/kzxl/ZeroUI</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/kzxl/ZeroUI.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-    <PackageOutputPath>$(MSBuildThisFileDirectory)dist\packages</PackageOutputPath>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
+    <VersionPrefix Condition="'$(UiVersion)' != ''">$(UiVersion)</VersionPrefix>
+    <VersionPrefix Condition="'$(VersionPrefix)' == ''">3.1.0</VersionPrefix>
+    <AssemblyVersion Condition="'$(AssemblyVersion)' == ''">3.1.0.0</AssemblyVersion>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$(MSBuildProjectName.Contains('Tests')) Or $(MSBuildProjectName.Contains('Benchmarks')) Or $(MSBuildProjectName.Contains('Samples'))">
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- .NET 10 WinForms designer analyzer (WFO1000) is advisory for custom controls; do not fail Release builds. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(MSBuildProjectName.Contains('Tests')) Or $(MSBuildProjectName.Contains('Benchmarks')) Or $(MSBuildProjectName.Contains('Samples')) Or $(MSBuildProjectName.Contains('Demo'))">
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
@@ -28,4 +23,3 @@
     <None Condition="Exists('$(MSBuildThisFileDirectory)icon.png')" Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
-

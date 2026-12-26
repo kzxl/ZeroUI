@@ -35,7 +35,7 @@ namespace ZeroUI.WinForms.DataGrid
     [DefaultProperty("DataSource")]
     [Description("High-performance virtual DataGrid with direct Win32 DIBSection rendering")]
     [Designer("ZeroUI.WinForms.Design.Data.ZGridDesigner, ZeroUI.WinForms.Design")]
-    public class ZGrid : Control, IAnimationFrameListener
+    public partial class ZGrid : Control, IAnimationFrameListener
     {
         private readonly List<ZeroColumn> _columns = new List<ZeroColumn>();
 
@@ -4626,6 +4626,8 @@ namespace ZeroUI.WinForms.DataGrid
         [Category("ZeroUI - Layout")]
         [DefaultValue(1)]
         [Description("Number of sub-rows per logical record in AdvBanded mode.")]
+        
+        partial void PaintRowPreviewIfEnabled(int width, int height, int topOffset, int footerH, int textHeight);
         public int BandRowCount
         {
             get => _bandRowCount;

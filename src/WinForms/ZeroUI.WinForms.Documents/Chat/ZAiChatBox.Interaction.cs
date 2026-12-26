@@ -18,37 +18,10 @@ namespace ZeroUI.WinForms.Documents
             _promptInputBox.Clear();
             AppendUserMessage(text);
             SendMessageRequested?.Invoke(this, text);
-        }
 
-        #endregion
-
-        #region Attachments & Uploads
-
-        private void TriggerImageUpload()
-        {
-            using var ofd = new OpenFileDialog
+            if (_flowProvider != null)
             {
-                Title = "Chọn ảnh chụp đơn hàng / báo giá / PO",
-                Filter = "Image Files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|All Files (*.*)|*.*"
-            };
-            if (ofd.ShowDialog() == DialogResult.OK)
-            {
-                AppendUserMessage($"[Tải hình ảnh]: {System.IO.Path.GetFileName(ofd.FileName)}");
-                FileAttached?.Invoke(this, (ofd.FileName, "image"));
-            }
-        }
-
-        private void TriggerPdfUpload()
-        {
-            using var ofd = new OpenFileDialog
-            {
-                Title = "Chọn tệp PDF đơn hàng / PO",
-                Filter = "PDF Files (*.pdf)|*.pdf|All Files (*.*)|*.*"
-            };
-            if (ofd.ShowDialog() == DialogResult.OK)
-            {
-                AppendUserMessage($"[Tải tệp PDF]: {System.IO.Path.GetFileName(ofd.FileName)}");
-                FileAttached?.Invoke(this, (ofd.FileName, "pdf"));
+                _ = ExecuteFlowPromptAsync(text);
             }
         }
 
@@ -60,8 +33,25 @@ namespace ZeroUI.WinForms.Documents
 
         public void RebuildPromptSuggestions()
         {
+            if (IsDisposed) return;
+            if (InvokeRequired)
+            {
+                if (IsHandleCreated)
+                {
+                    BeginInvoke(new Action(RebuildPromptSuggestions));
+                }
+                return;
+            }
+
             _suggestionsPanel.SuspendLayout();
             _suggestionsPanel.Controls.Clear();
+
+            if (_promptSuggestions == null || _promptSuggestions.Count == 0)
+            {
+                _suggestionsPanel.Visible = false;
+                _suggestionsPanel.ResumeLayout();
+                return;
+            }
 
             bool isDark = ZeroTheme.IsDark;
             var chipBg = isDark ? Color.FromArgb(28, 38, 56) : Color.FromArgb(255, 255, 255);
@@ -109,6 +99,7 @@ namespace ZeroUI.WinForms.Documents
                 _suggestionsPanel.Controls.Add(chip);
             }
 
+            _suggestionsPanel.Visible = _suggestionsPanel.Controls.Count > 0;
             _suggestionsPanel.ResumeLayout();
         }
 
