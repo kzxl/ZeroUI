@@ -2,9 +2,11 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using ZeroUI.Core.Editors;
+using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Editors
 {
@@ -120,8 +122,20 @@ namespace ZeroUI.Wpf.Editors
             set => SetValue(CornerRadiusProperty, value);
         }
 
+        /// <summary>Template part name of the leading text block.</summary>
+        public const string PartLeading = "PART_Leading";
+
+        /// <summary>Template part name of the placeholder text block.</summary>
+        public const string PartPlaceholder = "PART_Placeholder";
+
+        /// <summary>Template part name of the clear button.</summary>
+        public const string PartClearButton = "PART_ClearButton";
+
+        private ButtonBase? _clearButton;
+
         static ZTextBox()
         {
+            // Theme fallback key: used only when the dedicated ZeroUI template cannot be resolved.
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ZTextBox),
                 new FrameworkPropertyMetadata(typeof(TextBox)));
         }
@@ -132,6 +146,57 @@ namespace ZeroUI.Wpf.Editors
             VerticalContentAlignment = VerticalAlignment.Center;
             Padding = new Thickness(10, 0, 10, 0);
             SnapsToDevicePixels = true;
+
+            // Implicit styles are resolved by the exact runtime type, so without an explicit style a ZTextBox
+            // would fall back to the stock TextBox theme template and lose its placeholder, leading text,
+            // clear button and corner radius. Apply the dedicated template (alias-specific style first).
+            var style = ResolveDefaultStyle(GetType());
+            if (style != null)
+            {
+                Style = style;
+            }
+        }
+
+        private static Style? ResolveDefaultStyle(Type runtimeType)
+        {
+            try
+            {
+                var dictionary = ZeroWpfStyles.Dictionary;
+                for (Type? t = runtimeType; t != null && typeof(ZTextBox).IsAssignableFrom(t); t = t.BaseType)
+                {
+                    if (dictionary.Contains(t) && dictionary[t] is Style s) return s;
+                }
+            }
+            catch
+            {
+                // Style dictionary unavailable (partial deployment); keep the theme fallback.
+            }
+            return null;
+        }
+
+        public override void OnApplyTemplate()
+        {
+            if (_clearButton != null)
+            {
+                _clearButton.Click -= OnClearButtonClick;
+                _clearButton = null;
+            }
+
+            base.OnApplyTemplate();
+
+            _clearButton = GetTemplateChild(PartClearButton) as ButtonBase;
+            if (_clearButton != null)
+            {
+                _clearButton.Click += OnClearButtonClick;
+            }
+        }
+
+        private void OnClearButtonClick(object sender, RoutedEventArgs e)
+        {
+            if (IsReadOnly || !IsEnabled) return;
+            Clear();
+            Focus();
+            e.Handled = true;
         }
     }
 

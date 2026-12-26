@@ -17,6 +17,11 @@ namespace ZeroUI.Wpf.DataGrid
 {
     public partial class ZGrid
     {
+        /// <summary>
+        /// Row count at or below which column summaries are computed synchronously on the UI thread.
+        /// </summary>
+        private const int SyncSummaryRowThreshold = 50_000;
+
         public void GroupBy(params int[] columnIndices)
         {
             if (_dataSource == null || columnIndices == null || columnIndices.Length == 0)
@@ -457,30 +462,25 @@ namespace ZeroUI.Wpf.DataGrid
                 return;
             }
 
+            // Re-entrancy guard: set before any event is raised so handlers that request another sort
+            // (directly or through a refresh) are rejected instead of recursing.
             _isSorting = true;
             _sortingColumnIndex = colIndex;
-            SortingStarted?.Invoke(this, EventArgs.Empty);
-            InvalidateVisual();
 
-            _sortCts?.Cancel();
-            _sortCts = new System.Threading.CancellationTokenSource();
-            var token = _sortCts.Token;
+            var cts = ReplaceCancellationSource(ref _sortCts);
+            var token = cts.Token;
 
-            bool isIdentity = _rowIndexMap.IsIdentity;
-            int[]? working = null;
-            if (!isIdentity)
-            {
-                working = new int[count];
-                for (int i = 0; i < count; i++)
-                {
-                    working[i] = _rowIndexMap[i];
-                }
-            }
+            // Snapshot the current visual order on the UI thread; the worker sorts its private copy only.
+            int[]? working = SnapshotRowIndexMap(count);
 
             var sw = System.Diagnostics.Stopwatch.StartNew();
+            bool completed = false;
 
             try
             {
+                SortingStarted?.Invoke(this, EventArgs.Empty);
+                InvalidateVisual();
+
                 var ds = _dataSource;
                 await Task.Run(() =>
                 {
@@ -511,7 +511,7 @@ namespace ZeroUI.Wpf.DataGrid
                     _scrollY = 0;
                     ClearRowSelection();
                     InvalidateSummaries();
-                    SortingCompleted?.Invoke(this, sw.Elapsed);
+                    completed = true;
                 }
             }
             catch (OperationCanceledException) { }
@@ -523,8 +523,12 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 _isSorting = false;
                 _sortingColumnIndex = -1;
+                ReleaseCancellationSource(ref _sortCts, cts);
                 InvalidateVisual();
             }
+
+            // Raised after the guard is released so a bound-source refresh queued during the sort can re-run.
+            if (completed) SortingCompleted?.Invoke(this, sw.Elapsed);
         }
 
         public void CopySelectionToClipboard()
@@ -659,8 +663,16 @@ namespace ZeroUI.Wpf.DataGrid
             }
 
             // For small datasets (<= 50,000 rows), calculate synchronously on-demand
-            if (count <= 50_000)
+            if (count <= SyncSummaryRowThreshold)
             {
+                if (_summariesDirty)
+                {
+                    // Start a new summary generation: drop every stale per-column text, then mark the cache
+                    // clean so subsequent frames hit the O(1) path instead of recomputing on every render.
+                    _cachedSummaryTexts.Clear();
+                    _summariesDirty = false;
+                }
+
                 string syncText = CalculateColumnSummarySync(colIndex, col, count);
                 _cachedSummaryTexts[colIndex] = syncText;
                 return syncText;
@@ -732,15 +744,23 @@ namespace ZeroUI.Wpf.DataGrid
 
         private void TriggerBackgroundSummaryCalculation()
         {
-            if (_isCalculatingSummaries || _dataSource == null) return;
+            if (_dataSource == null) return;
+
+            // A run cancelled by InvalidateSummaries never reaches its completion callback, so the in-flight
+            // flag alone is not authoritative: only skip when the current run is still live.
+            var running = _summaryCts;
+            if (_isCalculatingSummaries && running != null && !running.IsCancellationRequested) return;
+
             _isCalculatingSummaries = true;
-            _summaryCts?.Cancel();
-            _summaryCts = new System.Threading.CancellationTokenSource();
-            var token = _summaryCts.Token;
+            var cts = ReplaceCancellationSource(ref _summaryCts);
+            var token = cts.Token;
 
             var source = _dataSource;
             int activeCount = _rowIndexMap.ActiveCount;
-            bool isIdentity = _rowIndexMap.IsIdentity;
+
+            // Snapshot the visual-to-model map on the UI thread; the worker never touches _rowIndexMap,
+            // which may be re-sorted or re-filtered concurrently.
+            int[]? rowSnapshot = SnapshotRowIndexMap(activeCount);
 
             var colsToCalculate = new List<(int ColIndex, SummaryType Summary, string? Format)>();
             for (int c = 0; c < _columns.Count; c++)
@@ -755,89 +775,191 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 _summariesDirty = false;
                 _isCalculatingSummaries = false;
+                ReleaseCancellationSource(ref _summaryCts, cts);
                 return;
             }
 
+            int sourceRowCount = source.TotalRowCount;
+
             Task.Run(() =>
             {
-                var computed = new Dictionary<int, string>();
-                CellValueBuffer buf = new CellValueBuffer();
-
-                foreach (var item in colsToCalculate)
+                Dictionary<int, string>? computed = null;
+                try
                 {
-                    if (token.IsCancellationRequested) return;
+                    computed = ComputeBackgroundSummaries(source, rowSnapshot, activeCount, sourceRowCount, colsToCalculate, token);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Summary calculation error: {ex}");
+                }
 
-                    double sum = 0;
-                    double min = double.MaxValue;
-                    double max = double.MinValue;
-                    int validCount = 0;
+                PostBackgroundSummaryResult(cts, token, computed);
+            }, token);
+        }
 
-                    for (int i = 0; i < activeCount; i++)
+        /// <summary>
+        /// Worker-thread summary computation. Operates only on immutable snapshots (row map copy, column list,
+        /// captured source and row count) and returns <c>null</c> when cancelled.
+        /// </summary>
+        private static Dictionary<int, string>? ComputeBackgroundSummaries(
+            IZeroVirtualSource source,
+            int[]? rowSnapshot,
+            int activeCount,
+            int sourceRowCount,
+            List<(int ColIndex, SummaryType Summary, string? Format)> colsToCalculate,
+            CancellationToken token)
+        {
+            var computed = new Dictionary<int, string>();
+            CellValueBuffer buf = new CellValueBuffer();
+
+            foreach (var item in colsToCalculate)
+            {
+                if (token.IsCancellationRequested) return null;
+
+                double sum = 0;
+                double min = double.MaxValue;
+                double max = double.MinValue;
+                int validCount = 0;
+
+                for (int i = 0; i < activeCount; i++)
+                {
+                    if ((i & 0xFFFF) == 0 && token.IsCancellationRequested) return null;
+                    int mRow = rowSnapshot == null ? i : rowSnapshot[i];
+                    if ((uint)mRow >= (uint)sourceRowCount) continue;
+                    buf.Reset();
+                    source.GetCellValue(mRow, item.ColIndex, ref buf);
+                    string s = buf.Text.ToString();
+                    if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
+                        double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
                     {
-                        if ((i & 0xFFFF) == 0 && token.IsCancellationRequested) return;
-                        int mRow = isIdentity ? i : _rowIndexMap[i];
-                        buf.Reset();
-                        source.GetCellValue(mRow, item.ColIndex, ref buf);
-                        string s = buf.Text.ToString();
-                        if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out double val) ||
-                            double.TryParse(s.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out val))
-                        {
-                            sum += val;
-                            if (val < min) min = val;
-                            if (val > max) max = val;
-                            validCount++;
-                        }
+                        sum += val;
+                        if (val < min) min = val;
+                        if (val > max) max = val;
+                        validCount++;
                     }
+                }
 
-                    if (validCount > 0)
+                if (validCount > 0)
+                {
+                    double result = item.Summary switch
                     {
-                        double result = item.Summary switch
+                        SummaryType.Sum => sum,
+                        SummaryType.Average => sum / validCount,
+                        SummaryType.Min => min,
+                        SummaryType.Max => max,
+                        _ => 0
+                    };
+
+                    string formatted = !string.IsNullOrEmpty(item.Format)
+                        ? string.Format(CultureInfo.InvariantCulture, item.Format, result)
+                        : item.Summary switch
                         {
-                            SummaryType.Sum => sum,
-                            SummaryType.Average => sum / validCount,
-                            SummaryType.Min => min,
-                            SummaryType.Max => max,
-                            _ => 0
+                            SummaryType.Sum => $"Σ {result:N0}",
+                            SummaryType.Average => $"μ {result:N1}",
+                            SummaryType.Min => $"Min {result:N0}",
+                            SummaryType.Max => $"Max {result:N0}",
+                            _ => result.ToString(CultureInfo.InvariantCulture)
                         };
 
-                        string formatted = !string.IsNullOrEmpty(item.Format)
-                            ? string.Format(CultureInfo.InvariantCulture, item.Format, result)
-                            : item.Summary switch
-                            {
-                                SummaryType.Sum => $"Σ {result:N0}",
-                                SummaryType.Average => $"μ {result:N1}",
-                                SummaryType.Min => $"Min {result:N0}",
-                                SummaryType.Max => $"Max {result:N0}",
-                                _ => result.ToString(CultureInfo.InvariantCulture)
-                            };
-
-                        computed[item.ColIndex] = formatted;
-                    }
-                    else
-                    {
-                        computed[item.ColIndex] = "-";
-                    }
+                    computed[item.ColIndex] = formatted;
                 }
-
-                if (!token.IsCancellationRequested)
+                else
                 {
-                    try
-                    {
-                        Dispatcher.BeginInvoke((Action)(() =>
-                        {
-                            if (token.IsCancellationRequested) return;
-                            foreach (var kvp in computed)
-                            {
-                                _cachedSummaryTexts[kvp.Key] = kvp.Value;
-                            }
-                            _summariesDirty = false;
-                            _isCalculatingSummaries = false;
-                            InvalidateVisual();
-                        }));
-                    }
-                    catch { }
+                    computed[item.ColIndex] = "-";
                 }
-            }, token);
+            }
+
+            return token.IsCancellationRequested ? null : computed;
+        }
+
+        /// <summary>
+        /// Marshals a background summary result back to the UI thread. Superseded runs only dispose their own
+        /// token source; the current run publishes its texts (unless cancelled), clears the in-flight flag and
+        /// releases its token source so a later invalidation can start a fresh run.
+        /// </summary>
+        private void PostBackgroundSummaryResult(CancellationTokenSource cts, CancellationToken token, Dictionary<int, string>? computed)
+        {
+            try
+            {
+                if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
+                {
+                    cts.Dispose();
+                    return;
+                }
+
+                Dispatcher.BeginInvoke((Action)(() =>
+                {
+                    if (!ReferenceEquals(_summaryCts, cts))
+                    {
+                        cts.Dispose();
+                        return;
+                    }
+
+                    bool published = false;
+                    if (!token.IsCancellationRequested && computed != null)
+                    {
+                        foreach (var kvp in computed)
+                        {
+                            _cachedSummaryTexts[kvp.Key] = kvp.Value;
+                        }
+                        _summariesDirty = false;
+                        published = true;
+                    }
+
+                    _isCalculatingSummaries = false;
+                    ReleaseCancellationSource(ref _summaryCts, cts);
+                    if (published || _summariesDirty) InvalidateVisual();
+                }));
+            }
+            catch
+            {
+                // Dispatcher unavailable (shutdown race); nothing to publish.
+            }
+        }
+
+        /// <summary>
+        /// Cancels the previous token source held in <paramref name="field"/> and installs a fresh one.
+        /// The previous source is not disposed here: the operation that created it owns it and disposes it
+        /// once its work has observed the cancellation, which avoids disposing a source still in use.
+        /// </summary>
+        private static CancellationTokenSource ReplaceCancellationSource(ref CancellationTokenSource? field)
+        {
+            var previous = field;
+            var next = new CancellationTokenSource();
+            field = next;
+            if (previous != null)
+            {
+                try { previous.Cancel(); }
+                catch (ObjectDisposedException) { }
+            }
+            return next;
+        }
+
+        /// <summary>
+        /// Disposes an owned token source and clears <paramref name="field"/> when it still references it, so no
+        /// disposed source is ever left behind for a later <see cref="CancellationTokenSource.Cancel()"/> call.
+        /// </summary>
+        private static void ReleaseCancellationSource(ref CancellationTokenSource? field, CancellationTokenSource owned)
+        {
+            if (ReferenceEquals(field, owned)) field = null;
+            owned.Dispose();
+        }
+
+        /// <summary>
+        /// Copies the active visual-to-model row map into a private array, or returns <c>null</c> when the map is
+        /// an identity projection. Must be called on the UI thread.
+        /// </summary>
+        private int[]? SnapshotRowIndexMap(int activeCount)
+        {
+            if (_rowIndexMap.IsIdentity || activeCount <= 0) return null;
+
+            var snapshot = new int[activeCount];
+            for (int i = 0; i < activeCount; i++)
+            {
+                snapshot[i] = _rowIndexMap[i];
+            }
+            return snapshot;
         }
 
         public void ShowColumnChooser()
@@ -906,11 +1028,21 @@ namespace ZeroUI.Wpf.DataGrid
             var col = _columns[colIndex];
             if (direction == SortDirection.None)
             {
+                // Clearing the sort supersedes any in-flight sort: cancel it so its result is discarded.
+                if (_isSorting)
+                {
+                    try { _sortCts?.Cancel(); }
+                    catch (ObjectDisposedException) { }
+                }
                 col.SortOrder = SortDirection.None;
                 _rowIndexMap.ResetIdentity(_dataSource.TotalRowCount);
                 InvalidateVisual();
                 return;
             }
+
+            // Re-entrancy guard: never start a second sort while one is running (prevents recursive loops
+            // from SortingStarted handlers or bound-source refreshes issued mid-sort).
+            if (_isSorting) return;
 
             System.Collections.Generic.IComparer<int> comp;
             if (_dataSource is IZeroSortableSource sortable)
@@ -945,25 +1077,28 @@ namespace ZeroUI.Wpf.DataGrid
 
             _isSorting = true;
             _sortingColumnIndex = colIndex;
-            SortingStarted?.Invoke(this, EventArgs.Empty);
-            InvalidateVisual();
 
-            _sortCts?.Cancel();
-            _sortCts = new System.Threading.CancellationTokenSource();
-            var token = _sortCts.Token;
+            var cts = ReplaceCancellationSource(ref _sortCts);
+            var token = cts.Token;
 
+            // Private snapshot of the current visual order; the worker never touches _rowIndexMap.
             int[] working = new int[count];
             for (int i = 0; i < count; i++) working[i] = _rowIndexMap[i];
 
             var sw = System.Diagnostics.Stopwatch.StartNew();
+            bool completed = false;
             try
             {
+                SortingStarted?.Invoke(this, EventArgs.Empty);
+                InvalidateVisual();
+
                 await Task.Run(() =>
                 {
                     Array.Sort(working, comp);
                 }, token);
 
-                if (!token.IsCancellationRequested)
+                // The map may have been rebuilt (filter/refresh) while sorting; only apply a matching snapshot.
+                if (!token.IsCancellationRequested && _rowIndexMap.ActiveCount == count)
                 {
                     for (int i = 0; i < count; i++)
                     {
@@ -971,7 +1106,7 @@ namespace ZeroUI.Wpf.DataGrid
                     }
                     _scrollY = 0;
                     sw.Stop();
-                    SortingCompleted?.Invoke(this, sw.Elapsed);
+                    completed = true;
                 }
             }
             catch (OperationCanceledException) { }
@@ -979,8 +1114,12 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 _isSorting = false;
                 _sortingColumnIndex = -1;
+                ReleaseCancellationSource(ref _sortCts, cts);
                 InvalidateVisual();
             }
+
+            // Raised after the guard is released so a bound-source refresh queued during the sort can re-run.
+            if (completed) SortingCompleted?.Invoke(this, sw.Elapsed);
         }
 
         protected virtual void ShowHeaderContextMenu(int columnIndex, Point location)

@@ -98,11 +98,31 @@ namespace ZeroUI.Wpf.Docking
         private readonly ContentControl _rightHost;
         private readonly ContentControl _bottomHost;
         private readonly Grid _centerGrid;
+        private readonly GridSplitter _hSplitter;
+        private readonly GridSplitter _vSplitterLeft;
+        private readonly GridSplitter _vSplitterRight;
+
+        // Chrome elements created per docked panel; refreshed in place on skin switch.
+        private readonly List<PanelWrapperParts> _wrappers = new List<PanelWrapperParts>();
+        private bool _isThemeSubscribed;
+
+        // Palette brush instance the chrome was last painted with; theme switches always allocate new brushes.
+        private Brush? _appliedPalettePrimary;
+
+        private sealed class PanelWrapperParts
+        {
+            public Grid Header = null!;
+            public TextBlock Title = null!;
+            public Button Pin = null!;
+            public Border ContentBorder = null!;
+            public Border OuterBorder = null!;
+        }
 
         public ObservableCollection<ZDockPanelControl> Panels => _panels;
 
         public ZDockManager()
         {
+            _appliedPalettePrimary = ZeroWpfTheme.BgPrimary;
             Background = ZeroWpfTheme.BgPrimary;
 
             // Define grid structure: Left (Col 0), Splitter (Col 1), Center (Col 2), Splitter (Col 3), Right (Col 4)
@@ -134,6 +154,7 @@ namespace ZeroUI.Wpf.Docking
                 VerticalAlignment = VerticalAlignment.Center,
                 Background = ZeroWpfTheme.BorderDefault
             };
+            _hSplitter = hSplitter;
             Grid.SetRow(hSplitter, 1);
             _centerGrid.Children.Add(hSplitter);
 
@@ -156,6 +177,7 @@ namespace ZeroUI.Wpf.Docking
                 VerticalAlignment = VerticalAlignment.Stretch,
                 Background = ZeroWpfTheme.BorderDefault
             };
+            _vSplitterLeft = vSplitterLeft;
             Grid.SetColumn(vSplitterLeft, 1);
             Children.Add(vSplitterLeft);
 
@@ -171,10 +193,92 @@ namespace ZeroUI.Wpf.Docking
                 VerticalAlignment = VerticalAlignment.Stretch,
                 Background = ZeroWpfTheme.BorderDefault
             };
+            _vSplitterRight = vSplitterRight;
             Grid.SetColumn(vSplitterRight, 3);
             Children.Add(vSplitterRight);
 
             _panels.CollectionChanged += (s, e) => RebuildLayout();
+
+            // Theme subscription is scoped to the visual tree lifetime so a detached manager is never
+            // rooted by the static ThemeChanged event.
+            Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
+        }
+
+        /// <summary>
+        /// Gets whether this manager is currently subscribed to <see cref="ZeroWpfTheme.ThemeChanged"/>.
+        /// </summary>
+        public bool IsThemeSubscribed => _isThemeSubscribed;
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            if (!_isThemeSubscribed)
+            {
+                _isThemeSubscribed = true;
+                ZeroWpfTheme.ThemeChanged += OnThemeChanged;
+            }
+
+            // Refresh only if the skin switched while the manager was detached, so explicit customizations
+            // are not overwritten by an ordinary reload.
+            if (!ReferenceEquals(_appliedPalettePrimary, ZeroWpfTheme.BgPrimary))
+            {
+                RefreshThemeTokens();
+            }
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            if (_isThemeSubscribed)
+            {
+                _isThemeSubscribed = false;
+                ZeroWpfTheme.ThemeChanged -= OnThemeChanged;
+            }
+        }
+
+        private void OnThemeChanged()
+        {
+            RefreshThemeTokens();
+        }
+
+        /// <summary>
+        /// Re-applies the active semantic theme tokens to the manager chrome, hosts, splitters, docked panels
+        /// and their header wrappers without rebuilding the layout (tab selection and sizes are preserved).
+        /// </summary>
+        public void RefreshThemeTokens()
+        {
+            _appliedPalettePrimary = ZeroWpfTheme.BgPrimary;
+            Background = ZeroWpfTheme.BgPrimary;
+
+            _documentTabs.Background = ZeroWpfTheme.BgPrimary;
+            _documentTabs.BorderBrush = ZeroWpfTheme.BorderDefault;
+
+            _hSplitter.Background = ZeroWpfTheme.BorderDefault;
+            _vSplitterLeft.Background = ZeroWpfTheme.BorderDefault;
+            _vSplitterRight.Background = ZeroWpfTheme.BorderDefault;
+
+            _leftHost.Background = ZeroWpfTheme.BgCard;
+            _rightHost.Background = ZeroWpfTheme.BgCard;
+            _bottomHost.Background = ZeroWpfTheme.BgCard;
+
+            foreach (var panel in _panels)
+            {
+                panel.Background = ZeroWpfTheme.BgCard;
+                panel.BorderBrush = ZeroWpfTheme.BorderDefault;
+            }
+
+            foreach (var parts in _wrappers)
+            {
+                ApplyWrapperTokens(parts);
+            }
+        }
+
+        private static void ApplyWrapperTokens(PanelWrapperParts parts)
+        {
+            parts.Header.Background = ZeroWpfTheme.BgCard;
+            parts.Title.Foreground = ZeroWpfTheme.TextPrimary;
+            parts.Pin.Foreground = ZeroWpfTheme.TextSecondary;
+            parts.ContentBorder.BorderBrush = ZeroWpfTheme.BorderDefault;
+            parts.OuterBorder.BorderBrush = ZeroWpfTheme.BorderDefault;
         }
 
         public void AddPanel(ZDockPanelControl panel)
@@ -207,6 +311,7 @@ namespace ZeroUI.Wpf.Docking
             _leftHost.Content = null;
             _rightHost.Content = null;
             _bottomHost.Content = null;
+            _wrappers.Clear();
 
             foreach (var panel in _panels)
             {
@@ -299,12 +404,23 @@ namespace ZeroUI.Wpf.Docking
             };
             mainPanel.Children.Add(border);
 
-            return new Border
+            var outer = new Border
             {
                 BorderBrush = ZeroWpfTheme.BorderDefault,
                 BorderThickness = new Thickness(1),
                 Child = mainPanel
             };
+
+            _wrappers.Add(new PanelWrapperParts
+            {
+                Header = headerGrid,
+                Title = titleBlock,
+                Pin = pinBtn,
+                ContentBorder = border,
+                OuterBorder = outer
+            });
+
+            return outer;
         }
 
         #region Dock Layout Serialization & Persistence

@@ -14,30 +14,74 @@ namespace ZeroUI.Wpf.DataGrid
 {
     public partial class ZGrid
     {
+        /// <summary>
+        /// Maximum number of shaped text runs retained by the per-grid FormattedText cache.
+        /// Least recently used entries are evicted one at a time instead of flushing the whole cache.
+        /// </summary>
+        private const int FormattedTextCacheCapacity = 4096;
+
+        /// <summary>
+        /// Upper bound for the pooled frozen brush and pen dictionaries. Custom cell colors are bounded in
+        /// practice, so a pool is reset when this bound is exceeded.
+        /// </summary>
+        private const int ResourcePoolCapacity = 256;
+
         private readonly struct FormattedTextCacheKey : IEquatable<FormattedTextCacheKey>
         {
             public readonly string Text;
             public readonly Typeface Typeface;
             public readonly double FontSize;
-            public readonly Brush Brush;
             public readonly double Dpi;
+            public readonly double MaxWidth;
 
-            public FormattedTextCacheKey(string text, Typeface typeface, double fontSize, Brush brush, double dpi)
+            // Solid brushes are compared by value (ARGB + opacity) so that equal colors coming from distinct
+            // brush instances share one cache entry. Non-solid brushes fall back to reference identity.
+            public readonly bool IsSolid;
+            public readonly uint Argb;
+            public readonly double Opacity;
+            public readonly Brush? NonSolidBrush;
+
+            public FormattedTextCacheKey(string text, Typeface typeface, double fontSize, Brush brush, double dpi, double maxWidth)
             {
                 Text = text;
                 Typeface = typeface;
                 FontSize = fontSize;
-                Brush = brush;
                 Dpi = dpi;
+                MaxWidth = maxWidth;
+
+                if (brush is SolidColorBrush solid)
+                {
+                    IsSolid = true;
+                    Argb = ToArgb(solid.Color);
+                    Opacity = solid.Opacity;
+                    NonSolidBrush = null;
+                }
+                else
+                {
+                    IsSolid = false;
+                    Argb = 0;
+                    Opacity = 0;
+                    NonSolidBrush = brush;
+                }
             }
 
             public bool Equals(FormattedTextCacheKey other)
             {
-                return Text == other.Text &&
+                if (IsSolid != other.IsSolid) return false;
+                if (IsSolid)
+                {
+                    if (Argb != other.Argb || !Opacity.Equals(other.Opacity)) return false;
+                }
+                else if (!ReferenceEquals(NonSolidBrush, other.NonSolidBrush))
+                {
+                    return false;
+                }
+
+                return string.Equals(Text, other.Text, StringComparison.Ordinal) &&
                        FontSize.Equals(other.FontSize) &&
                        Dpi.Equals(other.Dpi) &&
-                       ReferenceEquals(Typeface, other.Typeface) &&
-                       ReferenceEquals(Brush, other.Brush);
+                       MaxWidth.Equals(other.MaxWidth) &&
+                       (ReferenceEquals(Typeface, other.Typeface) || (Typeface != null && Typeface.Equals(other.Typeface)));
             }
 
             public override bool Equals(object? obj) => obj is FormattedTextCacheKey other && Equals(other);
@@ -46,17 +90,184 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 unchecked
                 {
-                    int hash = Text != null ? Text.GetHashCode() : 0;
+                    int hash = Text != null ? StringComparer.Ordinal.GetHashCode(Text) : 0;
                     hash = (hash * 397) ^ (Typeface != null ? Typeface.GetHashCode() : 0);
                     hash = (hash * 397) ^ FontSize.GetHashCode();
-                    hash = (hash * 397) ^ (Brush != null ? Brush.GetHashCode() : 0);
                     hash = (hash * 397) ^ Dpi.GetHashCode();
+                    hash = (hash * 397) ^ MaxWidth.GetHashCode();
+                    int brushHash = IsSolid
+                        ? ((int)Argb ^ Opacity.GetHashCode())
+                        : (NonSolidBrush != null ? RuntimeHelpers.GetHashCode(NonSolidBrush) : 0);
+                    hash = (hash * 397) ^ brushHash;
                     return hash;
                 }
             }
         }
 
-        private readonly Dictionary<FormattedTextCacheKey, FormattedText> _formattedTextCache = new Dictionary<FormattedTextCacheKey, FormattedText>(256);
+        /// <summary>
+        /// Bounded least-recently-used cache of shaped <see cref="FormattedText"/> instances.
+        /// Lookups promote the entry to the head of the recency list; inserts beyond capacity evict the tail
+        /// entry and recycle its list node, so steady-state scrolling performs no node allocations.
+        /// </summary>
+        private sealed class FormattedTextLruCache
+        {
+            private readonly int _capacity;
+            private readonly Dictionary<FormattedTextCacheKey, LinkedListNode<KeyValuePair<FormattedTextCacheKey, FormattedText>>> _map;
+            private readonly LinkedList<KeyValuePair<FormattedTextCacheKey, FormattedText>> _order = new LinkedList<KeyValuePair<FormattedTextCacheKey, FormattedText>>();
+
+            public FormattedTextLruCache(int capacity)
+            {
+                _capacity = Math.Max(1, capacity);
+                _map = new Dictionary<FormattedTextCacheKey, LinkedListNode<KeyValuePair<FormattedTextCacheKey, FormattedText>>>(Math.Min(_capacity, 1024));
+            }
+
+            public int Capacity => _capacity;
+            public int Count => _map.Count;
+            public long Hits { get; private set; }
+            public long Misses { get; private set; }
+            public long Evictions { get; private set; }
+
+            public bool TryGet(in FormattedTextCacheKey key, out FormattedText value)
+            {
+                if (_map.TryGetValue(key, out var node))
+                {
+                    if (!ReferenceEquals(_order.First, node))
+                    {
+                        _order.Remove(node);
+                        _order.AddFirst(node);
+                    }
+                    Hits++;
+                    value = node.Value.Value;
+                    return true;
+                }
+
+                Misses++;
+                value = null!;
+                return false;
+            }
+
+            public void Add(in FormattedTextCacheKey key, FormattedText value)
+            {
+                var entry = new KeyValuePair<FormattedTextCacheKey, FormattedText>(key, value);
+                if (_map.TryGetValue(key, out var existing))
+                {
+                    existing.Value = entry;
+                    if (!ReferenceEquals(_order.First, existing))
+                    {
+                        _order.Remove(existing);
+                        _order.AddFirst(existing);
+                    }
+                    return;
+                }
+
+                LinkedListNode<KeyValuePair<FormattedTextCacheKey, FormattedText>>? node = null;
+                if (_map.Count >= _capacity)
+                {
+                    node = _order.Last;
+                    if (node != null)
+                    {
+                        _order.RemoveLast();
+                        _map.Remove(node.Value.Key);
+                        Evictions++;
+                        node.Value = entry;
+                    }
+                }
+
+                node ??= new LinkedListNode<KeyValuePair<FormattedTextCacheKey, FormattedText>>(entry);
+                _order.AddFirst(node);
+                _map[key] = node;
+            }
+
+            public void Clear()
+            {
+                _map.Clear();
+                _order.Clear();
+            }
+        }
+
+        private readonly FormattedTextLruCache _formattedTextCache = new FormattedTextLruCache(FormattedTextCacheCapacity);
+
+        // Pooled frozen render resources (keyed by color value) so OnRender never allocates them per cell.
+        private readonly Dictionary<ulong, SolidColorBrush> _solidBrushPool = new Dictionary<ulong, SolidColorBrush>(64);
+        private readonly Dictionary<ulong, Pen> _penPool = new Dictionary<ulong, Pen>(16);
+
+        // Checkmark glyph authored in the 16x16 checkbox coordinate space; positioned with a translate transform.
+        private static readonly StreamGeometry CheckmarkGeometry = CreateCheckmarkGeometry();
+
+        // Reusable visible column width buffer. Reallocated only when the column count changes and refilled
+        // on every request so widths are never stale after resize, add, remove or visibility changes.
+        private int[] _visibleColWidths = Array.Empty<int>();
+
+        private static StreamGeometry CreateCheckmarkGeometry()
+        {
+            var geometry = new StreamGeometry();
+            using (var ctx = geometry.Open())
+            {
+                ctx.BeginFigure(new Point(3.5, 8.0), false, false);
+                ctx.LineTo(new Point(6.5, 11.5), true, false);
+                ctx.LineTo(new Point(12.5, 4.5), true, false);
+            }
+            geometry.Freeze();
+            return geometry;
+        }
+
+        private static uint ToArgb(Color c) => ((uint)c.A << 24) | ((uint)c.R << 16) | ((uint)c.G << 8) | c.B;
+
+        /// <summary>
+        /// Returns a frozen, pooled <see cref="SolidColorBrush"/> for the supplied color and opacity.
+        /// </summary>
+        private SolidColorBrush GetPooledBrush(Color color, double opacity = 1.0)
+        {
+            byte opacityByte = (byte)Math.Round(Math.Max(0.0, Math.Min(1.0, opacity)) * 255.0);
+            ulong key = ((ulong)opacityByte << 32) | ToArgb(color);
+            if (_solidBrushPool.TryGetValue(key, out var pooled)) return pooled;
+
+            if (_solidBrushPool.Count >= ResourcePoolCapacity) _solidBrushPool.Clear();
+
+            var brush = new SolidColorBrush(color);
+            if (opacityByte != 255) brush.Opacity = opacityByte / 255.0;
+            brush.Freeze();
+            _solidBrushPool[key] = brush;
+            return brush;
+        }
+
+        /// <summary>
+        /// Returns a frozen, pooled <see cref="Pen"/> for the supplied brush color and thickness.
+        /// Non-solid or translucent brushes produce a frozen pen that is not pooled.
+        /// </summary>
+        private Pen GetPooledPen(Brush brush, double thickness)
+        {
+            if (brush is SolidColorBrush solid && solid.Opacity >= 1.0)
+            {
+                ulong thicknessKey = (ulong)Math.Round(Math.Max(0.0, thickness) * 100.0) & 0xFFFFFFUL;
+                ulong key = (thicknessKey << 32) | ToArgb(solid.Color);
+                if (_penPool.TryGetValue(key, out var pooled)) return pooled;
+
+                if (_penPool.Count >= ResourcePoolCapacity) _penPool.Clear();
+
+                var pen = new Pen(GetPooledBrush(solid.Color), thickness);
+                pen.Freeze();
+                _penPool[key] = pen;
+                return pen;
+            }
+
+            var fallback = new Pen(brush, thickness);
+            if (fallback.CanFreeze) fallback.Freeze();
+            return fallback;
+        }
+
+        /// <summary>
+        /// Converts a packed cell color (0xAABBGGRR layout used by <see cref="CellValueBuffer"/>) to a pooled brush.
+        /// </summary>
+        private SolidColorBrush GetPooledCellBrush(uint packed, bool includeAlpha)
+        {
+            byte r = (byte)(packed & 0xFF);
+            byte g = (byte)((packed >> 8) & 0xFF);
+            byte b = (byte)((packed >> 16) & 0xFF);
+            byte a = includeAlpha ? (byte)((packed >> 24) & 0xFF) : (byte)255;
+            if (a == 0) a = 255;
+            return GetPooledBrush(Color.FromArgb(a, r, g, b));
+        }
 
 
         private int GetMaxBandDepth()
@@ -110,12 +321,24 @@ namespace ZeroUI.Wpf.DataGrid
             return total;
         }
 
+        /// <summary>
+        /// Returns the per-column visible widths for the current render pass. The backing buffer is reused
+        /// across passes (reallocated only when the column count changes) and is refilled on every call, so
+        /// column resize, add, remove and visibility changes are always reflected. Callers must not retain it.
+        /// </summary>
         private int[] GetVisibleColumnWidths()
         {
-            int[] widths = new int[_columns.Count];
-            for (int i = 0; i < _columns.Count; i++)
+            int count = _columns.Count;
+            if (_visibleColWidths.Length != count)
             {
-                widths[i] = _columns[i].IsVisible ? _columns[i].Width : 0;
+                _visibleColWidths = count == 0 ? Array.Empty<int>() : new int[count];
+            }
+
+            int[] widths = _visibleColWidths;
+            for (int i = 0; i < count; i++)
+            {
+                var col = _columns[i];
+                widths[i] = col.IsVisible ? col.Width : 0;
             }
             return widths;
         }
@@ -173,15 +396,12 @@ namespace ZeroUI.Wpf.DataGrid
             {
                 dc.DrawRoundedRectangle(ZeroWpfTheme.PrimaryAccent, null, rect, 3.0, 3.0);
 
-                var checkGeometry = new StreamGeometry();
-                using (var ctx = checkGeometry.Open())
-                {
-                    ctx.BeginFigure(new Point(cbX + 3.5, cbY + 8.0), false, false);
-                    ctx.LineTo(new Point(cbX + 6.5, cbY + 11.5), true, false);
-                    ctx.LineTo(new Point(cbX + 12.5, cbY + 4.5), true, false);
-                }
-                checkGeometry.Freeze();
-                dc.DrawGeometry(null, WhiteCheckPen, checkGeometry);
+                // Reuse the shared frozen checkmark geometry; only a lightweight frozen offset is created per cell.
+                var offset = new TranslateTransform(cbX, cbY);
+                offset.Freeze();
+                dc.PushTransform(offset);
+                dc.DrawGeometry(null, WhiteCheckPen, CheckmarkGeometry);
+                dc.Pop();
             }
             else
             {
@@ -229,8 +449,7 @@ namespace ZeroUI.Wpf.DataGrid
             float range = (max - min <= 0.0001f) ? 1.0f : (max - min);
 
             Brush brush = strokeBrush ?? ZeroWpfTheme.PrimaryAccent;
-            Pen pen = new Pen(brush, 1.5);
-            pen.Freeze();
+            Pen pen = GetPooledPen(brush, 1.5);
 
             if (type == SparklineType.Bar)
             {
@@ -272,9 +491,18 @@ namespace ZeroUI.Wpf.DataGrid
 
                 if (type == SparklineType.Area)
                 {
-                    var areaBrush = brush.Clone();
-                    areaBrush.Opacity = 0.25;
-                    areaBrush.Freeze();
+                    Brush areaBrush;
+                    if (brush is SolidColorBrush solidStroke)
+                    {
+                        areaBrush = GetPooledBrush(solidStroke.Color, solidStroke.Opacity * 0.25);
+                    }
+                    else
+                    {
+                        var clone = brush.Clone();
+                        clone.Opacity = 0.25;
+                        clone.Freeze();
+                        areaBrush = clone;
+                    }
                     dc.DrawGeometry(areaBrush, pen, geom);
                 }
                 else
@@ -286,15 +514,23 @@ namespace ZeroUI.Wpf.DataGrid
 
         private FormattedText CreateFormattedText(string text, Typeface typeface, double fontSize, Brush brush, double pixelsPerDip = 1.0)
         {
-            var key = new FormattedTextCacheKey(text, typeface, fontSize, brush, pixelsPerDip);
-            if (_formattedTextCache.TryGetValue(key, out var cached))
+            return CreateFormattedText(text, typeface, fontSize, brush, pixelsPerDip, 0.0);
+        }
+
+        /// <summary>
+        /// Returns a cached shaped text run. When <paramref name="maxTextWidth"/> is positive the text is clipped
+        /// to a single line of that width with a trailing ellipsis; the width is part of the cache key so a
+        /// cached instance is never mutated after it is handed out.
+        /// </summary>
+        private FormattedText CreateFormattedText(string text, Typeface typeface, double fontSize, Brush brush, double pixelsPerDip, double maxTextWidth)
+        {
+            text ??= string.Empty;
+            double clipWidth = maxTextWidth >= 1.0 ? Math.Floor(maxTextWidth) : 0.0;
+
+            var key = new FormattedTextCacheKey(text, typeface, fontSize, brush, pixelsPerDip, clipWidth);
+            if (_formattedTextCache.TryGet(key, out var cached))
             {
                 return cached;
-            }
-
-            if (_formattedTextCache.Count > 512)
-            {
-                _formattedTextCache.Clear();
             }
 
             #if NETFRAMEWORK
@@ -303,7 +539,14 @@ namespace ZeroUI.Wpf.DataGrid
             var ft = new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, fontSize, brush, pixelsPerDip);
             #endif
 
-            _formattedTextCache[key] = ft;
+            if (clipWidth > 0.0)
+            {
+                ft.MaxTextWidth = clipWidth;
+                ft.MaxLineCount = 1;
+                ft.Trimming = TextTrimming.CharacterEllipsis;
+            }
+
+            _formattedTextCache.Add(key, ft);
             return ft;
         }
 
@@ -443,12 +686,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                             if (cellBuffer.HasCustomBackground && !isSelected && !isBlockSelected)
                             {
-                                byte a = (byte)((cellBuffer.BackColor >> 24) & 0xFF);
-                                byte b = (byte)((cellBuffer.BackColor >> 16) & 0xFF);
-                                byte g = (byte)((cellBuffer.BackColor >> 8) & 0xFF);
-                                byte rCol = (byte)(cellBuffer.BackColor & 0xFF);
-                                if (a == 0) a = 255;
-                                var customBrush = new SolidColorBrush(Color.FromArgb(a, rCol, g, b));
+                                var customBrush = GetPooledCellBrush(cellBuffer.BackColor, includeAlpha: true);
                                 dc.DrawRectangle(customBrush, null, new Rect(unpinnedX, currentY, colW, _rowHeight));
                             }
 
@@ -466,7 +704,7 @@ namespace ZeroUI.Wpf.DataGrid
                                     string text = cellBuffer.Text.ToString();
                                     Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
                                     Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
-                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi);
+                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
                                     double textX = unpinnedX + 8;
                                     if (cellBuffer.Alignment == CellAlignment.Right) textX = unpinnedX + colW - ft.Width - 8;
                                     else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + (colW - ft.Width) / 2.0;
@@ -490,15 +728,10 @@ namespace ZeroUI.Wpf.DataGrid
 
                                     if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
                                     {
-                                        byte tr = (byte)(cellBuffer.TextColor & 0xFF);
-                                        byte tg = (byte)((cellBuffer.TextColor >> 8) & 0xFF);
-                                        byte tb = (byte)((cellBuffer.TextColor >> 16) & 0xFF);
-                                        var customTextBrush = new SolidColorBrush(Color.FromRgb(tr, tg, tb));
-                                        customTextBrush.Freeze();
-                                        textBrush = customTextBrush;
+                                        textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
                                     }
 
-                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi);
+                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
                                     double textX = unpinnedX + 8;
                                     if (cellBuffer.Alignment == CellAlignment.Right) textX = unpinnedX + colW - ft.Width - 8;
                                     else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + (colW - ft.Width) / 2.0;
@@ -510,7 +743,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                             if (isBlockSelected)
                             {
-                                var blockPen = new Pen(ZeroWpfTheme.PrimaryAccent, 1.5);
+                                var blockPen = GetPooledPen(ZeroWpfTheme.PrimaryAccent, 1.5);
                                 if (r == _selectedBlock.TopRow)
                                     dc.DrawLine(blockPen, new Point(unpinnedX, currentY), new Point(unpinnedX + colW, currentY));
                                 if (r == _selectedBlock.BottomRow)
@@ -562,12 +795,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                         if (cellBuffer.HasCustomBackground && !isSelected && !isBlockSelected)
                         {
-                            byte a = (byte)((cellBuffer.BackColor >> 24) & 0xFF);
-                            byte b = (byte)((cellBuffer.BackColor >> 16) & 0xFF);
-                            byte g = (byte)((cellBuffer.BackColor >> 8) & 0xFF);
-                            byte rCol = (byte)(cellBuffer.BackColor & 0xFF);
-                            if (a == 0) a = 255;
-                            var customBrush = new SolidColorBrush(Color.FromArgb(a, rCol, g, b));
+                            var customBrush = GetPooledCellBrush(cellBuffer.BackColor, includeAlpha: true);
                             dc.DrawRectangle(customBrush, null, new Rect(pinnedX, currentY, colW, _rowHeight));
                         }
 
@@ -585,7 +813,7 @@ namespace ZeroUI.Wpf.DataGrid
                                 string text = cellBuffer.Text.ToString();
                                 Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
                                 Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
-                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi);
+                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
                                 double textX = pinnedX + 8;
                                 if (cellBuffer.Alignment == CellAlignment.Right) textX = pinnedX + colW - ft.Width - 8;
                                 else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + (colW - ft.Width) / 2.0;
@@ -609,15 +837,10 @@ namespace ZeroUI.Wpf.DataGrid
 
                                 if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
                                 {
-                                    byte tr = (byte)(cellBuffer.TextColor & 0xFF);
-                                    byte tg = (byte)((cellBuffer.TextColor >> 8) & 0xFF);
-                                    byte tb = (byte)((cellBuffer.TextColor >> 16) & 0xFF);
-                                    var customTextBrush = new SolidColorBrush(Color.FromRgb(tr, tg, tb));
-                                    customTextBrush.Freeze();
-                                    textBrush = customTextBrush;
+                                    textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
                                 }
 
-                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi);
+                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
                                 double textX = pinnedX + 8;
                                 if (cellBuffer.Alignment == CellAlignment.Right) textX = pinnedX + colW - ft.Width - 8;
                                 else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + (colW - ft.Width) / 2.0;
@@ -629,7 +852,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                         if (isBlockSelected)
                         {
-                            var blockPen = new Pen(ZeroWpfTheme.PrimaryAccent, 1.5);
+                            var blockPen = GetPooledPen(ZeroWpfTheme.PrimaryAccent, 1.5);
                             if (r == _selectedBlock.TopRow)
                                 dc.DrawLine(blockPen, new Point(pinnedX, currentY), new Point(pinnedX + colW, currentY));
                             if (r == _selectedBlock.BottomRow)
@@ -652,7 +875,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                 if (pinnedW > 0)
                 {
-                    dc.DrawLine(new Pen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, totalTopOffset), new Point(pinnedW - 1, height - footerH));
+                    dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, totalTopOffset), new Point(pinnedW - 1, height - footerH));
                 }
             }
             else
@@ -693,7 +916,7 @@ namespace ZeroUI.Wpf.DataGrid
                         Rect chipRect = new Rect(chipX, chipY, chipW, chipH);
                         Rect closeRect = new Rect(chipX + chipW - 18, chipY, 16, chipH);
 
-                        dc.DrawRoundedRectangle(ZeroWpfTheme.BgCard, new Pen(ZeroWpfTheme.PrimaryAccent, 1.2), chipRect, 4, 4);
+                        dc.DrawRoundedRectangle(ZeroWpfTheme.BgCard, GetPooledPen(ZeroWpfTheme.PrimaryAccent, 1.2), chipRect, 4, 4);
                         dc.DrawText(cft, new Point(chipX + 8, chipY + (chipH - cft.Height) / 2.0));
 
                         var xft = CreateFormattedText("✕", ZeroWpfTheme.BoldTypeface, 10.5, ZeroWpfTheme.TextSecondary, dpi);
@@ -807,7 +1030,7 @@ namespace ZeroUI.Wpf.DataGrid
 
             if (pinnedW > 0)
             {
-                dc.DrawLine(new Pen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, groupPanelH), new Point(pinnedW - 1, totalTopOffset));
+                dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, groupPanelH), new Point(pinnedW - 1, totalTopOffset));
             }
 
             if (_isDraggingHeader && _draggedHeaderCol >= 0 && _draggedHeaderCol < _columns.Count)
@@ -817,7 +1040,7 @@ namespace ZeroUI.Wpf.DataGrid
                 double badgeW = dft.Width + 24;
                 double badgeH = 26;
                 Rect badgeRect = new Rect(_currentMousePos.X - badgeW / 2.0, _currentMousePos.Y - badgeH / 2.0, badgeW, badgeH);
-                dc.DrawRoundedRectangle(ZeroWpfTheme.PrimaryAccent, new Pen(Brushes.White, 1.0), badgeRect, 4, 4);
+                dc.DrawRoundedRectangle(ZeroWpfTheme.PrimaryAccent, GetPooledPen(Brushes.White, 1.0), badgeRect, 4, 4);
                 dc.DrawText(dft, new Point(badgeRect.X + 12, badgeRect.Y + (badgeH - dft.Height) / 2.0));
 
                 if (_allowColumnReordering && _reorderDropTargetIndex >= 0)
@@ -825,8 +1048,7 @@ namespace ZeroUI.Wpf.DataGrid
                     double indicatorX = GetColumnHeaderScreenX(_reorderDropTargetIndex);
                     double indicatorY = groupPanelH;
                     double indicatorH = EffectiveHeaderHeight;
-                    Pen indicatorPen = new Pen(ZeroWpfTheme.PrimaryAccent, 2.5);
-                    indicatorPen.Freeze();
+                    Pen indicatorPen = GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.5);
                     dc.DrawLine(indicatorPen, new Point(indicatorX, indicatorY), new Point(indicatorX, indicatorY + indicatorH));
 
                     StreamGeometry markerGeo = new StreamGeometry();
@@ -904,7 +1126,7 @@ namespace ZeroUI.Wpf.DataGrid
 
                 if (pinnedW > 0)
                 {
-                    dc.DrawLine(new Pen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, footerY), new Point(pinnedW - 1, height));
+                    dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, footerY), new Point(pinnedW - 1, height));
                 }
             }
 

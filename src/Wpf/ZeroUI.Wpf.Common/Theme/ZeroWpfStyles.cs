@@ -75,6 +75,17 @@ namespace ZeroUI.Wpf.Theme
         public static Style? RangeSliderStyle => GetStyleByName("ZeroUI.Wpf.Editors.RangeSlider");
         public static Style? TokenEditStyle => GetStyleByName("ZeroUI.Wpf.Editors.TokenEdit");
 
+        /// <summary>
+        /// Dedicated <see cref="ZeroUI.Wpf.Editors.ZButton"/> style whose hover/pressed states preserve the variant styling.
+        /// </summary>
+        public static Style ZButtonStyle => (Style)Dictionary[typeof(ZeroUI.Wpf.Editors.ZButton)];
+
+        /// <summary>
+        /// Dedicated ZTextBox style (placeholder, leading text, clear button, corner radius, multiline scrolling).
+        /// Returns <c>null</c> when the editors assembly is not loaded.
+        /// </summary>
+        public static Style? ZTextBoxStyle => GetStyleByName("ZeroUI.Wpf.Editors.ZTextBox");
+
         private static Style? GetStyleByName(string fullTypeName)
         {
             try
@@ -133,7 +144,8 @@ namespace ZeroUI.Wpf.Theme
                     xmlns:ind=""clr-namespace:ZeroUI.Wpf.Industrial;assembly=ZeroUI.Wpf.Industrial""
                     xmlns:layout=""clr-namespace:ZeroUI.Wpf.Layout;assembly=ZeroUI.Wpf.Common""
                     xmlns:feed=""clr-namespace:ZeroUI.Wpf.Feedback;assembly=ZeroUI.Wpf.Common""
-                    xmlns:ovl=""clr-namespace:ZeroUI.Wpf.Overlays;assembly=ZeroUI.Wpf.Common"">
+                    xmlns:ovl=""clr-namespace:ZeroUI.Wpf.Overlays;assembly=ZeroUI.Wpf.Common""
+                    xmlns:zbtn=""clr-namespace:ZeroUI.Wpf.Editors;assembly=ZeroUI.Wpf.Common"">
 
     <!-- 0. DEFAULT TEXTBLOCK FOREGROUND STYLE -->
     <Style TargetType=""{x:Type TextBlock}"">
@@ -294,6 +306,57 @@ namespace ZeroUI.Wpf.Theme
                             <Setter TargetName=""btnBorder"" Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderSubtle}"" />
                             <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextMuted}"" />
                             <Setter Property=""Opacity"" Value=""0.5"" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 2b. ZBUTTON STYLE: hover/pressed feedback is a translucent overlay tinted with the variant foreground,
+         so the variant background (accent, success, danger, neutral, ghost) is preserved instead of being
+         replaced by the neutral hover surface used by the plain Button style. -->
+    <Style x:Key=""{x:Type zbtn:ZButton}"" TargetType=""{x:Type zbtn:ZButton}"">
+        <Setter Property=""SnapsToDevicePixels"" Value=""True"" />
+        <Setter Property=""OverridesDefaultStyle"" Value=""True"" />
+        <Setter Property=""Cursor"" Value=""Hand"" />
+        <Setter Property=""HorizontalContentAlignment"" Value=""Center"" />
+        <Setter Property=""VerticalContentAlignment"" Value=""Center"" />
+        <Setter Property=""Template"">
+            <Setter.Value>
+                <ControlTemplate TargetType=""{x:Type zbtn:ZButton}"">
+                    <Grid x:Name=""btnRoot"" SnapsToDevicePixels=""True"">
+                        <Border x:Name=""btnBorder""
+                                Background=""{TemplateBinding Background}""
+                                BorderBrush=""{TemplateBinding BorderBrush}""
+                                BorderThickness=""{TemplateBinding BorderThickness}""
+                                CornerRadius=""{TemplateBinding CornerRadius}""
+                                SnapsToDevicePixels=""True"" />
+                        <Border x:Name=""stateOverlay""
+                                Background=""{TemplateBinding Foreground}""
+                                CornerRadius=""{TemplateBinding CornerRadius}""
+                                Opacity=""0""
+                                IsHitTestVisible=""False""
+                                SnapsToDevicePixels=""True"" />
+                        <ContentPresenter x:Name=""contentPresenter""
+                                          Margin=""{TemplateBinding Padding}""
+                                          HorizontalAlignment=""{TemplateBinding HorizontalContentAlignment}""
+                                          VerticalAlignment=""{TemplateBinding VerticalContentAlignment}""
+                                          RecognizesAccessKey=""True"" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property=""IsMouseOver"" Value=""True"">
+                            <Setter TargetName=""stateOverlay"" Property=""Opacity"" Value=""0.10"" />
+                        </Trigger>
+                        <Trigger Property=""IsPressed"" Value=""True"">
+                            <Setter TargetName=""stateOverlay"" Property=""Opacity"" Value=""0.20"" />
+                        </Trigger>
+                        <Trigger Property=""IsKeyboardFocused"" Value=""True"">
+                            <Setter TargetName=""btnBorder"" Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderFocus}"" />
+                        </Trigger>
+                        <Trigger Property=""IsEnabled"" Value=""False"">
+                            <Setter TargetName=""stateOverlay"" Property=""Opacity"" Value=""0"" />
+                            <Setter TargetName=""btnRoot"" Property=""Opacity"" Value=""0.5"" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -776,9 +839,10 @@ namespace ZeroUI.Wpf.Theme
         </Setter>
     </Style>
  
-    <!-- 10. ZEROTEXTBOX STYLE -->
-    <Style TargetType=""{x:Type edit:ZeroTextBox}"">
+    <!-- 10. ZTEXTBOX STYLE (shared by every ZTextBox alias) -->
+    <Style x:Key=""{x:Type edit:ZTextBox}"" TargetType=""{x:Type edit:ZTextBox}"">
         <Setter Property=""SnapsToDevicePixels"" Value=""True"" />
+        <Setter Property=""OverridesDefaultStyle"" Value=""True"" />
         <Setter Property=""Background"" Value=""{DynamicResource ZeroUI.BgInput}"" />
         <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
         <Setter Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderDefault}"" />
@@ -789,52 +853,111 @@ namespace ZeroUI.Wpf.Theme
         <Setter Property=""CaretBrush"" Value=""{DynamicResource ZeroUI.PrimaryAccent}"" />
         <Setter Property=""SelectionBrush"" Value=""{DynamicResource ZeroUI.SelectionBackground}"" />
         <Setter Property=""SelectionOpacity"" Value=""0.6"" />
-        <Setter Property=""Height"" Value=""32"" />
+        <Setter Property=""KeyboardNavigation.TabNavigation"" Value=""None"" />
         <Setter Property=""Template"">
             <Setter.Value>
-                <ControlTemplate TargetType=""{x:Type edit:ZeroTextBox}"">
+                <ControlTemplate TargetType=""{x:Type edit:ZTextBox}"">
                     <Border x:Name=""txtBorder""
                             Background=""{TemplateBinding Background}""
                             BorderBrush=""{TemplateBinding BorderBrush}""
                             BorderThickness=""{TemplateBinding BorderThickness}""
                             CornerRadius=""{TemplateBinding CornerRadius}""
                             SnapsToDevicePixels=""True"">
-                        <Grid Margin=""{TemplateBinding Padding}"">
+                        <Grid x:Name=""contentGrid"" Margin=""{TemplateBinding Padding}"">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width=""Auto"" />
                                 <ColumnDefinition Width=""*"" />
+                                <ColumnDefinition Width=""Auto"" />
                             </Grid.ColumnDefinitions>
 
                             <TextBlock x:Name=""PART_Leading""
                                        Grid.Column=""0""
                                        Text=""{TemplateBinding LeadingText}""
                                        Foreground=""{DynamicResource ZeroUI.TextSecondary}""
-                                       VerticalAlignment=""Center""
+                                       VerticalAlignment=""{TemplateBinding VerticalContentAlignment}""
                                        Margin=""0,0,6,0""
-                                       Visibility=""Collapsed"" />
+                                       IsHitTestVisible=""False""
+                                       Visibility=""Visible"" />
 
                             <Grid Grid.Column=""1"">
                                 <TextBlock x:Name=""PART_Placeholder""
                                            Text=""{TemplateBinding Placeholder}""
                                            Foreground=""{DynamicResource ZeroUI.TextMuted}""
-                                           VerticalAlignment=""Center""
+                                           VerticalAlignment=""{TemplateBinding VerticalContentAlignment}""
+                                           TextTrimming=""CharacterEllipsis""
                                            IsHitTestVisible=""False""
                                            Visibility=""Collapsed"" />
 
                                 <ScrollViewer x:Name=""PART_ContentHost""
                                               Focusable=""False""
-                                              HorizontalScrollBarVisibility=""Hidden""
-                                              VerticalScrollBarVisibility=""Hidden""
-                                              VerticalAlignment=""Center"" />
+                                              HorizontalScrollBarVisibility=""{TemplateBinding HorizontalScrollBarVisibility}""
+                                              VerticalScrollBarVisibility=""{TemplateBinding VerticalScrollBarVisibility}""
+                                              VerticalAlignment=""{TemplateBinding VerticalContentAlignment}"" />
                             </Grid>
+
+                            <Button x:Name=""PART_ClearButton""
+                                    Grid.Column=""2""
+                                    Content=""&#x2715;""
+                                    Focusable=""False""
+                                    IsTabStop=""False""
+                                    Cursor=""Arrow""
+                                    FontSize=""10""
+                                    Width=""18""
+                                    Height=""18""
+                                    Margin=""6,0,0,0""
+                                    VerticalAlignment=""Center""
+                                    Foreground=""{DynamicResource ZeroUI.TextMuted}""
+                                    ToolTip=""Clear""
+                                    Visibility=""Collapsed"">
+                                <Button.Template>
+                                    <ControlTemplate TargetType=""{x:Type Button}"">
+                                        <Border x:Name=""clearBorder""
+                                                Background=""Transparent""
+                                                CornerRadius=""9""
+                                                SnapsToDevicePixels=""True"">
+                                            <ContentPresenter HorizontalAlignment=""Center"" VerticalAlignment=""Center"" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property=""IsMouseOver"" Value=""True"">
+                                                <Setter TargetName=""clearBorder"" Property=""Background"" Value=""{DynamicResource ZeroUI.BgHover}"" />
+                                                <Setter Property=""Foreground"" Value=""{DynamicResource ZeroUI.TextPrimary}"" />
+                                            </Trigger>
+                                            <Trigger Property=""IsPressed"" Value=""True"">
+                                                <Setter TargetName=""clearBorder"" Property=""Background"" Value=""{DynamicResource ZeroUI.BgActive}"" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- Clear button: visible only when enabled by the property, editable and non-empty. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property=""ShowClearButton"" Value=""True"" />
+                                <Condition Property=""IsReadOnly"" Value=""False"" />
+                                <Condition Property=""IsEnabled"" Value=""True"" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName=""PART_ClearButton"" Property=""Visibility"" Value=""Visible"" />
+                        </MultiTrigger>
                         <Trigger Property=""Text"" Value="""">
                             <Setter TargetName=""PART_Placeholder"" Property=""Visibility"" Value=""Visible"" />
+                            <Setter TargetName=""PART_ClearButton"" Property=""Visibility"" Value=""Collapsed"" />
                         </Trigger>
                         <Trigger Property=""LeadingText"" Value="""">
                             <Setter TargetName=""PART_Leading"" Property=""Visibility"" Value=""Collapsed"" />
+                        </Trigger>
+                        <Trigger Property=""LeadingText"" Value=""{x:Null}"">
+                            <Setter TargetName=""PART_Leading"" Property=""Visibility"" Value=""Collapsed"" />
+                        </Trigger>
+                        <!-- Multiline: stretch the scroll host and pin placeholder/leading text to the first line. -->
+                        <Trigger Property=""AcceptsReturn"" Value=""True"">
+                            <Setter TargetName=""PART_ContentHost"" Property=""VerticalAlignment"" Value=""Stretch"" />
+                            <Setter TargetName=""PART_Placeholder"" Property=""VerticalAlignment"" Value=""Top"" />
+                            <Setter TargetName=""PART_Leading"" Property=""VerticalAlignment"" Value=""Top"" />
+                            <Setter TargetName=""PART_ClearButton"" Property=""VerticalAlignment"" Value=""Top"" />
+                            <Setter TargetName=""contentGrid"" Property=""Margin"" Value=""10,6,10,6"" />
                         </Trigger>
                         <Trigger Property=""IsMouseOver"" Value=""True"">
                             <Setter TargetName=""txtBorder"" Property=""BorderBrush"" Value=""{DynamicResource ZeroUI.BorderFocus}"" />
@@ -852,6 +975,10 @@ namespace ZeroUI.Wpf.Theme
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+    <Style TargetType=""{x:Type edit:ZTextEdit}"" BasedOn=""{StaticResource {x:Type edit:ZTextBox}}"" />
+    <Style TargetType=""{x:Type edit:ZeroTextBox}"" BasedOn=""{StaticResource {x:Type edit:ZTextBox}}"">
+        <Setter Property=""Height"" Value=""32"" />
     </Style>
 
     <!-- 11. ZERONUMERICBOX STYLE -->
@@ -2722,7 +2849,16 @@ namespace ZeroUI.Wpf.Theme
 
 </ResourceDictionary>";
 
-            return (ResourceDictionary)XamlReader.Parse(xaml);
+            var dictionary = (ResourceDictionary)XamlReader.Parse(xaml);
+            // Seal shared styles on the creating thread so controls on other STA threads can apply them safely.
+            foreach (object value in dictionary.Values)
+            {
+                if (value is Style style && !style.IsSealed)
+                {
+                    style.Seal();
+                }
+            }
+            return dictionary;
         }
     }
 }

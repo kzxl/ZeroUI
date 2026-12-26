@@ -64,7 +64,10 @@ namespace ZeroUI.Wpf.Editors
             FontSize = 12.5;
             FontWeight = FontWeights.SemiBold;
             Cursor = Cursors.Hand;
-            Style = ZeroWpfStyles.ButtonStyle;
+
+            // Dedicated template: hover/pressed use a variant-tinted overlay instead of the neutral hover
+            // surface of the plain Button style, which previously turned every variant gray on hover.
+            Style = ResolveDefaultStyle();
             ApplyStyle();
 
             Loaded += OnLoaded;
@@ -113,16 +116,34 @@ namespace ZeroUI.Wpf.Editors
             }
         }
     
-    private void OnLoaded(object sender, System.Windows.RoutedEventArgs e)
-    {
-        ZeroWpfTheme.ThemeChanged += ApplyStyle;
-    }
+        private static Style ResolveDefaultStyle()
+        {
+            var dictionary = ZeroWpfStyles.Dictionary;
+            return dictionary.Contains(typeof(ZButton)) && dictionary[typeof(ZButton)] is Style dedicated
+                ? dedicated
+                : ZeroWpfStyles.ButtonStyle;
+        }
 
-    private void OnUnloaded(object sender, System.Windows.RoutedEventArgs e)
-    {
-        ZeroWpfTheme.ThemeChanged -= ApplyStyle;
+        private bool _isThemeSubscribed;
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            if (!_isThemeSubscribed)
+            {
+                _isThemeSubscribed = true;
+                ZeroWpfTheme.ThemeChanged += ApplyStyle;
+            }
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            if (_isThemeSubscribed)
+            {
+                _isThemeSubscribed = false;
+                ZeroWpfTheme.ThemeChanged -= ApplyStyle;
+            }
+        }
     }
-}
 
     /// <summary>
     /// Backward-compatibility alias for <see cref="ZButton"/>.

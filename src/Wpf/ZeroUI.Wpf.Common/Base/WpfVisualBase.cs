@@ -16,6 +16,7 @@ namespace ZeroUI.Wpf.Base
     public abstract class WpfVisualBase : FrameworkElement, IZeroSkinnable
     {
         private IDisposable? _animSub;
+        private IDisposable? _activityLease;
         private int _isRenderPending = 0;
 
         public static readonly DependencyProperty UseDefaultSkinProperty =
@@ -51,56 +52,134 @@ namespace ZeroUI.Wpf.Base
         /// </summary>
         protected virtual bool AutoAnimate => false;
 
+        /// <summary>
+        /// Reports whether the control currently has an animation or visual transition in progress.
+        /// When this returns <c>false</c> during a tick, the control detaches from the animation clock so it
+        /// stops invalidating (and therefore stops waking the WPF render loop) until <see cref="WakeAnimation"/>
+        /// is called. The default keeps continuous animation for backward compatibility.
+        /// </summary>
+        protected virtual bool IsAnimationActive => true;
+
+        /// <summary>
+        /// Gets whether this control is currently subscribed to the animation clock.
+        /// </summary>
+        protected bool IsAnimationSubscribed => _animSub != null;
+
         protected WpfVisualBase()
         {
             ClipToBounds = true;
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
+            IsVisibleChanged += OnIsVisibleChangedInternal;
         }
+
+        private bool _isAttached;
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ZeroWpfTheme.ThemeChanged += OnThemeChangedInternal;
+            if (!_isAttached)
+            {
+                _isAttached = true;
+                ZeroWpfTheme.ThemeChanged += OnThemeChangedInternal;
+            }
             OnThemeChanged();
 
-            if (AutoAnimate && _animSub == null)
+            UpdateAnimationSubscription();
+            InvalidateVisual();
+        }
+
+        /// <summary>
+        /// Re-attaches the animation clock after the control reported itself idle through
+        /// <see cref="IsAnimationActive"/>. Call when new state requires animated repainting.
+        /// </summary>
+        protected void WakeAnimation()
+        {
+            UpdateAnimationSubscription();
+        }
+
+        /// <summary>
+        /// Subscribes to the animation clock only while the control is attached, visible, auto-animated and
+        /// active; otherwise releases the subscription (and its frame-activity lease).
+        /// </summary>
+        private void UpdateAnimationSubscription()
+        {
+            bool shouldAnimate = _isAttached && AutoAnimate && IsVisible && IsAnimationActive;
+            if (shouldAnimate)
             {
-                var dispatcher = Dispatcher;
-                _animSub = ZeroAnimationClock.Subscribe((delta, frame) =>
+                if (_animSub == null) SubscribeAnimationClock();
+            }
+            else
+            {
+                ReleaseAnimationClock();
+            }
+        }
+
+        private void SubscribeAnimationClock()
+        {
+            var dispatcher = Dispatcher;
+            var clockSub = ZeroAnimationClock.Subscribe((delta, frame) =>
+            {
+                if (dispatcher.CheckAccess())
                 {
-                    if (dispatcher.CheckAccess())
+                    RunAnimationTick(delta, frame);
+                }
+                else if (System.Threading.Interlocked.CompareExchange(ref _isRenderPending, 1, 0) == 0)
+                {
+                    if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
                     {
-                        if (IsLoaded)
-                        {
-                            OnAnimationTick(delta, frame);
-                            InvalidateVisual();
-                        }
+                        System.Threading.Interlocked.Exchange(ref _isRenderPending, 0);
+                        return;
                     }
-                    else
+
+                    dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Render, new Action(() =>
                     {
-                        if (System.Threading.Interlocked.CompareExchange(ref _isRenderPending, 1, 0) == 0)
+                        try
                         {
-                            dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Render, new Action(() =>
-                            {
-                                try
-                                {
-                                    if (IsLoaded)
-                                    {
-                                        OnAnimationTick(delta, frame);
-                                        InvalidateVisual();
-                                    }
-                                }
-                                finally
-                                {
-                                    System.Threading.Interlocked.Exchange(ref _isRenderPending, 0);
-                                }
-                            }));
+                            RunAnimationTick(delta, frame);
                         }
-                    }
-                });
+                        finally
+                        {
+                            System.Threading.Interlocked.Exchange(ref _isRenderPending, 0);
+                        }
+                    }));
+                }
+            });
+
+            _activityLease = ZeroUI.Wpf.Rendering.Optimizer.ZeroWpfRenderMonitor.Instance.AcquireFrameActivity();
+            _animSub = clockSub;
+        }
+
+        private void ReleaseAnimationClock()
+        {
+            var sub = _animSub;
+            _animSub = null;
+            sub?.Dispose();
+
+            var lease = _activityLease;
+            _activityLease = null;
+            lease?.Dispose();
+
+            System.Threading.Interlocked.Exchange(ref _isRenderPending, 0);
+        }
+
+        private void RunAnimationTick(double delta, long frame)
+        {
+            if (_animSub == null || !IsLoaded) return;
+
+            if (!IsAnimationActive)
+            {
+                // Idle: detach so no further invalidations wake the render loop.
+                ReleaseAnimationClock();
+                return;
             }
 
+            OnAnimationTick(delta, frame);
             InvalidateVisual();
+        }
+
+        private void OnIsVisibleChangedInternal(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            UpdateAnimationSubscription();
         }
 
         /// <summary>
@@ -112,10 +191,12 @@ namespace ZeroUI.Wpf.Base
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            ZeroWpfTheme.ThemeChanged -= OnThemeChangedInternal;
-            _animSub?.Dispose();
-            _animSub = null;
-            System.Threading.Interlocked.Exchange(ref _isRenderPending, 0);
+            if (_isAttached)
+            {
+                _isAttached = false;
+                ZeroWpfTheme.ThemeChanged -= OnThemeChangedInternal;
+            }
+            ReleaseAnimationClock();
         }
 
         private void OnThemeChangedInternal()
