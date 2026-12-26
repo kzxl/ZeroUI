@@ -8,6 +8,10 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### AI Extensions Foundation & Inspector (Wave 3.5A)
+- **Core Foundation (`ZeroUI.Core.AiMl`, pure BCL)**: Added `IZeroAiClient` (callback-based `StreamAsync` for `netstandard2.0;net462;net8.0;net10.0`), `ZeroAiGuardrailPipeline` (`ZeroAiPiiRedactionGuardrail`, `ZeroAiTokenBudgetGuardrail`, `ZeroAiApprovalPolicy`), and `ZeroAiControlModels` (`SmartPaste*`, `SmartSearchTranslation`, `AiDiffItem`, `AgentRunStep`, `AgentRunTrace`).
+- **`ZAgentRunInspector` (WinForms & WPF Parity)**: Added single-HWND owner-drawn WinForms and WPF `ZAgentRunInspector` controls in `ZeroUI.*.Documents` displaying execution steps, latency/token totals, vector status icons, and inline Human-in-the-Loop Approve/Reject actions using 100% Wave 2 semantic tokens. Added `Wave35AiCoreFoundationTests` and `Wave35AiControlsDesktopTests`.
+
 ### Core Engines & Monolith Decomposition (Wave 3 — PR #12, #13, #14 + Wave 3D)
 - **Shared Core Engines (PR #12, `46e6c33`)**: Extracted pure-BCL `GridFilterEngine`, `GridSummaryEngine`, `GridLayoutSerializer`, and `ProcessMapEngine` into `ZeroUI.Core` (`netstandard2.0;net462;net8.0;net10.0`). Wired WinForms `ZGrid`, WPF `ZGrid.DataOperations` (eliminating per-cell summary string allocations), and WinForms/WPF `ZProcessMap`. Added `Wave3CoreEnginesTests.cs`.
 - **WinForms `ZGrid` Split (PR #13, `77563fa`)**: Decomposed `ZGrid.cs` (5,435 lines after 3A) into 6 partial modules (`ZGrid.cs` 657, `DataOperations` 1,453, `Rendering` 1,192, `Input` 1,252, `Editing` 620, `MasterDetail` 452) with zero API or behavioral change.
