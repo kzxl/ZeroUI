@@ -75,7 +75,41 @@ namespace ZeroUI.Wpf.DataGrid
             InvalidateVisual();
         }
 
-        public bool IsColumnFiltered(int columnIndex) => _columnDistinctFilters.ContainsKey(columnIndex);
+        public bool IsColumnFiltered(int columnIndex)
+            => _columnDistinctFilters.ContainsKey(columnIndex) || _columnTextFilters.ContainsKey(columnIndex);
+
+        public IReadOnlyDictionary<int, string> ColumnFilters => _columnTextFilters;
+
+        public void SetColumnFilter(int columnIndex, string? filterText)
+        {
+            if (columnIndex < 0 || columnIndex >= _columns.Count) return;
+            if (string.IsNullOrWhiteSpace(filterText))
+            {
+                _columnTextFilters.Remove(columnIndex);
+            }
+            else
+            {
+                _columnTextFilters[columnIndex] = filterText!.Trim();
+            }
+            ReapplyAllFilters();
+        }
+
+        public void ClearColumnFilter(int columnIndex)
+        {
+            if (_columnTextFilters.Remove(columnIndex))
+            {
+                ReapplyAllFilters();
+            }
+        }
+
+        public void ClearAllColumnFilters()
+        {
+            if (_columnTextFilters.Count > 0)
+            {
+                _columnTextFilters.Clear();
+                ReapplyAllFilters();
+            }
+        }
 
 
         public List<string> GetDistinctColumnValues(int columnIndex)
@@ -115,6 +149,7 @@ namespace ZeroUI.Wpf.DataGrid
         public void ClearAllFilters()
         {
             _columnDistinctFilters.Clear();
+            _columnTextFilters.Clear();
             ReapplyAllFilters();
         }
 
@@ -123,19 +158,40 @@ namespace ZeroUI.Wpf.DataGrid
             if (_dataSource == null) return;
             int total = _dataSource.TotalRowCount;
 
-            if (_columnDistinctFilters.Count == 0)
+            if (_columnDistinctFilters.Count == 0 && _columnTextFilters.Count == 0)
             {
                 _rowIndexMap.ResetIdentity(total);
             }
             else
             {
+                var parsedTextFilters = _columnTextFilters.Count > 0
+                    ? new List<KeyValuePair<int, ParsedGridFilter>>(_columnTextFilters.Count)
+                    : null;
+                if (parsedTextFilters != null)
+                {
+                    foreach (var kvp in _columnTextFilters)
+                    {
+                        parsedTextFilters.Add(new KeyValuePair<int, ParsedGridFilter>(kvp.Key, ParsedGridFilter.Parse(kvp.Value)));
+                    }
+                }
+
                 _rowIndexMap.Filter(modelRow =>
                 {
                     CellValueBuffer buf = new CellValueBuffer();
                     foreach (var kvp in _columnDistinctFilters)
                     {
+                        buf.Reset();
                         _dataSource.GetCellValue(modelRow, kvp.Key, ref buf);
                         if (!kvp.Value.Contains(buf.Text.ToString())) return false;
+                    }
+                    if (parsedTextFilters != null)
+                    {
+                        for (int i = 0; i < parsedTextFilters.Count; i++)
+                        {
+                            buf.Reset();
+                            _dataSource.GetCellValue(modelRow, parsedTextFilters[i].Key, ref buf);
+                            if (!GridFilterEngine.Matches(buf.Text, parsedTextFilters[i].Value)) return false;
+                        }
                     }
                     return true;
                 }, total);
