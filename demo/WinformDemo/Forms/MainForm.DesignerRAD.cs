@@ -48,7 +48,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 Dock = DockStyle.Top,
                 Height = 72,
-                Title = "DevExpress-Grade Visual Designers, Smart Tags & RAD Code Generation",
+                Title = "Enterprise-Grade Visual Designers, Smart Tags & RAD Code Generation",
                 Subtitle = "Test in-place modal designers, property wizards, SCADA editors, and export instant C# & XAML setup code."
             };
             pnlContainer.Controls.Add(headerCard);

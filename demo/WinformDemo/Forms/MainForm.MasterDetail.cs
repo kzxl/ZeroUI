@@ -55,7 +55,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             {
                 Dock = DockStyle.Top,
                 Height = 85,
-                Title = "DevExpress Parity: Hierarchical Master-Detail & In-Place Multi-Column Lookups",
+                Title = "Enterprise Parity: Hierarchical Master-Detail & In-Place Multi-Column Lookups",
                 Subtitle = "Deep row nesting with [+] / [-] indicators, on-demand child grid binding, and in-place ZGridLookupEdit dropdowns."
             };
 
@@ -92,7 +92,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             var btnGetFocused = new Button
             {
-                Text = "🎯 Get Focused Master Row (DevExpress Parity)",
+                Text = "Get Focused Master Row (Enterprise Parity)",
                 AutoSize = true,
                 Height = 30,
                 FlatStyle = FlatStyle.Flat,
@@ -173,7 +173,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // Set Data
             masterGrid.SetDataSource(orders);
 
-            // Master-Detail Data Provider Event (DevExpress Parity: MasterRowGetChildList)
+            // Master-Detail Data Provider Event (MasterRowGetChildList)
             masterGrid.MasterRowGetChildData += (s, e) =>
             {
                 if (e.MasterRowData is DemoOrder order && orderItemsMap.TryGetValue(order.OrderId, out var items))
