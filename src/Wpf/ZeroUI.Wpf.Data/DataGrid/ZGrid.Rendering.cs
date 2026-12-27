@@ -640,6 +640,13 @@ namespace ZeroUI.Wpf.DataGrid
                                      isHovered ? ZeroWpfTheme.BgHover :
                                      ((r % 2 == 1) ? ZeroWpfTheme.BgInput : ZeroWpfTheme.BgCard);
 
+                    if (RowStyle != null)
+                    {
+                        var styleArgs = RentStyleArgs(r, modelRow, -1, null, isSelected, false);
+                        RowStyle.Invoke(this, styleArgs);
+                        if (styleArgs.Background != null) rowBrush = styleArgs.Background;
+                    }
+
                     // Row background
                     dc.DrawRectangle(rowBrush, null, new Rect(0, currentY, width - ScrollBarThickness, _rowHeight));
 
@@ -661,7 +668,20 @@ namespace ZeroUI.Wpf.DataGrid
                         {
                             cellBuffer.Reset();
                             cellBuffer.Alignment = _columns[c].Alignment;
-                            _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+                            if (_columns[c].IsUnbound)
+                                GetCellValueResolved(modelRow, c, ref cellBuffer);
+                            else
+                                _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+
+                            if (CellStyle != null)
+                            {
+                                var cellArgs = RentStyleArgs(r, modelRow, c, _columns[c], isSelected, false);
+                                CellStyle.Invoke(this, cellArgs);
+                                if (cellArgs.Background != null)
+                                {
+                                    dc.DrawRectangle(cellArgs.Background, null, new Rect(unpinnedX, currentY, colW, _rowHeight));
+                                }
+                            }
 
                             bool isBlockSelected = (_selectionMode == ZeroGridSelectionMode.Block && !_selectedBlock.IsEmpty && _selectedBlock.Contains(r, c));
                             if (isBlockSelected && !isSelected)
@@ -770,7 +790,20 @@ namespace ZeroUI.Wpf.DataGrid
 
                         cellBuffer.Reset();
                         cellBuffer.Alignment = _columns[c].Alignment;
-                        _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+                        if (_columns[c].IsUnbound)
+                            GetCellValueResolved(modelRow, c, ref cellBuffer);
+                        else
+                            _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+
+                        if (CellStyle != null)
+                        {
+                            var cellArgs = RentStyleArgs(r, modelRow, c, _columns[c], isSelected, false);
+                            CellStyle.Invoke(this, cellArgs);
+                            if (cellArgs.Background != null)
+                            {
+                                dc.DrawRectangle(cellArgs.Background, null, new Rect(pinnedX, currentY, colW, _rowHeight));
+                            }
+                        }
 
                         bool isBlockSelected = (_selectionMode == ZeroGridSelectionMode.Block && !_selectedBlock.IsEmpty && _selectedBlock.Contains(r, c));
                         if (isBlockSelected && !isSelected)
