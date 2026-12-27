@@ -8,6 +8,11 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### AI Behaviors & Diff Review Overlay (Wave 3.5B — PR #20 + Wave 3.5B-UI)
+- **Core Engines (PR #20, `3fc11c2`)**: Added pure-BCL `SmartSearchEngine` and `SmartPasteEngine` in `ZeroUI.Core.AiMl` with optional `IZeroAiClient` + `ZeroAiGuardrailPipeline` integration, deterministic offline parsing, and `ToDiffItems` conversion.
+- **WPF `ZGrid` Expression Filters**: Added `ColumnFilters`, `SetColumnFilter`, `ClearColumnFilter`, and `ClearAllColumnFilters` to WPF `ZGrid` backed by Core `GridFilterEngine` alongside existing distinct-value filters.
+- **WinForms & WPF Parity**: Added `ZSmartSearchBehavior` (`ZeroUI.*.DataGrid`), `ZSmartPasteBehavior` with atomic `UndoLastPaste()` (`ZeroUI.*.Editors`), and themed `ZAiDiffReviewOverlay` (`ZeroUI.*.Overlays`) using Wave 2 semantic tokens and vector icons. Added `Wave35bAiEnginesTests` and `Wave35bAiBehaviorsDesktopTests`.
+
 ### API & Cluster Standardization (Wave 3.6 — PR #17, #18 + Wave 3.6C)
 - **Legacy Alias Cleanup (PR #17, `7bc6171`)**: Pruned 44 remaining empty subclass aliases across 37 files, canonicalized WPF `ZGanttControl` -> `ZGantt` (`ZGantt.cs`), updated demo callers, and appended a Wave 3.6A addendum to [`docs/MIGRATION_V4.md`](docs/MIGRATION_V4.md).
 - **Cluster Realignment & 8-Cluster Parity Tests (PR #18, `95a48a1`)**: Realigned all 5 misplaced controls so WinForms and WPF match by package (`ZGridCard` & `ZPagination` -> `Common`, `ZHeatmap` -> `Charts`, `ZRangeControl` & `ZFacetedFilterBar` -> `Editors`), moved the `ZGridCard` BAML style into `ShellAndOverlays.xaml`, deleted the duplicate WPF `ZFacetedFilterBar` stub and `ZeroWpfIndustrialStyles.xaml`, and upgraded `ControlParityInspectionTests` to cover all 7 runtime clusters + `Design` with hard naming/placement assertions.

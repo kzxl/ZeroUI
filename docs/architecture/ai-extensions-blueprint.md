@@ -43,8 +43,8 @@ All contracts and safety pipelines live in `ZeroUI.Core.AiMl` with zero third-pa
 
 | Slice | Scope | Status |
 | :--- | :--- | :---: |
-| **Wave 3.5A** | `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, and WinForms/WPF `ZAgentRunInspector` MVP + unit/desktop tests | Planned next PR |
-| **Wave 3.5B** | `ZSmartSearchBehavior` (`ZGrid`), `ZSmartPasteBehavior`, and `ZAiDiffReviewOverlay` | Planned |
+| **Wave 3.5A** | `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, and WinForms/WPF `ZAgentRunInspector` MVP + unit/desktop tests | Completed (PR #16) |
+| **Wave 3.5B** | `SmartSearchEngine`, `SmartPasteEngine`, WPF `ZGrid` expression filters, `ZSmartSearchBehavior`, `ZSmartPasteBehavior`, and `ZAiDiffReviewOverlay` (WinForms/WPF) | Completed (PR #20 + 3.5B-UI) |
 | **Wave 3.5C** | `ZAiWritingBehavior`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, `ZPromptStudio`, `ZVoiceInputButton` | Planned |
 
 ## 4. Non-Negotiable Safety & Quality Rules
