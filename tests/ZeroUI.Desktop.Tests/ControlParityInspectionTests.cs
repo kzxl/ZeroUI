@@ -143,5 +143,22 @@ namespace ZeroUI.Desktop.Tests
             Assert.Equal("ZeroUI.WinForms.Editors", typeof(ZeroUI.WinForms.Editors.ZFacetedFilterBar).Assembly.GetName().Name);
             Assert.Equal("ZeroUI.Wpf.Editors", typeof(ZeroUI.Wpf.Editors.ZFacetedFilterBar).Assembly.GetName().Name);
         }
+
+        [Fact]
+        public void MediaCluster_FullControlParity_WinFormsAndWpf()
+        {
+            var wfMedia = typeof(ZeroUI.WinForms.Media.ZImageViewer).Assembly.GetExportedTypes()
+                .Where(t => !t.IsAbstract && typeof(Control).IsAssignableFrom(t) && t.Name.StartsWith("Z", StringComparison.Ordinal))
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            var wpfMedia = typeof(ZeroUI.Wpf.Media.ZImageViewer).Assembly.GetExportedTypes()
+                .Where(t => !t.IsAbstract && typeof(FrameworkElement).IsAssignableFrom(t) && t.Name.StartsWith("Z", StringComparison.Ordinal))
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            var onlyWpf = wpfMedia.Except(wfMedia).OrderBy(n => n).ToList();
+            Assert.True(onlyWpf.Count == 0, "WPF-only Media controls missing on WinForms: " + string.Join(", ", onlyWpf));
+        }
     }
 }

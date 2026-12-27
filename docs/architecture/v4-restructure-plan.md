@@ -115,12 +115,11 @@ See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md)
 - **Wave 3.6B — Cluster Realignment & 8-Cluster Parity Tests (PR #18, `95a48a1`)**: Moved `ZGridCard` & `ZPagination` -> `Common`, `ZHeatmap` -> `Charts`, `ZRangeControl` & `ZFacetedFilterBar` -> `Editors`, relocated `ZGridCard` BAML style into `ShellAndOverlays.xaml`, removed duplicate WPF `ZFacetedFilterBar` stub, and added hard naming/placement regression assertions to `ControlParityInspectionTests` (`451/451` Desktop tests).
 - **Wave 3.6C — Chrome Emoji Cleanup & `.gitattributes` (`refactor/wave36c-chrome-emoji-and-gitattributes`)**: Removed chrome emoji across flagship `ZPdfViewer`, `ZAiChatBox`, `ZFileAttachmentBox`, and `ZGridSearchBar` controls (WinForms & WPF), and standardized EOLs via `.gitattributes`.
 
-### Wave 4 — Full WinForms & WPF Parity (All 8 Clusters)
+### Wave 4 — Full WinForms & WPF Parity (All 8 Clusters — COMPLETED)
 
-- Close the 16 feature gaps in WPF `ZGrid` relative to WinForms `ZGrid`.
-- Port the 18 WPF-only creative/inspection editors from `ZeroUI.Wpf.Media` to `ZeroUI.WinForms.Media`.
-- Relocate the 5 misplaced controls (`ZRangeControl`, `ZFacetedFilterBar`, `ZGridCard`, `ZHeatmap`, `ZPagination`) to their canonical cluster packages.
-- Expand `ControlParityInspectionTests` to cover all 8 clusters (including `Media` and `Design`) and fail CI on unintended parity drift.
+- **Wave 4A (WPF `ZGrid` Parity — PR #24, `15411ac`)**: Added 11 modular partial files (`SuspendUpdate`, `Layout` via Core `GridLayoutSerializer`, `FindPanel`, `FilterPanel`, `Unbound`, `FormatRules`, `CustomDraw`, `NewItemRow`, `RowPreview`, `EditForm`, `Export` CSV + `PdfSimpleWriter` PDF) with zero-alloc fast-path rendering hooks and `WpfGridWave4ParityTests`.
+- **Wave 4B (Shared `CurveMath` + 10 WinForms Media Controls — PR #25, `8fb0ee4`)**: Extracted Fritsch-Carlson `CurveMath` to `ZeroUI.Core.Media` (with WPF delegating facade) and ported `ZColorWheel`, `ZCurveEditor`, `ZDominantPalette`, `ZHistogramScope`, `ZCropBox`, `ZMaskGizmoOverlay`, `ZMiniMapNavigator`, `ZWatermarkOverlay`, `ZAnnotationCanvas`, and `ZMeasurementRuler` to `ZeroUI.WinForms.Media`.
+- **Wave 4C (9 WinForms Media Controls & Strict Parity Gate)**: Ported `ZCompareViewer`, `ZFilmstripScroller`, `ZThumbnailGrid`, `ZBatchTaskQueue`, `ZExifTelemetryCard`, `ZHistoryTimeline`, `ZTokenPatternEditor`, `ZAudioWaveform`, and `ZVideoPlayer` to `ZeroUI.WinForms.Media`, achieving 100% Media control parity enforced by `ControlParityInspectionTests.MediaCluster_FullControlParity_WinFormsAndWpf`.
 
 ### Wave 5 — Modular Demos, CI Benchmarks & v4.0.0 Verification
 
