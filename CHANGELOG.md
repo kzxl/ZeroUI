@@ -8,6 +8,11 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Full WinForms & WPF Parity (Wave 4 — PR #24, #25 + Wave 4C)
+- **WPF `ZGrid` Parity (PR #24, `15411ac`)**: Added 11 modular partial files (`SuspendUpdate`, `Layout` via Core `GridLayoutSerializer`, `FindPanel`, `FilterPanel`, `Unbound`, `FormatRules`, `CustomDraw`, `NewItemRow`, `RowPreview`, `EditForm`, `Export` CSV + `PdfSimpleWriter` PDF) with zero-alloc render guards and `WpfGridWave4ParityTests`.
+- **Shared `CurveMath` & First 10 WinForms Media Controls (PR #25, `8fb0ee4`)**: Extracted Fritsch-Carlson `CurveMath` to `ZeroUI.Core.Media` and ported `ZColorWheel`, `ZCurveEditor`, `ZDominantPalette`, `ZHistogramScope`, `ZCropBox`, `ZMaskGizmoOverlay`, `ZMiniMapNavigator`, `ZWatermarkOverlay`, `ZAnnotationCanvas`, and `ZMeasurementRuler` to `ZeroUI.WinForms.Media`.
+- **Remaining 9 WinForms Media Controls & Parity Gate (Wave 4C)**: Ported `ZCompareViewer`, `ZFilmstripScroller`, `ZThumbnailGrid`, `ZBatchTaskQueue`, `ZExifTelemetryCard`, `ZHistoryTimeline`, `ZTokenPatternEditor`, `ZAudioWaveform`, and `ZVideoPlayer` to `ZeroUI.WinForms.Media`. Added `ControlParityInspectionTests.MediaCluster_FullControlParity_WinFormsAndWpf` asserting zero missing WinForms Media controls.
+
 ### Document, Media, Command & Industrial AI Controls (Wave 3.5C — PR #22 + Wave 3.5C-UI)
 - **Core Engines (PR #22, `b0b243b`)**: Added pure-BCL `AiWritingEngine`, `AiPromptTemplateEngine`, `ScadaCopilotEngine`, and `AiCommandIntentEngine` in `ZeroUI.Core.AiMl` with guardrail integration, deterministic offline fallbacks, alarm flood clustering, SOP hint matching, and destructive-command confirmation detection.
 - **WinForms & WPF Parity Controls**: Added `ZAiWritingBehavior`, `ZVoiceInputButton` (`ZeroUI.*.Editors`), `ZAiOcrCapturePanel` (`ZeroUI.*.Media`), `ZScadaCopilotStrip` (`ZeroUI.*.Industrial`), `ZAiCommandPalette` (`ZeroUI.*.Overlays`), and `ZPromptStudio` (`ZeroUI.*.Documents`). Added `Wave35cAiEnginesTests` and `Wave35cAiControlsDesktopTests`.
