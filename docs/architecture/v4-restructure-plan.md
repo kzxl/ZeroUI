@@ -121,11 +121,10 @@ See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md)
 - **Wave 4B (Shared `CurveMath` + 10 WinForms Media Controls — PR #25, `8fb0ee4`)**: Extracted Fritsch-Carlson `CurveMath` to `ZeroUI.Core.Media` (with WPF delegating facade) and ported `ZColorWheel`, `ZCurveEditor`, `ZDominantPalette`, `ZHistogramScope`, `ZCropBox`, `ZMaskGizmoOverlay`, `ZMiniMapNavigator`, `ZWatermarkOverlay`, `ZAnnotationCanvas`, and `ZMeasurementRuler` to `ZeroUI.WinForms.Media`.
 - **Wave 4C (9 WinForms Media Controls & Strict Parity Gate)**: Ported `ZCompareViewer`, `ZFilmstripScroller`, `ZThumbnailGrid`, `ZBatchTaskQueue`, `ZExifTelemetryCard`, `ZHistoryTimeline`, `ZTokenPatternEditor`, `ZAudioWaveform`, and `ZVideoPlayer` to `ZeroUI.WinForms.Media`, achieving 100% Media control parity enforced by `ControlParityInspectionTests.MediaCluster_FullControlParity_WinFormsAndWpf`.
 
-### Wave 5 — Modular Demos, CI Benchmarks & v4.0.0 Verification
+### Wave 5 — Modular Demos, CI Benchmarks & v4.0.0 Verification (COMPLETED)
 
-- Decompose `WinformDemo/Forms/MainForm.cs` (9,201 LOC) and `WpfDemo/MainWindow.xaml{.cs}` (~5,490 LOC) into modular feature-area views.
-- Add 4 automated CI benchmark gates (grid scroll frame time, 100k sort/filter throughput, idle CPU/timer wakeups, allocation budget).
-- Complete dual-mode build verification (`UseLocalZeroPlatform=true` and `false`), whole-family lockstep packaging check across all 21 `ZeroUI.*` packages, and `CHANGELOG.md` update before any explicit `v4.0.0` tag.
+- **Wave 5A (Modular Demo Decomposition — PR #27, `c4668bf`)**: Split `WinformDemo/Forms/MainForm.cs` (`9,201 -> 1,236` LOC across 9 partials) and `WpfDemo/MainWindow.xaml.cs` (`2,800 -> 1,113` LOC across 5 partials) and cleaned 8 legacy third-party brand strings in demo comments/labels.
+- **Wave 5B (CI Regression Gates & Pack Check)**: Added `tests/ZeroUI.Core.Tests/Wave5PerformanceRegressionTests.cs` (100k sort/filter throughput, hot-path cell allocation budget `<= 64 B/cell`, 1,000 viewport scroll passes `< 100 ms`, and idle `ZeroRuntime` wakeup guard). Verified lockstep `dotnet pack` producing all **21/21** `ZeroUI.*.3.1.0.nupkg` packages (`<VersionPrefix>` remains `3.1.0` awaiting explicit release approval to bump/tag `v4.0.0`) and standalone property evaluation (`UseLocalZeroPlatform=false`).
 
 ## 4. Non-Negotiable Engineering Gates
 
