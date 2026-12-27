@@ -43,7 +43,7 @@ namespace ZeroUI.Core.Tests
             Assert.False(offline.IsBlocked);
             Assert.False(offline.UsedAiClient);
             Assert.Equal(">=500", offline.Translation.ColumnFilters["Total"]);
-            Assert.Equal("=Open", offline.Translation.ColumnFilters["Status"]);
+            Assert.Equal("Open", offline.Translation.ColumnFilters["Status"]);
             Assert.Equal("OrderId", offline.Translation.SortColumn);
             Assert.True(offline.Translation.SortDescending);
 

@@ -138,8 +138,9 @@ namespace ZeroUI.Core.AiMl
                 if (col == null) continue;
 
                 string op = m.Groups["op"].Value;
-                string val = m.Groups["qval"].Success ? m.Groups["qval"].Value : m.Groups["val"].Value;
-                string expr = op == ":" ? val.Trim() : (op + val.Trim());
+                string val = (m.Groups["qval"].Success ? m.Groups["qval"].Value : m.Groups["val"].Value).Trim();
+                bool isNumericVal = double.TryParse(val, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out _);
+                string expr = (op == ":" || (op == "=" && !isNumericVal)) ? val : (op + val);
                 translation.ColumnFilters[GetColumnKey(col)] = expr;
             }
 

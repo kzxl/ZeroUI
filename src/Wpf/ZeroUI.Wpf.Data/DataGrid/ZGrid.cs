@@ -88,6 +88,7 @@ public ObservableCollection<GridBand> Bands => _bands;
         private readonly ObservableCollection<GroupSummaryItem> _groupSummaries = new ObservableCollection<GroupSummaryItem>();
         private readonly ObservableCollection<ConditionalFormattingRule> _conditionalRules = new ObservableCollection<ConditionalFormattingRule>();
         private readonly Dictionary<int, HashSet<string>> _columnDistinctFilters = new Dictionary<int, HashSet<string>>();
+        private readonly Dictionary<int, string> _columnTextFilters = new Dictionary<int, string>();
         private readonly Dictionary<int, Rect> _columnFilterButtonBounds = new Dictionary<int, Rect>();
         private int _pendingFilterColumn = -1;
 
