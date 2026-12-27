@@ -107,7 +107,7 @@ Executed as 3 parallel disjoint worktrees:
 See [`docs/architecture/ai-extensions-blueprint.md`](ai-extensions-blueprint.md) for the complete 3-layer design:
 - **Wave 3.5A (Core Foundation & Inspector MVP — COMPLETED, PR #16, `9a12c89`)**: Added pure-BCL `IZeroAiClient`, `ZeroAiGuardrailPipeline`, `ZeroAiControlModels`, WinForms & WPF `ZAgentRunInspector` controls, and `Wave35AiCoreFoundationTests` / `Wave35AiControlsDesktopTests`.
 - **Wave 3.5B (Enterprise Behaviors & Diff Review — COMPLETED)**: Added pure-BCL `SmartSearchEngine` & `SmartPasteEngine` (PR #20, `3fc11c2`), WPF `ZGrid` expression filter parity, and WinForms/WPF `ZSmartSearchBehavior`, `ZSmartPasteBehavior` (with atomic undo), and `ZAiDiffReviewOverlay`.
-- **Wave 3.5C (Document, Media & Industrial AI)**: `ZAiWritingBehavior`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, `ZPromptStudio`, `ZVoiceInputButton`.
+- **Wave 3.5C (Document, Media & Industrial AI — COMPLETED)**: Added pure-BCL `AiWritingEngine`, `AiPromptTemplateEngine`, `ScadaCopilotEngine`, and `AiCommandIntentEngine` (PR #22, `b0b243b`) plus WinForms & WPF parity controls `ZAiWritingBehavior`, `ZVoiceInputButton`, `ZAiOcrCapturePanel`, `ZScadaCopilotStrip`, `ZAiCommandPalette`, and `ZPromptStudio`.
 
 ### Wave 3.6 — Final API Hygiene, Cluster Realignment & Repo Normalization (COMPLETED)
 

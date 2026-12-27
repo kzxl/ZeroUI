@@ -8,6 +8,10 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Document, Media, Command & Industrial AI Controls (Wave 3.5C — PR #22 + Wave 3.5C-UI)
+- **Core Engines (PR #22, `b0b243b`)**: Added pure-BCL `AiWritingEngine`, `AiPromptTemplateEngine`, `ScadaCopilotEngine`, and `AiCommandIntentEngine` in `ZeroUI.Core.AiMl` with guardrail integration, deterministic offline fallbacks, alarm flood clustering, SOP hint matching, and destructive-command confirmation detection.
+- **WinForms & WPF Parity Controls**: Added `ZAiWritingBehavior`, `ZVoiceInputButton` (`ZeroUI.*.Editors`), `ZAiOcrCapturePanel` (`ZeroUI.*.Media`), `ZScadaCopilotStrip` (`ZeroUI.*.Industrial`), `ZAiCommandPalette` (`ZeroUI.*.Overlays`), and `ZPromptStudio` (`ZeroUI.*.Documents`). Added `Wave35cAiEnginesTests` and `Wave35cAiControlsDesktopTests`.
+
 ### AI Behaviors & Diff Review Overlay (Wave 3.5B — PR #20 + Wave 3.5B-UI)
 - **Core Engines (PR #20, `3fc11c2`)**: Added pure-BCL `SmartSearchEngine` and `SmartPasteEngine` in `ZeroUI.Core.AiMl` with optional `IZeroAiClient` + `ZeroAiGuardrailPipeline` integration, deterministic offline parsing, and `ToDiffItems` conversion.
 - **WPF `ZGrid` Expression Filters**: Added `ColumnFilters`, `SetColumnFilter`, `ClearColumnFilter`, and `ClearAllColumnFilters` to WPF `ZGrid` backed by Core `GridFilterEngine` alongside existing distinct-value filters.
