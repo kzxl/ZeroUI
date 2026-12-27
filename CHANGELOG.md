@@ -8,6 +8,11 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Modular Demos, CI Benchmarks & Pre-Release Verification (Wave 5 — PR #27 + Wave 5B)
+- **Modular Demo Decomposition (PR #27, `c4668bf`)**: Decomposed `demo/WinformDemo/Forms/MainForm.cs` (`9,201 -> 1,236` LOC, 9 partials) and `demo/WpfDemo/MainWindow.xaml.cs` (`2,800 -> 1,113` LOC, 5 partials); scrubbed 8 legacy third-party brand strings from demo comments/labels.
+- **CI Performance Regression Gates**: Added `tests/ZeroUI.Core.Tests/Wave5PerformanceRegressionTests.cs` covering 100k row filter+sort throughput (`< 2,500 ms`), hot-path cell read allocation budget (`<= 64 B/cell`), 1,000 viewport scroll computations (`< 100 ms`), and idle `ZeroRuntime` wakeup guard.
+- **Packaging & Dual-Mode Check**: Verified `dotnet pack ZeroUI.slnx -c Release --no-restore` generates all **21/21** `ZeroUI.*.3.1.0.nupkg` packages cleanly with `<VersionPrefix>` held at `3.1.0` (awaiting explicit approval to bump/tag `v4.0.0`) and confirmed standalone `UseLocalZeroPlatform=false` MSBuild evaluation.
+
 ### Full WinForms & WPF Parity (Wave 4 — PR #24, #25 + Wave 4C)
 - **WPF `ZGrid` Parity (PR #24, `15411ac`)**: Added 11 modular partial files (`SuspendUpdate`, `Layout` via Core `GridLayoutSerializer`, `FindPanel`, `FilterPanel`, `Unbound`, `FormatRules`, `CustomDraw`, `NewItemRow`, `RowPreview`, `EditForm`, `Export` CSV + `PdfSimpleWriter` PDF) with zero-alloc render guards and `WpfGridWave4ParityTests`.
 - **Shared `CurveMath` & First 10 WinForms Media Controls (PR #25, `8fb0ee4`)**: Extracted Fritsch-Carlson `CurveMath` to `ZeroUI.Core.Media` and ported `ZColorWheel`, `ZCurveEditor`, `ZDominantPalette`, `ZHistogramScope`, `ZCropBox`, `ZMaskGizmoOverlay`, `ZMiniMapNavigator`, `ZWatermarkOverlay`, `ZAnnotationCanvas`, and `ZMeasurementRuler` to `ZeroUI.WinForms.Media`.
