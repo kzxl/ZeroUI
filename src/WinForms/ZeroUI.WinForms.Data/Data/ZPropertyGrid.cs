@@ -26,7 +26,7 @@ namespace ZeroUI.WinForms.Data
     {
         private readonly PropertyModel _model = new PropertyModel();
         private readonly Panel _searchPanel;
-        private readonly TextBox _searchBox;
+        private readonly ZTextBox _searchBox;
         private readonly Panel _scrollContainer;
         private readonly Panel _descPanel;
         private readonly Label _lblDescTitle;
@@ -65,12 +65,12 @@ namespace ZeroUI.WinForms.Data
 
             // 1. Search Panel Header
             _searchPanel = new Panel { Dock = DockStyle.Top, Height = 38, Padding = new Padding(6) };
-            _searchBox = new TextBox
+            _searchBox = new ZTextBox
             {
                 Dock = DockStyle.Fill,
-                Font = new Font("Segoe UI", 9f),
-                BackColor = ZeroTheme.Colors.Surface,
-                ForeColor = ZeroTheme.Colors.TextPrimary
+                TabStop = false, // the inner text box is the tab stop
+                Placeholder = "Search properties...",
+                Font = new Font("Segoe UI", 9f)
             };
             _searchBox.TextChanged += (s, e) =>
             {
@@ -129,9 +129,28 @@ namespace ZeroUI.WinForms.Data
             ZeroTheme.ThemeChanged += OnThemeChanged;
         }
 
+        /// <summary>
+        /// Removes the current rows and disposes them so their theme subscriptions are released.
+        /// Disposal is posted because a rebuild can be triggered from an event of one of the removed controls.
+        /// </summary>
+        private void ClearRows()
+        {
+            var rows = new Control[_scrollContainer.Controls.Count];
+            _scrollContainer.Controls.CopyTo(rows, 0);
+            _scrollContainer.Controls.Clear();
+            if (rows.Length == 0) return;
+
+            Action dispose = () =>
+            {
+                foreach (var row in rows) row.Dispose();
+            };
+            if (IsHandleCreated) BeginInvoke(dispose);
+            else dispose();
+        }
+
         public void RebuildPropertyTree()
         {
-            _scrollContainer.Controls.Clear();
+            ClearRows();
             int curY = 4;
 
             foreach (var cat in _model.Categories)
@@ -200,9 +219,10 @@ namespace ZeroUI.WinForms.Data
 
                     if (item.EditorType == PropertyEditorType.Boolean)
                     {
-                        var chk = new CheckBox
+                        var chk = new ZCheckBox
                         {
-                            Location = new Point(editorX + 4, (itemRow.Height - 20) / 2),
+                            Location = new Point(editorX + 2, (itemRow.Height - 22) / 2),
+                            Size = new Size(22, 22),
                             Checked = (bool)(item.Value ?? false),
                             Enabled = !item.IsReadOnly
                         };
@@ -211,15 +231,16 @@ namespace ZeroUI.WinForms.Data
                     }
                     else if (item.EditorType == PropertyEditorType.Dropdown && item.Choices != null)
                     {
-                        var cbo = new ComboBox
+                        var cbo = new ZComboBox
                         {
                             Location = new Point(editorX, (itemRow.Height - 24) / 2),
-                            Width = editorW,
-                            DropDownStyle = ComboBoxStyle.DropDownList,
+                            Size = new Size(editorW, 24),
+                            ItemHeight = 26,
+                            Placeholder = string.Empty,
                             Font = new Font("Segoe UI", 8.5f),
                             Enabled = !item.IsReadOnly
                         };
-                        cbo.Items.AddRange(item.Choices);
+                        cbo.SetItems(item.Choices);
                         cbo.SelectedItem = item.Value?.ToString();
                         cbo.SelectedIndexChanged += (s, e) => item.Value = cbo.SelectedItem;
                         itemRow.Controls.Add(cbo);
@@ -261,8 +282,6 @@ namespace ZeroUI.WinForms.Data
     private void OnThemeChanged(object sender, EventArgs e)
     {
                 BackColor = ZeroTheme.Colors.Surface;
-                _searchBox.BackColor = ZeroTheme.Colors.Surface;
-                _searchBox.ForeColor = ZeroTheme.Colors.TextPrimary;
                 _descPanel.BackColor = ZeroTheme.Colors.HeaderBackground;
                 _lblDescTitle.ForeColor = ZeroTheme.Colors.TextPrimary;
                 _lblDescBody.ForeColor = ZeroTheme.Colors.TextSecondary;

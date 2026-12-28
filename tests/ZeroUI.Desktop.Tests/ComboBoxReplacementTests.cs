@@ -187,6 +187,30 @@ namespace ZeroUI.Desktop.Tests
         }
 
         [Fact]
+        public void ZPropertyGrid_EnumProperty_UsesZComboBoxAndWritesBack()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var target = new ChoiceTarget();
+                var grid = new ZPropertyGrid { Dock = DockStyle.Fill, SelectedObject = target };
+                using var form = Host(grid);
+                grid.RebuildPropertyTree();
+                Application.DoEvents();
+
+                Assert.DoesNotContain(Descendants(grid), c => c is ComboBox);
+                var combo = Descendants(grid).OfType<ZComboBox>().Single();
+                Assert.Equal("Tuesday", combo.SelectedItem?.ToString());
+
+                combo.SelectedIndex = combo.Items.Select(i => i.ToString()).ToList().IndexOf("Friday");
+                Assert.Equal(DayOfWeek.Friday, target.Day);
+
+                grid.RebuildPropertyTree();
+                Application.DoEvents();
+                Assert.True(combo.IsDisposed);
+            });
+        }
+
+        [Fact]
         public void ZMruEdit_SelectingHistoryEntry_UpdatesValue()
         {
             StaTestRunner.Run(() =>
@@ -239,6 +263,33 @@ namespace ZeroUI.Desktop.Tests
                 combo.EditValue = "OK";
                 Assert.Equal(1, changes);
                 Assert.Equal(0, combo.SelectedIndex);
+            });
+        }
+
+        [Fact]
+        public void EmbeddedTextInputs_UseThemedBackgroundOnDarkSkin()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var original = ZeroSkinManager.CurrentSkin;
+                try
+                {
+                    ZeroSkinManager.ApplySkin(ZeroSkinDefaults.ObsidianDark);
+                    using var form = Host(new ZCronEditor());
+                    form.Controls.Add(new ZFilterControl());
+                    form.Controls.Add(new ZPropertyGrid { SelectedObject = new ChoiceTarget() });
+                    form.Controls.Add(new ZTextBox { Text = "Sample" });
+                    Application.DoEvents();
+
+                    var boxes = Descendants(form).OfType<TextBox>().ToList();
+                    Assert.True(boxes.Count >= 9);
+                    Assert.All(boxes, b => Assert.True(b.BackColor.GetBrightness() < 0.4f, $"{b.Parent?.GetType().Name}: {b.BackColor}"));
+                    Assert.DoesNotContain(Descendants(form), c => c is CheckBox);
+                }
+                finally
+                {
+                    ZeroSkinManager.ApplySkin(original);
+                }
             });
         }
 
