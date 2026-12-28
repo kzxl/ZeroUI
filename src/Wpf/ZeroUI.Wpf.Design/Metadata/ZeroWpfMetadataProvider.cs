@@ -2,11 +2,18 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using ZeroUI.Wpf.Charts;
+using ZeroUI.Wpf.Data;
 using ZeroUI.Wpf.DataGrid;
+using ZeroUI.Wpf.Docking;
+using ZeroUI.Wpf.Documents;
 using ZeroUI.Wpf.Editors;
 using ZeroUI.Wpf.Industrial;
 using ZeroUI.Wpf.Layout;
 using ZeroUI.Wpf.Media;
+using ZeroUI.Wpf.Overlays;
+using ZeroUI.Wpf.PivotGrid;
+using ZeroUI.Wpf.Ribbon;
+using ZeroUI.Wpf.TreeList;
 
 namespace ZeroUI.Wpf.Design.Metadata
 {
@@ -62,6 +69,30 @@ namespace ZeroUI.Wpf.Design.Metadata
                 // 7. Layout & Containers Metadata
                 RegisterAttribute(typeof(ZFlowLayout), new CategoryAttribute("ZeroUI - Layout"));
                 RegisterAttribute(typeof(ZCollapsibleToolCard), new CategoryAttribute("ZeroUI - Layout"));
+                RegisterAttribute(typeof(ZLayoutControl), new CategoryAttribute("ZeroUI - Layout"));
+                RegisterAttribute(typeof(ZLayoutControl), new DescriptionAttribute("Enterprise form layout builder with collapsible groups and JSON persistence"));
+                RegisterAttribute(typeof(ZDockManager), new CategoryAttribute("ZeroUI - Layout"));
+                RegisterAttribute(typeof(ZDocumentHost), new CategoryAttribute("ZeroUI - Layout"));
+
+                // 8. Shell & Navigation Metadata
+                RegisterAttribute(typeof(ZRibbon), new CategoryAttribute("ZeroUI - Navigation"));
+                RegisterAttribute(typeof(ZRibbon), new DescriptionAttribute("Enterprise Ribbon bar with Quick Access Toolbar, Backstage, and merging"));
+                RegisterAttribute(typeof(ZRibbonStatusBar), new CategoryAttribute("ZeroUI - Navigation"));
+
+                // 9. Data, Scheduling & Vertical Grid Metadata
+                RegisterAttribute(typeof(ZTreeList), new CategoryAttribute("ZeroUI - Data"));
+                RegisterAttribute(typeof(ZPivotGrid), new CategoryAttribute("ZeroUI - Data"));
+                RegisterAttribute(typeof(ZScheduler), new CategoryAttribute("ZeroUI - Data"));
+                RegisterAttribute(typeof(ZVGrid), new CategoryAttribute("ZeroUI - Data"));
+                RegisterAttribute(typeof(ZCardView), new CategoryAttribute("ZeroUI - Data"));
+                RegisterAttribute(typeof(ZMasterDetail), new CategoryAttribute("ZeroUI - Data"));
+
+                // 10. Editors, Documents & Overlays Metadata
+                RegisterAttribute(typeof(ZCalcEdit), new CategoryAttribute("ZeroUI - Editors"));
+                RegisterAttribute(typeof(ZGridLookupEdit), new CategoryAttribute("ZeroUI - Editors"));
+                RegisterAttribute(typeof(ZTreeListLookUpEdit), new CategoryAttribute("ZeroUI - Editors"));
+                RegisterAttribute(typeof(ZRichTextViewer), new CategoryAttribute("ZeroUI - Documents"));
+                RegisterAttribute(typeof(ZPopover), new CategoryAttribute("ZeroUI - Overlays"));
 
                 _isRegistered = true;
             }

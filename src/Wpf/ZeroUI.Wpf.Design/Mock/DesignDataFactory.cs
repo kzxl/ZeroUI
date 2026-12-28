@@ -60,6 +60,29 @@ namespace ZeroUI.Wpf.Design.Mock
             return new DesignTelemetrySource(arr);
         }
 
+        /// <summary>
+        /// Creates sample scheduler appointments for design-time preview.
+        /// </summary>
+        public static List<ZeroUI.Core.Editors.SchedulerEvent> CreateSampleSchedulerEvents()
+        {
+            var today = DateTime.Today;
+            return new List<ZeroUI.Core.Editors.SchedulerEvent>
+            {
+                new ZeroUI.Core.Editors.SchedulerEvent { Subject = "Line 1 Calibration", Start = today.AddHours(9), End = today.AddHours(10), ResourceId = "R1" },
+                new ZeroUI.Core.Editors.SchedulerEvent { Subject = "Shift Handover", Start = today.AddHours(14), End = today.AddHours(14.5), ResourceId = "R2" },
+                new ZeroUI.Core.Editors.SchedulerEvent { Subject = "Preventive Maintenance", Start = today.AddDays(1).AddHours(8), End = today.AddDays(1).AddHours(11), ResourceId = "R1" }
+            };
+        }
+
+        /// <summary>
+        /// Creates sample multi-record items for vertical grid (<c>ZVGrid</c>) preview.
+        /// </summary>
+        public static List<DesignTelemetryRecord> CreateSampleVerticalGridRecords()
+        {
+            var list = CreateSampleTelemetryData(3);
+            return new List<DesignTelemetryRecord>(list);
+        }
+
         public sealed class DesignTelemetrySource : IZeroVirtualSource
         {
             private readonly DesignTelemetryRecord[] _records;

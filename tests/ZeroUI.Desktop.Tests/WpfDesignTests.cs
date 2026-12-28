@@ -66,6 +66,19 @@ namespace ZeroUI.Desktop.Tests
             var flowCat = TypeDescriptor.GetAttributes(typeof(ZFlowLayout)).OfType<CategoryAttribute>().FirstOrDefault();
             Assert.NotNull(flowCat);
             Assert.Equal("ZeroUI - Layout", flowCat.Category);
+
+            // Wave 7 & 8 registrations
+            Assert.Equal("ZeroUI - Navigation", TypeDescriptor.GetAttributes(typeof(ZeroUI.Wpf.Ribbon.ZRibbon)).OfType<CategoryAttribute>().FirstOrDefault()?.Category);
+            Assert.Equal("ZeroUI - Layout", TypeDescriptor.GetAttributes(typeof(ZLayoutControl)).OfType<CategoryAttribute>().FirstOrDefault()?.Category);
+            Assert.Equal("ZeroUI - Data", TypeDescriptor.GetAttributes(typeof(ZeroUI.Wpf.Data.ZScheduler)).OfType<CategoryAttribute>().FirstOrDefault()?.Category);
+            Assert.Equal("ZeroUI - Data", TypeDescriptor.GetAttributes(typeof(ZeroUI.Wpf.Data.ZVGrid)).OfType<CategoryAttribute>().FirstOrDefault()?.Category);
+        }
+
+        [Fact]
+        public void DesignDataFactory_GeneratesSchedulerAndVerticalGridSamples()
+        {
+            Assert.NotEmpty(DesignDataFactory.CreateSampleSchedulerEvents());
+            Assert.Equal(3, DesignDataFactory.CreateSampleVerticalGridRecords().Count);
         }
 
         [Fact]

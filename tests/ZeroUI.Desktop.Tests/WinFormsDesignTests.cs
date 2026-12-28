@@ -420,5 +420,40 @@ namespace ZeroUI.Desktop.Tests
                 Assert.Equal(System.Drawing.Color.FromArgb(37, 99, 235), dlg.SelectedColor);
             });
         }
+
+        [Fact]
+        public void Wave8_NewWinFormsActionLists_OperatePropertiesCorrectly()
+        {
+            StaTestRunner.Run(() =>
+            {
+                using var ribbon = new ZeroUI.WinForms.Ribbon.ZRibbon();
+                var rList = new ZeroUI.WinForms.Design.Common.ZRibbonActionList(ribbon);
+                rList.ShowApplicationButton = true;
+                rList.ShowQuickAccessToolbar = true;
+                Assert.True(ribbon.ShowApplicationButton);
+                Assert.True(ribbon.ShowQuickAccessToolbar);
+                Assert.NotEmpty(rList.GetSortedActionItems());
+
+                using var dm = new ZeroUI.WinForms.Docking.ZDockManager();
+                var dmList = new ZeroUI.WinForms.Design.Common.ZDockManagerActionList(dm);
+                dmList.Dock = DockStyle.Fill;
+                Assert.Equal(DockStyle.Fill, dm.Dock);
+
+                using var lc = new ZLayoutControl();
+                var lcList = new ZeroUI.WinForms.Design.Common.ZLayoutControlActionList(lc);
+                lcList.DefaultLabelWidth = 150;
+                Assert.Equal(150, lc.DefaultLabelWidth);
+
+                using var sched = new ZeroUI.WinForms.Data.ZScheduler();
+                var sList = new ZSchedulerActionList(sched);
+                sList.GroupByResource = true;
+                Assert.True(sched.GroupByResource);
+
+                using var vgrid = new ZeroUI.WinForms.Data.ZVGrid();
+                var vList = new ZVGridActionList(vgrid);
+                vList.RecordWidth = 220;
+                Assert.Equal(220, vgrid.RecordWidth);
+            });
+        }
     }
 }

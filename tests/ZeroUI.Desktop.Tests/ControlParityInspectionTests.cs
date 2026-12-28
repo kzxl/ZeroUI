@@ -214,5 +214,40 @@ namespace ZeroUI.Desktop.Tests
             }
             Assert.True(offenders.Count == 0, "Stub controls marked EditorBrowsable.Never still visible in Toolbox: " + string.Join(", ", offenders));
         }
+
+        [Fact]
+        public void Wave7And8_EnterpriseShellAndDataControls_ExistOnBothFrameworks()
+        {
+            var required = new[]
+            {
+                "ZLayoutControl",
+                "ZRibbon",
+                "ZRibbonStatusBar",
+                "ZDocumentHost",
+                "ZDockManager",
+                "ZTreeList",
+                "ZScheduler",
+                "ZPivotGrid",
+                "ZVGrid"
+            };
+
+            var wfNames = GetWinFormsClusterAssemblies()
+                .SelectMany(a => a.GetExportedTypes())
+                .Where(t => t.IsClass && !t.IsAbstract)
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            var wpfNames = GetWpfClusterAssemblies()
+                .SelectMany(a => a.GetExportedTypes())
+                .Where(t => t.IsClass && !t.IsAbstract)
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            foreach (string name in required)
+            {
+                Assert.Contains(name, wfNames);
+                Assert.Contains(name, wpfNames);
+            }
+        }
     }
 }
