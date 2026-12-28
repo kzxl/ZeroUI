@@ -16,8 +16,9 @@ namespace ZeroUI.Wpf.TreeList
     /// Ultra-fast single-visual hierarchical TreeList / TreeGrid control with direct DrawingContext rendering.
     /// Provides 0-allocation tree virtualization, expand/collapse toggles, branch guide lines, and multi-column display.
     /// </summary>
-    public class ZTreeList : FrameworkElement
+    public partial class ZTreeList : FrameworkElement
     {
+        private readonly VisualCollection _visualChildren;
         private TreeModel _model = new TreeModel();
         private readonly ObservableCollection<ZeroColumn> _columns = new ObservableCollection<ZeroColumn>();
 
@@ -123,10 +124,21 @@ namespace ZeroUI.Wpf.TreeList
         {
             ClipToBounds = true;
             Focusable = true;
+            _visualChildren = new VisualCollection(this);
             _columns.CollectionChanged += OnColumnsChanged;
             _model.ModelChanged += OnModelChanged;
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
+            InitInPlaceEditor();
+        }
+
+        protected override int VisualChildrenCount => _visualChildren.Count;
+        protected override Visual GetVisualChild(int index) => _visualChildren[index];
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            ArrangeInPlaceEditor();
+            return base.ArrangeOverride(finalSize);
         }
 
         private void OnModelChanged(object? sender, EventArgs e)
@@ -154,7 +166,8 @@ namespace ZeroUI.Wpf.TreeList
 
             var dpi = VisualTreeHelper.GetDpi(this);
             int topOffset = _showHeaders ? _headerHeight : 0;
-            double visibleH = Math.Max(0, height - topOffset);
+            double footerH = _showFooter ? _footerHeight : 0;
+            double visibleH = Math.Max(0, height - topOffset - footerH);
             int totalRows = _model.VisibleNodeCount;
 
             // Background Card
@@ -295,6 +308,8 @@ namespace ZeroUI.Wpf.TreeList
                 double thumbY = topOffset + (_scrollY / maxScroll) * (trackH - thumbH);
                 dc.DrawRectangle(ZeroWpfTheme.ScrollThumb, null, new Rect(width - ScrollBarWidth - 2, thumbY, ScrollBarWidth, thumbH));
             }
+
+            RenderFooter(dc, width, height, dpi);
         }
 
         protected override void OnMouseDown(MouseButtonEventArgs e)
@@ -333,6 +348,11 @@ namespace ZeroUI.Wpf.TreeList
 
                 // Row selection
                 SelectedIndex = rowIndex;
+                if (e.ClickCount == 2 && _allowInPlaceEditing)
+                {
+                    int col = HitTestTreeColumn(pt.X);
+                    if (col >= 0) ShowEditor(node, col);
+                }
             }
         }
 
@@ -408,7 +428,4 @@ namespace ZeroUI.Wpf.TreeList
         ZeroWpfTheme.ThemeChanged -= OnThemeChanged;
     }
 }
-
-    #region Backward Compatibility Shims (5-Release Deprecation Policy)
-#endregion
 }
