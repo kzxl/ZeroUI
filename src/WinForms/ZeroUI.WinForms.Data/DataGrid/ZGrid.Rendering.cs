@@ -412,17 +412,31 @@ namespace ZeroUI.WinForms.DataGrid
                                         _dibSection.FillRectangle(barX, barY, barMaxW, barH, _altRowBgColor);
                                         if (barFillW > 0)
                                         {
-                                            _dibSection.FillRectangle(barX, barY, barFillW, barH, _pinnedBorderColor);
+                                            uint barColor = cellBuffer.DataBarColor != 0 ? cellBuffer.DataBarColor : _pinnedBorderColor;
+                                            _dibSection.FillRectangle(barX, barY, barFillW, barH, barColor);
+                                        }
+                                        if (cellBuffer.HasIcon)
+                                        {
+                                            int iconSz = 10;
+                                            DrawFormatRuleIcon(unpinnedX + 4, cellTop + (bandCellH - iconSz) / 2, iconSz, cellBuffer.IconSetStyle, cellBuffer.IconIndex);
                                         }
                                         if (!cellBuffer.Text.IsEmpty)
                                         {
-                                            RECT textRect = new RECT(unpinnedX + 4, cellTop, unpinnedX + colW - 4, cellTop + bandCellH);
+                                            int iconPad = cellBuffer.HasIcon ? (cellBuffer.IconSetStyle == FormatIconSetStyle.RatingStars ? 22 : 16) : 0;
+                                            RECT textRect = new RECT(unpinnedX + 4 + iconPad, cellTop, unpinnedX + colW - 4, cellTop + bandCellH);
                                             _dibSection.DrawText(cellBuffer.Text, ref textRect, cellBuffer.TextColor, cellBuffer.Alignment, textHeight);
                                         }
                                     }
                                     else
                                     {
-                                        RECT textRect = new RECT(unpinnedX + 4, cellTop, unpinnedX + colW - 4, cellTop + bandCellH);
+                                        int iconPad = 0;
+                                        if (cellBuffer.HasIcon)
+                                        {
+                                            int iconSz = 10;
+                                            DrawFormatRuleIcon(unpinnedX + 4, cellTop + (bandCellH - iconSz) / 2, iconSz, cellBuffer.IconSetStyle, cellBuffer.IconIndex);
+                                            iconPad = cellBuffer.IconSetStyle == FormatIconSetStyle.RatingStars ? 22 : 16;
+                                        }
+                                        RECT textRect = new RECT(unpinnedX + 4 + iconPad, cellTop, unpinnedX + colW - 4, cellTop + bandCellH);
                                         _dibSection.DrawText(cellBuffer.Text, ref textRect, cellBuffer.TextColor, cellBuffer.Alignment, textHeight);
                                     }
                                 }
@@ -537,17 +551,31 @@ namespace ZeroUI.WinForms.DataGrid
                                     _dibSection.FillRectangle(barX, barY, barMaxW, barH, _altRowBgColor);
                                     if (barFillW > 0)
                                     {
-                                        _dibSection.FillRectangle(barX, barY, barFillW, barH, _pinnedBorderColor);
+                                        uint barColor = cellBuffer.DataBarColor != 0 ? cellBuffer.DataBarColor : _pinnedBorderColor;
+                                        _dibSection.FillRectangle(barX, barY, barFillW, barH, barColor);
+                                    }
+                                    if (cellBuffer.HasIcon)
+                                    {
+                                        int iconSz = 10;
+                                        DrawFormatRuleIcon(pinnedX + 4, pinCellTop + (pinBandH - iconSz) / 2, iconSz, cellBuffer.IconSetStyle, cellBuffer.IconIndex);
                                     }
                                     if (!cellBuffer.Text.IsEmpty)
                                     {
-                                        RECT textRect = new RECT(pinnedX + 4, pinCellTop, pinnedX + colW - 4, pinCellTop + pinBandH);
+                                        int iconPad = cellBuffer.HasIcon ? (cellBuffer.IconSetStyle == FormatIconSetStyle.RatingStars ? 22 : 16) : 0;
+                                        RECT textRect = new RECT(pinnedX + 4 + iconPad, pinCellTop, pinnedX + colW - 4, pinCellTop + pinBandH);
                                         _dibSection.DrawText(cellBuffer.Text, ref textRect, cellBuffer.TextColor, cellBuffer.Alignment, textHeight);
                                     }
                                 }
                                 else
                                 {
-                                    RECT textRect = new RECT(pinnedX + 4, pinCellTop, pinnedX + colW - 4, pinCellTop + pinBandH);
+                                    int iconPad = 0;
+                                    if (cellBuffer.HasIcon)
+                                    {
+                                        int iconSz = 10;
+                                        DrawFormatRuleIcon(pinnedX + 4, pinCellTop + (pinBandH - iconSz) / 2, iconSz, cellBuffer.IconSetStyle, cellBuffer.IconIndex);
+                                        iconPad = cellBuffer.IconSetStyle == FormatIconSetStyle.RatingStars ? 22 : 16;
+                                    }
+                                    RECT textRect = new RECT(pinnedX + 4 + iconPad, pinCellTop, pinnedX + colW - 4, pinCellTop + pinBandH);
                                     _dibSection.DrawText(cellBuffer.Text, ref textRect, cellBuffer.TextColor, cellBuffer.Alignment, textHeight);
                                 }
                             }

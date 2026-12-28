@@ -20,7 +20,25 @@ namespace ZeroUI.Core.Data
         LessThan,
         LessThanOrEqual,
         Between,
-        Contains
+        Contains,
+        NotContains,
+        StartsWith,
+        EndsWith,
+        TextEqual,
+        TextNotEqual,
+        TopN,
+        BottomN,
+        AboveAverage,
+        BelowAverage
+    }
+
+    public enum FormatIconSetStyle
+    {
+        None = 0,
+        TrafficLights3 = 1,
+        Arrows3 = 2,
+        Flags3 = 3,
+        RatingStars = 4
     }
 
     /// <summary>
@@ -38,6 +56,10 @@ namespace ZeroUI.Core.Data
 
         public uint BackColor { get; set; }
         public uint TextColor { get; set; }
+        public bool IsBold { get; set; }
+        public uint DataBarColor { get; set; }
+        public FormatIconSetStyle IconSetStyle { get; set; } = FormatIconSetStyle.None;
+        public int TopBottomCount { get; set; } = 10;
 
         public double MinScaleValue { get; set; }
         public double MaxScaleValue { get; set; }
@@ -131,26 +153,121 @@ namespace ZeroUI.Core.Data
             appliedBackColor = 0;
             appliedTextColor = 0;
 
-            if (RuleType == ConditionalRuleType.Highlight && Operator == ConditionOperator.Contains && !string.IsNullOrEmpty(TextPattern))
-            {
+            if (RuleType != ConditionalRuleType.Highlight || string.IsNullOrEmpty(TextPattern))
+                return false;
+
+            bool match = false;
 #if NET8_0_OR_GREATER
-                if (text.Contains(TextPattern.AsSpan(), StringComparison.OrdinalIgnoreCase))
-                {
-                    appliedBackColor = BackColor;
-                    appliedTextColor = TextColor;
-                    return true;
-                }
+            ReadOnlySpan<char> pattern = TextPattern.AsSpan();
+            switch (Operator)
+            {
+                case ConditionOperator.Contains:
+                    match = text.Contains(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.NotContains:
+                    match = !text.Contains(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.StartsWith:
+                    match = text.StartsWith(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.EndsWith:
+                    match = text.EndsWith(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.TextEqual:
+                    match = text.Equals(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.TextNotEqual:
+                    match = !text.Equals(pattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+            }
 #else
-                if (text.ToString().IndexOf(TextPattern, StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    appliedBackColor = BackColor;
-                    appliedTextColor = TextColor;
-                    return true;
-                }
+            string str = text.ToString();
+            switch (Operator)
+            {
+                case ConditionOperator.Contains:
+                    match = str.IndexOf(TextPattern, StringComparison.OrdinalIgnoreCase) >= 0;
+                    break;
+                case ConditionOperator.NotContains:
+                    match = str.IndexOf(TextPattern, StringComparison.OrdinalIgnoreCase) < 0;
+                    break;
+                case ConditionOperator.StartsWith:
+                    match = str.StartsWith(TextPattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.EndsWith:
+                    match = str.EndsWith(TextPattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.TextEqual:
+                    match = string.Equals(str, TextPattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+                case ConditionOperator.TextNotEqual:
+                    match = !string.Equals(str, TextPattern, StringComparison.OrdinalIgnoreCase);
+                    break;
+            }
 #endif
+            if (match)
+            {
+                appliedBackColor = BackColor;
+                appliedTextColor = TextColor;
+                return true;
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Evaluates an icon index for <see cref="ConditionalRuleType.IconSet"/> rules.
+        /// Returns -1 when no icon applies, 0..2 for 3-state sets, or 0..4 for 5-state rating stars.
+        /// </summary>
+        public int EvaluateIconIndex(double cellValue)
+        {
+            if (RuleType != ConditionalRuleType.IconSet || IconSetStyle == FormatIconSetStyle.None)
+                return -1;
+            if (MaxScaleValue <= MinScaleValue)
+                return -1;
+
+            double ratio = (cellValue - MinScaleValue) / (MaxScaleValue - MinScaleValue);
+            if (ratio < 0.0) ratio = 0.0;
+            if (ratio > 1.0) ratio = 1.0;
+
+            if (IconSetStyle == FormatIconSetStyle.RatingStars)
+            {
+                int starIndex = (int)Math.Floor(ratio * 5.0);
+                return starIndex > 4 ? 4 : starIndex;
+            }
+
+            if (ratio < 1.0 / 3.0) return 0;
+            if (ratio < 2.0 / 3.0) return 1;
+            return 2;
+        }
+
+        public static bool IsTextOperator(ConditionOperator op)
+        {
+            switch (op)
+            {
+                case ConditionOperator.Contains:
+                case ConditionOperator.NotContains:
+                case ConditionOperator.StartsWith:
+                case ConditionOperator.EndsWith:
+                case ConditionOperator.TextEqual:
+                case ConditionOperator.TextNotEqual:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        public static bool IsStatisticalOperator(ConditionOperator op)
+        {
+            switch (op)
+            {
+                case ConditionOperator.TopN:
+                case ConditionOperator.BottomN:
+                case ConditionOperator.AboveAverage:
+                case ConditionOperator.BelowAverage:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         private static uint InterpolateColor(uint colorA, uint colorB, double factor)

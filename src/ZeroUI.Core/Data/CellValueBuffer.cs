@@ -15,6 +15,10 @@ namespace ZeroUI.Core.Data
         public bool HasCustomBackground;
         public bool IsBold;
         public float DataBarPercent; // -1.0f to 1.0f (-1 = no data bar, >= 0 = data bar fill percentage)
+        public uint DataBarColor;    // 0x00BBGGRR (0 = use theme default)
+        public bool HasIcon;
+        public int IconIndex;
+        public FormatIconSetStyle IconSetStyle;
         public ReadOnlySpan<float> SparklineValues; // in-cell micro-trend series
 
         public CellValueBuffer(ReadOnlySpan<char> initialText)
@@ -26,6 +30,10 @@ namespace ZeroUI.Core.Data
             HasCustomBackground = false;
             IsBold = false;
             DataBarPercent = -1.0f;
+            DataBarColor = 0;
+            HasIcon = false;
+            IconIndex = -1;
+            IconSetStyle = FormatIconSetStyle.None;
             SparklineValues = ReadOnlySpan<float>.Empty;
         }
 
@@ -38,6 +46,10 @@ namespace ZeroUI.Core.Data
             HasCustomBackground = false;
             IsBold = false;
             DataBarPercent = -1.0f;
+            DataBarColor = 0;
+            HasIcon = false;
+            IconIndex = -1;
+            IconSetStyle = FormatIconSetStyle.None;
             SparklineValues = ReadOnlySpan<float>.Empty;
         }
     }

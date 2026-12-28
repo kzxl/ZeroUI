@@ -1,3 +1,5 @@
+using ZeroUI.Core.Data;
+
 namespace ZeroUI.Core.FormatRules
 {
     /// <summary>
@@ -12,7 +14,17 @@ namespace ZeroUI.Core.FormatRules
         public bool HasTextColor;
         public bool IsBold;
         public float DataBarPercent;
+        public uint DataBarColorBgr;
+        public bool HasIcon;
+        public int IconIndex;
+        public FormatIconSetStyle IconSetStyle;
 
-        public static CellStyleToken Empty => default;
+        public static CellStyleToken Empty => new CellStyleToken
+        {
+            DataBarPercent = -1.0f,
+            IconIndex = -1,
+            HasIcon = false,
+            IconSetStyle = FormatIconSetStyle.None
+        };
     }
 }

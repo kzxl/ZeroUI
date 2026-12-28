@@ -570,17 +570,22 @@ namespace ZeroUI.Wpf.DataGrid
             int totalCols = _columns.Count;
             int totalRows = VisualRowCount;
             int[] colWidths = GetVisibleColumnWidths();
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
             int footerH = ShowFooter ? _footerHeight : 0;
             int effHeaderH = EffectiveHeaderHeight;
             int groupPanelH = ShowGroupPanel ? _groupPanelHeight : 0;
-            int totalTopOffset = groupPanelH + effHeaderH;
+            int totalTopOffset = TotalTopOffset;
             int bandDepth = (_bands.Count > 0) ? GetMaxBandDepth() : 0;
             int bandH = bandDepth * _headerHeight;
             int clientDataH = (int)Math.Max(0, height - totalTopOffset - footerH);
 
-            // 2. Render Virtual Cells
-            if (_dataSource != null && totalRows > 0 && totalCols > 0)
+            // 2. Render Virtual Cells (or Card/Tile View)
+            if (_viewType != GridViewType.Table)
+            {
+                RenderCardView(dc, width, height, totalTopOffset, footerH, dpi);
+            }
+            else if (_dataSource != null && totalRows > 0 && totalCols > 0)
             {
                 int startRow = Math.Max(0, _scrollY / _rowHeight);
                 int visibleRowCount = (clientDataH / _rowHeight) + 2;
@@ -657,14 +662,14 @@ namespace ZeroUI.Wpf.DataGrid
                     }
 
                     // (A) Draw Unpinned Cells
-                    double unpinnedX = pinnedW - _scrollX;
+                    double unpinnedX = gutterW + pinnedW - _scrollX;
                     for (int c = 0; c < totalCols; c++)
                     {
                         if (!_columns[c].IsVisible || _columns[c].IsPinned) continue;
                         int colW = colWidths[c];
                         if (colW <= 0) continue;
 
-                        if (unpinnedX + colW > pinnedW && unpinnedX < width - ScrollBarThickness)
+                        if (unpinnedX + colW > gutterW + pinnedW && unpinnedX < width - ScrollBarThickness)
                         {
                             cellBuffer.Reset();
                             cellBuffer.Alignment = _columns[c].Alignment;
@@ -672,6 +677,7 @@ namespace ZeroUI.Wpf.DataGrid
                                 GetCellValueResolved(modelRow, c, ref cellBuffer);
                             else
                                 _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+                            ApplyFormatRulesToBuffer(c, ref cellBuffer);
 
                             if (CellStyle != null)
                             {
@@ -717,17 +723,25 @@ namespace ZeroUI.Wpf.DataGrid
                             }
                             else if (cellBuffer.DataBarPercent >= 0.0f)
                             {
-                                DrawDataBar(dc, unpinnedX, currentY, colW, _rowHeight, cellBuffer.DataBarPercent);
+                                Brush? customBarBrush = cellBuffer.DataBarColor != 0
+                                    ? GetPooledCellBrush(cellBuffer.DataBarColor, includeAlpha: false)
+                                    : null;
+                                DrawDataBar(dc, unpinnedX, currentY, colW, _rowHeight, cellBuffer.DataBarPercent, customBarBrush);
+                                double iconPad = cellBuffer.HasIcon
+                                    ? DrawFormatRuleIcon(dc, unpinnedX + 6, currentY, _rowHeight, cellBuffer.IconSetStyle, cellBuffer.IconIndex)
+                                    : 0.0;
                                 var textSpan = cellBuffer.Text;
                                 if (!textSpan.IsEmpty)
                                 {
                                     string text = cellBuffer.Text.ToString();
                                     Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
-                                    Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
-                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
-                                    double textX = unpinnedX + 8;
+                                    if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
+                                        textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
+                                    Typeface tf = (isSelected || isBlockSelected || cellBuffer.IsBold) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
+                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, Math.Max(0, colW - 16 - iconPad));
+                                    double textX = unpinnedX + 8 + iconPad;
                                     if (cellBuffer.Alignment == CellAlignment.Right) textX = unpinnedX + colW - ft.Width - 8;
-                                    else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + (colW - ft.Width) / 2.0;
+                                    else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + iconPad + (colW - iconPad - ft.Width) / 2.0;
                                     double textY = currentY + (_rowHeight - ft.Height) / 2.0;
                                     dc.DrawText(ft, new Point(textX, textY));
                                 }
@@ -739,22 +753,25 @@ namespace ZeroUI.Wpf.DataGrid
                             }
                             else if (!isMerged)
                             {
+                                double iconPad = cellBuffer.HasIcon
+                                    ? DrawFormatRuleIcon(dc, unpinnedX + 6, currentY, _rowHeight, cellBuffer.IconSetStyle, cellBuffer.IconIndex)
+                                    : 0.0;
                                 var textSpan = cellBuffer.Text;
                                 if (!textSpan.IsEmpty)
                                 {
                                     string text = cellBuffer.Text.ToString();
                                     Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
-                                    Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
+                                    Typeface tf = (isSelected || isBlockSelected || cellBuffer.IsBold) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
 
                                     if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
                                     {
                                         textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
                                     }
 
-                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
-                                    double textX = unpinnedX + 8;
+                                    var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, Math.Max(0, colW - 16 - iconPad));
+                                    double textX = unpinnedX + 8 + iconPad;
                                     if (cellBuffer.Alignment == CellAlignment.Right) textX = unpinnedX + colW - ft.Width - 8;
-                                    else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + (colW - ft.Width) / 2.0;
+                                    else if (cellBuffer.Alignment == CellAlignment.Center) textX = unpinnedX + iconPad + (colW - iconPad - ft.Width) / 2.0;
 
                                     double textY = currentY + (_rowHeight - ft.Height) / 2.0;
                                     dc.DrawText(ft, new Point(textX, textY));
@@ -780,8 +797,26 @@ namespace ZeroUI.Wpf.DataGrid
                         unpinnedX += colW;
                     }
 
-                    // (B) Draw Pinned Cells on top
-                    double pinnedX = 0;
+                    // (B) Draw Leading Gutter + Pinned Cells on top
+                    double gutterX = 0;
+                    if (_allowMasterDetail)
+                    {
+                        dc.DrawRectangle(rowBrush, null, new Rect(gutterX, currentY, _masterDetailColumnWidth, _rowHeight));
+                        bool isExp = _expandedMasterRows.Contains(modelRow);
+                        DrawMasterDetailGlyph(dc, gutterX + (_masterDetailColumnWidth - 14) / 2.0, currentY + (_rowHeight - 14) / 2.0, 14, isExp);
+                        dc.DrawLine(ZeroWpfTheme.GridLinePen, new Point(gutterX + _masterDetailColumnWidth - 0.5, currentY), new Point(gutterX + _masterDetailColumnWidth - 0.5, currentY + _rowHeight));
+                        gutterX += _masterDetailColumnWidth;
+                    }
+                    if (_showCheckBoxSelectorColumn)
+                    {
+                        dc.DrawRectangle(rowBrush, null, new Rect(gutterX, currentY, CheckBoxSelectorWidth, _rowHeight));
+                        bool rowChecked = _selectionMode == ZeroGridSelectionMode.MultiRow && IsVisualRowSelected(r);
+                        DrawVectorCheckBox(dc, gutterX, currentY, CheckBoxSelectorWidth, _rowHeight, rowChecked, isSelected);
+                        dc.DrawLine(ZeroWpfTheme.GridLinePen, new Point(gutterX + CheckBoxSelectorWidth - 0.5, currentY), new Point(gutterX + CheckBoxSelectorWidth - 0.5, currentY + _rowHeight));
+                        gutterX += CheckBoxSelectorWidth;
+                    }
+
+                    double pinnedX = gutterW;
                     for (int c = 0; c < totalCols; c++)
                     {
                         if (!_columns[c].IsVisible || !_columns[c].IsPinned) continue;
@@ -794,6 +829,7 @@ namespace ZeroUI.Wpf.DataGrid
                             GetCellValueResolved(modelRow, c, ref cellBuffer);
                         else
                             _dataSource.GetCellValue(modelRow, c, ref cellBuffer);
+                        ApplyFormatRulesToBuffer(c, ref cellBuffer);
 
                         if (CellStyle != null)
                         {
@@ -839,17 +875,25 @@ namespace ZeroUI.Wpf.DataGrid
                         }
                         else if (cellBuffer.DataBarPercent >= 0.0f)
                         {
-                            DrawDataBar(dc, pinnedX, currentY, colW, _rowHeight, cellBuffer.DataBarPercent);
+                            Brush? customBarBrush = cellBuffer.DataBarColor != 0
+                                ? GetPooledCellBrush(cellBuffer.DataBarColor, includeAlpha: false)
+                                : null;
+                            DrawDataBar(dc, pinnedX, currentY, colW, _rowHeight, cellBuffer.DataBarPercent, customBarBrush);
+                            double iconPad = cellBuffer.HasIcon
+                                ? DrawFormatRuleIcon(dc, pinnedX + 6, currentY, _rowHeight, cellBuffer.IconSetStyle, cellBuffer.IconIndex)
+                                : 0.0;
                             var textSpan = cellBuffer.Text;
                             if (!textSpan.IsEmpty)
                             {
                                 string text = cellBuffer.Text.ToString();
                                 Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
-                                Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
-                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
-                                double textX = pinnedX + 8;
+                                if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
+                                    textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
+                                Typeface tf = (isSelected || isBlockSelected || cellBuffer.IsBold) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
+                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, Math.Max(0, colW - 16 - iconPad));
+                                double textX = pinnedX + 8 + iconPad;
                                 if (cellBuffer.Alignment == CellAlignment.Right) textX = pinnedX + colW - ft.Width - 8;
-                                else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + (colW - ft.Width) / 2.0;
+                                else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + iconPad + (colW - iconPad - ft.Width) / 2.0;
                                 double textY = currentY + (_rowHeight - ft.Height) / 2.0;
                                 dc.DrawText(ft, new Point(textX, textY));
                             }
@@ -861,22 +905,25 @@ namespace ZeroUI.Wpf.DataGrid
                         }
                         else if (!isMerged)
                         {
+                            double iconPad = cellBuffer.HasIcon
+                                ? DrawFormatRuleIcon(dc, pinnedX + 6, currentY, _rowHeight, cellBuffer.IconSetStyle, cellBuffer.IconIndex)
+                                : 0.0;
                             var textSpan = cellBuffer.Text;
                             if (!textSpan.IsEmpty)
                             {
                                 string text = cellBuffer.Text.ToString();
                                 Brush textBrush = (isSelected || isBlockSelected) ? ZeroWpfTheme.SelectionForeground : ZeroWpfTheme.TextPrimary;
-                                Typeface tf = (isSelected || isBlockSelected) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
+                                Typeface tf = (isSelected || isBlockSelected || cellBuffer.IsBold) ? ZeroWpfTheme.BoldTypeface : ZeroWpfTheme.RegularTypeface;
 
                                 if (!isSelected && !isBlockSelected && cellBuffer.TextColor != 0)
                                 {
                                     textBrush = GetPooledCellBrush(cellBuffer.TextColor, includeAlpha: false);
                                 }
 
-                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, colW - 16);
-                                double textX = pinnedX + 8;
+                                var ft = CreateFormattedText(text, tf, 12.0, textBrush, dpi, Math.Max(0, colW - 16 - iconPad));
+                                double textX = pinnedX + 8 + iconPad;
                                 if (cellBuffer.Alignment == CellAlignment.Right) textX = pinnedX + colW - ft.Width - 8;
-                                else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + (colW - ft.Width) / 2.0;
+                                else if (cellBuffer.Alignment == CellAlignment.Center) textX = pinnedX + iconPad + (colW - iconPad - ft.Width) / 2.0;
 
                                 double textY = currentY + (_rowHeight - ft.Height) / 2.0;
                                 dc.DrawText(ft, new Point(textX, textY));
@@ -904,11 +951,16 @@ namespace ZeroUI.Wpf.DataGrid
                     // Row horizontal border
                     dc.DrawLine(ZeroWpfTheme.GridLinePen, new Point(0, currentY + _rowHeight - 0.5), new Point(width - ScrollBarThickness, currentY + _rowHeight - 0.5));
                     currentY += _rowHeight;
+
+                    if (_allowMasterDetail && _expandedMasterRows.Contains(modelRow) && currentY < totalTopOffset + clientDataH)
+                    {
+                        currentY += DrawExpandedDetailRegion(dc, r, modelRow, currentY, width, dpi);
+                    }
                 }
 
                 if (pinnedW > 0)
                 {
-                    dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, totalTopOffset), new Point(pinnedW - 1, height - footerH));
+                    dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(gutterW + pinnedW - 1, totalTopOffset), new Point(gutterW + pinnedW - 1, height - footerH));
                 }
             }
             else
@@ -962,7 +1014,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
 
             dc.DrawRectangle(ZeroWpfTheme.BgCard, null, new Rect(0, groupPanelH, width, effHeaderH));
-            dc.DrawLine(ZeroWpfTheme.BorderPen, new Point(0, totalTopOffset - 0.5), new Point(width, totalTopOffset - 0.5));
+            dc.DrawLine(ZeroWpfTheme.BorderPen, new Point(0, groupPanelH + effHeaderH - 0.5), new Point(width, groupPanelH + effHeaderH - 0.5));
 
             if (_bands.Count > 0)
             {
@@ -985,14 +1037,14 @@ namespace ZeroUI.Wpf.DataGrid
             _columnFilterButtonBounds.Clear();
 
             // (A) Draw Unpinned Headers
-            double unpinnedHdrX = pinnedW - _scrollX;
+            double unpinnedHdrX = gutterW + pinnedW - _scrollX;
             for (int c = 0; c < totalCols; c++)
             {
                 if (!_columns[c].IsVisible || _columns[c].IsPinned) continue;
                 int colW = colWidths[c];
                 if (colW <= 0) continue;
 
-                if (unpinnedHdrX + colW > pinnedW && unpinnedHdrX < width - ScrollBarThickness)
+                if (unpinnedHdrX + colW > gutterW + pinnedW && unpinnedHdrX < width - ScrollBarThickness)
                 {
                     string headerText = _columns[c].HeaderText;
                     if (_isSorting && _sortingColumnIndex == c) headerText += " ⏳";
@@ -1024,8 +1076,16 @@ namespace ZeroUI.Wpf.DataGrid
                 unpinnedHdrX += colW;
             }
 
-            // (B) Draw Pinned Headers
-            double pinnedHdrX = 0;
+            // (B) Draw Leading Gutter + Pinned Headers
+            if (_showCheckBoxSelectorColumn)
+            {
+                double cbLeft = _allowMasterDetail ? _masterDetailColumnWidth : 0;
+                bool allChecked = VisualRowCount > 0 && SelectedRowCount == VisualRowCount;
+                DrawVectorCheckBox(dc, cbLeft, groupPanelH + bandH, CheckBoxSelectorWidth, _headerHeight, allChecked, false);
+                dc.DrawLine(ZeroWpfTheme.GridLinePen, new Point(cbLeft + CheckBoxSelectorWidth - 0.5, groupPanelH + bandH + 4), new Point(cbLeft + CheckBoxSelectorWidth - 0.5, groupPanelH + bandH + _headerHeight - 4));
+            }
+
+            double pinnedHdrX = gutterW;
             for (int c = 0; c < totalCols; c++)
             {
                 if (!_columns[c].IsVisible || !_columns[c].IsPinned) continue;
@@ -1063,8 +1123,10 @@ namespace ZeroUI.Wpf.DataGrid
 
             if (pinnedW > 0)
             {
-                dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(pinnedW - 1, groupPanelH), new Point(pinnedW - 1, totalTopOffset));
+                dc.DrawLine(GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.0), new Point(gutterW + pinnedW - 1, groupPanelH), new Point(gutterW + pinnedW - 1, groupPanelH + effHeaderH));
             }
+
+            RenderAutoFilterRow(dc, width, colWidths, pinnedW, gutterW, dpi);
 
             if (_isDraggingHeader && _draggedHeaderCol >= 0 && _draggedHeaderCol < _columns.Count)
             {
