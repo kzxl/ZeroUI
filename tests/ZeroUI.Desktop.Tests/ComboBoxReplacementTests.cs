@@ -299,6 +299,21 @@ namespace ZeroUI.Desktop.Tests
         }
 
         [Fact]
+        public void DesignTimeForms_OpenAndUseZComboBox()
+        {
+            StaTestRunner.Run(() =>
+            {
+                using var gridForm = new ZeroUI.WinForms.Design.Forms.GridDesignerForm(new ZGrid());
+                using var chartForm = new ZeroUI.WinForms.Design.Forms.ChartWizardForm(new ZeroUI.WinForms.Charts.ZChart());
+                foreach (Form form in new Form[] { gridForm, chartForm })
+                {
+                    Assert.Contains(Descendants(form), c => c is ZComboBox);
+                    Assert.DoesNotContain(Descendants(form), c => c is ComboBox);
+                }
+            });
+        }
+
+        [Fact]
         public void EmbeddedTextInputs_UseThemedBackgroundOnDarkSkin()
         {
             StaTestRunner.Run(() =>

@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using ZeroUI.Core.Common;
 using ZeroUI.Core.Data;
 using ZeroUI.WinForms.DataGrid;
+using ZeroUI.WinForms.Editors;
 
 namespace ZeroUI.WinForms.Design.Forms
 {
@@ -26,10 +27,10 @@ namespace ZeroUI.WinForms.Design.Forms
         private TextBox _txtCaption = null!;
         private TextBox _txtFieldName = null!;
         private NumericUpDown _numWidth = null!;
-        private ComboBox _cboAlignment = null!;
-        private ComboBox _cboFrozen = null!;
-        private ComboBox _cboEditor = null!;
-        private ComboBox _cboSummary = null!;
+        private ZComboBox _cboAlignment = null!;
+        private ZComboBox _cboFrozen = null!;
+        private ZComboBox _cboEditor = null!;
+        private ZComboBox _cboSummary = null!;
         private CheckBox _chkVisible = null!;
 
         private Panel _pnlPreview = null!;
@@ -168,6 +169,7 @@ namespace ZeroUI.WinForms.Design.Forms
             var splitMain = new SplitContainer
             {
                 Dock = DockStyle.Fill,
+                Size = new Size(800, 500), // panel minimums are validated against the current width
                 SplitterDistance = 260,
                 Panel1MinSize = 220,
                 Panel2MinSize = 400
@@ -237,14 +239,14 @@ namespace ZeroUI.WinForms.Design.Forms
             _txtCaption = new TextBox { Dock = DockStyle.Fill };
             _txtFieldName = new TextBox { Dock = DockStyle.Fill };
             _numWidth = new NumericUpDown { Dock = DockStyle.Fill, Minimum = 20, Maximum = 1000, Value = 100 };
-            _cboAlignment = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            _cboAlignment.Items.AddRange(new object[] { "Left", "Center", "Right" });
-            _cboFrozen = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            _cboFrozen.Items.AddRange(new object[] { "None", "Left", "Right" });
-            _cboEditor = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            _cboEditor.Items.AddRange(new object[] { "Default (Text)", "CheckEdit", "ProgressBar", "Rating", "ButtonEdit" });
-            _cboSummary = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            _cboSummary.Items.AddRange(new object[] { "None", "Sum", "Count", "Average", "Min", "Max" });
+            _cboAlignment = new ZComboBox { Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, Height = 26, ItemHeight = 28 };
+            _cboAlignment.SetItems(new object[] { "Left", "Center", "Right" });
+            _cboFrozen = new ZComboBox { Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, Height = 26, ItemHeight = 28 };
+            _cboFrozen.SetItems(new object[] { "None", "Left", "Right" });
+            _cboEditor = new ZComboBox { Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, Height = 26, ItemHeight = 28 };
+            _cboEditor.SetItems(new object[] { "Default (Text)", "CheckEdit", "ProgressBar", "Rating", "ButtonEdit" });
+            _cboSummary = new ZComboBox { Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, Height = 26, ItemHeight = 28 };
+            _cboSummary.SetItems(new object[] { "None", "Sum", "Count", "Average", "Min", "Max" });
             _chkVisible = new CheckBox { Text = "Is Visible", Checked = true, AutoSize = true };
 
             _txtCaption.TextChanged += (s, e) => SaveSelectedColumn();
