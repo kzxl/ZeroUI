@@ -57,6 +57,14 @@ namespace ZeroUI.WinForms.Buttons
             Font = new Font("Segoe UI", 9f);
             Cursor = Cursors.Hand;
             DoubleBuffered = true;
+            BackColor = Color.Transparent;
+        }
+
+        protected override void OnThemeChanged(ZeroSkin skin)
+        {
+            base.OnThemeChanged(skin);
+            BackColor = Color.Transparent;
+            Invalidate();
         }
 
         #region Properties
@@ -231,22 +239,8 @@ namespace ZeroUI.WinForms.Buttons
 
             Color btnBorder = _isHovered ? pal.Border : Color.Transparent;
 
-            var bodyRect = new Rectangle(2, 2, Width - 5, Height - 5);
-            using (var path = ZeroUIConfig.CreateRoundedRectangle(bodyRect, _borderRadius))
-            {
-                using (var brush = new SolidBrush(btnBg))
-                {
-                    g.FillPath(brush, path);
-                }
-
-                if (btnBorder != Color.Transparent)
-                {
-                    using (var pen = new Pen(btnBorder, 1f))
-                    {
-                        g.DrawPath(pen, path);
-                    }
-                }
-            }
+            var bodyRect = new Rectangle(2, 2, Math.Max(1, Width - 4), Math.Max(1, Height - 4));
+            PaintHelper.DrawRoundedSurface(g, bodyRect, _borderRadius, btnBg, btnBorder, 1f);
 
             // 2. Draw Icon or Text
             Color iconColor = _isHovered ? pal.Primary : pal.TextPrimary;
@@ -262,7 +256,7 @@ namespace ZeroUI.WinForms.Buttons
             }
             else if (!string.IsNullOrEmpty(Text))
             {
-                TextRenderer.DrawText(g, Text, Font, bodyRect, iconColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                TextRenderer.DrawText(g, Text, Font, bodyRect, iconColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
             }
 
             // 3. Draw Notification Badge
@@ -356,16 +350,10 @@ namespace ZeroUI.WinForms.Buttons
                     : Height - bh - 1;
 
                 var badgeRect = new Rectangle(bx, by, bw, bh);
-                using (var path = ZeroUIConfig.CreateRoundedRectangle(badgeRect, bh / 2))
-                using (var brush = new SolidBrush(badgeBgColor))
-                using (var borderPen = new Pen(pal.Surface, 1.5f))
-                {
-                    g.FillPath(brush, path);
-                    g.DrawPath(borderPen, path);
-                }
+                PaintHelper.DrawRoundedSurface(g, badgeRect, bh / 2, badgeBgColor, pal.Surface, 1.5f);
 
                 TextRenderer.DrawText(g, displayStr, badgeFont, badgeRect, Color.White,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             }
         }
 

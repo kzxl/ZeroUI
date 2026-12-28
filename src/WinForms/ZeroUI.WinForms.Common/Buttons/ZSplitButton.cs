@@ -51,17 +51,33 @@ namespace ZeroUI.WinForms.Editors
             Cursor = Cursors.Hand;
             BackColor = Color.Transparent;
 
-            ZeroUIConfig.CornerStyleChanged += (s, e) =>
+            ZeroUIConfig.CornerStyleChanged += OnCornerStyleChanged;
+            ZeroUIConfig.FontChanged += OnGlobalFontChanged;
+        }
+
+        private void OnCornerStyleChanged(object? sender, EventArgs e)
+        {
+            if (IsDisposed) return;
+            UpdateRegion();
+            Invalidate();
+        }
+
+        private void OnGlobalFontChanged(object? sender, EventArgs e)
+        {
+            if (IsDisposed) return;
+            Font = new Font(ZeroUIConfig.DefaultFont.FontFamily, 9.25f, FontStyle.Regular);
+            UpdateRegion();
+            Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
             {
-                UpdateRegion();
-                Invalidate();
-            };
-            ZeroUIConfig.FontChanged += (s, e) =>
-            {
-                Font = new Font(ZeroUIConfig.DefaultFont.FontFamily, 9.25f, FontStyle.Regular);
-                UpdateRegion();
-                Invalidate();
-            };
+                ZeroUIConfig.CornerStyleChanged -= OnCornerStyleChanged;
+                ZeroUIConfig.FontChanged -= OnGlobalFontChanged;
+            }
+            base.Dispose(disposing);
         }
 
         #region Properties
@@ -225,17 +241,7 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                Region = new Region(path);
-            }
-            else
-            {
-                Region = null;
-            }
+            if (Region != null) Region = null;
         }
 
         #region Paint Pipeline
@@ -250,19 +256,28 @@ namespace ZeroUI.WinForms.Editors
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            var oldSmoothing = g.SmoothingMode;
+            var oldPixelOffset = g.PixelOffsetMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
             var palette = CurrentPalette;
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
             var (baseBg, fg, border) = GetBaseColors(palette);
+            bool hasBorder = border != Color.Transparent;
+
+            var drawRect = hasBorder
+                ? new RectangleF(0.5f, 0.5f, Math.Max(0.5f, Width - 1f), Math.Max(0.5f, Height - 1f))
+                : new RectangleF(0f, 0f, Width, Height);
+            float drawRadius = hasBorder && effRadius > 0 ? Math.Max(0.5f, effRadius - 0.5f) : effRadius;
 
             // 1. Draw Outer Button Container
-            if (effRadius > 0)
+            using (var path = ZeroUIConfig.CreateRoundedRectangleF(drawRect, drawRadius))
             {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                using (var brush = new SolidBrush(baseBg))
+                if (baseBg != Color.Transparent)
                 {
+                    using var brush = new SolidBrush(baseBg);
                     g.FillPath(brush, path);
                 }
 
@@ -293,57 +308,21 @@ namespace ZeroUI.WinForms.Editors
                         : Color.FromArgb(80, palette.OnPrimary);
 
                     using var divPen = new Pen(divColor, 1f);
-                    g.DrawLine(divPen, splitX, 4, splitX, Height - 5);
+                    g.DrawLine(divPen, splitX + 0.5f, 4f, splitX + 0.5f, Height - 4f);
 
                     g.Restore(clipState);
                 }
 
-                // 4. Draw Outer Border
-                if (border != Color.Transparent)
+                // 4. Draw Outer Border strictly inside client bounds
+                if (hasBorder)
                 {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
+                    using var pen = new Pen(border, 1f);
                     g.DrawPath(pen, path);
                 }
             }
-            else
-            {
-                using (var brush = new SolidBrush(baseBg))
-                {
-                    g.FillRectangle(brush, 0, 0, Width, Height);
-                }
 
-                if (Enabled)
-                {
-                    int splitX = Width - _splitWidth;
-
-                    if (_isActionHovered || _isActionPressed)
-                    {
-                        Color actionHighlight = _isActionPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
-                        using var hBrush = new SolidBrush(actionHighlight);
-                        g.FillRectangle(hBrush, new Rectangle(0, 0, splitX, Height));
-                    }
-
-                    if (_isDropDownHovered || _isDropDownPressed)
-                    {
-                        Color dropHighlight = _isDropDownPressed ? Color.FromArgb(40, palette.TextPrimary) : Color.FromArgb(20, palette.OnPrimary);
-                        using var hBrush = new SolidBrush(dropHighlight);
-                        g.FillRectangle(hBrush, new Rectangle(splitX, 0, _splitWidth, Height));
-                    }
-
-                    Color divColor = _buttonStyle == ZeroButtonStyle.Secondary
-                        ? palette.Border
-                        : Color.FromArgb(80, palette.OnPrimary);
-
-                    using var divPen = new Pen(divColor, 1f);
-                    g.DrawLine(divPen, splitX, 4, splitX, Height - 5);
-                }
-
-                if (border != Color.Transparent)
-                {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
-                    g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-                }
-            }
+            g.PixelOffsetMode = oldPixelOffset;
+            g.SmoothingMode = oldSmoothing;
 
             // 5. Draw Action Zone Content (Icon + Text)
             string actionText = string.IsNullOrEmpty(_iconGlyph)
@@ -357,7 +336,7 @@ namespace ZeroUI.WinForms.Editors
                 Font,
                 actionTextRect,
                 fg,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
             // 6. Draw DropDown Chevron ▾
             Rectangle dropTextRect = new Rectangle(Width - _splitWidth, 0, _splitWidth, Height);
@@ -367,7 +346,7 @@ namespace ZeroUI.WinForms.Editors
                 ZeroFontCache.Get("Segoe UI", 8.5f, FontStyle.Bold),
                 dropTextRect,
                 fg,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
         }
 
         private (Color bg, Color fg, Color border) GetBaseColors(ZeroThemePalette palette)

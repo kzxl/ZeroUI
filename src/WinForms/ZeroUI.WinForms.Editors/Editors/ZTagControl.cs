@@ -88,55 +88,16 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                Region = new Region(path);
-            }
-            else
-            {
-                Region = null;
-            }
+            if (Region != null) Region = null;
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-
             var (bg, border, fg) = GetTagColors(_tagType, EffectiveSkin.IsDark);
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
 
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                using (var brush = new SolidBrush(bg))
-                {
-                    g.FillPath(brush, path);
-                }
-
-                if (border != Color.Transparent)
-                {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
-                    g.DrawPath(pen, path);
-                }
-            }
-            else
-            {
-                using (var brush = new SolidBrush(bg))
-                {
-                    g.FillRectangle(brush, 0, 0, Width, Height);
-                }
-
-                if (border != Color.Transparent)
-                {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
-                    g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-                }
-            }
+            PaintHelper.DrawRoundedSurface(g, new Rectangle(0, 0, Width, Height), effRadius, bg, border, 1f);
 
             var textRect = new Rectangle(0, 0, Width, Height);
             TextRenderer.DrawText(
@@ -145,7 +106,7 @@ namespace ZeroUI.WinForms.Editors
                 Font,
                 textRect,
                 fg,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
         }
 
         public static (Color bg, Color border, Color fg) GetTagColors(TagType type) => GetTagColors(type, false);

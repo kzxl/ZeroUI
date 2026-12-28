@@ -232,16 +232,10 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (_isDisposed || Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
-            Region? next = null;
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                next = new Region(path);
-            }
-
-            ReplaceOwnedRegion(next);
+            if (_isDisposed) return;
+            // Do not apply a 1-bit Win32 HRGN mask; rounded corners are rendered with full GDI+ anti-aliasing
+            // against SupportsTransparentBackColor so edges remain crisp on all four sides.
+            ReplaceOwnedRegion(null);
         }
 
         /// <summary>
@@ -293,34 +287,8 @@ namespace ZeroUI.WinForms.Editors
             var (bg, fg, border) = GetColors();
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
 
-            // 1. Draw Button Body & Border
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                using (var brush = new SolidBrush(bg))
-                {
-                    g.FillPath(brush, path);
-                }
-
-                if (border != Color.Transparent)
-                {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
-                    g.DrawPath(pen, path);
-                }
-            }
-            else
-            {
-                using (var brush = new SolidBrush(bg))
-                {
-                    g.FillRectangle(brush, 0, 0, Width, Height);
-                }
-
-                if (border != Color.Transparent)
-                {
-                    using var pen = new Pen(border, 1f) { Alignment = PenAlignment.Inset };
-                    g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-                }
-            }
+            // 1. Draw Button Body & Border (strictly inside ClientRectangle with anti-aliased edges)
+            PaintHelper.DrawRoundedSurface(g, new Rectangle(0, 0, Width, Height), effRadius, bg, border, 1f);
 
             // 2. Draw Optional Badge
             int badgeSpace = 0;
@@ -332,10 +300,8 @@ namespace ZeroUI.WinForms.Editors
                 badgeSpace = badgeW + 8;
 
                 var badgeRect = new Rectangle(Width - badgeW - 8, (Height - badgeH) / 2, badgeW, badgeH);
-                using var badgePath = CreateRoundedRectangle(badgeRect, 9);
                 var badgePalette = CurrentPalette;
-                using var badgeBg = new SolidBrush(badgePalette.Danger);
-                g.FillPath(badgeBg, badgePath);
+                PaintHelper.DrawRoundedSurface(g, badgeRect, 9, badgePalette.Danger, Color.Transparent, 0f);
 
                 TextRenderer.DrawText(
                     g,
@@ -343,7 +309,7 @@ namespace ZeroUI.WinForms.Editors
                     ZeroFontCache.Get(Font.Name, BadgeFontSize, FontStyle.Bold),
                     badgeRect,
                     badgePalette.OnDanger,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             }
 
             // 3. Draw Button Text (offset if badge exists so they never collide!)
@@ -355,7 +321,7 @@ namespace ZeroUI.WinForms.Editors
                 Font,
                 textRect,
                 fg,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
             // 4. Crisp keyboard focus ring
             if (Focused && ShowFocusCues && Enabled)

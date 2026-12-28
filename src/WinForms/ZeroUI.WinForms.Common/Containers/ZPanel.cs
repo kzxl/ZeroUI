@@ -256,8 +256,8 @@ namespace ZeroUI.WinForms.Containers
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            var rect = new Rectangle(0, 0, Width - 1, Height - 1);
-            if (rect.Width <= 0 || rect.Height <= 0) return;
+            var bounds = new Rectangle(0, 0, Width, Height);
+            if (bounds.Width <= 0 || bounds.Height <= 0) return;
 
             // Determine effective radius
             int effRadius = _borderRadius;
@@ -277,43 +277,28 @@ namespace ZeroUI.WinForms.Containers
 
             Color effectiveBorderColor = _customBorderColor != Color.Empty ? _customBorderColor : ZeroTheme.Colors.Border;
 
-            // 1. Draw Background
-            if (effectiveBgColor != Color.Transparent)
+            if (_borderStyle == PanelBorderStyle.Solid || _borderStyle == PanelBorderStyle.None || _borderThickness <= 0)
             {
-                using var bgBrush = new SolidBrush(effectiveBgColor);
-                if (effRadius > 0)
-                {
-                    using var path = ZeroUIConfig.CreateRoundedRectangle(rect, effRadius);
-                    g.FillPath(bgBrush, path);
-                }
-                else
-                {
-                    g.FillRectangle(bgBrush, new Rectangle(0, 0, Width, Height));
-                }
+                Color stroke = (_borderStyle == PanelBorderStyle.None || _borderThickness <= 0) ? Color.Transparent : effectiveBorderColor;
+                PaintHelper.DrawRoundedSurface(g, bounds, effRadius, effectiveBgColor, stroke, _borderThickness);
             }
-
-            // 2. Draw Border
-            if (_borderStyle != PanelBorderStyle.None && _borderThickness > 0)
+            else
             {
+                PaintHelper.DrawRoundedSurface(g, bounds, effRadius, effectiveBgColor, Color.Transparent, 0f);
+                float inset = _borderThickness / 2f;
+                var strokeRect = new RectangleF(inset, inset, Math.Max(0.5f, Width - _borderThickness), Math.Max(0.5f, Height - _borderThickness));
                 using var pen = new Pen(effectiveBorderColor, _borderThickness)
                 {
-                    Alignment = PenAlignment.Inset,
-                    DashStyle = _borderStyle switch
-                    {
-                        PanelBorderStyle.Dotted => DashStyle.Dot,
-                        PanelBorderStyle.Dashed => DashStyle.Dash,
-                        _ => DashStyle.Solid
-                    }
+                    DashStyle = _borderStyle == PanelBorderStyle.Dotted ? DashStyle.Dot : DashStyle.Dash
                 };
-
                 if (effRadius > 0)
                 {
-                    using var path = ZeroUIConfig.CreateRoundedRectangle(rect, effRadius);
+                    using var path = ZeroUIConfig.CreateRoundedRectangleF(strokeRect, Math.Max(0.5f, effRadius - inset));
                     g.DrawPath(pen, path);
                 }
                 else
                 {
-                    g.DrawRectangle(pen, rect);
+                    g.DrawRectangle(pen, strokeRect.X, strokeRect.Y, strokeRect.Width, strokeRect.Height);
                 }
             }
         }

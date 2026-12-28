@@ -12,40 +12,84 @@ namespace ZeroUI.WinForms.Theme
     public static class PaintHelper
     {
         /// <summary>
-        /// Draws a smooth anti-aliased card surface with rounded corners and border.
+        /// Draws a crisp anti-aliased rounded surface with optional border whose stroke lies
+        /// strictly inside <paramref name="bounds"/> on all four edges (no right/bottom clipping).
         /// </summary>
-        public static void DrawCard(Graphics g, Rectangle bounds, Color backColor, Color borderColor, int cornerRadius = 4)
+        public static void DrawRoundedSurface(Graphics g, Rectangle bounds, int radius, Color fillColor, Color borderColor, float borderWidth = 1f)
         {
             if (g == null || bounds.Width <= 0 || bounds.Height <= 0) return;
 
             var oldSmoothing = g.SmoothingMode;
+            var oldPixelOffset = g.PixelOffsetMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            if (cornerRadius > 0)
+            try
             {
-                using var path = CreateRoundedRectangle(bounds, cornerRadius);
-                using var brush = new SolidBrush(backColor);
-                g.FillPath(brush, path);
+                bool hasBorder = borderColor != Color.Transparent && borderWidth > 0f;
+                bool hasFill = fillColor != Color.Transparent;
 
-                if (borderColor != Color.Transparent)
+                if (hasBorder)
                 {
-                    using var pen = new Pen(borderColor, 1f);
-                    g.DrawPath(pen, path);
+                    float inset = borderWidth / 2f;
+                    var strokeRect = new RectangleF(
+                        bounds.X + inset,
+                        bounds.Y + inset,
+                        Math.Max(0.5f, bounds.Width - borderWidth),
+                        Math.Max(0.5f, bounds.Height - borderWidth));
+
+                    if (radius > 0)
+                    {
+                        float strokeRadius = Math.Max(0.5f, radius - inset);
+                        using var path = Theme.ZeroUIConfig.CreateRoundedRectangleF(strokeRect, strokeRadius);
+                        if (hasFill)
+                        {
+                            using var brush = new SolidBrush(fillColor);
+                            g.FillPath(brush, path);
+                        }
+                        using var pen = new Pen(borderColor, borderWidth);
+                        g.DrawPath(pen, path);
+                    }
+                    else
+                    {
+                        if (hasFill)
+                        {
+                            using var brush = new SolidBrush(fillColor);
+                            g.FillRectangle(brush, bounds);
+                        }
+                        using var pen = new Pen(borderColor, borderWidth);
+                        g.DrawRectangle(pen, strokeRect.X, strokeRect.Y, strokeRect.Width, strokeRect.Height);
+                    }
+                }
+                else if (hasFill)
+                {
+                    if (radius > 0)
+                    {
+                        var fillRect = new RectangleF(bounds.X, bounds.Y, bounds.Width, bounds.Height);
+                        using var path = Theme.ZeroUIConfig.CreateRoundedRectangleF(fillRect, radius);
+                        using var brush = new SolidBrush(fillColor);
+                        g.FillPath(brush, path);
+                    }
+                    else
+                    {
+                        using var brush = new SolidBrush(fillColor);
+                        g.FillRectangle(brush, bounds);
+                    }
                 }
             }
-            else
+            finally
             {
-                using var brush = new SolidBrush(backColor);
-                g.FillRectangle(brush, bounds);
-
-                if (borderColor != Color.Transparent)
-                {
-                    using var pen = new Pen(borderColor, 1f);
-                    g.DrawRectangle(pen, bounds.X, bounds.Y, bounds.Width - 1, bounds.Height - 1);
-                }
+                g.PixelOffsetMode = oldPixelOffset;
+                g.SmoothingMode = oldSmoothing;
             }
+        }
 
-            g.SmoothingMode = oldSmoothing;
+        /// <summary>
+        /// Draws a smooth anti-aliased card surface with rounded corners and border.
+        /// </summary>
+        public static void DrawCard(Graphics g, Rectangle bounds, Color backColor, Color borderColor, int cornerRadius = 4)
+        {
+            DrawRoundedSurface(g, bounds, cornerRadius, backColor, borderColor, 1f);
         }
 
         /// <summary>
@@ -88,24 +132,38 @@ namespace ZeroUI.WinForms.Theme
         /// </summary>
         public static void DrawFocusRing(Graphics g, Rectangle bounds, Color focusColor, int cornerRadius = 4)
         {
-            if (g == null || bounds.Width <= 2 || bounds.Height <= 2) return;
+            if (g == null || bounds.Width <= 4 || bounds.Height <= 4) return;
 
             var oldSmoothing = g.SmoothingMode;
+            var oldPixelOffset = g.PixelOffsetMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            Rectangle focusRect = new Rectangle(bounds.X + 1, bounds.Y + 1, bounds.Width - 2, bounds.Height - 2);
-            using var pen = new Pen(focusColor, 1.5f);
-            if (cornerRadius > 0)
+            try
             {
-                using var path = CreateRoundedRectangle(focusRect, Math.Max(1, cornerRadius - 1));
-                g.DrawPath(pen, path);
+                const float penWidth = 1.5f;
+                const float inset = 2f;
+                var focusRect = new RectangleF(
+                    bounds.X + inset,
+                    bounds.Y + inset,
+                    bounds.Width - (inset * 2f),
+                    bounds.Height - (inset * 2f));
+                using var pen = new Pen(focusColor, penWidth);
+                if (cornerRadius > 0)
+                {
+                    using var path = Theme.ZeroUIConfig.CreateRoundedRectangleF(focusRect, Math.Max(0.5f, cornerRadius - inset));
+                    g.DrawPath(pen, path);
+                }
+                else
+                {
+                    g.DrawRectangle(pen, focusRect.X, focusRect.Y, focusRect.Width, focusRect.Height);
+                }
             }
-            else
+            finally
             {
-                g.DrawRectangle(pen, focusRect.X, focusRect.Y, focusRect.Width - 1, focusRect.Height - 1);
+                g.PixelOffsetMode = oldPixelOffset;
+                g.SmoothingMode = oldSmoothing;
             }
-
-            g.SmoothingMode = oldSmoothing;
         }
 
         /// <summary>

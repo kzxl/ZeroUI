@@ -336,17 +336,7 @@ protected override void OnResize(EventArgs eventargs)
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                Region = new Region(path);
-            }
-            else
-            {
-                Region = null;
-            }
+            if (Region != null) Region = null;
         }
 
         private void UpdateContentLayout()
@@ -503,24 +493,14 @@ protected override void OnResize(EventArgs eventargs)
             Rectangle rect = new Rectangle(0, 0, Width, Height);
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
 
-            // 1. Draw Card Background & Rounded Border
+            // 1. Paint parent background behind rounded outer corners, then draw crisp anti-aliased card + 1px border
             if (effRadius > 0)
             {
-                using var path = CreateRoundedRectangle(rect, effRadius);
-                using var bgBrush = new SolidBrush(BackColor);
-                g.FillPath(bgBrush, path);
-
-                using var borderPen = new Pen(_borderColor, 1f) { Alignment = PenAlignment.Inset };
-                g.DrawPath(borderPen, path);
+                Color parentBg = ZeroUIConfig.GetParentBackground(this, ZeroTheme.Colors.Background);
+                using var outerBrush = new SolidBrush(parentBg);
+                g.FillRectangle(outerBrush, rect);
             }
-            else
-            {
-                using var bgBrush = new SolidBrush(BackColor);
-                g.FillRectangle(bgBrush, rect);
-
-                using var borderPen = new Pen(_borderColor, 1f) { Alignment = PenAlignment.Inset };
-                g.DrawRectangle(borderPen, 0, 0, Width - 1, Height - 1);
-            }
+            PaintHelper.DrawRoundedSurface(g, rect, effRadius, BackColor, _borderColor, 1f);
 
             // 2. Draw Header Area
             int currentX = (int)Math.Round(14 * _currentDpiScale);
@@ -552,14 +532,14 @@ protected override void OnResize(EventArgs eventargs)
             using var titleFont = new Font("Segoe UI", 10.5f * _currentDpiScale, FontStyle.Bold);
             Size titleSize = TextRenderer.MeasureText(g, _title, titleFont);
             Rectangle titleRect = new Rectangle(currentX, headerCenterY - (titleSize.Height / 2), Math.Max(10, Width - currentX - (int)Math.Round(16 * _currentDpiScale)), titleSize.Height);
-            TextRenderer.DrawText(g, _title, titleFont, titleRect, ZeroTheme.Colors.TextPrimary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            TextRenderer.DrawText(g, _title, titleFont, titleRect, ZeroTheme.Colors.TextPrimary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
             // Draw Subtitle (if available)
             if (!string.IsNullOrEmpty(_subtitle))
             {
                 using var subFont = new Font("Segoe UI", 8.5f * _currentDpiScale, FontStyle.Regular);
                 Rectangle subRect = new Rectangle(currentX, titleRect.Bottom + (int)Math.Round(2 * _currentDpiScale), Math.Max(10, Width - currentX - (int)Math.Round(16 * _currentDpiScale)), (int)Math.Round(20 * _currentDpiScale));
-                TextRenderer.DrawText(g, _subtitle, subFont, subRect, ZeroTheme.Colors.TextSecondary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                TextRenderer.DrawText(g, _subtitle, subFont, subRect, ZeroTheme.Colors.TextSecondary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             }
 
             // 3. Draw Action Link (Bottom-left or footer)
@@ -569,7 +549,7 @@ protected override void OnResize(EventArgs eventargs)
                 Size actSize = TextRenderer.MeasureText(g, _actionText, actionFont);
                 _actionRect = new Rectangle(14, Height - actSize.Height - 8, actSize.Width + 4, actSize.Height + 2);
                 Color actCol = _actionColor != Color.FromArgb(22, 119, 255) ? _actionColor : ZeroTheme.Colors.Primary;
-                TextRenderer.DrawText(g, _actionText, actionFont, _actionRect, actCol, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+                TextRenderer.DrawText(g, _actionText, actionFont, _actionRect, actCol, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
             }
             else
             {

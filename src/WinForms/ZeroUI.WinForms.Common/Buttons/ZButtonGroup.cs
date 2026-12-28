@@ -43,6 +43,7 @@ namespace ZeroUI.WinForms.Editors
             Size = new Size(280, 36);
             Font = new Font("Segoe UI", 9f, FontStyle.Regular);
             Cursor = Cursors.Hand;
+            BackColor = Color.Transparent;
 
             _model.ItemClicked += (s, e) => ItemClick?.Invoke(this, e);
             _model.SelectionChanged += (s, item) => SelectionChanged?.Invoke(this, item);
@@ -296,22 +297,13 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius, effRadius, effRadius, effRadius);
-                Region = new Region(path);
-            }
-            else
-            {
-                Region = null;
-            }
+            if (Region != null) Region = null;
         }
 
         protected override void OnThemeChanged(ZeroSkin skin)
         {
             base.OnThemeChanged(skin);
+            BackColor = Color.Transparent;
             Invalidate();
         }
 
@@ -328,7 +320,7 @@ namespace ZeroUI.WinForms.Editors
             if (visibleCount == 0) return;
 
             int currentX = 0;
-            int totalAvailableWidth = Width - 1;
+            int totalAvailableWidth = Width;
 
             if (_sizeMode == ButtonGroupSizeMode.EqualWidth)
             {
@@ -343,7 +335,7 @@ namespace ZeroUI.WinForms.Editors
                     }
 
                     int w = (i == _model.Count - 1) ? Math.Max(1, totalAvailableWidth - currentX) : itemW;
-                    _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height - 1));
+                    _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height));
                     currentX += w;
                 }
             }
@@ -388,7 +380,7 @@ namespace ZeroUI.WinForms.Editors
                             w = Math.Max(1, totalAvailableWidth - currentX);
                         }
 
-                        _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height - 1));
+                        _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height));
                         currentX += w;
                     }
                 }
@@ -405,7 +397,7 @@ namespace ZeroUI.WinForms.Editors
                         }
 
                         int w = measuredWidths[i];
-                        _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height - 1));
+                        _itemBounds.Add(new Rectangle(currentX, 0, Math.Max(1, w), Height));
                         currentX += w;
                     }
                 }
@@ -510,23 +502,32 @@ namespace ZeroUI.WinForms.Editors
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            var oldSmoothing = g.SmoothingMode;
+            var oldPixelOffset = g.PixelOffsetMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
             var palette = CurrentPalette;
 
-            if (_model.Count == 0 || _itemBounds.Count != _model.Count) return;
+            if (_model.Count == 0 || _itemBounds.Count != _model.Count)
+            {
+                g.PixelOffsetMode = oldPixelOffset;
+                g.SmoothingMode = oldSmoothing;
+                return;
+            }
 
-            Rectangle groupRect = new Rectangle(0, 0, Width, Height);
             int effRadius = ZeroUIConfig.GetEffectiveRadius(_borderRadius);
+            var groupRectF = new RectangleF(0.5f, 0.5f, Math.Max(0.5f, Width - 1f), Math.Max(0.5f, Height - 1f));
+            float drawRadius = effRadius > 0 ? Math.Max(0.5f, effRadius - 0.5f) : 0f;
 
             // 1. Draw Group Outer Background & Clip Path
-            using (var groupPath = CreateRoundedRectangle(groupRect, effRadius, effRadius, effRadius, effRadius))
+            using (var groupPath = ZeroUIConfig.CreateRoundedRectangleF(groupRectF, drawRadius))
             {
                 using var bgBrush = new SolidBrush(palette.Surface);
                 g.FillPath(bgBrush, groupPath);
 
-                var oldClip = g.Clip;
+                var clipState = g.Save();
                 g.SetClip(groupPath, CombineMode.Intersect);
 
                 // 3. Render Each Item
@@ -547,21 +548,18 @@ namespace ZeroUI.WinForms.Editors
                     var bounds = _itemBounds[i];
                     if (bounds.IsEmpty) continue;
 
-                    bool isFirst = (i == firstVisible);
                     bool isLast = (i == lastVisible);
                     bool isHovered = (_hoveredIndex == i);
                     bool isPressed = (_pressedIndex == i);
 
                     if (item.Type == ButtonGroupItemType.Separator)
                     {
-                        // Draw vertical separator
                         int lineX = bounds.X + bounds.Width / 2;
                         using var sepPen = new Pen(palette.Border, 1f);
-                        g.DrawLine(sepPen, lineX, bounds.Y + 6, lineX, bounds.Bottom - 6);
+                        g.DrawLine(sepPen, lineX + 0.5f, bounds.Y + 6f, lineX + 0.5f, bounds.Bottom - 6f);
                         continue;
                     }
 
-                    // Compute background color
                     var (itemBg, itemFg) = GetItemColors(item, isHovered, isPressed, palette);
 
                     if (itemBg != Color.Transparent)
@@ -570,7 +568,6 @@ namespace ZeroUI.WinForms.Editors
                         g.FillRectangle(itemBrush, bounds);
                     }
 
-                    // Draw Content: IconImage + Glyph + Text
                     int contentLeft = bounds.X + 4;
                     int contentWidth = bounds.Width - 8;
 
@@ -604,9 +601,8 @@ namespace ZeroUI.WinForms.Editors
                         item.IsChecked ? ZeroFontCache.Get(Font.FontFamily.Name, Font.Size, FontStyle.Bold) : Font,
                         textRect,
                         itemFg,
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
-                    // Draw Optional Badge Dot (small notification/dirty indicator)
                     if (item.ShowBadgeDot)
                     {
                         Color dotColor = ParseHexColor(item.BadgeColorHex, Color.FromArgb(239, 68, 68));
@@ -614,7 +610,6 @@ namespace ZeroUI.WinForms.Editors
                         int dotX = bounds.Right - 10;
                         int dotY = bounds.Y + 5;
 
-                        // Subtle outer ring to separate from background
                         using var ringPen = new Pen(palette.Surface, 1.2f);
                         g.DrawEllipse(ringPen, dotX - 0.5f, dotY - 0.5f, dotSize + 1, dotSize + 1);
 
@@ -622,7 +617,6 @@ namespace ZeroUI.WinForms.Editors
                         g.FillEllipse(dotBrush, dotX, dotY, dotSize, dotSize);
                     }
 
-                    // Draw Optional Badge Pill with Text
                     if (!string.IsNullOrEmpty(item.BadgeText))
                     {
                         Color badgeBgColor = ParseHexColor(item.BadgeColorHex, Color.FromArgb(220, 38, 38));
@@ -630,10 +624,7 @@ namespace ZeroUI.WinForms.Editors
                         int badgeW = Math.Max(18, badgeSize.Width + 8);
                         int badgeH = 16;
                         Rectangle badgeRect = new Rectangle(bounds.Right - badgeW - 6, (bounds.Height - badgeH) / 2, badgeW, badgeH);
-
-                        using var badgePath = CreateRoundedRectangle(badgeRect, 8, 8, 8, 8);
-                        using var badgeBg = new SolidBrush(badgeBgColor);
-                        g.FillPath(badgeBg, badgePath);
+                        PaintHelper.DrawRoundedSurface(g, badgeRect, 8, badgeBgColor, Color.Transparent, 0f);
 
                         TextRenderer.DrawText(
                             g,
@@ -641,23 +632,25 @@ namespace ZeroUI.WinForms.Editors
                             ZeroFontCache.Get("Segoe UI", 7.5f, FontStyle.Bold),
                             badgeRect,
                             Color.White,
-                            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
                     }
 
-                    // Draw 1px divider between items (if not last item and next item is not a separator)
                     if (!isLast && item.Type != ButtonGroupItemType.Separator && (i + 1 < _model.Count && _model[i + 1].Type != ButtonGroupItemType.Separator))
                     {
                         using var divPen = new Pen(palette.Border, 1f);
-                        g.DrawLine(divPen, bounds.Right, bounds.Y + 4, bounds.Right, bounds.Bottom - 4);
+                        g.DrawLine(divPen, bounds.Right - 0.5f, bounds.Y + 4f, bounds.Right - 0.5f, bounds.Bottom - 4f);
                     }
                 }
 
-                g.Clip = oldClip;
+                g.Restore(clipState);
 
-                // 4. Draw Outer Group Border cleanly over clipped items
-                using var borderPen = new Pen(palette.Border, 1f) { Alignment = PenAlignment.Inset };
+                // 4. Draw Outer Group Border cleanly inside client bounds
+                using var borderPen = new Pen(palette.Border, 1f);
                 g.DrawPath(borderPen, groupPath);
             }
+
+            g.PixelOffsetMode = oldPixelOffset;
+            g.SmoothingMode = oldSmoothing;
         }
 
         private static Color ParseHexColor(string? hex, Color fallback)

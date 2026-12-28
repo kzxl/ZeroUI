@@ -7,6 +7,7 @@ using ZeroUI.Core.Input;
 using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
+using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Editors
@@ -33,6 +34,7 @@ namespace ZeroUI.WinForms.Editors
             Size = new Size(320, 34);
             Font = new Font("Segoe UI", 9f, FontStyle.Regular);
             Cursor = Cursors.Hand;
+            BackColor = Color.Transparent;
 
             _selection.SetSource(() => _items.Length, idx => _items[idx]);
             _selection.SelectIndex(0);
@@ -58,6 +60,7 @@ namespace ZeroUI.WinForms.Editors
         protected override void OnThemeChanged(ZeroSkin skin)
         {
             base.OnThemeChanged(skin);
+            BackColor = Color.Transparent;
             Invalidate();
         }
 
@@ -136,57 +139,39 @@ namespace ZeroUI.WinForms.Editors
 
         private void UpdateRegion()
         {
-            if (Width <= 0 || Height <= 0) return;
-            int effRadius = ZeroUIConfig.GetEffectiveRadius(6);
-            if (effRadius > 0)
-            {
-                using var path = CreateRoundedRectangle(new Rectangle(0, 0, Width, Height), effRadius);
-                Region = new Region(path);
-            }
-            else
-            {
-                Region = null;
-            }
+            if (Region != null) Region = null;
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            var oldSmoothing = g.SmoothingMode;
+            var oldPixelOffset = g.PixelOffsetMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
             var palette = CurrentPalette;
-
-            Rectangle trackRect = new Rectangle(0, 0, Width, Height);
             int effRadius = ZeroUIConfig.GetEffectiveRadius(6);
 
-            // 1. Draw Track Background
-            if (effRadius > 0)
-            {
-                using var trackPath = CreateRoundedRectangle(trackRect, effRadius);
-                using var trackBrush = new SolidBrush(palette.HeaderBackground);
-                g.FillPath(trackBrush, trackPath);
-                using var trackBorderPen = new Pen(palette.Border, 1f) { Alignment = PenAlignment.Inset };
-                g.DrawPath(trackBorderPen, trackPath);
-            }
-            else
-            {
-                using var trackBrush = new SolidBrush(palette.HeaderBackground);
-                g.FillRectangle(trackBrush, trackRect);
-                using var trackBorderPen = new Pen(palette.Border, 1f) { Alignment = PenAlignment.Inset };
-                g.DrawRectangle(trackBorderPen, 0, 0, Width - 1, Height - 1);
-            }
+            // 1. Draw Track Background & Border strictly inside ClientRectangle
+            PaintHelper.DrawRoundedSurface(g, new Rectangle(0, 0, Width, Height), effRadius, palette.HeaderBackground, palette.Border, 1f);
 
-            if (_items.Length == 0) return;
+            if (_items.Length == 0)
+            {
+                g.PixelOffsetMode = oldPixelOffset;
+                g.SmoothingMode = oldSmoothing;
+                return;
+            }
 
             float itemW = (float)(Width - 4) / _items.Length;
-            float itemH = Height - 4;
+            float itemH = Math.Max(1f, Height - 4f);
 
-            // 3. Draw Active Pill
+            // 2. Draw Active Pill
             if (SelectedIndex >= 0 && SelectedIndex < _items.Length)
             {
-                RectangleF pillRect = new RectangleF(2 + (SelectedIndex * itemW), 2, itemW, itemH);
-                int effPillRadius = ZeroUIConfig.GetEffectiveRadius(5);
+                var pillRect = new RectangleF(2.5f + (SelectedIndex * itemW), 2.5f, Math.Max(1f, itemW - 1f), Math.Max(1f, itemH - 1f));
+                float effPillRadius = Math.Max(0f, ZeroUIConfig.GetEffectiveRadius(5) - 0.5f);
                 using (var pillPath = CreateRoundedRectangleF(pillRect, effPillRadius))
                 {
                     using var pillBrush = new SolidBrush(palette.Surface);
@@ -197,13 +182,16 @@ namespace ZeroUI.WinForms.Editors
                 }
             }
 
-            // 3. Draw Item Texts
+            g.PixelOffsetMode = oldPixelOffset;
+            g.SmoothingMode = oldSmoothing;
+
+            // 3. Draw Item Texts (using cached bold font)
             for (int i = 0; i < _items.Length; i++)
             {
                 Rectangle itemRect = new Rectangle((int)(2 + (i * itemW)), 2, (int)itemW, (int)itemH);
                 bool isSelected = (i == SelectedIndex);
                 Color textColor = isSelected ? palette.TextPrimary : palette.TextSecondary;
-                Font itemFont = isSelected ? new Font(Font, FontStyle.Bold) : Font;
+                Font itemFont = isSelected ? ZeroFontCache.Get(Font.FontFamily.Name, Font.Size, FontStyle.Bold) : Font;
 
                 TextRenderer.DrawText(
                     g,
@@ -211,7 +199,7 @@ namespace ZeroUI.WinForms.Editors
                     itemFont,
                     itemRect,
                     textColor,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             }
         }
 
