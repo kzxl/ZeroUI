@@ -159,5 +159,27 @@ namespace ZeroUI.Desktop.Tests
                 Assert.Equal(0, combo.SelectedIndex);
             });
         }
+
+        [Fact]
+        public void ZImageComboBoxEdit_RefreshItems_KeepsSelectionWithoutRaisingEvents()
+        {
+            StaTestRunner.Run(() =>
+            {
+                using var combo = new ZImageComboBoxEdit();
+                combo.Items.Add(new ZImageComboBoxItem("OK", "Operational"));
+                combo.Items.Add(new ZImageComboBoxItem("ERR", "Fault"));
+                combo.EditValue = "ERR";
+
+                int changes = 0;
+                combo.EditValueChanged += (s, e) => changes++;
+                combo.RefreshItems();
+                Assert.Equal(0, changes);
+                Assert.Equal("ERR", combo.EditValue);
+
+                combo.EditValue = "OK";
+                Assert.Equal(1, changes);
+                Assert.Equal(0, combo.SelectedIndex);
+            });
+        }
     }
 }
