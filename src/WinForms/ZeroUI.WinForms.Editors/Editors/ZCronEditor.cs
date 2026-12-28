@@ -19,13 +19,13 @@ namespace ZeroUI.WinForms.Editors
         private string _cronExpression = "0 8 * * 1-5";
         private bool _showPreview = true;
 
-        private ComboBox _presetCombo;
-        private TextBox _minuteBox;
-        private TextBox _hourBox;
-        private TextBox _dayBox;
-        private TextBox _monthBox;
-        private TextBox _dowBox;
-        private TextBox _expressionBox;
+        private ZComboBox _presetCombo;
+        private ZTextBox _minuteBox;
+        private ZTextBox _hourBox;
+        private ZTextBox _dayBox;
+        private ZTextBox _monthBox;
+        private ZTextBox _dowBox;
+        private ZTextBox _expressionBox;
 
         public event EventHandler? CronChanged;
         public event EventHandler? ExpressionChanged { add => CronChanged += value; remove => CronChanged -= value; }
@@ -69,12 +69,12 @@ namespace ZeroUI.WinForms.Editors
             BackColor = Color.Transparent;
 
             // 1. Preset Selector
-            _presetCombo = new ComboBox
+            _presetCombo = new ZComboBox
             {
-                DropDownStyle = ComboBoxStyle.DropDownList,
+                ItemHeight = 28,
                 Font = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Regular)
             };
-            _presetCombo.Items.AddRange(new object[]
+            _presetCombo.SetItems(new object[]
             {
                 "Custom Schedule",
                 "Every Minute (* * * * *)",
@@ -105,8 +105,10 @@ namespace ZeroUI.WinForms.Editors
             Controls.Add(_dowBox);
 
             // 3. Expression Preview Box
-            _expressionBox = new TextBox
+            _expressionBox = new ZTextBox
             {
+                TabStop = false, // the inner text box is the tab stop
+                ShowClearButton = false,
                 ReadOnly = true,
                 Text = _cronExpression,
                 Font = ZeroFontCache.Get("Consolas", 9.5f, FontStyle.Bold)
@@ -114,13 +116,26 @@ namespace ZeroUI.WinForms.Editors
             Controls.Add(_expressionBox);
 
             UpdateLayout();
-            ZeroTheme.ThemeChanged += (s, e) => Invalidate();
+            ZeroTheme.ThemeChanged += OnThemeChanged;
         }
 
-        private TextBox CreateFieldBox(string defaultValue)
+        private void OnThemeChanged(object? sender, EventArgs e) => Invalidate();
+
+        protected override void Dispose(bool disposing)
         {
-            var tb = new TextBox
+            if (disposing)
             {
+                ZeroTheme.ThemeChanged -= OnThemeChanged;
+            }
+            base.Dispose(disposing);
+        }
+
+        private ZTextBox CreateFieldBox(string defaultValue)
+        {
+            var tb = new ZTextBox
+            {
+                TabStop = false, // the inner text box is the tab stop
+                ShowClearButton = false,
                 Text = defaultValue,
                 TextAlign = HorizontalAlignment.Center,
                 Font = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Regular)
@@ -182,20 +197,20 @@ namespace ZeroUI.WinForms.Editors
             int y = 8;
 
             // Row 1: Preset dropdown
-            _presetCombo.SetBounds(margin + 60, y, Width - margin * 2 - 60, 24);
+            _presetCombo.SetBounds(margin + 60, y - 2, Width - margin * 2 - 60, 28);
             y += 34;
 
             // Row 2: 5 fields (Minute, Hour, Day, Month, Day of week)
             int fieldW = (Width - margin * 2 - 20) / 5;
-            _minuteBox.SetBounds(margin + 0 * (fieldW + 5), y + 16, fieldW, 22);
-            _hourBox.SetBounds(margin + 1 * (fieldW + 5), y + 16, fieldW, 22);
-            _dayBox.SetBounds(margin + 2 * (fieldW + 5), y + 16, fieldW, 22);
-            _monthBox.SetBounds(margin + 3 * (fieldW + 5), y + 16, fieldW, 22);
-            _dowBox.SetBounds(margin + 4 * (fieldW + 5), y + 16, fieldW, 22);
+            _minuteBox.SetBounds(margin + 0 * (fieldW + 5), y + 19, fieldW, 26);
+            _hourBox.SetBounds(margin + 1 * (fieldW + 5), y + 19, fieldW, 26);
+            _dayBox.SetBounds(margin + 2 * (fieldW + 5), y + 19, fieldW, 26);
+            _monthBox.SetBounds(margin + 3 * (fieldW + 5), y + 19, fieldW, 26);
+            _dowBox.SetBounds(margin + 4 * (fieldW + 5), y + 19, fieldW, 26);
             y += 48;
 
             // Row 3: Preview Box
-            _expressionBox.SetBounds(margin + 60, y, 160, 22);
+            _expressionBox.SetBounds(margin + 60, y + 6, 160, 26);
         }
 
         public string ToHumanReadable() => DescribeCron(_cronExpression);
@@ -248,7 +263,7 @@ namespace ZeroUI.WinForms.Editors
             // Row 3 Label: Cron & Human Text
             if (_showPreview)
             {
-                int prevY = 92;
+                int prevY = 100;
                 g.DrawString("Result:", boldFont, labelBrush, 10, prevY);
 
                 string human = ToHumanReadable();
