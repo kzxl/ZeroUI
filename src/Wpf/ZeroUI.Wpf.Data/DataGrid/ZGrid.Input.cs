@@ -184,6 +184,52 @@ namespace ZeroUI.Wpf.DataGrid
                     }
                 }
 
+                // 2b. AutoFilterRow cell click
+                if (_showAutoFilterRow)
+                {
+                    int afTop = groupPanelH + EffectiveHeaderHeight;
+                    if (pt.Y >= afTop && pt.Y < afTop + _autoFilterRowHeight)
+                    {
+                        int afCol = HitTestColumn(pt.X);
+                        if (afCol >= 0) ActivateAutoFilterCell(afCol);
+                        e.Handled = true;
+                        return;
+                    }
+                }
+
+                // 2c. CheckBox Selector Header click (Select All / Clear All)
+                if (_showCheckBoxSelectorColumn && pt.Y >= groupPanelH && pt.Y < groupPanelH + EffectiveHeaderHeight)
+                {
+                    double cbLeft = _allowMasterDetail ? _masterDetailColumnWidth : 0;
+                    if (pt.X >= cbLeft && pt.X < cbLeft + CheckBoxSelectorWidth)
+                    {
+                        if (_selectionMode != ZeroGridSelectionMode.MultiRow)
+                            _selectionMode = ZeroGridSelectionMode.MultiRow;
+                        if (SelectedRowCount == VisualRowCount && VisualRowCount > 0)
+                            ClearRowSelection();
+                        else
+                            SelectAllRows();
+                        e.Handled = true;
+                        return;
+                    }
+                }
+
+                // 2d. Card/Tile view selection
+                if (_viewType != GridViewType.Table && pt.Y >= topOffset && pt.Y < ActualHeight - footerH)
+                {
+                    int cardRow = HitTestCardView(pt, topOffset);
+                    if (cardRow >= 0)
+                    {
+                        _selectedVisualRow = cardRow;
+                        _selectedVisualRows.Clear();
+                        _selectedVisualRows.Add(cardRow);
+                        SelectionChanged?.Invoke(this, EventArgs.Empty);
+                        InvalidateVisual();
+                    }
+                    e.Handled = true;
+                    return;
+                }
+
                 // 3. Double click cell editing
                 if (e.ClickCount == 2 && pt.Y > topOffset && pt.Y < ActualHeight - footerH)
                 {
@@ -251,10 +297,22 @@ namespace ZeroUI.Wpf.DataGrid
                     }
 
                     int modelRow = GetModelRowIndex(visualRow);
-                    if (_allowMasterDetail && pt.X < 24 && modelRow >= 0)
+                    if (_allowMasterDetail && pt.X < _masterDetailColumnWidth && modelRow >= 0)
                     {
                         ToggleMasterRow(modelRow);
                         return;
+                    }
+
+                    if (_showCheckBoxSelectorColumn)
+                    {
+                        double cbLeft = _allowMasterDetail ? _masterDetailColumnWidth : 0;
+                        if (pt.X >= cbLeft && pt.X < cbLeft + CheckBoxSelectorWidth)
+                        {
+                            if (_selectionMode != ZeroGridSelectionMode.MultiRow)
+                                _selectionMode = ZeroGridSelectionMode.MultiRow;
+                            ToggleRowCheckSelection(visualRow);
+                            return;
+                        }
                     }
 
                     if (clickedCol >= 0 && clickedCol < _columns.Count && _columns[clickedCol].ColumnType == GridColumnType.Boolean)
@@ -560,6 +618,13 @@ namespace ZeroUI.Wpf.DataGrid
                 CopySelectionToClipboard();
                 e.Handled = true;
             }
+            else if (e.Key == Key.Space && _showCheckBoxSelectorColumn && _selectedVisualRow >= 0 && _selectedVisualRow < VisualRowCount)
+            {
+                if (_selectionMode != ZeroGridSelectionMode.MultiRow)
+                    _selectionMode = ZeroGridSelectionMode.MultiRow;
+                ToggleRowCheckSelection(_selectedVisualRow);
+                e.Handled = true;
+            }
             else if (e.Key == Key.F2 || (e.Key == Key.Enter && !_isEditing))
             {
                 if (_selectedVisualRow >= 0 && _selectedVisualRow < VisualRowCount)
@@ -623,12 +688,31 @@ namespace ZeroUI.Wpf.DataGrid
             }
         }
 
+        private void ToggleRowCheckSelection(int visualRow)
+        {
+            if (_isAllSelected)
+            {
+                if (!_deselectedVisualRows.Add(visualRow))
+                    _deselectedVisualRows.Remove(visualRow);
+            }
+            else
+            {
+                if (!_selectedVisualRows.Add(visualRow))
+                    _selectedVisualRows.Remove(visualRow);
+            }
+            _selectedVisualRow = visualRow;
+            SelectionChanged?.Invoke(this, EventArgs.Empty);
+            InvalidateVisual();
+        }
+
         private int HitTestColumnDivider(double mouseX)
         {
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
-            if (mouseX < pinnedW)
+            if (mouseX < gutterW) return -1;
+            if (mouseX < gutterW + pinnedW)
             {
-                double curX = 0;
+                double curX = gutterW;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || !_columns[i].IsPinned) continue;
@@ -638,7 +722,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
             else
             {
-                double curX = pinnedW - _scrollX;
+                double curX = gutterW + pinnedW - _scrollX;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || _columns[i].IsPinned) continue;
@@ -651,10 +735,12 @@ namespace ZeroUI.Wpf.DataGrid
 
         private int HitTestColumn(double mouseX)
         {
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
-            if (mouseX < pinnedW)
+            if (mouseX < gutterW) return -1;
+            if (mouseX < gutterW + pinnedW)
             {
-                double curX = 0;
+                double curX = gutterW;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || !_columns[i].IsPinned) continue;
@@ -664,7 +750,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
             else
             {
-                double curX = pinnedW - _scrollX;
+                double curX = gutterW + pinnedW - _scrollX;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || _columns[i].IsPinned) continue;
@@ -677,10 +763,11 @@ namespace ZeroUI.Wpf.DataGrid
 
         private int HitTestColumnDropTarget(double mouseX)
         {
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
-            if (mouseX < pinnedW)
+            if (mouseX < gutterW + pinnedW)
             {
-                double curX = 0;
+                double curX = gutterW;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || !_columns[i].IsPinned) continue;
@@ -691,7 +778,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
             else
             {
-                double curX = pinnedW - _scrollX;
+                double curX = gutterW + pinnedW - _scrollX;
                 for (int i = 0; i < _columns.Count; i++)
                 {
                     if (!_columns[i].IsVisible || _columns[i].IsPinned) continue;
@@ -705,12 +792,13 @@ namespace ZeroUI.Wpf.DataGrid
 
         private double GetColumnHeaderScreenX(int colIndex)
         {
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
-            if (colIndex < 0 || colIndex >= _columns.Count) return pinnedW;
+            if (colIndex < 0 || colIndex >= _columns.Count) return gutterW + pinnedW;
 
             if (_columns[colIndex].IsPinned)
             {
-                double x = 0;
+                double x = gutterW;
                 for (int i = 0; i < colIndex; i++)
                 {
                     if (_columns[i].IsVisible && _columns[i].IsPinned)
@@ -722,7 +810,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
             else
             {
-                double x = pinnedW - _scrollX;
+                double x = gutterW + pinnedW - _scrollX;
                 for (int i = 0; i < colIndex; i++)
                 {
                     if (_columns[i].IsVisible && !_columns[i].IsPinned)

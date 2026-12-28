@@ -6,13 +6,31 @@ using System.Windows.Input;
 using System.Windows.Media;
 using ZeroUI.Core.Common;
 using ZeroUI.Core.Data;
+using ZeroUI.Core.DataGrid;
 using ZeroUI.Wpf.Editors;
 using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.DataGrid
 {
+    public sealed class WpfCustomRowCellEditEventArgs : EventArgs
+    {
+        public int VisualRowIndex { get; }
+        public int ModelRowIndex { get; }
+        public ZeroColumn Column { get; }
+        public IRepositoryItem? RepositoryItem { get; set; }
+
+        public WpfCustomRowCellEditEventArgs(int visualRowIndex, int modelRowIndex, ZeroColumn column, IRepositoryItem? repositoryItem)
+        {
+            VisualRowIndex = visualRowIndex;
+            ModelRowIndex = modelRowIndex;
+            Column = column;
+            RepositoryItem = repositoryItem;
+        }
+    }
+
     public partial class ZGrid
     {
+        public event EventHandler<WpfCustomRowCellEditEventArgs>? CustomRowCellEdit;
         private void UpdateEditorTheme()
         {
             if (!Dispatcher.CheckAccess())
@@ -60,12 +78,13 @@ namespace ZeroUI.Wpf.DataGrid
             if (visualRow < 0 || colIndex < 0 || colIndex >= _columns.Count) return Rect.Empty;
 
             double cellY = TotalTopOffset + (visualRow * _rowHeight) - _scrollY;
+            int gutterW = GetLeadingGutterWidth();
             int pinnedW = GetPinnedColumnsWidth();
 
             double cellX;
             if (_columns[colIndex].IsPinned)
             {
-                cellX = 0;
+                cellX = gutterW;
                 for (int c = 0; c < colIndex; c++)
                 {
                     if (_columns[c].IsVisible && _columns[c].IsPinned) cellX += _columns[c].Width;
@@ -73,7 +92,7 @@ namespace ZeroUI.Wpf.DataGrid
             }
             else
             {
-                cellX = pinnedW - _scrollX;
+                cellX = gutterW + pinnedW - _scrollX;
                 for (int c = 0; c < colIndex; c++)
                 {
                     if (_columns[c].IsVisible && !_columns[c].IsPinned) cellX += _columns[c].Width;
@@ -116,8 +135,27 @@ namespace ZeroUI.Wpf.DataGrid
             _editingVisualRow = visualRow;
             _editingColIndex = colIndex;
 
+            IRepositoryItem? resolvedRepo = col.ColumnEdit as IRepositoryItem;
+            if (CustomRowCellEdit != null)
+            {
+                var repArgs = new WpfCustomRowCellEditEventArgs(visualRow, modelRow, col, resolvedRepo);
+                CustomRowCellEdit.Invoke(this, repArgs);
+                resolvedRepo = repArgs.RepositoryItem;
+            }
+
             FrameworkElement editor;
-            if (col.ColumnType == GridColumnType.Masked || !string.IsNullOrEmpty(col.Mask))
+            string repoName = resolvedRepo?.EditorTypeName ?? string.Empty;
+            if (resolvedRepo != null && repoName.IndexOf("Spin", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _numericEditor.Value = decimal.TryParse(val.Replace(",", ""), NumberStyles.Any, CultureInfo.InvariantCulture, out var repoNum) ? repoNum : 0;
+                editor = _numericEditor;
+            }
+            else if (resolvedRepo != null && repoName.IndexOf("Date", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _dateEditor.SelectedDate = DateTime.TryParse(val, out var repoDt) ? repoDt : DateTime.Today;
+                editor = _dateEditor;
+            }
+            else if (col.ColumnType == GridColumnType.Masked || !string.IsNullOrEmpty(col.Mask))
             {
                 _maskedEditor.Mask = col.Mask ?? "";
                 _maskedEditor.Text = val;

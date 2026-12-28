@@ -149,7 +149,7 @@ public ObservableCollection<GridBand> Bands => _bands;
             }
         }
 
-        public int TotalTopOffset => (ShowGroupPanel ? _groupPanelHeight : 0) + EffectiveHeaderHeight;
+        public int TotalTopOffset => (ShowGroupPanel ? _groupPanelHeight : 0) + EffectiveHeaderHeight + (_showAutoFilterRow ? _autoFilterRowHeight : 0);
         public ObservableCollection<GroupSummaryItem> GroupSummaries => _groupSummaries;
         public ObservableCollection<ConditionalFormattingRule> ConditionalRules => _conditionalRules;
 
@@ -395,6 +395,57 @@ public ZeroGridSelectionMode SelectionMode
             ? Math.Max(0, VisualRowCount - _deselectedVisualRows.Count)
             : _selectedVisualRows.Count;
 
+        private bool _showCheckBoxSelectorColumn = false;
+        private const int CheckBoxSelectorWidth = 32;
+
+        public bool ShowCheckBoxSelectorColumn
+        {
+            get => _showCheckBoxSelectorColumn;
+            set
+            {
+                if (_showCheckBoxSelectorColumn != value)
+                {
+                    _showCheckBoxSelectorColumn = value;
+                    InvalidateVisual();
+                }
+            }
+        }
+
+        public int GetLeadingGutterWidth()
+        {
+            return (_allowMasterDetail ? _masterDetailColumnWidth : 0)
+                 + (_showCheckBoxSelectorColumn ? CheckBoxSelectorWidth : 0);
+        }
+
+        public IReadOnlyList<int> GetSelectedRowIndices()
+        {
+            var result = new List<int>();
+            int total = VisualRowCount;
+            if (_selectionMode != ZeroGridSelectionMode.MultiRow)
+            {
+                if (_selectedVisualRow >= 0 && _selectedVisualRow < total)
+                    result.Add(_selectedVisualRow);
+                return result;
+            }
+            if (_isAllSelected)
+            {
+                for (int r = 0; r < total; r++)
+                {
+                    if (!_deselectedVisualRows.Contains(r)) result.Add(r);
+                }
+                return result;
+            }
+            foreach (int r in _selectedVisualRows)
+            {
+                if (r >= 0 && r < total) result.Add(r);
+            }
+            result.Sort();
+            return result;
+        }
+
+        public void SelectAll() => SelectAllRows();
+        public void ClearSelection() => ClearRowSelection();
+
         public void SelectAllRows()
         {
             _isAllSelected = true;
@@ -538,6 +589,14 @@ public ZeroGridSelectionMode SelectionMode
                 else
                 {
                     _activeEditor.Arrange(rect);
+                }
+            }
+            if (_isAutoFilterEditing && _autoFilterEditor != null && _autoFilterEditor.Visibility == Visibility.Visible)
+            {
+                var afRect = GetAutoFilterCellRectangle(_editingAutoFilterCol);
+                if (afRect != Rect.Empty)
+                {
+                    _autoFilterEditor.Arrange(afRect);
                 }
             }
             return base.ArrangeOverride(finalSize);

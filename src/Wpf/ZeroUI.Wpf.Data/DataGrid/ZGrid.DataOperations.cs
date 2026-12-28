@@ -1308,6 +1308,55 @@ namespace ZeroUI.Wpf.DataGrid
             menu.IsOpen = true;
         }
 
+        /// <summary>
+        /// Auto-sizes a single visible column to fit its header caption and up to the first 200 rows.
+        /// </summary>
+        public void BestFitColumn(int columnIndex)
+        {
+            if (columnIndex < 0 || columnIndex >= _columns.Count) return;
+            var col = _columns[columnIndex];
+            double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+            if (dpi <= 0) dpi = 1.0;
+
+            var hdrFt = CreateFormattedText(col.HeaderText ?? string.Empty, ZeroWpfTheme.BoldTypeface, 12.0, ZeroWpfTheme.TextPrimary, dpi);
+            double maxWidth = hdrFt.Width + (col.AllowFiltering ? 38.0 : 22.0);
+
+            if (_dataSource != null && VisualRowCount > 0)
+            {
+                int sampleCount = Math.Min(VisualRowCount, 200);
+                var buf = new CellValueBuffer();
+                for (int r = 0; r < sampleCount; r++)
+                {
+                    int modelRow = GetModelRowIndex(r);
+                    if (modelRow < 0) continue;
+                    buf.Reset();
+                    if (col.IsUnbound)
+                        GetCellValueResolved(modelRow, columnIndex, ref buf);
+                    else
+                        _dataSource.GetCellValue(modelRow, columnIndex, ref buf);
+                    if (buf.Text.IsEmpty) continue;
+                    var cellFt = CreateFormattedText(buf.Text.ToString(), ZeroWpfTheme.RegularTypeface, 12.0, ZeroWpfTheme.TextPrimary, dpi);
+                    double needed = cellFt.Width + 20.0;
+                    if (needed > maxWidth) maxWidth = needed;
+                }
+            }
+
+            col.Width = (int)Math.Max(48, Math.Min(480, Math.Ceiling(maxWidth)));
+            InvalidateVisual();
+        }
+
+        /// <summary>
+        /// Auto-sizes all visible columns to fit their headers and sampled cell values.
+        /// </summary>
+        public void BestFitColumns()
+        {
+            for (int c = 0; c < _columns.Count; c++)
+            {
+                if (_columns[c].IsVisible)
+                    BestFitColumn(c);
+            }
+        }
+
         private sealed class FastComparisonComparer : System.Collections.Generic.IComparer<int>
         {
             private readonly Comparison<int> _comparison;
