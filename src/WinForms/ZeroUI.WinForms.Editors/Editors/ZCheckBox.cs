@@ -87,11 +87,22 @@ namespace ZeroUI.WinForms.Editors
             Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
             BackColor = Color.Transparent;
 
-            ZeroUIConfig.FontChanged += (s, e) =>
+            ZeroUIConfig.FontChanged += OnDefaultFontChanged;
+        }
+
+        private void OnDefaultFontChanged(object? sender, EventArgs e)
+        {
+            Font = ZeroUIConfig.DefaultFont;
+            Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
             {
-                Font = ZeroUIConfig.DefaultFont;
-                Invalidate();
-            };
+                ZeroUIConfig.FontChanged -= OnDefaultFontChanged;
+            }
+            base.Dispose(disposing);
         }
 
         protected override void OnThemeChanged(ZeroSkin skin)

@@ -138,10 +138,16 @@ namespace ZeroUI.WinForms.Base
                 if (_placeholder != value)
                 {
                     _placeholder = value ?? string.Empty;
+                    OnPlaceholderChanged();
                     Invalidate();
                 }
             }
         }
+
+        /// <summary>
+        /// Called when <see cref="Placeholder"/> changes, so editors with a child text box can repaint it.
+        /// </summary>
+        protected virtual void OnPlaceholderChanged() { }
 
         [Category("Appearance")]
         [DefaultValue(false)]
