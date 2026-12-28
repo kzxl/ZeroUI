@@ -57,6 +57,23 @@ namespace ZeroUI.WinForms.Layout
         public string Title { get; set; }
         public int ColumnsCount { get; set; } = 2;
         public bool IsCollapsible { get; set; } = true;
+        public bool IsTabbedGroup { get; set; }
+        public string TabKey { get; set; } = string.Empty;
+        private int _activeTabIndex;
+
+        public int ActiveTabIndex
+        {
+            get => _activeTabIndex;
+            set
+            {
+                int next = Math.Max(0, value);
+                if (_activeTabIndex != next)
+                {
+                    _activeTabIndex = next;
+                    ExpandedChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
+        }
 
         public bool IsExpanded
         {
@@ -471,11 +488,12 @@ namespace ZeroUI.WinForms.Layout
 
         #endregion
     
-    private void OnThemeChanged(object sender, EventArgs e)
+    private void OnThemeChanged(object? sender, EventArgs e)
     {
-                UpdateThemeColors();
-                Invalidate();
-            }
+        if (IsDisposed) return;
+        UpdateThemeColors();
+        Invalidate();
+    }
 
     protected override void Dispose(bool disposing)
     {
