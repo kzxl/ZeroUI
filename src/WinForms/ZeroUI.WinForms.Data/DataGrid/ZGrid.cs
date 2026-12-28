@@ -150,10 +150,26 @@ namespace ZeroUI.WinForms.DataGrid
         private int _checkBoxColWidth = 34;
         private int CheckBoxColWidth => _checkBoxColWidth;
         private bool _allowColumnReordering = true;
+        private bool _allowColumnHiding = true;
         private bool _isDraggingColumn = false;
+        private bool _isExternalColumnDrag = false;
         private int _potentialDragColIndex = -1;
         private int _dragTargetColIndex = -1;
+        private bool _dragTargetIsPinnedZone = false;
+        private ZeroColumn? _dragSourceColumn;
+        private GridColumnDragAction _dragAction = GridColumnDragAction.None;
+        private string _dragStatusText = string.Empty;
+        private ColumnDragAdornerForm? _dragAdorner;
         private Point _dragStartPoint;
+
+        [Category("Behavior")]
+        [DefaultValue(true)]
+        [Description("Allows hiding columns by dragging headers away or into Column Chooser.")]
+        public bool AllowColumnHiding
+        {
+            get => _allowColumnHiding;
+            set => _allowColumnHiding = value;
+        }
 
         // Auto Filter Row
         private bool _showAutoFilterRow = false;
@@ -621,6 +637,10 @@ namespace ZeroUI.WinForms.DataGrid
                     try { sortCts.Cancel(); } catch (ObjectDisposedException) { }
                     sortCts.Dispose();
                 }
+                _dragAdorner?.Dispose();
+                _dragAdorner = null;
+                _columnChooser?.Dispose();
+                _columnChooser = null;
                 _autoFilterEditor.Dispose();
                 _inPlaceEditor.Dispose();
                 _numericEditor.Dispose();

@@ -769,15 +769,13 @@ namespace ZeroUI.WinForms.DataGrid
             {
                 if (!_isDraggingColumn && (Math.Abs(e.X - _dragStartPoint.X) > 6 || Math.Abs(e.Y - _dragStartPoint.Y) > 6))
                 {
-                    _isDraggingColumn = true;
+                    BeginColumnDrag(_potentialDragColIndex, PointToScreen(e.Location));
                     Capture = true;
                 }
 
                 if (_isDraggingColumn)
                 {
-                    _dragTargetColIndex = HitTestColumnDropTarget(e.X);
-                    Cursor = Cursors.SizeWE;
-                    Invalidate();
+                    UpdateColumnDrag(PointToScreen(e.Location));
                     return;
                 }
             }
@@ -841,28 +839,217 @@ namespace ZeroUI.WinForms.DataGrid
                 Cursor = Cursors.Default;
             }
 
-            if (_isDraggingColumn)
+            if (_isDraggingColumn && !_isExternalColumnDrag)
             {
-                if (_potentialDragColIndex >= 0 && _dragTargetColIndex >= 0 && _potentialDragColIndex != _dragTargetColIndex && _potentialDragColIndex < _columns.Count)
-                {
-                    var col = _columns[_potentialDragColIndex];
-                    _columns.RemoveAt(_potentialDragColIndex);
-                    int targetIdx = Math.Min(_columns.Count, _dragTargetColIndex);
-                    _columns.Insert(targetIdx, col);
-                    UpdateScrollBars();
-                    Invalidate();
-                }
-                _isDraggingColumn = false;
-                _potentialDragColIndex = -1;
-                _dragTargetColIndex = -1;
+                CompleteColumnDrag(PointToScreen(e.Location));
                 Capture = false;
-                Cursor = Cursors.Default;
             }
             else if (_potentialDragColIndex >= 0)
             {
                 OnHeaderClicked(_potentialDragColIndex);
                 _potentialDragColIndex = -1;
             }
+        }
+
+        public void BeginColumnDrag(int columnIndex, Point screenPoint)
+        {
+            if (columnIndex < 0 || columnIndex >= _columns.Count)
+                return;
+
+            _isDraggingColumn = true;
+            _isExternalColumnDrag = false;
+            _potentialDragColIndex = columnIndex;
+            _dragSourceColumn = _columns[columnIndex];
+            _dragTargetColIndex = columnIndex;
+            _dragAction = GridColumnDragAction.Reorder;
+            UpdateColumnDrag(screenPoint);
+        }
+
+        public void BeginExternalColumnDrag(ZeroColumn column, Point screenPoint)
+        {
+            if (column == null)
+                return;
+
+            _isDraggingColumn = true;
+            _isExternalColumnDrag = true;
+            _potentialDragColIndex = -1;
+            _dragSourceColumn = column;
+            _dragTargetColIndex = -1;
+            _dragAction = GridColumnDragAction.None;
+            UpdateColumnDrag(screenPoint);
+        }
+
+        public void UpdateColumnDrag(Point screenPoint)
+        {
+            if (!_isDraggingColumn || _dragSourceColumn == null)
+                return;
+
+            int visibleCount = CountVisibleColumns();
+            bool canHide = _allowColumnHiding && !_isExternalColumnDrag && visibleCount > 1;
+            bool overChooser = _columnChooser != null && _columnChooser.Visible && _columnChooser.Bounds.Contains(screenPoint);
+
+            if (overChooser)
+            {
+                _dragTargetColIndex = -1;
+                if (canHide)
+                {
+                    _dragAction = GridColumnDragAction.Hide;
+                    _dragStatusText = "Drop into Column Chooser to hide";
+                    _columnChooser!.SetDropHighlight(true, _dragSourceColumn.HeaderText);
+                    Cursor = Cursors.No;
+                }
+                else
+                {
+                    _dragAction = GridColumnDragAction.None;
+                    _dragStatusText = _isExternalColumnDrag
+                        ? "Drag onto grid header to restore"
+                        : "Cannot hide last visible column";
+                    _columnChooser!.SetDropHighlight(false, null);
+                    Cursor = Cursors.Default;
+                }
+            }
+            else
+            {
+                _columnChooser?.SetDropHighlight(false, null);
+                Point clientPt = PointToClient(screenPoint);
+                int effHeaderH = EffectiveHeaderHeight;
+                int maxHeaderDropY = _isExternalColumnDrag ? ClientSize.Height : (effHeaderH + 44);
+                bool insideDropBand = clientPt.X >= 0 && clientPt.X <= ClientSize.Width &&
+                                      clientPt.Y >= -24 && clientPt.Y <= maxHeaderDropY;
+
+                if (insideDropBand && (_allowColumnReordering || _isExternalColumnDrag))
+                {
+                    _dragTargetColIndex = HitTestColumnDropTarget(clientPt.X, out _dragTargetIsPinnedZone);
+                    _dragAction = _isExternalColumnDrag ? GridColumnDragAction.Restore : GridColumnDragAction.Reorder;
+                    _dragStatusText = BuildColumnDragStatusText(_dragAction, _dragTargetColIndex);
+                    Cursor = Cursors.SizeWE;
+                }
+                else if (canHide)
+                {
+                    _dragTargetColIndex = -1;
+                    _dragAction = GridColumnDragAction.Hide;
+                    _dragStatusText = "Release to hide column";
+                    Cursor = Cursors.No;
+                }
+                else
+                {
+                    _dragTargetColIndex = -1;
+                    _dragAction = GridColumnDragAction.None;
+                    _dragStatusText = _isExternalColumnDrag ? "Release over grid to restore" : "Outside drop target";
+                    Cursor = Cursors.Default;
+                }
+            }
+
+            if (IsHandleCreated && Visible)
+            {
+                _dragAdorner ??= new ColumnDragAdornerForm();
+                _dragAdorner.UpdateFeedback(_dragSourceColumn.HeaderText, _dragAction, _dragStatusText, screenPoint);
+            }
+
+            Invalidate();
+        }
+
+        public void UpdateExternalColumnDrag(Point screenPoint) => UpdateColumnDrag(screenPoint);
+
+        public void CompleteColumnDrag(Point screenPoint)
+        {
+            if (!_isDraggingColumn || _dragSourceColumn == null)
+                return;
+
+            UpdateColumnDrag(screenPoint);
+
+            var action = _dragAction;
+            var sourceCol = _dragSourceColumn;
+            int dropTarget = _dragTargetColIndex;
+            bool dropPinned = _dragTargetIsPinnedZone;
+
+            if (action == GridColumnDragAction.Hide && _allowColumnHiding && CountVisibleColumns() > 1)
+            {
+                sourceCol.IsVisible = false;
+                UpdateScrollBars();
+                Invalidate();
+                _columnChooser?.RefreshColumns();
+            }
+            else if ((action == GridColumnDragAction.Reorder || action == GridColumnDragAction.Restore) && dropTarget >= 0)
+            {
+                int sourceIndex = _columns.IndexOf(sourceCol);
+                if (sourceIndex >= 0)
+                {
+                    sourceCol.IsVisible = true;
+                    if (HasPinnedColumns())
+                    {
+                        sourceCol.IsPinned = dropPinned;
+                    }
+                    int adjusted = GridColumnReorderMath.ComputeAdjustedInsertIndex(sourceIndex, dropTarget, _columns.Count);
+                    if (adjusted != sourceIndex)
+                    {
+                        _columns.RemoveAt(sourceIndex);
+                        _columns.Insert(Math.Max(0, Math.Min(_columns.Count, adjusted)), sourceCol);
+                    }
+                    UpdateScrollBars();
+                    Invalidate();
+                    _columnChooser?.RefreshColumns();
+                }
+            }
+
+            ResetColumnDragState();
+        }
+
+        public void CompleteExternalColumnDrag(Point screenPoint) => CompleteColumnDrag(screenPoint);
+
+        public void CancelColumnDrag()
+        {
+            if (!_isDraggingColumn)
+                return;
+            ResetColumnDragState();
+            Invalidate();
+        }
+
+        private void ResetColumnDragState()
+        {
+            _isDraggingColumn = false;
+            _isExternalColumnDrag = false;
+            _potentialDragColIndex = -1;
+            _dragTargetColIndex = -1;
+            _dragTargetIsPinnedZone = false;
+            _dragSourceColumn = null;
+            _dragAction = GridColumnDragAction.None;
+            _dragStatusText = string.Empty;
+            _columnChooser?.SetDropHighlight(false, null);
+            _dragAdorner?.Hide();
+            Cursor = Cursors.Default;
+        }
+
+        private int CountVisibleColumns()
+        {
+            int count = 0;
+            for (int i = 0; i < _columns.Count; i++)
+            {
+                if (_columns[i].IsVisible) count++;
+            }
+            return count;
+        }
+
+        private bool HasPinnedColumns()
+        {
+            for (int i = 0; i < _columns.Count; i++)
+            {
+                if (_columns[i].IsVisible && _columns[i].IsPinned) return true;
+            }
+            return false;
+        }
+
+        private string BuildColumnDragStatusText(GridColumnDragAction action, int insertBeforeIndex)
+        {
+            string verb = action == GridColumnDragAction.Restore ? "Insert" : "Move";
+            for (int i = insertBeforeIndex; i < _columns.Count; i++)
+            {
+                if (_columns[i].IsVisible && !ReferenceEquals(_columns[i], _dragSourceColumn))
+                {
+                    return $"{verb} before '{_columns[i].HeaderText}'";
+                }
+            }
+            return $"{verb} to end";
         }
 
 
@@ -944,12 +1131,17 @@ namespace ZeroUI.WinForms.DataGrid
             menu.Items.Add(new ToolStripSeparator());
 
             // 6. Hide Column
-            var itemHide = new ToolStripMenuItem($"👁  Hide '{col.HeaderText}'", null, (s, e) =>
+            var itemHide = new ToolStripMenuItem($"Hide '{col.HeaderText}'", null, (s, e) =>
             {
+                if (CountVisibleColumns() <= 1) return;
                 col.IsVisible = false;
                 UpdateScrollBars();
                 Invalidate();
-            });
+                _columnChooser?.RefreshColumns();
+            })
+            {
+                Enabled = _allowColumnHiding && CountVisibleColumns() > 1
+            };
             menu.Items.Add(itemHide);
 
             // 7. Show All Columns (if any is hidden)
@@ -960,12 +1152,14 @@ namespace ZeroUI.WinForms.DataGrid
             }
             if (hasHidden)
             {
-                var itemShowAll = new ToolStripMenuItem("📋  Show All Columns", null, (s, e) =>
+                var itemShowAll = new ToolStripMenuItem("Show All Columns", null, (s, e) =>
                 {
                     for (int i = 0; i < _columns.Count; i++) _columns[i].IsVisible = true;
                     UpdateScrollBars();
                     Invalidate();
+                    _columnChooser?.RefreshColumns();
                 });
+                menu.Items.Add(itemShowAll);
             }
 
             menu.Items.Add(new ToolStripSeparator());

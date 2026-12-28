@@ -107,12 +107,19 @@ public ObservableCollection<GridBand> Bands => _bands;
         }
         private readonly List<GroupChipInfo> _groupChipBounds = new List<GroupChipInfo>();
         private bool _isDraggingHeader = false;
+        private bool _isExternalColumnDrag = false;
         private int _draggedHeaderCol = -1;
+        private ZeroColumn? _dragSourceColumn;
+        private GridColumnDragAction _dragAction = GridColumnDragAction.None;
+        private string _dragStatusText = string.Empty;
+        private bool _dragTargetIsPinnedZone = false;
         private Point _headerDragStart;
         private Point _currentMousePos;
         private int _reorderDropTargetIndex = -1;
         private bool _allowColumnReordering = true;
+        private bool _allowColumnHiding = true;
         private ColumnChooserWindow? _columnChooser;
+        private ColumnDragAdornerWindow? _dragAdorner;
 
         [Category("Behavior")]
         [DefaultValue(true)]
@@ -121,6 +128,15 @@ public ObservableCollection<GridBand> Bands => _bands;
         {
             get => _allowColumnReordering;
             set => _allowColumnReordering = value;
+        }
+
+        [Category("Behavior")]
+        [DefaultValue(true)]
+        [Description("Allows hiding columns by dragging headers away or into Column Chooser.")]
+        public bool AllowColumnHiding
+        {
+            get => _allowColumnHiding;
+            set => _allowColumnHiding = value;
         }
 
         public bool ShowGroupPanel

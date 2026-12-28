@@ -103,14 +103,20 @@ namespace ZeroUI.WinForms.DataGrid
             }
         }
 
-        private int GetColumnHeaderScreenX(int colIndex)
+        private int GetColumnHeaderScreenX(int colIndex, bool pinnedZone = false)
         {
             int pinnedW = GetPinnedColumnsWidth();
-            if (colIndex < 0 || colIndex >= _columns.Count) return pinnedW;
+            int leadingW = (_enableMasterDetail ? _masterDetailColumnWidth : 0) + (_showCheckBoxSelectorColumn ? CheckBoxColWidth : 0);
+
+            if (colIndex >= _columns.Count)
+            {
+                return pinnedZone ? pinnedW : (pinnedW - _scrollX + GetUnpinnedColumnsWidth());
+            }
+            if (colIndex < 0) return leadingW;
 
             if (_columns[colIndex].IsPinned)
             {
-                int x = (_enableMasterDetail ? _masterDetailColumnWidth : 0) + (_showCheckBoxSelectorColumn ? CheckBoxColWidth : 0);
+                int x = leadingW;
                 for (int i = 0; i < colIndex; i++)
                 {
                     if (_columns[i].IsVisible && _columns[i].IsPinned)
@@ -134,29 +140,38 @@ namespace ZeroUI.WinForms.DataGrid
             }
         }
 
-        private int HitTestColumnDropTarget(int clientX)
+        private int HitTestColumnDropTarget(int clientX, out bool isPinnedZone)
         {
             int pinnedW = GetPinnedColumnsWidth();
-            int currentX = (_enableMasterDetail ? _masterDetailColumnWidth : 0) + (_showCheckBoxSelectorColumn ? CheckBoxColWidth : 0);
+            int leadingW = (_enableMasterDetail ? _masterDetailColumnWidth : 0) + (_showCheckBoxSelectorColumn ? CheckBoxColWidth : 0);
+            int lastPinnedIndex = -1;
 
-            for (int i = 0; i < _columns.Count; i++)
+            if (pinnedW > leadingW && clientX < pinnedW)
             {
-                if (!_columns[i].IsVisible || !_columns[i].IsPinned) continue;
-                int colW = _columns[i].Width;
-                if (clientX < currentX + colW / 2) return i;
-                currentX += colW;
+                isPinnedZone = true;
+                int currentX = leadingW;
+                for (int i = 0; i < _columns.Count; i++)
+                {
+                    if (!_columns[i].IsVisible || !_columns[i].IsPinned) continue;
+                    lastPinnedIndex = i;
+                    int colW = _columns[i].Width;
+                    if (clientX < currentX + colW / 2) return i;
+                    currentX += colW;
+                }
+                return lastPinnedIndex >= 0 ? _columns.Count : 0;
             }
 
-            currentX = pinnedW - _scrollX;
+            isPinnedZone = false;
+            int unpinnedX = pinnedW - _scrollX;
             for (int i = 0; i < _columns.Count; i++)
             {
                 if (!_columns[i].IsVisible || _columns[i].IsPinned) continue;
                 int colW = _columns[i].Width;
-                if (clientX < currentX + colW / 2) return i;
-                currentX += colW;
+                if (clientX < unpinnedX + colW / 2) return i;
+                unpinnedX += colW;
             }
 
-            return Math.Max(0, _columns.Count - 1);
+            return _columns.Count;
         }
 
         public int GetUnpinnedColumnsWidth()
@@ -744,6 +759,11 @@ namespace ZeroUI.WinForms.DataGrid
 
                         if (!RaiseCustomDraw(CustomDrawColumnHeader, ZGridDrawRegion.ColumnHeader, -1, -1, c, ToClientRect(colRect), false, text, textHeight))
                         {
+                            if (_isDraggingColumn && !_isExternalColumnDrag && c == _potentialDragColIndex)
+                            {
+                                _dibSection.FillRectangle(unpinnedHdrX, bandH, colW, _headerHeight, _selectedBgColor);
+                                _dibSection.FillRectangle(unpinnedHdrX, bandH, colW, 2, _pinnedBorderColor);
+                            }
                             _dibSection.DrawText(text.AsSpan(), ref colRect, _headerTextColor, _columns[c].Alignment, textHeight);
                         }
                         _dibSection.FillRectangle(unpinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
@@ -792,6 +812,11 @@ namespace ZeroUI.WinForms.DataGrid
 
                     if (!RaiseCustomDraw(CustomDrawColumnHeader, ZGridDrawRegion.ColumnHeader, -1, -1, c, ToClientRect(colRect), false, text, textHeight))
                     {
+                        if (_isDraggingColumn && !_isExternalColumnDrag && c == _potentialDragColIndex)
+                        {
+                            _dibSection.FillRectangle(pinnedHdrX, bandH, colW, _headerHeight, _selectedBgColor);
+                            _dibSection.FillRectangle(pinnedHdrX, bandH, colW, 2, _pinnedBorderColor);
+                        }
                         _dibSection.DrawText(text.AsSpan(), ref colRect, _headerTextColor, _columns[c].Alignment, textHeight);
                     }
                     _dibSection.FillRectangle(pinnedHdrX + colW - 1, bandH + 4, 1, _headerHeight - 8, _headerSeparatorColor);
@@ -878,15 +903,20 @@ namespace ZeroUI.WinForms.DataGrid
                     }
                 }
 
-                // Drag-and-Drop Column Reordering Guide Indicator
-                if (_isDraggingColumn && _dragTargetColIndex >= 0)
+                // Drag-and-Drop Column Reordering / Restore Insertion Guide Indicator
+                if (_isDraggingColumn &&
+                    (_dragAction == GridColumnDragAction.Reorder || _dragAction == GridColumnDragAction.Restore) &&
+                    _dragTargetColIndex >= 0)
                 {
-                    int indicatorX = GetColumnHeaderScreenX(_dragTargetColIndex);
-                    _dibSection.FillRectangle(indicatorX - 1, 0, 3, _headerHeight, _pinnedBorderColor);
-                    _dibSection.FillRectangle(indicatorX - 3, 0, 7, 2, _pinnedBorderColor);
-                    _dibSection.FillRectangle(indicatorX - 2, 2, 5, 2, _pinnedBorderColor);
-                    _dibSection.FillRectangle(indicatorX - 2, _headerHeight - 4, 5, 2, _pinnedBorderColor);
-                    _dibSection.FillRectangle(indicatorX - 3, _headerHeight - 2, 7, 2, _pinnedBorderColor);
+                    int indicatorX = GetColumnHeaderScreenX(_dragTargetColIndex, _dragTargetIsPinnedZone);
+                    indicatorX = Math.Max(1, Math.Min(width - 2, indicatorX));
+                    int guideTop = bandH;
+                    int guideH = _headerHeight;
+                    _dibSection.FillRectangle(indicatorX - 1, guideTop, 3, guideH, _pinnedBorderColor);
+                    _dibSection.FillRectangle(indicatorX - 5, guideTop, 11, 2, _pinnedBorderColor);
+                    _dibSection.FillRectangle(indicatorX - 3, guideTop + 2, 7, 2, _pinnedBorderColor);
+                    _dibSection.FillRectangle(indicatorX - 3, guideTop + guideH - 4, 7, 2, _pinnedBorderColor);
+                    _dibSection.FillRectangle(indicatorX - 5, guideTop + guideH - 2, 11, 2, _pinnedBorderColor);
                 }
 
                 // 3. Render Footer Summary Bar (if enabled)

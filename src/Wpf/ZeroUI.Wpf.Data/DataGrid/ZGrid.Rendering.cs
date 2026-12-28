@@ -1128,34 +1128,40 @@ namespace ZeroUI.Wpf.DataGrid
 
             RenderAutoFilterRow(dc, width, colWidths, pinnedW, gutterW, dpi);
 
-            if (_isDraggingHeader && _draggedHeaderCol >= 0 && _draggedHeaderCol < _columns.Count)
+            if (_isDraggingHeader && _dragSourceColumn != null)
             {
-                string dragText = _columns[_draggedHeaderCol].HeaderText;
-                var dft = CreateFormattedText(dragText, ZeroWpfTheme.BoldTypeface, 11.5, Brushes.White, dpi);
-                double badgeW = dft.Width + 24;
-                double badgeH = 26;
-                Rect badgeRect = new Rect(_currentMousePos.X - badgeW / 2.0, _currentMousePos.Y - badgeH / 2.0, badgeW, badgeH);
-                dc.DrawRoundedRectangle(ZeroWpfTheme.PrimaryAccent, GetPooledPen(Brushes.White, 1.0), badgeRect, 4, 4);
-                dc.DrawText(dft, new Point(badgeRect.X + 12, badgeRect.Y + (badgeH - dft.Height) / 2.0));
-
-                if (_allowColumnReordering && _reorderDropTargetIndex >= 0)
+                if (_dragAdorner == null || !_dragAdorner.IsVisible)
                 {
-                    double indicatorX = GetColumnHeaderScreenX(_reorderDropTargetIndex);
-                    double indicatorY = groupPanelH;
-                    double indicatorH = EffectiveHeaderHeight;
+                    string dragText = _dragSourceColumn.HeaderText;
+                    Brush badgeBg = _dragAction == GridColumnDragAction.Hide ? ZeroWpfTheme.DangerAccent : ZeroWpfTheme.PrimaryAccent;
+                    var dft = CreateFormattedText(dragText, ZeroWpfTheme.BoldTypeface, 11.5, Brushes.White, dpi);
+                    double badgeW = dft.Width + 24;
+                    double badgeH = 26;
+                    Rect badgeRect = new Rect(_currentMousePos.X - badgeW / 2.0, _currentMousePos.Y - badgeH / 2.0, badgeW, badgeH);
+                    dc.DrawRoundedRectangle(badgeBg, GetPooledPen(Brushes.White, 1.0), badgeRect, 4, 4);
+                    dc.DrawText(dft, new Point(badgeRect.X + 12, badgeRect.Y + (badgeH - dft.Height) / 2.0));
+                }
+
+                if ((_dragAction == GridColumnDragAction.Reorder || _dragAction == GridColumnDragAction.Restore) &&
+                    _reorderDropTargetIndex >= 0)
+                {
+                    double indicatorX = GetColumnHeaderScreenX(_reorderDropTargetIndex, _dragTargetIsPinnedZone);
+                    indicatorX = Math.Max(2, Math.Min(width - ScrollBarThickness - 2, indicatorX));
+                    double indicatorY = groupPanelH + bandH;
+                    double indicatorH = _headerHeight;
                     Pen indicatorPen = GetPooledPen(ZeroWpfTheme.PrimaryAccent, 2.5);
                     dc.DrawLine(indicatorPen, new Point(indicatorX, indicatorY), new Point(indicatorX, indicatorY + indicatorH));
 
                     StreamGeometry markerGeo = new StreamGeometry();
                     using (var ctx = markerGeo.Open())
                     {
-                        ctx.BeginFigure(new Point(indicatorX - 4, indicatorY), true, true);
-                        ctx.LineTo(new Point(indicatorX + 4, indicatorY), true, false);
-                        ctx.LineTo(new Point(indicatorX, indicatorY + 5), true, false);
+                        ctx.BeginFigure(new Point(indicatorX - 5, indicatorY), true, true);
+                        ctx.LineTo(new Point(indicatorX + 5, indicatorY), true, false);
+                        ctx.LineTo(new Point(indicatorX, indicatorY + 6), true, false);
 
-                        ctx.BeginFigure(new Point(indicatorX - 4, indicatorY + indicatorH), true, true);
-                        ctx.LineTo(new Point(indicatorX + 4, indicatorY + indicatorH), true, false);
-                        ctx.LineTo(new Point(indicatorX, indicatorY + indicatorH - 5), true, false);
+                        ctx.BeginFigure(new Point(indicatorX - 5, indicatorY + indicatorH), true, true);
+                        ctx.LineTo(new Point(indicatorX + 5, indicatorY + indicatorH), true, false);
+                        ctx.LineTo(new Point(indicatorX, indicatorY + indicatorH - 6), true, false);
                     }
                     markerGeo.Freeze();
                     dc.DrawGeometry(ZeroWpfTheme.PrimaryAccent, null, markerGeo);
