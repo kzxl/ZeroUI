@@ -84,6 +84,7 @@ namespace ZeroUI.Samples.WpfDemo
             SetupDesignToolsDemo();
             SetupSecurityDemo();
             SetupAiOcrDemo();
+            SetupStandardizedSuite();
 
             CompositionTarget.Rendering += OnCompositionRendering;
 
@@ -227,6 +228,7 @@ namespace ZeroUI.Samples.WpfDemo
         private void SetupNavigationRail()
         {
             MainNavRail.Items.Clear();
+            MainNavRail.Items.Add(new SideNavItem("c0", "Parity Suite (W6-8)", "🚀", "NEW STANDARDIZED", 5));
             MainNavRail.Items.Add(new SideNavItem("c1", "Big Data & Grids", "⚡", "DATA & BENCHMARK", 3));
             MainNavRail.Items.Add(new SideNavItem("c2", "Industrial Verticals", "🏭", "VERTICAL DOMAINS", 7));
             MainNavRail.Items.Add(new SideNavItem("c3", "SCADA & Edge", "⚙️", "AUTOMATION & SCADA", 5));

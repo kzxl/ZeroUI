@@ -108,6 +108,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
         private TabPageEx _tabScadaSafety = null!;
         private TabPageEx _tabSecuritySuite = null!;
         private TabPageEx _clusterAiOcr = null!;
+        private TabPageEx _clusterStandardized = null!;
 
         // Sub-tabs
         private TabControlEx _subTabsBenchmark = null!;
@@ -641,6 +642,9 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             // Cluster 10: AI Assistant & Computer Vision Studio (Phase 8 Suite - Lazy)
             _clusterAiOcr = new TabPageEx("AI & Vision Studio", "🤖", page => InitializeAiOcrCluster(page)) { BadgeCount = 2 };
 
+            // Cluster 11: Standardized Suite (Wave 6-8 Parity Showcase - Lazy)
+            _clusterStandardized = new TabPageEx("Standardized Suite (W6-8)", "🚀", page => InitializeStandardizedSuite(page)) { BadgeCount = 5 };
+
             // Build benchmark views (active suite at startup)
             InitializeZeroGrid();
             InitializeDataGridView();
@@ -651,6 +655,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             _tabDgv.Controls.Add(_dgv);
 
             // Add all clusters to master vertical navigation
+            _mainNav.AddTab(_clusterStandardized);
             _mainNav.AddTab(_clusterBenchmark);
             _mainNav.AddTab(_clusterIndustrial);
             _mainNav.AddTab(_clusterScadaSynoptic);
@@ -713,7 +718,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             Controls.Add(_mainToolbar);
             Controls.Add(_topPanel);
 
-            _featureExplorer.SelectFeature("feat_components");
+            _featureExplorer.SelectFeature("feat_standardized_suite");
         }
 
         private void OnFeatureSelected(ShowcaseFeatureItem item)
@@ -726,6 +731,11 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             switch (item.Key)
             {
+                case "feat_standardized_suite":
+                    _mainNav.SelectedTab = _clusterStandardized;
+                    _optionsPanel.Visible = false;
+                    break;
+
                 // 1. UI COMPONENT CATALOG & EDITORS
                 case "feat_components":
                 case "feat_editors_core":
@@ -973,6 +983,7 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             if (_clusterAnalytics != null) _clusterAnalytics.BackColor = colors.Background;
             if (_clusterComponents != null) _clusterComponents.BackColor = colors.Background;
             if (_clusterScadaSynoptic != null) _clusterScadaSynoptic.BackColor = colors.Background;
+            if (_clusterStandardized != null) _clusterStandardized.BackColor = colors.Background;
 
             if (_btnThemeToggle != null)
             {

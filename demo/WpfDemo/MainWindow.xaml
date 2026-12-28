@@ -36,6 +36,8 @@
         xmlns:chat="clr-namespace:ZeroUI.Wpf.Documents;assembly=ZeroUI.Wpf.Documents"
         xmlns:ocr="clr-namespace:ZeroUI.Wpf.Media;assembly=ZeroUI.Wpf.Media"
         xmlns:media="clr-namespace:ZeroUI.Wpf.Media;assembly=ZeroUI.Wpf.Media"
+        xmlns:ribbon="clr-namespace:ZeroUI.Wpf.Ribbon;assembly=ZeroUI.Wpf.Common"
+        xmlns:data="clr-namespace:ZeroUI.Wpf.Data;assembly=ZeroUI.Wpf.Data"
         Title="ZeroUI ⚡ High-Performance Enterprise Desktop Suite (WPF)" Height="920" Width="1440"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI">
@@ -86,6 +88,243 @@
                         <Setter Property="Visibility" Value="Collapsed" />
                     </Style>
                 </TabControl.ItemContainerStyle>
+
+                <!-- ========================================================================= -->
+                <!-- CLUSTER 0: STANDARDIZED PARITY SUITE (WAVE 6-8)                           -->
+                <!-- ========================================================================= -->
+                <TabItem Header="🚀 Parity Suite (W6-8)">
+                    <TabControl BorderThickness="0" Margin="0">
+                        <!-- Sub-Tab 0.1: Ribbon & LayoutControl -->
+                        <TabItem Header="🎀 Ribbon &amp; LayoutControl">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <ribbon:ZRibbon x:Name="Wave7Ribbon" Grid.Row="0" MinHeight="128"
+                                                ShowApplicationButton="True"
+                                                ApplicationButtonText="File"
+                                                ShowQuickAccessToolbar="True"
+                                                UserInfo="Operator A" />
+
+                                <Border Grid.Row="1" Padding="10,6" Background="{DynamicResource ZeroUI.BgSecondary}" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="0,0,0,1">
+                                    <WrapPanel>
+                                        <Button Click="BtnW7ToggleBackstage_Click" Content="Toggle Backstage" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                        <Button x:Name="BtnW7MergeRibbon" Click="BtnW7MergeRibbon_Click" Content="Merge Child Ribbon" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ReorderGroups_Click" Content="Reorder Layout Groups" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ExportLayout_Click" Content="Save Layout JSON" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ResetLayout_Click" Content="Reset Layout" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                        <Button Click="BtnW7RestoreLayout_Click" Content="Restore Layout JSON" Height="28" Padding="12,0" Margin="0,0,8,4" Cursor="Hand" />
+                                    </WrapPanel>
+                                </Border>
+
+                                <layout:ZLayoutControl x:Name="Wave7LayoutControl" Grid.Row="2" Margin="12" />
+
+                                <ribbon:ZRibbonStatusBar x:Name="Wave7StatusBar" Grid.Row="3" Height="28" />
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Sub-Tab 0.2: Tabbed MDI & WPF TreeList Parity -->
+                        <TabItem Header="📐 MDI &amp; TreeList Parity">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left: ZDocumentHost -->
+                                <Grid Grid.Column="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                        <Button Click="BtnW7AddDoc_Click" Content="+ Add Doc" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ModeTabbed_Click" Content="Tabbed" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ModeTileV_Click" Content="Tile V" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7ModeTileH_Click" Content="Tile H" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7CloseOthers_Click" Content="Close Others" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    </WrapPanel>
+                                    <Border Grid.Row="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                        <dock:ZDocumentHost x:Name="Wave7DocHost" />
+                                    </Border>
+                                </Grid>
+
+                                <GridSplitter Grid.Column="1" Width="10" HorizontalAlignment="Stretch" Background="Transparent" />
+
+                                <!-- Right: WPF ZTreeList Full Parity -->
+                                <Grid Grid.Column="2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                        <Button Click="BtnW7TreeRollup_Click" Content="Recalc Rollup" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7TreeFind_Click" Content="Find &quot;Pump&quot;" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7TreeCsv_Click" Content="Export CSV" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7TreeSaveLayout_Click" Content="Save Layout" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW7TreeRestoreLayout_Click" Content="Restore Layout" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    </WrapPanel>
+                                    <Border Grid.Row="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                        <tree:ZTreeList x:Name="Wave7TreeList" ShowFooter="True" AllowInPlaceEditing="True" AllowDragDrop="True" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Sub-Tab 0.3: ZScheduler (5 Views) -->
+                        <TabItem Header="📅 ZScheduler (5 Views)">
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                    <Button Click="BtnW8SchedView_Click" Tag="Day" Content="Day" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    <Button Click="BtnW8SchedView_Click" Tag="WorkWeek" Content="WorkWeek" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    <Button Click="BtnW8SchedView_Click" Tag="Week" Content="Week" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    <Button Click="BtnW8SchedView_Click" Tag="Month" Content="Month" Height="28" Padding="10,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    <Button Click="BtnW8SchedView_Click" Tag="Agenda" Content="Agenda" Height="28" Padding="10,0" Margin="0,0,12,4" Cursor="Hand" />
+                                    <CheckBox x:Name="ChkW8SchedGroupRes" Content="Group by Resource" IsChecked="True" VerticalAlignment="Center" Margin="0,0,12,4"
+                                              Checked="ChkW8SchedGroupRes_Changed" Unchecked="ChkW8SchedGroupRes_Changed" Foreground="{DynamicResource ZeroUI.TextPrimary}" />
+                                    <Button Click="BtnW8SchedAddEvent_Click" Content="+ Add Event" Height="28" Padding="12,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    <Button Click="BtnW8SchedReminders_Click" Content="Check Reminders" Height="28" Padding="12,0" Margin="0,0,6,4" Cursor="Hand" />
+                                </WrapPanel>
+                                <Border Grid.Row="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                    <data:ZScheduler x:Name="Wave8Scheduler" GroupByResource="True" />
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Sub-Tab 0.4: ZPivotGrid & ZVGrid -->
+                        <TabItem Header="📊 ZPivotGrid &amp; ZVGrid">
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Top: ZPivotGrid -->
+                                <Grid Grid.Row="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                        <TextBlock Text="Summary:" VerticalAlignment="Center" Margin="0,0,6,4" Foreground="{DynamicResource ZeroUI.TextSecondary}" />
+                                        <ComboBox x:Name="ComboW8PivotSummary" Width="175" Height="28" Margin="0,0,12,4" SelectionChanged="ComboW8PivotSummary_SelectionChanged" />
+                                        <CheckBox x:Name="ChkW8PivotTop3" Content="Top 3 + Others" VerticalAlignment="Center" Margin="0,0,12,4"
+                                                  Checked="ChkW8PivotTop3_Changed" Unchecked="ChkW8PivotTop3_Changed" Foreground="{DynamicResource ZeroUI.TextPrimary}" />
+                                        <Button Click="BtnW8PivotDrill_Click" Content="Drill-Down (0,0)" Height="28" Padding="12,0" Margin="0,0,6,4" Cursor="Hand" />
+                                        <Button Click="BtnW8PivotCsv_Click" Content="Export CSV" Height="28" Padding="12,0" Margin="0,0,6,4" Cursor="Hand" />
+                                    </WrapPanel>
+                                    <Border Grid.Row="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                        <pivot:ZPivotGrid x:Name="Wave8PivotGrid" EnableDrillDown="True" />
+                                    </Border>
+                                </Grid>
+
+                                <GridSplitter Grid.Row="1" Height="10" HorizontalAlignment="Stretch" Background="Transparent" />
+
+                                <!-- Bottom: ZVGrid -->
+                                <Grid Grid.Row="2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="ZVGrid — Vertical Multi-Record Equipment Inspector (double-click cell to edit inline)"
+                                               FontWeight="SemiBold" Foreground="{DynamicResource ZeroUI.TextPrimary}" Margin="0,0,0,6" />
+                                    <Border Grid.Row="1" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                        <data:ZVGrid x:Name="Wave8VGrid" AutoGenerateRows="False" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Sub-Tab 0.5: Wave 6 Editors & Controls -->
+                        <TabItem Header="✨ Wave 6 Editors &amp; Controls">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="14">
+                                    <Border Padding="14" Margin="0,0,0,12" CornerRadius="6" Background="{DynamicResource ZeroUI.BgSecondary}" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="8 Ported WPF Editors (Wave 6 Parity)" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ZeroUI.PrimaryAccent}" Margin="0,0,0,10" />
+                                            <UniformGrid Columns="4">
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZCalcEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZCalcEdit x:Name="W6CalcEdit" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZImageComboBoxEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZImageComboBoxEdit x:Name="W6ImageCombo" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZMemoExEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZMemoExEdit x:Name="W6MemoEdit" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,0,10">
+                                                    <TextBlock Text="ZMruEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZMruEdit x:Name="W6MruEdit" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZPopupContainerEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZPopupContainerEdit x:Name="W6PopupEdit" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZGridLookupEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <dataedit:ZGridLookupEdit x:Name="W6GridLookup" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,12,10">
+                                                    <TextBlock Text="ZTreeListLookUpEdit" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <dataedit:ZTreeListLookUpEdit x:Name="W6TreeLookup" Height="30" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,0,10">
+                                                    <TextBlock Text="ZCheckedListBox" FontSize="11" Foreground="{DynamicResource ZeroUI.TextSecondary}" Margin="0,0,0,3" />
+                                                    <edit:ZCheckedListBox x:Name="W6CheckedList" Height="72" />
+                                                </StackPanel>
+                                            </UniformGrid>
+                                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                                <Button x:Name="BtnW6Popover" Click="BtnW6Popover_Click" Content="Open ZPopover" Height="30" Padding="14,0" Margin="0,0,10,0" Cursor="Hand" />
+                                                <overlay:ZPopover x:Name="W6Popover" Title="Station Telemetry" Placement="Bottom" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Grid Margin="0,0,0,12" Height="230">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                            <data:ZCardView x:Name="W6CardView" TitleMember="Title" SubtitleMember="Subtitle" ColumnCount="2" />
+                                        </Border>
+                                        <Border Grid.Column="2" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1" CornerRadius="6">
+                                            <chat:ZRichTextViewer x:Name="W6RichViewer" ZoomLevel="1.0" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Border Padding="12" CornerRadius="6" Background="{DynamicResource ZeroUI.BgSecondary}" BorderBrush="{DynamicResource ZeroUI.BorderDefault}" BorderThickness="1">
+                                        <Grid Height="220">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+                                                <TextBlock Text="WPF ZGrid Parity (Checkbox Selector + Auto-Filter Row + Best-Fit)" FontWeight="SemiBold" Foreground="{DynamicResource ZeroUI.TextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                                <Button Click="BtnW6BestFit_Click" Content="Best Fit Columns" Height="26" Padding="12,0" Cursor="Hand" />
+                                            </StackPanel>
+                                            <grid:ZGrid x:Name="W6MiniGrid" Grid.Row="1" ShowCheckBoxSelectorColumn="True" ShowAutoFilterRow="True" />
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+                </TabItem>
 
                 <!-- ========================================================================= -->
                 <!-- CLUSTER 1: BIG DATA & GRIDS                                               -->

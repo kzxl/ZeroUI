@@ -519,6 +519,18 @@ namespace ZeroUI.Samples.WinformDemo.Forms
 
             // 1. UI & DATA
             _allItems.Add(new ShowcaseFeatureItem(
+                "feat_standardized_suite", "Standardized Suite (W6-8)", "UI & Data", "🚀", "NEW W6-8", Color.FromArgb(16, 185, 129),
+                "Complete showcase of Wave 6-8 controls: ZRibbon (QAT/Backstage/Merge), ZRibbonStatusBar, skinnable ZForm, ZLayoutControl customization, ZDocumentHost tabbed MDI, ZScheduler, ZPivotGrid analytics, ZVGrid, ZCardView, ZFacetedFilterBar, ZPopover, and ZRichTextViewer.",
+                @"// Wave 6-8 Standardized Controls
+var ribbon = new ZRibbon { ShowQuickAccessToolbar = true, ShowApplicationButton = true };
+var layout = new ZLayoutControl();
+var docHost = new ZDocumentHost { DocumentMode = DocumentWorkspaceMode.Tabbed };
+var scheduler = new ZScheduler { GroupByResource = true };
+var vgrid = new ZVGrid();
+var pivot = new ZPivotGrid { EnableDrillDown = true };"
+            ));
+
+            _allItems.Add(new ShowcaseFeatureItem(
                 "feat_design_rad", "Visual Designers & RAD Suite", "UI & Data", "🛠️", "RAD SUITE", Color.FromArgb(14, 165, 233),
                 "Enterprise visual design tools: Smart Tag Action Lists, In-Place Grid/ZTreeList/Chart Wizards, Modal Threshold/Palette UITypeEditors, and 1-Click C#/XAML Code Generation.",
                 @"// Launch Visual Studio In-Place Designers & Wizards
