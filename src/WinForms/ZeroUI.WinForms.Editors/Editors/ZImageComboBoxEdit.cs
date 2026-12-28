@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using ZeroUI.Core.Editors;
+using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Theme;
@@ -32,7 +33,7 @@ namespace ZeroUI.WinForms.Editors
     }
 
     /// <summary>
-    /// Image + text combo editor (<c>ZImageComboBoxEdit</c>).
+    /// Image + text combo editor (<c>ZImageComboBoxEdit</c>) with leak-free theme synchronization.
     /// </summary>
     [ToolboxItem(true)]
     [Category("ZeroUI - Editors")]
@@ -43,6 +44,9 @@ namespace ZeroUI.WinForms.Editors
         private readonly List<ZImageComboBoxItem> _items = new List<ZImageComboBoxItem>();
         private int _selectedIndex = -1;
         private readonly ComboBox _inner;
+        private string _placeholder = string.Empty;
+        private bool _hasError;
+        private string? _errorText;
 
         public event EventHandler? EditValueChanged;
         public event EventHandler? SelectedIndexChanged;
@@ -50,6 +54,7 @@ namespace ZeroUI.WinForms.Editors
         public ZImageComboBoxEdit()
         {
             Height = 28;
+            Padding = new Padding(1);
             _inner = new ComboBox
             {
                 Dock = DockStyle.Fill,
@@ -67,8 +72,7 @@ namespace ZeroUI.WinForms.Editors
                 EditValueChanged?.Invoke(this, EventArgs.Empty);
             };
             Controls.Add(_inner);
-            ZeroTheme.ThemeChanged += (s, e) => ApplyTheme();
-            ApplyTheme();
+            ApplyTheme(EffectiveSkin);
         }
 
         [Browsable(false)]
@@ -96,14 +100,36 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
+        [DefaultValue("")]
+        public string Placeholder
+        {
+            get => _placeholder;
+            set { _placeholder = value ?? string.Empty; _inner.Invalidate(); }
+        }
+
+        [DefaultValue(false)]
+        public bool HasError
+        {
+            get => _hasError;
+            set { _hasError = value; Invalidate(); }
+        }
+
+        [DefaultValue(null)]
+        public string? ErrorText
+        {
+            get => _errorText;
+            set { _errorText = value; HasError = !string.IsNullOrEmpty(value); }
+        }
+
         public bool IsModified { get; set; }
+
         public bool ReadOnly
         {
             get => !_inner.Enabled;
             set => _inner.Enabled = !value;
         }
 
-        public void Reset() { SelectedIndex = -1; IsModified = false; }
+        public void Reset() { SelectedIndex = -1; IsModified = false; HasError = false; _errorText = null; }
         public void Clear() => Reset();
 
         public void RefreshItems()
@@ -119,27 +145,60 @@ namespace ZeroUI.WinForms.Editors
 
         private void OnDrawItem(object? sender, DrawItemEventArgs e)
         {
-            e.DrawBackground();
-            if (e.Index < 0 || e.Index >= _items.Count) return;
+            var p = CurrentPalette;
+            bool selected = (e.State & DrawItemState.Selected) != 0;
+            using (var bg = new SolidBrush(selected ? p.Hover : p.Surface))
+            {
+                e.Graphics.FillRectangle(bg, e.Bounds);
+            }
+            if (e.Index < 0 || e.Index >= _items.Count)
+            {
+                if (!string.IsNullOrEmpty(_placeholder))
+                {
+                    TextRenderer.DrawText(e.Graphics, _placeholder, Font, e.Bounds, p.TextSecondary,
+                        TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                }
+                return;
+            }
             var item = _items[e.Index];
             int x = e.Bounds.X + 4;
             if (item.Image != null)
             {
-                e.Graphics.DrawImage(item.Image, x, e.Bounds.Y + 2, 16, 16);
+                e.Graphics.DrawImage(item.Image, x, e.Bounds.Y + 3, 16, 16);
                 x += 20;
             }
             TextRenderer.DrawText(e.Graphics, item.Text, Font,
-                new Rectangle(x, e.Bounds.Y, e.Bounds.Width - x, e.Bounds.Height),
-                e.ForeColor,
+                new Rectangle(x, e.Bounds.Y, Math.Max(0, e.Bounds.Right - x), e.Bounds.Height),
+                p.TextPrimary,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-            e.DrawFocusRectangle();
         }
 
-        private void ApplyTheme()
+        protected override void OnThemeChanged(ZeroSkin skin)
         {
-            _inner.BackColor = ZeroTheme.Colors.Surface;
-            _inner.ForeColor = ZeroTheme.Colors.TextPrimary;
-            BackColor = ZeroTheme.Colors.Surface;
+            base.OnThemeChanged(skin);
+            ApplyTheme(skin);
+        }
+
+        private void ApplyTheme(ZeroSkin skin)
+        {
+            if (IsDisposed || _inner == null) return;
+            var p = CurrentPalette;
+            _inner.BackColor = p.Surface;
+            _inner.ForeColor = p.TextPrimary;
+            BackColor = p.Surface;
+            _inner.Invalidate();
+            Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            if (IsDisposed) return;
+            var p = CurrentPalette;
+            using (var pen = new Pen(_hasError ? p.Danger : p.Border, 1f))
+            {
+                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+            }
         }
     }
 }

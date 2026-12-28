@@ -55,13 +55,24 @@ namespace ZeroUI.WinForms.Base
             TabStop = false;
         }
 
+        /// <summary>
+        /// When true, omits WS_EX_NOACTIVATE so hosted interactive inputs (e.g. memo editors) can receive keyboard focus.
+        /// Default is false to preserve non-activating dropdown behavior.
+        /// </summary>
+        public bool AllowActivation { get; set; }
+
         protected override CreateParams CreateParams
         {
             get
             {
                 var cp = base.CreateParams;
-                // Add WS_CLIPSIBLINGS and WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW
-                cp.ExStyle |= unchecked((int)(0x00000080 | 0x08000000)); // WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+                // Add WS_EX_TOOLWINDOW and optionally WS_EX_NOACTIVATE
+                int exStyle = 0x00000080; // WS_EX_TOOLWINDOW
+                if (!AllowActivation)
+                {
+                    exStyle |= 0x08000000; // WS_EX_NOACTIVATE
+                }
+                cp.ExStyle |= unchecked(exStyle);
                 return cp;
             }
         }

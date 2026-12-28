@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using ZeroUI.Core.Editors;
+using ZeroUI.Core.Theme;
 using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Icons;
 using ZeroUI.WinForms.Theme;
@@ -11,7 +12,7 @@ using ZeroUI.WinForms.Theme;
 namespace ZeroUI.WinForms.Editors
 {
     /// <summary>
-    /// Multi-select checked list box editor.
+    /// Multi-select checked list box editor with leak-free theme synchronization.
     /// </summary>
     [ToolboxItem(true)]
     [Category("ZeroUI - Editors")]
@@ -25,6 +26,8 @@ namespace ZeroUI.WinForms.Editors
             BorderStyle = BorderStyle.None,
             CheckOnClick = true
         };
+        private bool _hasError;
+        private string? _errorText;
 
         public event EventHandler? EditValueChanged;
         public event ItemCheckEventHandler? ItemCheck;
@@ -32,22 +35,29 @@ namespace ZeroUI.WinForms.Editors
         public ZCheckedListBox()
         {
             Height = 120;
+            Padding = new Padding(1);
             _list.ItemCheck += (s, e) =>
             {
                 ItemCheck?.Invoke(this, e);
-                BeginInvoke(new Action(() =>
+                if (IsHandleCreated && !IsDisposed)
                 {
-                    IsModified = true;
-                    EditValueChanged?.Invoke(this, EventArgs.Empty);
-                }));
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (IsDisposed) return;
+                        IsModified = true;
+                        EditValueChanged?.Invoke(this, EventArgs.Empty);
+                    }));
+                }
             };
             Controls.Add(_list);
-            ZeroTheme.ThemeChanged += (s, e) => ApplyTheme();
-            ApplyTheme();
+            ApplyTheme(EffectiveSkin);
         }
 
         [Browsable(false)]
         public CheckedListBox.ObjectCollection Items => _list.Items;
+
+        [Browsable(false)]
+        public CheckedListBox.CheckedItemCollection CheckedItems => _list.CheckedItems;
 
         [Browsable(false)]
         public object? EditValue
@@ -75,11 +85,40 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
+        [DefaultValue(false)]
+        public bool HasError
+        {
+            get => _hasError;
+            set { _hasError = value; Invalidate(); }
+        }
+
+        [DefaultValue(null)]
+        public string? ErrorText
+        {
+            get => _errorText;
+            set { _errorText = value; HasError = !string.IsNullOrEmpty(value); }
+        }
+
         public bool IsModified { get; set; }
+
         public bool ReadOnly
         {
             get => !_list.Enabled;
             set => _list.Enabled = !value;
+        }
+
+        public void CheckAll()
+        {
+            for (int i = 0; i < _list.Items.Count; i++) _list.SetItemChecked(i, true);
+            IsModified = true;
+            EditValueChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void UncheckAll()
+        {
+            for (int i = 0; i < _list.Items.Count; i++) _list.SetItemChecked(i, false);
+            IsModified = true;
+            EditValueChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public void Reset()
@@ -87,6 +126,8 @@ namespace ZeroUI.WinForms.Editors
             for (int i = 0; i < _list.Items.Count; i++)
                 _list.SetItemChecked(i, false);
             IsModified = false;
+            HasError = false;
+            _errorText = null;
         }
 
         public void Clear()
@@ -95,11 +136,31 @@ namespace ZeroUI.WinForms.Editors
             IsModified = false;
         }
 
-        private void ApplyTheme()
+        protected override void OnThemeChanged(ZeroSkin skin)
         {
-            _list.BackColor = ZeroTheme.Colors.Surface;
-            _list.ForeColor = ZeroTheme.Colors.TextPrimary;
-            BackColor = ZeroTheme.Colors.Surface;
+            base.OnThemeChanged(skin);
+            ApplyTheme(skin);
+        }
+
+        private void ApplyTheme(ZeroSkin skin)
+        {
+            if (IsDisposed || _list == null) return;
+            var p = CurrentPalette;
+            _list.BackColor = p.Surface;
+            _list.ForeColor = p.TextPrimary;
+            BackColor = p.Surface;
+            Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            if (IsDisposed) return;
+            var p = CurrentPalette;
+            using (var pen = new Pen(_hasError ? p.Danger : p.Border, 1f))
+            {
+                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+            }
         }
     }
 }
