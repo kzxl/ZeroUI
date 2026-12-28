@@ -391,7 +391,7 @@ namespace ZeroUI.WinForms.Ribbon
                 g.FillRectangle(tabBgBrush, tabHeaderRect);
             }
 
-            int tabX = 12;
+            int tabX = RenderEnterpriseTabStripPrefix(g, pal);
             for (int i = 0; i < _pages.Count; i++)
             {
                 var page = _pages[i];
@@ -1116,6 +1116,10 @@ namespace ZeroUI.WinForms.Ribbon
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (e.Button == MouseButtons.Left && HandleEnterpriseMouseDown(e.Location))
+            {
+                return;
+            }
             if (e.Button == MouseButtons.Left && _hoveredItem != null)
             {
                 _pressedItem = _hoveredItem;

@@ -22,3 +22,4 @@ using System.Windows.Markup;
 [assembly: XmlnsDefinition("http://schemas.zeroui.net/winfx/xaml", "ZeroUI.Wpf.Range")]
 [assembly: XmlnsDefinition("http://schemas.zeroui.net/winfx/xaml", "ZeroUI.Wpf.Layout")]
 [assembly: XmlnsDefinition("http://schemas.zeroui.net/winfx/xaml", "ZeroUI.Wpf.Network")]
+[assembly: XmlnsDefinition("http://schemas.zeroui.net/winfx/xaml", "ZeroUI.Wpf.Ribbon")]
