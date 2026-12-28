@@ -626,6 +626,8 @@ namespace ZeroUI.WinForms.Editors
 
             public void RefreshItems()
             {
+                _searchBox.BackColor = _owner.CurrentPalette.BgInput;
+                _searchBox.ForeColor = _owner.CurrentPalette.TextPrimary;
                 _searchBox.Text = string.Empty;
                 FilterItems();
             }
