@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZBatchRecord WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBatchRecord : FrameworkElement
     {        public static readonly DependencyProperty RecordsProperty = DependencyProperty.Register(nameof(Records), typeof(System.Collections.Generic.List<BatchRecordEntry>), typeof(ZBatchRecord));
         public System.Collections.Generic.List<BatchRecordEntry> Records { get => (System.Collections.Generic.List<BatchRecordEntry>)GetValue(RecordsProperty); set => SetValue(RecordsProperty, value); }

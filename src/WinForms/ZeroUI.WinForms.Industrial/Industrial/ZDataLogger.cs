@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZDataLogger WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZDataLogger : Control
     {        public System.Collections.Generic.List<string> Columns { get; set; } = new System.Collections.Generic.List<string>();
         public int MaxRows { get; set; }

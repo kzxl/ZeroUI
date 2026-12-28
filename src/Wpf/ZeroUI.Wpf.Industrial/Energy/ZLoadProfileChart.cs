@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZLoadProfileChart WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZLoadProfileChart : FrameworkElement
     {        public static readonly DependencyProperty DemandDataProperty = DependencyProperty.Register(nameof(DemandData), typeof(double[]), typeof(ZLoadProfileChart));
         public double[] DemandData { get => (double[])GetValue(DemandDataProperty); set => SetValue(DemandDataProperty, value); }

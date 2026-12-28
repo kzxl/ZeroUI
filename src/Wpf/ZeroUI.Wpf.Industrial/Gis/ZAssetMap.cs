@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// <summary>
     /// ZAssetMap control for Gis.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZAssetMap : FrameworkElement
     {
         public System.Windows.Media.ImageSource BackgroundImage { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.AssetPin> Assets { get; set; } public bool ShowLabels { get; set; } public bool ShowStatusColor { get; set; } public event EventHandler AssetClicked; protected virtual void OnAssetClicked(EventArgs e) => AssetClicked?.Invoke(this, e);

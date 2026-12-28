@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Gis
     /// <summary>
     /// ZGeoFence control for Gis.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZGeoFence : ControlBase
     {
         public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Drawing.Color FillColor { get; set; } public System.Drawing.Color BorderColor { get; set; } public event EventHandler PolygonChanged; protected virtual void OnPolygonChanged(EventArgs e) => PolygonChanged?.Invoke(this, e);

@@ -8,9 +8,10 @@ using ZeroUI.Core.Media;
 
 namespace ZeroUI.WinForms.Media
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("CaptureCompleted")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZScreenCapture : Control
     {
         public ZeroUI.Core.Media.ScreenCaptureMode CaptureMode { get; set; }

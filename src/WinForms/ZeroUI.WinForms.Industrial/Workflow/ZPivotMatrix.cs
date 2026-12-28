@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Workflow
     /// <summary>
     /// ZPivotMatrix control for Workflow.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPivotMatrix : ControlBase
     {
         public string[] RowHeaders { get; set; } public string[] ColHeaders { get; set; } public double[,] Values { get; set; } public object CellColorResolver { get; set; } public bool ShowTotals { get; set; }

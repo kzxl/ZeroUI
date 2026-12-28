@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZFloorPlanViewer WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFloorPlanViewer : Control
     {        public object FloorPlanImage { get; set; }
         public System.Collections.Generic.List<SensorPin> Sensors { get; set; } = new System.Collections.Generic.List<SensorPin>();

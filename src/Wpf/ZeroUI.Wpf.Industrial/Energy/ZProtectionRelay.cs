@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZProtectionRelay WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZProtectionRelay : FrameworkElement
     {        public static readonly DependencyProperty RelayStateProperty = DependencyProperty.Register(nameof(RelayState), typeof(string), typeof(ZProtectionRelay));
         public string RelayState { get => (string)GetValue(RelayStateProperty); set => SetValue(RelayStateProperty, value); }

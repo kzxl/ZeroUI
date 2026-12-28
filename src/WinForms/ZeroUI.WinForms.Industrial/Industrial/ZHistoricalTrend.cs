@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZHistoricalTrend WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZHistoricalTrend : Control
     {        public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }

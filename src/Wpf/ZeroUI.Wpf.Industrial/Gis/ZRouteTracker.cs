@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// <summary>
     /// ZRouteTracker control for Gis.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZRouteTracker : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> RoutePoints { get; set; } public ZeroUI.Core.Gis.GeoPoint CurrentPosition { get; set; } public bool ShowTrail { get; set; } public System.Windows.Media.Color TrailColor { get; set; } public string VehicleGlyph { get; set; } public event EventHandler PositionUpdated; protected virtual void OnPositionUpdated(EventArgs e) => PositionUpdated?.Invoke(this, e);

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.Charts
     /// <summary>
     /// ZGanttChart control for Charts.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZGanttChart : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.Charts.GanttTask> Tasks { get; set; } public bool ShowProgress { get; set; } public string TimeScale { get; set; } public bool ShowDependencies { get; set; }

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -8,6 +9,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZScadaMap WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZScadaMap : FrameworkElement
     {        public static readonly DependencyProperty BackgroundImageProperty = DependencyProperty.Register(nameof(BackgroundImage), typeof(object), typeof(ZScadaMap));
         public object BackgroundImage { get => (object)GetValue(BackgroundImageProperty); set => SetValue(BackgroundImageProperty, value); }

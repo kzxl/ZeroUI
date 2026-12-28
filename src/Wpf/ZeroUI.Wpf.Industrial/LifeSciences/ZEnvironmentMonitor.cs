@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZEnvironmentMonitor WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEnvironmentMonitor : FrameworkElement
     {        public static readonly DependencyProperty TemperatureProperty = DependencyProperty.Register(nameof(Temperature), typeof(double), typeof(ZEnvironmentMonitor));
         public double Temperature { get => (double)GetValue(TemperatureProperty); set => SetValue(TemperatureProperty, value); }

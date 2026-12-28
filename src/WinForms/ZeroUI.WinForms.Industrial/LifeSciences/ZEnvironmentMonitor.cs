@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZEnvironmentMonitor WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEnvironmentMonitor : Control
     {        public double Temperature { get; set; }
         public double Humidity { get; set; }

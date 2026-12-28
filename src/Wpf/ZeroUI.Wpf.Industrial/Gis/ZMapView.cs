@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// <summary>
     /// ZMapView control for Gis.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMapView : FrameworkElement
     {
         public double CenterLat { get; set; } public double CenterLon { get; set; } public double ZoomLevel { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.MapMarker> Markers { get; set; } public bool ShowGrid { get; set; } public event EventHandler MarkerClicked; protected virtual void OnMarkerClicked(EventArgs e) => MarkerClicked?.Invoke(this, e); public event EventHandler MapClicked; protected virtual void OnMapClicked(EventArgs e) => MapClicked?.Invoke(this, e);

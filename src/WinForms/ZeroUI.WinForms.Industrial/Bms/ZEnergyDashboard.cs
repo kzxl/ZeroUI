@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZEnergyDashboard WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEnergyDashboard : Control
     {        public double CurrentKw { get; set; }
         public double DailyKwh { get; set; }

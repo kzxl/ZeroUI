@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZOpcBrowser WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZOpcBrowser : Control
     {        public System.Collections.Generic.List<OpcNode> RootNodes { get; set; } = new System.Collections.Generic.List<OpcNode>();
         public OpcNode SelectedTag { get; set; }

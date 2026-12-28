@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -11,6 +12,7 @@ namespace ZeroUI.Wpf.Common.Containers
     /// <summary>
     /// ZDiagramCanvas control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZDiagramCanvas : FrameworkElement
     {
         public List<DiagramNode> Nodes { get; set; }

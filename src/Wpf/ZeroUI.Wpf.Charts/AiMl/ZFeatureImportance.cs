@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.AiMl
     /// <summary>
     /// ZFeatureImportance control for AiMl.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFeatureImportance : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.AiMl.FeatureScore> Features { get; set; } public bool ShowValues { get; set; } public System.Windows.Media.Color BarColor { get; set; } public bool SortDescending { get; set; }

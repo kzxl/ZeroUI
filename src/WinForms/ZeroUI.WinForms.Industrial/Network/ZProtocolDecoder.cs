@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZProtocolDecoder WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZProtocolDecoder : Control
     {        public byte[] RawBytes { get; set; } = new byte[0];
         public string Protocol { get; set; } = string.Empty;

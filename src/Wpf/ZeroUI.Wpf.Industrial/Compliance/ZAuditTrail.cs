@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -8,6 +9,7 @@ using ZeroUI.Core.Compliance;
 
 namespace ZeroUI.Wpf.Compliance
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZAuditTrail : FrameworkElement
     {
         public List<AuditEntry> Entries { get; set; } = new List<AuditEntry>();

@@ -8,9 +8,10 @@ using ZeroUI.Core.Scheduler;
 
 namespace ZeroUI.WinForms.Scheduler
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("ShiftChanged")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZShiftPlanner : Control
     {
         public List<Employee> Employees { get; set; }

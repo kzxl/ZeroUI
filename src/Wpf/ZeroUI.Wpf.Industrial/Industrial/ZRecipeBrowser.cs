@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZRecipeBrowser WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZRecipeBrowser : FrameworkElement
     {        public static readonly DependencyProperty RecipesProperty = DependencyProperty.Register(nameof(Recipes), typeof(System.Collections.Generic.List<Recipe>), typeof(ZRecipeBrowser));
         public System.Collections.Generic.List<Recipe> Recipes { get => (System.Collections.Generic.List<Recipe>)GetValue(RecipesProperty); set => SetValue(RecipesProperty, value); }

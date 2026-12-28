@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Scheduling
     /// <summary>
     /// ZMaintenancePlanner control for Scheduling.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMaintenancePlanner : ControlBase
     {
         public System.Collections.Generic.List<ZeroUI.Core.Scheduling.MaintenanceTask> Tasks { get; set; } public DateTime CurrentDate { get; set; }

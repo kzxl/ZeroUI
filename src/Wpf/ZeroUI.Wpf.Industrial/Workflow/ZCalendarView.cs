@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -8,6 +9,7 @@ using ZeroUI.Core.Workflow;
 
 namespace ZeroUI.Wpf.Workflow
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZCalendarView : FrameworkElement
     {
         public List<CalendarEvent> Events { get; set; } = new List<CalendarEvent>();

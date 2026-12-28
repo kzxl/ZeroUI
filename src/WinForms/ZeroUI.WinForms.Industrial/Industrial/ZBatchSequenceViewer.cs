@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZBatchSequenceViewer WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBatchSequenceViewer : Control
     {        public System.Collections.Generic.List<SequenceStep> Steps { get; set; } = new System.Collections.Generic.List<SequenceStep>();
         public SequenceStep CurrentStep { get; set; }

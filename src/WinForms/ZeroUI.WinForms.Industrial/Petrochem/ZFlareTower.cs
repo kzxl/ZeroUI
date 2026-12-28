@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZFlareTower WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFlareTower : Control
     {        public double FlareIntensity { get; set; }
         public bool IsActive { get; set; }

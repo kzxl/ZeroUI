@@ -9,6 +9,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZPfdCanvas WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPfdCanvas : Control
     {        public System.Collections.Generic.List<PfdNode> Nodes { get; set; } = new System.Collections.Generic.List<PfdNode>();
         public System.Collections.Generic.List<PfdConnection> Connections { get; set; } = new System.Collections.Generic.List<PfdConnection>();

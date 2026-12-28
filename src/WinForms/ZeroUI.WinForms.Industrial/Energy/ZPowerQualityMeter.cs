@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZPowerQualityMeter WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPowerQualityMeter : Control
     {        public double Voltage { get; set; }
         public double Current { get; set; }

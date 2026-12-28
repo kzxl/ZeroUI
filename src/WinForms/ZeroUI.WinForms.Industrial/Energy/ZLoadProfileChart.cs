@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZLoadProfileChart WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZLoadProfileChart : Control
     {        public double[] DemandData { get; set; } = new double[0];
         public double CapacityLimit { get; set; }

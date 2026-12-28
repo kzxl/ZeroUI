@@ -7,9 +7,10 @@ using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Media
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZLiveCamera : Control
     {
         public string? StreamUrl { get; set; }

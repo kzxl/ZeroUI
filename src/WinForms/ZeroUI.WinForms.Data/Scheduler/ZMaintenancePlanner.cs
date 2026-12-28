@@ -8,9 +8,10 @@ using ZeroUI.Core.Scheduler;
 
 namespace ZeroUI.WinForms.Scheduler
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("WorkOrderClicked")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMaintenancePlanner : Control
     {
         public List<WorkOrder> WorkOrders { get; set; }

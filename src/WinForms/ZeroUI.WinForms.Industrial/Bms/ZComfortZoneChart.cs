@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZComfortZoneChart WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZComfortZoneChart : Control
     {        public double Temperature { get; set; }
         public double Humidity { get; set; }

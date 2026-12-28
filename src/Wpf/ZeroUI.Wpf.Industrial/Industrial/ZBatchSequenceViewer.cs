@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZBatchSequenceViewer WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBatchSequenceViewer : FrameworkElement
     {        public static readonly DependencyProperty StepsProperty = DependencyProperty.Register(nameof(Steps), typeof(System.Collections.Generic.List<SequenceStep>), typeof(ZBatchSequenceViewer));
         public System.Collections.Generic.List<SequenceStep> Steps { get => (System.Collections.Generic.List<SequenceStep>)GetValue(StepsProperty); set => SetValue(StepsProperty, value); }

@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZWaterQualityDashboard WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZWaterQualityDashboard : Control
     {        public double Ph { get; set; }
         public double Turbidity { get; set; }

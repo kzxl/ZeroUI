@@ -8,9 +8,10 @@ using ZeroUI.Core.Workflow;
 
 namespace ZeroUI.WinForms.Workflow
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("SelectionChanged")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFlowDesigner : Control
     {
         public List<FlowNode> Nodes { get; set; }

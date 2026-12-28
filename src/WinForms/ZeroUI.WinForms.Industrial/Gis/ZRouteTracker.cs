@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Gis
     /// <summary>
     /// ZRouteTracker control for Gis.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZRouteTracker : ControlBase
     {
         public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> RoutePoints { get; set; } public ZeroUI.Core.Gis.GeoPoint CurrentPosition { get; set; } public bool ShowTrail { get; set; } public System.Drawing.Color TrailColor { get; set; } public string VehicleGlyph { get; set; } public event EventHandler PositionUpdated; protected virtual void OnPositionUpdated(EventArgs e) => PositionUpdated?.Invoke(this, e);

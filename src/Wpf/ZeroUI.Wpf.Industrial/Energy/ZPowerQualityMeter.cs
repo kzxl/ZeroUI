@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZPowerQualityMeter WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPowerQualityMeter : FrameworkElement
     {        public static readonly DependencyProperty VoltageProperty = DependencyProperty.Register(nameof(Voltage), typeof(double), typeof(ZPowerQualityMeter));
         public double Voltage { get => (double)GetValue(VoltageProperty); set => SetValue(VoltageProperty, value); }

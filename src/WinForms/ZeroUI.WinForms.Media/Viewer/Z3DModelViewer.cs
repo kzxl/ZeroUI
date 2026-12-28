@@ -7,9 +7,10 @@ using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.Media
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class Z3DModelViewer : Control
     {
         public byte[]? ModelSource { get; set; }

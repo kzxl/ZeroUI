@@ -12,6 +12,8 @@ namespace ZeroUI.WinForms.Charts.AiMl
     /// <summary>
     /// ZPredictionTimeline control for AiMl.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPredictionTimeline : ZChart
     {
         public System.Collections.Generic.List<ZeroUI.Core.AiMl.TimeValue> Actuals { get; set; } public System.Collections.Generic.List<ZeroUI.Core.AiMl.TimeValue> Predictions { get; set; } public bool ShowConfidenceBand { get; set; } public double ConfidenceLevel { get; set; }

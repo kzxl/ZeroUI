@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Gis
     /// <summary>
     /// ZGeoFence control for Gis.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZGeoFence : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.Gis.GeoPoint> Polygon { get; set; } public bool EditMode { get; set; } public System.Windows.Media.Color FillColor { get; set; } public System.Windows.Media.Color BorderColor { get; set; } public event EventHandler PolygonChanged; protected virtual void OnPolygonChanged(EventArgs e) => PolygonChanged?.Invoke(this, e);

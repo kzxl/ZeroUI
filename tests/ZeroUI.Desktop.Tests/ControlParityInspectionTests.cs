@@ -160,5 +160,59 @@ namespace ZeroUI.Desktop.Tests
             var onlyWpf = wpfMedia.Except(wfMedia).OrderBy(n => n).ToList();
             Assert.True(onlyWpf.Count == 0, "WPF-only Media controls missing on WinForms: " + string.Join(", ", onlyWpf));
         }
+
+        [Fact]
+        public void Wave6_PortedWpfEditors_ExistOnBothFrameworks()
+        {
+            var required = new[]
+            {
+                "ZCalcEdit",
+                "ZCheckedListBox",
+                "ZImageComboBoxEdit",
+                "ZMemoExEdit",
+                "ZMruEdit",
+                "ZPopupContainerEdit",
+                "ZGridLookupEdit",
+                "ZTreeListLookUpEdit"
+            };
+
+            var wfNames = GetWinFormsClusterAssemblies()
+                .SelectMany(a => a.GetExportedTypes())
+                .Where(t => t.IsClass && !t.IsAbstract)
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            var wpfNames = GetWpfClusterAssemblies()
+                .SelectMany(a => a.GetExportedTypes())
+                .Where(t => t.IsClass && !t.IsAbstract)
+                .Select(t => t.Name)
+                .ToHashSet(StringComparer.Ordinal);
+
+            foreach (string name in required)
+            {
+                Assert.Contains(name, wfNames);
+                Assert.Contains(name, wpfNames);
+            }
+        }
+
+        [Fact]
+        public void Wave6_SpecializedStubs_AreHiddenFromToolboxAndIntelliSense()
+        {
+            var offenders = new List<string>();
+            foreach (var asm in GetWinFormsClusterAssemblies())
+            {
+                foreach (var t in asm.GetExportedTypes())
+                {
+                    if (!t.IsClass || t.IsAbstract) continue;
+                    var eb = t.GetCustomAttribute<System.ComponentModel.EditorBrowsableAttribute>();
+                    var tb = t.GetCustomAttribute<System.ComponentModel.ToolboxItemAttribute>();
+                    if (eb?.State == System.ComponentModel.EditorBrowsableState.Never && tb != null && !string.IsNullOrEmpty(tb.ToolboxItemTypeName))
+                    {
+                        offenders.Add($"{asm.GetName().Name}.{t.Name}");
+                    }
+                }
+            }
+            Assert.True(offenders.Count == 0, "Stub controls marked EditorBrowsable.Never still visible in Toolbox: " + string.Join(", ", offenders));
+        }
     }
 }

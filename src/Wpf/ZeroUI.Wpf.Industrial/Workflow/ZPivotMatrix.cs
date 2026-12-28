@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Workflow
     /// <summary>
     /// ZPivotMatrix control for Workflow.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPivotMatrix : FrameworkElement
     {
         public string[] RowHeaders { get; set; } public string[] ColHeaders { get; set; } public double[,] Values { get; set; } public object CellColorResolver { get; set; } public bool ShowTotals { get; set; }

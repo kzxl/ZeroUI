@@ -8,9 +8,10 @@ using ZeroUI.Core.Workflow;
 
 namespace ZeroUI.WinForms.Workflow
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("DateClicked")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZCalendarView : Control
     {
         public List<CalendarEvent> Events { get; set; }

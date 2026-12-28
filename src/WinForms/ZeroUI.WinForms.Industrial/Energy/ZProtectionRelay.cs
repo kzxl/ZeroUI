@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZProtectionRelay WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZProtectionRelay : Control
     {        public string RelayState { get; set; } = string.Empty;
         public string TripCode { get; set; } = string.Empty;

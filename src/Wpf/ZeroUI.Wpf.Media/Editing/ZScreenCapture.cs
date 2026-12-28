@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -8,6 +9,7 @@ using ZeroUI.Core.Media;
 
 namespace ZeroUI.Wpf.Media
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZScreenCapture : FrameworkElement
     {
         public ScreenCaptureMode CaptureMode { get; set; }

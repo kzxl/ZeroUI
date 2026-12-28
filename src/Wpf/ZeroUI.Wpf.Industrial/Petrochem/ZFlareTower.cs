@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZFlareTower WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFlareTower : FrameworkElement
     {        public static readonly DependencyProperty FlareIntensityProperty = DependencyProperty.Register(nameof(FlareIntensity), typeof(double), typeof(ZFlareTower));
         public double FlareIntensity { get => (double)GetValue(FlareIntensityProperty); set => SetValue(FlareIntensityProperty, value); }

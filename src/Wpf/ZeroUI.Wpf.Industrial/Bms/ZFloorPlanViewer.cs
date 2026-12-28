@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZFloorPlanViewer WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFloorPlanViewer : FrameworkElement
     {        public static readonly DependencyProperty FloorPlanImageProperty = DependencyProperty.Register(nameof(FloorPlanImage), typeof(object), typeof(ZFloorPlanViewer));
         public object FloorPlanImage { get => (object)GetValue(FloorPlanImageProperty); set => SetValue(FloorPlanImageProperty, value); }

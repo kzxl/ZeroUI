@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZEnergyDashboard WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEnergyDashboard : FrameworkElement
     {        public static readonly DependencyProperty CurrentKwProperty = DependencyProperty.Register(nameof(CurrentKw), typeof(double), typeof(ZEnergyDashboard));
         public double CurrentKw { get => (double)GetValue(CurrentKwProperty); set => SetValue(CurrentKwProperty, value); }

@@ -12,6 +12,8 @@ namespace ZeroUI.WinForms.Charts.AiMl
     /// <summary>
     /// ZFeatureImportance control for AiMl.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFeatureImportance : ZChart
     {
         public System.Collections.Generic.List<ZeroUI.Core.AiMl.FeatureScore> Features { get; set; } public bool ShowValues { get; set; } public System.Drawing.Color BarColor { get; set; } public bool SortDescending { get; set; }

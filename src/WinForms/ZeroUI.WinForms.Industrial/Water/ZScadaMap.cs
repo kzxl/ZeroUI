@@ -9,6 +9,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZScadaMap WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZScadaMap : Control
     {        public object BackgroundImage { get; set; }
         public System.Collections.Generic.List<MapStation> Stations { get; set; } = new System.Collections.Generic.List<MapStation>();

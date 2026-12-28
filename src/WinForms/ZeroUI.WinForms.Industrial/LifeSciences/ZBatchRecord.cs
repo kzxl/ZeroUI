@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZBatchRecord WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBatchRecord : Control
     {        public System.Collections.Generic.List<BatchRecordEntry> Records { get; set; } = new System.Collections.Generic.List<BatchRecordEntry>();
         public bool ShowSignatures { get; set; }

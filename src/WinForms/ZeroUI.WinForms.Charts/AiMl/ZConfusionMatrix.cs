@@ -12,6 +12,8 @@ namespace ZeroUI.WinForms.Charts.AiMl
     /// <summary>
     /// ZConfusionMatrix control for AiMl.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZConfusionMatrix : ZChart
     {
         public string[] Labels { get; set; } public int[,] Matrix { get; set; } public bool ShowPercentages { get; set; } public string ColorScale { get; set; } public string Title { get; set; }

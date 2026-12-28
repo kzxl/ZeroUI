@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.AiMl
     /// <summary>
     /// ZAnomalyHighlighter control for AiMl.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZAnomalyHighlighter : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.AiMl.TimeValue> DataPoints { get; set; } public System.Collections.Generic.List<ZeroUI.Core.AiMl.AnomalyRange> Anomalies { get; set; } public double ThresholdLine { get; set; } public bool ShowScores { get; set; }

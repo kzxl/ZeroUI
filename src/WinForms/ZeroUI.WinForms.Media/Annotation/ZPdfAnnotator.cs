@@ -8,9 +8,10 @@ using ZeroUI.Core.Media;
 
 namespace ZeroUI.WinForms.Media
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("AnnotationAdded")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPdfAnnotator : Control
     {
         public string? DocumentPath { get; set; }

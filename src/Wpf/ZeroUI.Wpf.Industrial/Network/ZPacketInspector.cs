@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZPacketInspector WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPacketInspector : FrameworkElement
     {        public static readonly DependencyProperty PacketsProperty = DependencyProperty.Register(nameof(Packets), typeof(System.Collections.Generic.List<PacketRecord>), typeof(ZPacketInspector));
         public System.Collections.Generic.List<PacketRecord> Packets { get => (System.Collections.Generic.List<PacketRecord>)GetValue(PacketsProperty); set => SetValue(PacketsProperty, value); }

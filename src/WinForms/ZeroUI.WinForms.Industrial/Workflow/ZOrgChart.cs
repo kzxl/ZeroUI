@@ -8,9 +8,10 @@ using ZeroUI.Core.Workflow;
 
 namespace ZeroUI.WinForms.Workflow
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("NodeClicked")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZOrgChart : Control
     {
         public OrgNode? RootNode { get; set; }

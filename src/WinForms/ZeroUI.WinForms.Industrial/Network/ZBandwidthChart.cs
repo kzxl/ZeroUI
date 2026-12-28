@@ -7,6 +7,8 @@ namespace ZeroUI.WinForms.Industrial
 {    /// <summary>
     /// ZBandwidthChart WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBandwidthChart : Control
     {        public double[] InboundData { get; set; } = new double[0];
         public double[] OutboundData { get; set; } = new double[0];

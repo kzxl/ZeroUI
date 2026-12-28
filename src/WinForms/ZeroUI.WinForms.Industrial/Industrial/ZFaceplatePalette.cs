@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZFaceplatePalette WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFaceplatePalette : Control
     {        public System.Collections.Generic.List<FaceplateTemplate> Templates { get; set; } = new System.Collections.Generic.List<FaceplateTemplate>();
         public event EventHandler TemplateSelected;

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZFaceplatePalette WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZFaceplatePalette : FrameworkElement
     {        public static readonly DependencyProperty TemplatesProperty = DependencyProperty.Register(nameof(Templates), typeof(System.Collections.Generic.List<FaceplateTemplate>), typeof(ZFaceplatePalette));
         public System.Collections.Generic.List<FaceplateTemplate> Templates { get => (System.Collections.Generic.List<FaceplateTemplate>)GetValue(TemplatesProperty); set => SetValue(TemplatesProperty, value); }

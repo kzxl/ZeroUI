@@ -8,9 +8,10 @@ using ZeroUI.Core.Workflow;
 
 namespace ZeroUI.WinForms.Workflow
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("AllocationClicked")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZResourceTimeline : Control
     {
         public List<Resource> Resources { get; set; }

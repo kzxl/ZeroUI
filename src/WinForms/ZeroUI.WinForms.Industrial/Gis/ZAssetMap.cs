@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Gis
     /// <summary>
     /// ZAssetMap control for Gis.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZAssetMap : ControlBase
     {
         public System.Drawing.Image BackgroundImage { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Gis.AssetPin> Assets { get; set; } public bool ShowLabels { get; set; } public bool ShowStatusColor { get; set; } public event EventHandler AssetClicked; protected virtual void OnAssetClicked(EventArgs e) => AssetClicked?.Invoke(this, e);

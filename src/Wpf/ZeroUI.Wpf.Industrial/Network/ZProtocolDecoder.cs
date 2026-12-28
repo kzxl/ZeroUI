@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZProtocolDecoder WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZProtocolDecoder : FrameworkElement
     {        public static readonly DependencyProperty RawBytesProperty = DependencyProperty.Register(nameof(RawBytes), typeof(byte[]), typeof(ZProtocolDecoder));
         public byte[] RawBytes { get => (byte[])GetValue(RawBytesProperty); set => SetValue(RawBytesProperty, value); }

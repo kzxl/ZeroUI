@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.AiMl
     /// <summary>
     /// ZModelMetrics control for AiMl.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZModelMetrics : FrameworkElement
     {
         public double Accuracy { get; set; } public double Precision { get; set; } public double Recall { get; set; } public double F1Score { get; set; } public double AucRoc { get; set; } public double LossValue { get; set; } public string ModelName { get; set; } public DateTime TrainDate { get; set; }

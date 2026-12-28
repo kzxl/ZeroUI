@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZEventChronicle WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEventChronicle : Control
     {        public System.Collections.Generic.List<SoeEvent> Events { get; set; } = new System.Collections.Generic.List<SoeEvent>();
         public TimeSpan TimeRange { get; set; }

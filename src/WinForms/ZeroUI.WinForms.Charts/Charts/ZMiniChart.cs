@@ -6,8 +6,9 @@ using ZeroUI.WinForms.Charts.Model;
 
 namespace ZeroUI.WinForms.Charts
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI - Charts")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMiniChart : ZChart
     {
         public double[] Values { get; set; } public string ChartType { get; set; } public bool HighlightMin { get; set; } public bool HighlightMax { get; set; }

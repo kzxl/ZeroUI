@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -7,6 +8,7 @@ using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Charts
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMiniChart : FrameworkElement
     {
         public double[] Values { get; set; } public string ChartType { get; set; } public bool HighlightMin { get; set; } public bool HighlightMax { get; set; }

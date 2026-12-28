@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -8,6 +9,7 @@ using ZeroUI.Core.Scheduler;
 
 namespace ZeroUI.Wpf.Scheduler
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZShiftPlanner : FrameworkElement
     {
         public List<Employee> Employees { get; set; } = new List<Employee>();

@@ -8,9 +8,10 @@ using ZeroUI.Core.Media;
 
 namespace ZeroUI.WinForms.Media
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     [DefaultEvent("ImageChanged")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZImageGallery : Control
     {
         public List<GalleryImage> Images { get; set; }

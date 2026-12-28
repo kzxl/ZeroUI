@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.AiMl
     /// <summary>
     /// ZPredictionTimeline control for AiMl.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPredictionTimeline : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.AiMl.TimeValue> Actuals { get; set; } public System.Collections.Generic.List<ZeroUI.Core.AiMl.TimeValue> Predictions { get; set; } public bool ShowConfidenceBand { get; set; } public double ConfidenceLevel { get; set; }

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -7,6 +8,7 @@ using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Charts
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZStackedAreaChart : FrameworkElement
     {
         public object Series { get; set; } public bool Stacked { get; set; } public bool ShowLegend { get; set; }

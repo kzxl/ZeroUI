@@ -8,6 +8,8 @@ namespace ZeroUI.WinForms.Industrial
     /// <summary>
     /// ZRecipeBrowser WinForms control.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZRecipeBrowser : Control
     {        public System.Collections.Generic.List<Recipe> Recipes { get; set; } = new System.Collections.Generic.List<Recipe>();
         public Recipe SelectedRecipe { get; set; }

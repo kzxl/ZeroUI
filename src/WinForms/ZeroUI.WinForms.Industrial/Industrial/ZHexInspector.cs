@@ -11,6 +11,8 @@ namespace ZeroUI.WinForms.Industrial.Industrial
     /// <summary>
     /// ZHexInspector control for Industrial.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZHexInspector : ControlBase
     {
         public byte[] Data { get; set; } public int BytesPerRow { get; set; } = 16; public bool ShowAscii { get; set; } public System.Collections.Generic.List<ZeroUI.Core.Industrial.ByteRange> HighlightRanges { get; set; } public int SelectedOffset { get; set; }

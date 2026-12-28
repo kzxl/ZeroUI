@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -8,6 +9,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZPfdCanvas WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZPfdCanvas : FrameworkElement
     {        public static readonly DependencyProperty NodesProperty = DependencyProperty.Register(nameof(Nodes), typeof(System.Collections.Generic.List<PfdNode>), typeof(ZPfdCanvas));
         public System.Collections.Generic.List<PfdNode> Nodes { get => (System.Collections.Generic.List<PfdNode>)GetValue(NodesProperty); set => SetValue(NodesProperty, value); }

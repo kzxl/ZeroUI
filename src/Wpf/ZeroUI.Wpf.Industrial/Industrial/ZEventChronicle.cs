@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZEventChronicle WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZEventChronicle : FrameworkElement
     {        public static readonly DependencyProperty EventsProperty = DependencyProperty.Register(nameof(Events), typeof(System.Collections.Generic.List<SoeEvent>), typeof(ZEventChronicle));
         public System.Collections.Generic.List<SoeEvent> Events { get => (System.Collections.Generic.List<SoeEvent>)GetValue(EventsProperty); set => SetValue(EventsProperty, value); }

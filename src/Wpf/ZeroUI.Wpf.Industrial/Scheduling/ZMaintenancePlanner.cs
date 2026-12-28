@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Scheduling
     /// <summary>
     /// ZMaintenancePlanner control for Scheduling.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZMaintenancePlanner : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.Scheduling.MaintenanceTask> Tasks { get; set; } public DateTime CurrentDate { get; set; }

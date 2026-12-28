@@ -8,9 +8,10 @@ using ZeroUI.Core.Compliance;
 
 namespace ZeroUI.WinForms.Compliance
 {
-    [ToolboxItem(true)]
+    [ToolboxItem(false)]
     [Category("ZeroUI")]
     
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZAuditTrail : Control
     {
         public List<AuditEntry> Entries { get; set; }

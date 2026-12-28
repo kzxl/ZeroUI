@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -7,6 +8,7 @@ namespace ZeroUI.Wpf.Industrial
     /// <summary>
     /// ZOpcBrowser WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZOpcBrowser : FrameworkElement
     {        public static readonly DependencyProperty RootNodesProperty = DependencyProperty.Register(nameof(RootNodes), typeof(System.Collections.Generic.List<OpcNode>), typeof(ZOpcBrowser));
         public System.Collections.Generic.List<OpcNode> RootNodes { get => (System.Collections.Generic.List<OpcNode>)GetValue(RootNodesProperty); set => SetValue(RootNodesProperty, value); }

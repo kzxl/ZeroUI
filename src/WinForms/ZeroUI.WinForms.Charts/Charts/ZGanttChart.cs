@@ -12,6 +12,8 @@ namespace ZeroUI.WinForms.Charts.Charts
     /// <summary>
     /// ZGanttChart control for Charts.
     /// </summary>
+    [ToolboxItem(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZGanttChart : ZChart
     {
         public System.Collections.Generic.List<ZeroUI.Core.Charts.GanttTask> Tasks { get; set; } public bool ShowProgress { get; set; } public string TimeScale { get; set; } public bool ShowDependencies { get; set; }

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZBandwidthChart WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZBandwidthChart : FrameworkElement
     {        public static readonly DependencyProperty InboundDataProperty = DependencyProperty.Register(nameof(InboundData), typeof(double[]), typeof(ZBandwidthChart));
         public double[] InboundData { get => (double[])GetValue(InboundDataProperty); set => SetValue(InboundDataProperty, value); }

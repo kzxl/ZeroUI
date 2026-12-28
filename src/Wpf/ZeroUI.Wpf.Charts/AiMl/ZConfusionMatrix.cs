@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Charts.AiMl
     /// <summary>
     /// ZConfusionMatrix control for AiMl.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZConfusionMatrix : FrameworkElement
     {
         public string[] Labels { get; set; } public int[,] Matrix { get; set; } public bool ShowPercentages { get; set; } public string ColorScale { get; set; } public string Title { get; set; }

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace ZeroUI.Wpf.Industrial.Compliance
     /// <summary>
     /// ZComplianceChecklist control for Compliance.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZComplianceChecklist : FrameworkElement
     {
         public System.Collections.Generic.List<ZeroUI.Core.Compliance.ChecklistItem> Items { get; set; } public double CompletionPercent { get { return 0; } } public bool ShowProgress { get; set; } public event EventHandler ItemChecked; protected virtual void OnItemChecked(EventArgs e) => ItemChecked?.Invoke(this, e); public event EventHandler ChecklistCompleted; protected virtual void OnChecklistCompleted(EventArgs e) => ChecklistCompleted?.Invoke(this, e);

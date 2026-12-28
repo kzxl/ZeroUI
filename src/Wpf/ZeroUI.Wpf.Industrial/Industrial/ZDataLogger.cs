@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZDataLogger WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZDataLogger : FrameworkElement
     {        public static readonly DependencyProperty ColumnsProperty = DependencyProperty.Register(nameof(Columns), typeof(System.Collections.Generic.List<string>), typeof(ZDataLogger));
         public System.Collections.Generic.List<string> Columns { get => (System.Collections.Generic.List<string>)GetValue(ColumnsProperty); set => SetValue(ColumnsProperty, value); }

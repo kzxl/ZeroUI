@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -7,6 +8,7 @@ using ZeroUI.Wpf.Theme;
 
 namespace ZeroUI.Wpf.Media
 {
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZLiveCamera : FrameworkElement
     {
         public string? StreamUrl { get; set; }

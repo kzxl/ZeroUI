@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Media;
@@ -6,6 +7,7 @@ namespace ZeroUI.Wpf.Industrial
 {    /// <summary>
     /// ZWaterQualityDashboard WPF control.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class ZWaterQualityDashboard : FrameworkElement
     {        public static readonly DependencyProperty PhProperty = DependencyProperty.Register(nameof(Ph), typeof(double), typeof(ZWaterQualityDashboard));
         public double Ph { get => (double)GetValue(PhProperty); set => SetValue(PhProperty, value); }
