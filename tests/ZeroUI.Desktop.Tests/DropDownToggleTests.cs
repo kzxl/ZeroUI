@@ -50,6 +50,10 @@ namespace ZeroUI.Desktop.Tests
                 case nameof(ZTimeEdit): return new ZTimeEdit();
                 case nameof(ZCalcEdit): return new ZCalcEdit();
                 case nameof(ZMultiSelect): return new ZMultiSelect { ItemsSource = items };
+                case nameof(ZMruEdit):
+                    var mru = new ZMruEdit { EditValue = "Recent" };
+                    mru.RememberCurrent();
+                    return mru;
                 default: throw new ArgumentOutOfRangeException(nameof(name));
             }
         }
@@ -66,6 +70,7 @@ namespace ZeroUI.Desktop.Tests
         [InlineData(nameof(ZTimeEdit))]
         [InlineData(nameof(ZCalcEdit))]
         [InlineData(nameof(ZMultiSelect))]
+        [InlineData(nameof(ZMruEdit))]
         public void ClickingOwnerAgain_ClosesDropDown_AndThirdClickReopens(string editorName)
         {
             StaTestRunner.Run(() =>

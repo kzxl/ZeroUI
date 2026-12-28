@@ -160,6 +160,43 @@ namespace ZeroUI.Desktop.Tests
             });
         }
 
+        private static bool IsHistoryOpen(ZMruEdit editor) =>
+            ((ToolStripDropDown)typeof(ZMruEdit).GetField("_dropdown", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(editor)!).Visible;
+
+        [Fact]
+        public void ZMruEdit_SelectingHistoryEntry_UpdatesValue()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var mru = new ZMruEdit { Bounds = new Rectangle(10, 10, 220, 32) };
+                using var form = Host(mru);
+                foreach (var value in new[] { "Alpha", "Beta", "Gamma" })
+                {
+                    mru.EditValue = value;
+                    mru.RememberCurrent();
+                }
+
+                var inner = mru.Controls.OfType<TextBox>().Single();
+                inner.Focus();
+                PressKey(inner, Keys.Down);
+                Assert.True(IsHistoryOpen(mru));
+                PressKey(inner, Keys.Down);
+                PressKey(inner, Keys.Enter);
+
+                Assert.False(IsHistoryOpen(mru));
+                Assert.Equal("Beta", mru.EditValue);
+                Assert.Equal("Beta", mru.History[0]);
+
+                // Typing while the list is open goes to the text box.
+                PressKey(inner, Keys.Down);
+                Assert.True(IsHistoryOpen(mru));
+                inner.SelectAll();
+                PressKey(inner, Keys.X);
+                Assert.False(IsHistoryOpen(mru));
+                Assert.Equal("X", mru.EditValue?.ToString(), ignoreCase: true);
+            });
+        }
+
         [Fact]
         public void ZImageComboBoxEdit_RefreshItems_KeepsSelectionWithoutRaisingEvents()
         {
