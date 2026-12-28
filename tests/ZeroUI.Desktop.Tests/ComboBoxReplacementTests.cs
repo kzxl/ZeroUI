@@ -57,6 +57,22 @@ namespace ZeroUI.Desktop.Tests
         }
 
         [Fact]
+        public void CompositeControls_DoNotUseNativeComboBox()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var controls = new Control[] { new ZFilterControl(), new ZPdfViewer(), new ZCronEditor(), new ZImageComboBoxEdit(), new ZMruEdit() };
+                foreach (var control in controls)
+                {
+                    using (control)
+                    {
+                        Assert.DoesNotContain(Descendants(control), c => c is ComboBox);
+                    }
+                }
+            });
+        }
+
+        [Fact]
         public void ZComboBox_Keyboard_OpensNavigatesAndCommits()
         {
             StaTestRunner.Run(() =>
@@ -263,6 +279,22 @@ namespace ZeroUI.Desktop.Tests
                 combo.EditValue = "OK";
                 Assert.Equal(1, changes);
                 Assert.Equal(0, combo.SelectedIndex);
+            });
+        }
+
+        [Fact]
+        public void ZPdfViewer_ZoomPresetSync_KeepsSelectionForCustomZoom()
+        {
+            StaTestRunner.Run(() =>
+            {
+                using var viewer = new ZPdfViewer();
+                var combo = (ZComboBox)typeof(ZPdfViewer).GetField("_comboZoom", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(viewer)!;
+
+                viewer.Zoom = 1.5;
+                Assert.Equal("150%", combo.SelectedItem);
+                viewer.Zoom = 1.37;
+                Assert.Equal(1.37, viewer.Zoom, 3);
+                Assert.Equal("150%", combo.SelectedItem);
             });
         }
 
