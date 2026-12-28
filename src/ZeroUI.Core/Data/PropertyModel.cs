@@ -67,7 +67,11 @@ namespace ZeroUI.Core.Data
                         {
                             try
                             {
-                                prop.SetValue(_selectedObject, Convert.ChangeType(e.NewValue, prop.PropertyType));
+                                // Convert.ChangeType cannot parse enum names, which is what dropdown editors supply.
+                                object? converted = prop.PropertyType.IsEnum && e.NewValue is string name
+                                    ? Enum.Parse(prop.PropertyType, name)
+                                    : Convert.ChangeType(e.NewValue, prop.PropertyType);
+                                prop.SetValue(_selectedObject, converted);
                             }
                             catch { }
                         }
