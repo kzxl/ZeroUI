@@ -1127,6 +1127,42 @@ namespace ZeroUI.WinForms.Docking
         /// <summary>
         /// Restores the docking layout from a JSON file on disk if it exists.
         /// </summary>
+        /// <summary>
+        /// Adds a tabbed document to the center MDI document area.
+        /// </summary>
+        public TabPageEx AddDocument(string title, Control content, bool select = true)
+        {
+            if (content == null) throw new ArgumentNullException(nameof(content));
+            var page = new TabPageEx(title);
+            content.Dock = DockStyle.Fill;
+            page.Controls.Add(content);
+            _documentTabControl.TabPages.Add(page);
+            if (select)
+            {
+                _documentTabControl.SelectedIndex = _documentTabControl.TabPages.Count - 1;
+            }
+            return page;
+        }
+
+        /// <summary>
+        /// Closes the first document tab matching the specified title.
+        /// </summary>
+        public bool CloseDocument(string title)
+        {
+            for (int i = 0; i < _documentTabControl.TabPages.Count; i++)
+            {
+                var page = _documentTabControl.TabPages[i];
+                string pageTitle = !string.IsNullOrEmpty(page.Title) ? page.Title : page.Text;
+                if (string.Equals(pageTitle, title, StringComparison.OrdinalIgnoreCase))
+                {
+                    _documentTabControl.TabPages.RemoveAt(i);
+                    page.Dispose();
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public void RestoreLayout(string filePath)
         {
             if (string.IsNullOrEmpty(filePath)) throw new ArgumentNullException(nameof(filePath));

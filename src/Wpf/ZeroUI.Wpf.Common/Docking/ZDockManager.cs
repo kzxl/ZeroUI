@@ -15,7 +15,8 @@ namespace ZeroUI.Wpf.Docking
         Right,
         Top,
         Bottom,
-        Document
+        Document,
+        Float
     }
 
 /// <summary>
@@ -483,6 +484,44 @@ namespace ZeroUI.Wpf.Docking
                     }
                 }
             }
+        }
+
+        public TabControl DocumentTabs => _documentTabs;
+
+        public TabItem AddDocument(string title, UIElement content, bool select = true)
+        {
+            if (content == null) throw new ArgumentNullException(nameof(content));
+            var tab = new TabItem { Header = title, Content = content };
+            _documentTabs.Items.Add(tab);
+            if (select) _documentTabs.SelectedItem = tab;
+            return tab;
+        }
+
+        public bool CloseDocument(string title)
+        {
+            for (int i = 0; i < _documentTabs.Items.Count; i++)
+            {
+                if (_documentTabs.Items[i] is TabItem item && string.Equals(item.Header?.ToString(), title, StringComparison.OrdinalIgnoreCase))
+                {
+                    _documentTabs.Items.RemoveAt(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void SetAutoHide(ZDockPanelControl panel, bool autoHide)
+        {
+            if (panel == null) return;
+            panel.IsPinned = !autoHide;
+            RebuildLayout();
+        }
+
+        public void FloatPanel(ZDockPanelControl panel)
+        {
+            if (panel == null) return;
+            panel.DockPosition = DockPosition.Float;
+            RebuildLayout();
         }
 
         public string SaveLayoutToJson() => ZeroWorkspaceSerializer.Serialize(SaveLayout());
