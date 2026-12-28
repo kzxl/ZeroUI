@@ -653,10 +653,8 @@ namespace ZeroUI.WinForms.Overlays
             };
 
             int comboX = 85;
-            _comboBox = new ComboBox
+            _comboBox = new ThemedComboBox
             {
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                FlatStyle = FlatStyle.Flat,
                 Location = new Point(comboX, 6),
                 Size = new Size(width - comboX - 10, 24),
                 Font = ZeroFontCache.Get("Segoe UI", 9f, FontStyle.Regular)
@@ -702,6 +700,84 @@ namespace ZeroUI.WinForms.Overlays
     }
 
 }
+
+    /// <summary>
+    /// Native ComboBox painted with the ZeroUI editor frame and list style. <c>ZComboBox</c> lives in the Editors
+    /// assembly, which Common cannot reference, and <see cref="ComboBoxItemPanel.InnerComboBox"/> is public API.
+    /// </summary>
+    internal sealed class ThemedComboBox : ComboBox
+    {
+        private bool _isHovered;
+
+        public ThemedComboBox()
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList;
+            FlatStyle = FlatStyle.Flat;
+            DrawMode = DrawMode.OwnerDrawFixed;
+            ItemHeight = 18;
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _isHovered = true; Invalidate(); }
+        protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); _isHovered = false; Invalidate(); }
+        protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Invalidate(); }
+        protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); Invalidate(); }
+        protected override void OnDropDown(EventArgs e) { base.OnDropDown(e); Invalidate(); }
+        protected override void OnDropDownClosed(EventArgs e) { base.OnDropDownClosed(e); Invalidate(); }
+        protected override void OnSelectedIndexChanged(EventArgs e) { base.OnSelectedIndexChanged(e); Invalidate(); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            var p = ZeroTheme.Colors;
+            g.Clear(Parent?.BackColor ?? p.CardBackground);
+
+            bool active = Focused || DroppedDown;
+            Color border = !Enabled ? p.BorderSubtle : (active ? p.FocusRing : (_isHovered ? p.PrimaryHover : p.Border));
+            PaintHelper.DrawRoundedSurface(g, ClientRectangle, ZeroUIConfig.GetEffectiveRadius(6), Enabled ? p.BgInput : p.BgDisabled, border, active ? 1.5f : 1f);
+
+            TextRenderer.DrawText(g, GetItemText(SelectedItem), Font, new Rectangle(8, 0, Math.Max(0, Width - 32), Height),
+                Enabled ? p.TextPrimary : p.TextMuted,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            float cx = Width - 14f;
+            float cy = Height / 2f;
+            float dir = DroppedDown ? -1f : 1f;
+            using var brush = new SolidBrush(Enabled ? p.TextSecondary : p.TextMuted);
+            g.FillPolygon(brush, new[]
+            {
+                new PointF(cx - 4f, cy - 2f * dir),
+                new PointF(cx + 4f, cy - 2f * dir),
+                new PointF(cx, cy + 3f * dir)
+            });
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            if (e.Index < 0) return;
+            var g = e.Graphics;
+            var p = ZeroTheme.Colors;
+            bool selected = e.Index == SelectedIndex;
+            bool hovered = (e.State & DrawItemState.Selected) != 0;
+
+            using (var bg = new SolidBrush(p.CardBackground)) g.FillRectangle(bg, e.Bounds);
+            if (selected || hovered)
+            {
+                using var highlight = new SolidBrush(Color.FromArgb(selected ? 40 : 20, p.Primary));
+                g.FillRectangle(highlight, e.Bounds);
+            }
+            if (selected)
+            {
+                using var bar = new SolidBrush(p.Primary);
+                g.FillRectangle(bar, e.Bounds.X, e.Bounds.Y + 3, 3, e.Bounds.Height - 6);
+            }
+
+            var textRect = new Rectangle(e.Bounds.X + 8, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 12), e.Bounds.Height);
+            TextRenderer.DrawText(g, GetItemText(Items[e.Index]), Font, textRect, selected ? p.Primary : p.TextPrimary,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        }
+    }
 
     /// <summary>
     /// ComboBox selector menu item embeddable into ContextMenuStrip or ToolStrip.

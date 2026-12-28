@@ -346,5 +346,18 @@ namespace ZeroUI.Desktop.Tests
                 Assert.True(box.Controls.OfType<TextBox>().Single().Focused);
             });
         }
+
+        [Fact]
+        public void MenuComboBox_KeepsPublicComboBoxContract()
+        {
+            StaTestRunner.Run(() =>
+            {
+                object? selected = null;
+                using var item = new MenuItemComboBox("Mode", new object[] { "One", "Two" }, 0, v => selected = v);
+                item.SelectedIndex = 1;
+                Assert.Equal("Two", selected);
+                Assert.IsAssignableFrom<ComboBox>(item.TypedControl.InnerComboBox);
+            });
+        }
     }
 }
