@@ -268,6 +268,7 @@ namespace ZeroUI.WinForms.Editors
                 _popup.Close();
                 return;
             }
+            if (_popup != null && _popup.IsDismissedByOwnerPress) return;
 
             _calendarControl = new ZeroCalendarPopupControl(this, _selectedDate, _showPresets);
             _popup = new DropDownHost

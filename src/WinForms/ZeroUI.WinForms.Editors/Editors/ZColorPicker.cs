@@ -322,7 +322,7 @@ namespace ZeroUI.WinForms.Editors
             {
                 _dropdown.Close();
             }
-            else
+            else if (!_dropdown.IsDismissedByOwnerPress)
             {
                 _isDroppedDown = true;
                 _popupControl.SyncColor(_selectedColor);
@@ -390,6 +390,7 @@ namespace ZeroUI.WinForms.Editors
                 {
                     Location = new Point(12, 160),
                     Width = 70,
+                    BorderStyle = BorderStyle.FixedSingle,
                     Font = new Font("Segoe UI", 9f)
                 };
                 _hexBox.TextChanged += (s, e) =>
@@ -416,6 +417,8 @@ namespace ZeroUI.WinForms.Editors
             public void SyncColor(Color color)
             {
                 _currentColor = color;
+                _hexBox.BackColor = _owner.CurrentPalette.BgInput;
+                _hexBox.ForeColor = _owner.CurrentPalette.TextPrimary;
                 _hexBox.Text = $"#{color.R:X2}{color.G:X2}{color.B:X2}";
                 Invalidate();
             }

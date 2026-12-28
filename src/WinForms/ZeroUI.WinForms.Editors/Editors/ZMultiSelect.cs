@@ -7,6 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using ZeroUI.Core.Theme;
+using ZeroUI.WinForms.Base;
 using ZeroUI.WinForms.Rendering;
 using ZeroUI.WinForms.Theme;
 
@@ -36,8 +37,7 @@ namespace ZeroUI.WinForms.Editors
         private bool _isHovered = false;
         private bool _isFocused = false;
 
-        private ToolStripDropDown? _dropdown;
-        private ToolStripControlHost? _dropdownHost;
+        private DropDownHost? _dropdown;
         private CheckedListBox? _checkedListBox;
 
         public event EventHandler? SelectionChanged;
@@ -206,9 +206,10 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
-        protected override void OnMouseClick(MouseEventArgs e)
+        protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnMouseClick(e);
+            base.OnMouseDown(e);
+            if (e.Button != MouseButtons.Left) return;
             Focus();
 
             // Check if user clicked an 'x' on a chip
@@ -221,8 +222,9 @@ namespace ZeroUI.WinForms.Editors
                 }
             }
 
-            // Otherwise, open the dropdown
-            ShowDropDown();
+            // Otherwise, toggle the dropdown
+            if (_dropdown != null && _dropdown.Visible) CloseDropDown();
+            else ShowDropDown();
         }
 
         private void RemoveItemAt(int index)
@@ -280,21 +282,7 @@ namespace ZeroUI.WinForms.Editors
 
             _checkedListBox.ItemCheck += OnCheckedListBoxItemCheck;
 
-            _dropdownHost = new ToolStripControlHost(_checkedListBox)
-            {
-                Margin = Padding.Empty,
-                Padding = Padding.Empty,
-                AutoSize = false,
-                Size = _checkedListBox.Size
-            };
-
-            _dropdown = new ToolStripDropDown
-            {
-                Margin = Padding.Empty,
-                Padding = Padding.Empty,
-                DropShadowEnabled = true
-            };
-            _dropdown.Items.Add(_dropdownHost);
+            _dropdown = new DropDownHost { Content = _checkedListBox };
             _dropdown.Opened += (s, e) => SyncDropdownChecks();
         }
 
@@ -370,9 +358,7 @@ namespace ZeroUI.WinForms.Editors
             PopulateDropdown();
             if (_dropdown == null || _checkedListBox == null) return;
 
-            _checkedListBox.Width = Math.Max(Width, 200);
-            _dropdownHost!.Size = _checkedListBox.Size;
-            _dropdown.Show(this, new Point(0, Height));
+            _dropdown.ShowDropDown(this, Math.Max(Width, 200), _checkedListBox.Height);
         }
 
         public void CloseDropDown()

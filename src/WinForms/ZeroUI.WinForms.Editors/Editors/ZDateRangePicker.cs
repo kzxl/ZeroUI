@@ -205,6 +205,7 @@ namespace ZeroUI.WinForms.Editors
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (_dropdown.IsDismissedByOwnerPress) return;
             if (!_dropdown.Visible)
             {
                 _popupControl.SyncFromPicker(_startDate, _endDate);

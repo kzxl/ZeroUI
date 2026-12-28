@@ -80,6 +80,23 @@ namespace ZeroUI.Core.Tests
             public bool IsOnline { get; set; } = true;
         }
 
+        private class EnumTarget
+        {
+            public DayOfWeek Day { get; set; } = DayOfWeek.Tuesday;
+        }
+
+        [Fact]
+        public void PropertyModel_EnumNameFromDropdown_IsWrittenBack()
+        {
+            var target = new EnumTarget();
+            var model = new PropertyModel();
+            model.SetSelectedObject(target);
+
+            model.Items[0].Value = "Friday";
+
+            Assert.Equal(DayOfWeek.Friday, target.Day);
+        }
+
         [Fact]
         public void ZeroPropertyModel_ReflectionAndCategorization_WorksAccurately()
         {

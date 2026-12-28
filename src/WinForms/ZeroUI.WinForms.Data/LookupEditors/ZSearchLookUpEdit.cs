@@ -716,12 +716,6 @@ namespace ZeroUI.WinForms.Editors
 
         #region Paint & UI Interaction
 
-        protected override void OnClick(EventArgs e)
-        {
-            base.OnClick(e);
-            ShowDropDown();
-        }
-
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
@@ -788,7 +782,9 @@ namespace ZeroUI.WinForms.Editors
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
-            if (e.Button == MouseButtons.Left && _multiSelect && _showTokens)
+            if (e.Button != MouseButtons.Left) return;
+
+            if (_multiSelect && _showTokens)
             {
                 for (int i = 0; i < _closeBounds.Count; i++)
                 {
@@ -804,6 +800,9 @@ namespace ZeroUI.WinForms.Editors
                     }
                 }
             }
+
+            if (_isDroppedDown) CloseDropDown();
+            else ShowDropDown();
         }
 
         protected override void OnGotFocus(EventArgs e)

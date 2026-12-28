@@ -265,13 +265,13 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             gOrder.IsTabbedGroup = true;
             gOrder.TabKey = "order";
             gOrder.ActiveTabIndex = 0;
-            gOrder.AddItem("Order Code", new TextBox { Text = "ORD-2026-1024" }, isRequired: true);
-            gOrder.AddItem("Customer", new TextBox { Text = "Northwind Industrial" });
-            gOrder.AddItem("Priority", new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Items = { "Normal", "High", "Urgent" }, SelectedIndex = 1 });
+            gOrder.AddItem("Order Code", new ZTextBox { Text = "ORD-2026-1024" }, isRequired: true);
+            gOrder.AddItem("Customer", new ZTextBox { Text = "Northwind Industrial" });
+            gOrder.AddItem("Priority", new ZComboBox { Items = { "Normal", "High", "Urgent" }, SelectedIndex = 1 });
 
             var gAudit = layout.AddGroup("Audit Trail", columnsCount: 1, isCollapsible: true);
-            gAudit.AddItem("Inspector", new TextBox { Text = "QA-Team-01" });
-            gAudit.AddItem("Notes", new TextBox { Text = "Passed initial dimensional checks." });
+            gAudit.AddItem("Inspector", new ZTextBox { Text = "QA-Team-01" });
+            gAudit.AddItem("Notes", new ZTextBox { Text = "Passed initial dimensional checks." });
 
             layout.CaptureDefaultLayoutSnapshot();
             string savedLayoutJson = string.Empty;
@@ -468,8 +468,8 @@ namespace ZeroUI.Samples.WinformDemo.Forms
             var fRevenue = pivot.AddField("Revenue", PivotArea.DataArea, "Revenue ($)", PivotSummaryType.Sum);
             pivot.DataSource = salesData;
 
-            var cmbSummary = new ComboBox { Width = 175, DropDownStyle = ComboBoxStyle.DropDownList, Margin = new Padding(4, 5, 6, 0) };
-            cmbSummary.Items.AddRange(new object[]
+            var cmbSummary = new ZComboBox { Size = new Size(175, 30), ItemHeight = 28, Margin = new Padding(4, 3, 6, 0) };
+            cmbSummary.SetItems(new object[]
             {
                 PivotSummaryType.Sum,
                 PivotSummaryType.RunningTotal,

@@ -8,6 +8,22 @@ by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
 
 ## Unreleased
 
+### Dropdown Toggle Fix
+- **WinForms dropdown editors**: Clicking an editor while its popup is open now closes the popup instead of immediately reopening it. `DropDownHost` recognizes the mouse press that dismissed the popup (`IsDismissedByOwnerPress`) and ignores the reopen request until that press is released.
+- **`ZComboBox`, `ZSearchLookUpEdit`, `ZMultiSelect`**: Popups toggle on left mouse down, matching the other dropdown editors. `ZMultiSelect`, `ZCalcEdit`, and `ZTreeListLookUpEdit` now use `DropDownHost.ShowDropDown` positioning.
+- **`ZTreeListLookUpEdit`**: Fixed a `NullReferenceException` thrown by the constructor. Added `DropDownToggleTests`.
+
+### ComboBox Visual Consistency
+- **WinForms `ZComboBox`**: Frame now renders through `PaintHelper.DrawRoundedSurface` across the full client area (previously inset by 1px), so its edges align with sibling editors; hover border uses `PrimaryHover`.
+- **Composite controls**: `ZFilterControl`, `ZPropertyGrid`, `ZPdfViewer`, `ZCronEditor`, `ZImageComboBoxEdit`, `GridDesignerForm`, and `ChartWizardForm` now embed `ZComboBox`; `ZMruEdit` uses a themed text box with the shared `ComboListControl` popup. `MenuItemComboBox` keeps its public `ComboBox` contract and is painted with the same frame and list style.
+- **`ZComboBox`**: Typing selects the matching item (highlights it while the list is open); characters typed within one second form a prefix, and repeating a character cycles through its matches.
+- **`ZComboBox`**: Arrow, Enter, and Escape keys now work while the list is open (`DropDownHost.PopupKeyDown`), and static configuration events are released on dispose. `ZFilterControl` and `ZPropertyGrid` dispose replaced rows on rebuild.
+- **Text and check inputs**: `ZCronEditor`, `ZFilterControl`, and the `ZPropertyGrid` search box and boolean editor now use `ZTextBox` and `ZCheckBox`. The popup text boxes of `ZCheckedComboBox` and `ZColorPicker` follow the active theme.
+- **`ZTextBox`**: The inner text box now matches the frame background and follows `Font`, the placeholder is visible (it was covered by the inner text box), and read-only boxes no longer show the clear button; heights of 28 px or less use compact padding. `ZTextBox`, `ZCheckBox`, and `ZCronEditor` release static event subscriptions on dispose.
+- **`GridDesignerForm`, `ChartWizardForm`**: Fixed an `InvalidOperationException` (`SplitterDistance`) that prevented both dialogs from opening.
+- **`PropertyModel`**: Enum values selected in a property grid dropdown are now written back to the target object.
+- **WinForms Demo**: Replaced native `ComboBox` instances (notification delivery mode, layout priority, pivot summary) with `ZComboBox`, and native `TextBox` instances in the layout showcase with `ZTextBox`.
+
 ### P2 Advanced Controls & Design-Time Expansion (Wave 8)
 - **`ZScheduler` Full Engine (`ZeroUI.Core.Editors` + WF/WPF `ZScheduler`)**: Added `SchedulerRecurrenceFrequency`, `SchedulerRecurrenceRule`, `SchedulerResource`, `SchedulerReminderInfo`, bounded `SchedulerRecurrenceEngine.ExpandOccurrences`, `FilterByResource`, and `GetDueReminders`; implemented CRUD (`CreateEvent`, `UpdateEvent`, `DeleteEvent`, `MoveEvent`, `ResizeEvent`), resource grouping, all 5 views (`Day`, `Week`, `WorkWeek`, `Month`, `Agenda`), reminder triggers, and wired all events cleanly (removing `CS0067` suppressions). Added `SchedulerEngineWave8Tests` and `SchedulerWave8Tests`.
 - **`ZPivotGrid` Advanced Analytics (`ZeroUI.Core.Pivot` + WF/WPF `ZPivotGrid`)**: Added `Custom`, `RunningTotal`, `PercentOfRowTotal`, `PercentOfColumnTotal`, and `PercentOfGrandTotal` summary modes, row-axis `TopValueCount` + `TopValueShowOthers` (`"Others"` rollup), `CustomSummaryEvaluator`, `EnableDrillDown` + `GetDrillDownRecords`, `FormatRules`, and `ExportToCsv()`. Added `PivotEngineWave8Tests` and `PivotGridWave8Tests`.

@@ -602,8 +602,7 @@ namespace ZeroUI.WinForms.Editors
             if (_readOnly || _isDroppedDown) return;
 
             int popW = Math.Max(Width, _popupPanel.Width);
-            _popupPanel.Width = popW;
-            _dropdown.Show(this, 0, Height + 2);
+            _dropdown.ShowDropDown(this, popW, _popupPanel.Height);
         }
 
         public void CloseDropDown()
@@ -788,6 +787,7 @@ namespace ZeroUI.WinForms.Editors
     protected override void OnThemeChanged(ZeroSkin skin)
     {
         base.OnThemeChanged(skin);
+        if (_popupPanel == null || _lblStatus == null) return; // raised by the base constructor
         _popupPanel.BackColor = ZeroTheme.Colors.BgCard;
                 _lblStatus.ForeColor = ZeroTheme.Colors.TextSecondary;
                 Invalidate();

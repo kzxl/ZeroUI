@@ -56,7 +56,7 @@ namespace ZeroUI.WinForms.Reporting
         private readonly ZButton _btnFitPage;
         private readonly ZButton _btnZoomOut;
         private readonly ZButton _btnZoomIn;
-        private readonly ComboBox _comboZoom;
+        private readonly ZComboBox _comboZoom;
         private readonly ZButton _btnViewMode;
         private readonly ZTextBox _txtSearch;
         private readonly ZButton _btnSearchPrev;
@@ -297,18 +297,16 @@ namespace ZeroUI.WinForms.Reporting
             _btnZoomIn.Click += (s, e) => Zoom *= 1.15;
             btnX += 36;
 
-            _comboZoom = new ComboBox
+            _comboZoom = new ZComboBox
             {
                 Left = btnX,
-                Top = btnY + 1,
+                Top = btnY,
                 Width = 92,
                 Height = btnH,
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                BackColor = ZeroTheme.Colors.Surface,
-                ForeColor = ZeroTheme.Colors.TextPrimary,
+                ItemHeight = 28,
                 Font = new Font("Segoe UI", 8.5f)
             };
-            _comboZoom.Items.AddRange(new object[] { "Fit Width", "Fit Page", "50%", "75%", "100%", "125%", "150%", "200%" });
+            _comboZoom.SetItems(new object[] { "Fit Width", "Fit Page", "50%", "75%", "100%", "125%", "150%", "200%" });
             _comboZoom.SelectedIndex = 0; // Fit Width default
             _comboZoom.SelectedIndexChanged += ComboZoom_SelectedIndexChanged;
             btnX += 98;
@@ -679,7 +677,8 @@ namespace ZeroUI.WinForms.Reporting
         private void UpdateZoomCombo()
         {
             int pct = (int)Math.Round(_zoom * 100);
-            _comboZoom.Text = $"{pct}%";
+            int preset = _comboZoom.Items.IndexOf($"{pct}%");
+            if (preset >= 0) _comboZoom.SelectedIndex = preset;
         }
 
         private void ComboZoom_SelectedIndexChanged(object? sender, EventArgs e)

@@ -32,7 +32,7 @@ namespace ZeroUI.WinForms.Editors
     [DefaultEvent("SelectedIndexChanged")]
     [Description("Modern theme-aware ComboBox dropdown control adhering to the canonical Z-prefix standard")]
     [ToolboxBitmap(typeof(ZeroIcons), "ZeroComboBox.bmp")]
-    public class ZComboBox : ControlBase, IZeroEditor
+    public class ZComboBox : ControlBase, IZeroEditor, IComboListOwner
     {
         private readonly List<object> _items = new List<object>();
         private readonly SelectionModel<object> _selection = new SelectionModel<object>();
@@ -124,6 +124,8 @@ namespace ZeroUI.WinForms.Editors
             {
                 Content = _listControl
             };
+            _dropdown.PopupKeyDown += (s, e) => HandleNavigationKey(e);
+            _dropdown.KeyPress += (s, e) => HandleTypedCharacter(e);
             _dropdown.Opened += (s, e) =>
             {
                 _isDroppedDown = true;
@@ -137,14 +139,50 @@ namespace ZeroUI.WinForms.Editors
                 DropDownClosed?.Invoke(this, EventArgs.Empty);
             };
 
-            ZeroUIConfig.CornerStyleChanged += (s, e) => Invalidate();
-            ZeroUIConfig.FontChanged += (s, e) =>
-            {
-                Font = ZeroUIConfig.DefaultFont;
-                _listControl.Font = ZeroUIConfig.DefaultFont;
-                Invalidate();
-            };
+            ZeroUIConfig.CornerStyleChanged += OnCornerStyleChanged;
+            ZeroUIConfig.FontChanged += OnDefaultFontChanged;
         }
+
+        private void OnCornerStyleChanged(object? sender, EventArgs e) => Invalidate();
+
+        private void OnDefaultFontChanged(object? sender, EventArgs e)
+        {
+            Font = ZeroUIConfig.DefaultFont;
+            _listControl.Font = ZeroUIConfig.DefaultFont;
+            Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                ZeroUIConfig.CornerStyleChanged -= OnCornerStyleChanged;
+                ZeroUIConfig.FontChanged -= OnDefaultFontChanged;
+                _dropdown.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Shared List Contract
+
+        private bool _showErrorFrame;
+
+        /// <summary>Optional 16x16 image lookup used by image-aware editors built on this control.</summary>
+        internal Func<object?, Image?>? ItemImageSelector { get; set; }
+
+        /// <summary>Renders the frame in the danger color for composite editors that report validation errors.</summary>
+        internal bool ShowErrorFrame
+        {
+            get => _showErrorFrame;
+            set { _showErrorFrame = value; Invalidate(); }
+        }
+
+        Font IComboListOwner.ListFont => Font;
+        ZeroThemePalette IComboListOwner.ListPalette => CurrentPalette;
+        Image? IComboListOwner.GetItemImage(object? item) => ItemImageSelector?.Invoke(item);
+        void IComboListOwner.CommitListSelection(int index) => SelectedIndex = index;
+
+        #endregion
 
         protected override void OnThemeChanged(ZeroSkin skin)
         {
@@ -280,17 +318,70 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
-        protected override void OnClick(EventArgs e)
+        protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnClick(e);
+            base.OnMouseDown(e);
+            if (e.Button != MouseButtons.Left) return;
             Focus();
             if (_isDroppedDown) CloseDropDown();
             else ShowDropDown();
         }
 
+        protected override bool IsInputKey(Keys keyData)
+        {
+            switch (keyData & Keys.KeyCode)
+            {
+                case Keys.Up:
+                case Keys.Down:
+                    return true;
+                case Keys.Enter:
+                case Keys.Escape:
+                    return _isDroppedDown;
+                default:
+                    return base.IsInputKey(keyData);
+            }
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
+            HandleNavigationKey(e);
+        }
+
+        protected override bool IsInputChar(char charCode) => !char.IsControl(charCode) || base.IsInputChar(charCode);
+
+        protected override void OnKeyPress(KeyPressEventArgs e)
+        {
+            base.OnKeyPress(e);
+            if (!e.Handled) HandleTypedCharacter(e);
+        }
+
+        /// <summary>
+        /// Selects the item matching the typed text, or only highlights it while the list is open.
+        /// </summary>
+        private void HandleTypedCharacter(KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar) || ReadOnly || !Enabled) return;
+            e.Handled = true;
+
+            if (_isDroppedDown)
+            {
+                _listControl.HighlightTyped(e.KeyChar);
+                return;
+            }
+
+            int match = _listControl.FindTyped(e.KeyChar, SelectedIndex);
+            if (match >= 0) SelectedIndex = match;
+        }
+
+        private void HandleNavigationKey(KeyEventArgs e)
+        {
+            // Within a typed prefix such as "Fit W", the space is text rather than a confirmation.
+            if (e.KeyCode == Keys.Space && _listControl.IsTypingAhead) return;
+            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter || e.KeyCode == Keys.Escape)
+            {
+                _listControl.ResetTypeAhead();
+            }
 
             if (e.KeyCode == Keys.Down || (e.Alt && e.KeyCode == Keys.Down))
             {
@@ -308,8 +399,8 @@ namespace ZeroUI.WinForms.Editors
                 if (!_isDroppedDown) ShowDropDown();
                 else
                 {
-                    _listControl.ConfirmSelection();
                     CloseDropDown();
+                    _listControl.ConfirmSelection();
                 }
                 e.Handled = true;
             }
@@ -355,10 +446,7 @@ namespace ZeroUI.WinForms.Editors
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
             var palette = CurrentPalette;
-            bool isDark = EffectiveSkin.IsDark;
-
             int effRadius = ZeroUIConfig.GetEffectiveRadius(6);
-            var borderRect = new Rectangle(1, 1, Width - 2, Height - 2);
 
             Color borderColor;
             Color bgColor;
@@ -368,6 +456,11 @@ namespace ZeroUI.WinForms.Editors
                 borderColor = palette.BorderSubtle;
                 bgColor = palette.BgDisabled;
             }
+            else if (_showErrorFrame)
+            {
+                borderColor = palette.Danger;
+                bgColor = palette.BgInput;
+            }
             else if (_isDroppedDown || _isFocused)
             {
                 borderColor = palette.FocusRing;
@@ -375,7 +468,7 @@ namespace ZeroUI.WinForms.Editors
             }
             else if (_isHovered)
             {
-                borderColor = palette.Primary;
+                borderColor = palette.PrimaryHover;
                 bgColor = palette.BgInput;
             }
             else
@@ -384,24 +477,20 @@ namespace ZeroUI.WinForms.Editors
                 bgColor = palette.BgInput;
             }
 
-            // Fill and Border
-            using (var path = ZeroUIConfig.CreateRoundedRectangle(borderRect, effRadius))
-            {
-                using (var bgBrush = new SolidBrush(bgColor))
-                {
-                    g.FillPath(bgBrush, path);
-                }
-
-                float penWidth = (_isDroppedDown || _isFocused) ? 1.5f : 1.0f;
-                using (var pen = new Pen(borderColor, penWidth))
-                {
-                    g.DrawPath(pen, path);
-                }
-            }
+            // Fill and border span the full client area so the frame aligns with sibling editors
+            float penWidth = Enabled && (_isDroppedDown || _isFocused) ? 1.5f : 1.0f;
+            PaintHelper.DrawRoundedSurface(g, ClientRectangle, effRadius, bgColor, borderColor, penWidth);
 
             // Text
-            int textLeft = 12;
-            int textRight = Width - 32;
+            bool compact = Height <= 28;
+            int textLeft = compact ? 8 : 12;
+            int textRight = Width - (compact ? 24 : 32);
+            var image = SelectedItem != null ? ItemImageSelector?.Invoke(SelectedItem) : null;
+            if (image != null)
+            {
+                g.DrawImage(image, textLeft, (Height - 16) / 2, 16, 16);
+                textLeft += 22;
+            }
             var textRect = new Rectangle(textLeft, 0, Math.Max(10, textRight - textLeft), Height);
 
             string displayText = SelectedItem != null ? SelectedItem.ToString()! : _placeholder;
@@ -415,7 +504,7 @@ namespace ZeroUI.WinForms.Editors
             // Vector Chevron (▼ or ▲)
             Color chevColor = Enabled ? palette.TextSecondary : palette.TextMuted;
             using var chevBrush = new SolidBrush(chevColor);
-            float cx = Width - 18;
+            float cx = Width - (compact ? 14 : 18);
             float cy = Height / 2f;
 
             if (_isDroppedDown)
@@ -439,229 +528,6 @@ namespace ZeroUI.WinForms.Editors
                     new PointF(cx, cy + 3f)
                 };
                 g.FillPolygon(chevBrush, pts);
-            }
-        }
-
-        /// <summary>
-        /// Inner scrollable popup list.
-        /// </summary>
-        private class ComboListControl : Control
-        {
-            private readonly ZComboBox _owner;
-            private int _hoveredIndex = -1;
-            private int _scrollOffset = 0;
-            private int _itemHeight = 32;
-            private readonly VScrollBar _vScrollBar;
-
-            public int ItemHeight
-            {
-                get => _itemHeight;
-                set => _itemHeight = value;
-            }
-
-            public ComboListControl(ZComboBox owner)
-            {
-                _owner = owner;
-                SetStyle(
-                    ControlStyles.UserPaint |
-                    ControlStyles.AllPaintingInWmPaint |
-                    ControlStyles.OptimizedDoubleBuffer |
-                    ControlStyles.ResizeRedraw, true);
-
-                Font = owner.Font;
-                UpdateTheme();
-
-                _vScrollBar = new VScrollBar
-                {
-                    Dock = DockStyle.Right,
-                    Width = 10,
-                    Visible = false
-                };
-                _vScrollBar.Scroll += (s, e) =>
-                {
-                    _scrollOffset = _vScrollBar.Value;
-                    Invalidate();
-                };
-                Controls.Add(_vScrollBar);
-
-                MouseWheel += (s, e) =>
-                {
-                    if (!_vScrollBar.Visible) return;
-                    int delta = e.Delta > 0 ? -1 : 1;
-                    int newVal = Math.Max(0, Math.Min(_vScrollBar.Maximum, _scrollOffset + delta));
-                    if (newVal != _scrollOffset)
-                    {
-                        _scrollOffset = newVal;
-                        _vScrollBar.Value = _scrollOffset;
-                        Invalidate();
-                    }
-                };
-            }
-
-            protected override void OnResize(EventArgs e)
-            {
-                base.OnResize(e);
-                UpdateScrollBar();
-            }
-
-            public void UpdateTheme()
-            {
-                var palette = _owner.CurrentPalette;
-                BackColor = palette.CardBackground;
-                Invalidate();
-            }
-
-            private void UpdateScrollBar()
-            {
-                int count = _owner.Items.Count;
-                int visibleCount = Height > 0 ? (Height / _itemHeight) : Math.Min(count, _owner.MaxDropDownItems);
-
-                if (count > visibleCount && visibleCount > 0)
-                {
-                    _vScrollBar.Visible = true;
-                    _vScrollBar.Maximum = count - visibleCount;
-                    _vScrollBar.LargeChange = 1;
-                    _vScrollBar.Value = Math.Max(0, Math.Min(_vScrollBar.Maximum, _scrollOffset));
-                }
-                else
-                {
-                    _vScrollBar.Visible = false;
-                    _scrollOffset = 0;
-                }
-            }
-
-            public void RefreshList()
-            {
-                _scrollOffset = 0;
-                UpdateScrollBar();
-
-                if (_owner.SelectedIndex >= 0)
-                {
-                    _hoveredIndex = _owner.SelectedIndex;
-                    int visibleCount = Height > 0 ? (Height / _itemHeight) : Math.Min(_owner.Items.Count, _owner.MaxDropDownItems);
-                    if (_hoveredIndex >= visibleCount && _vScrollBar.Visible)
-                    {
-                        _scrollOffset = Math.Min(_vScrollBar.Maximum, _hoveredIndex - visibleCount + 1);
-                        _vScrollBar.Value = _scrollOffset;
-                    }
-                }
-                Invalidate();
-            }
-
-            public void SelectNext()
-            {
-                int count = _owner.Items.Count;
-                if (count == 0) return;
-                _hoveredIndex = (_hoveredIndex + 1) % count;
-                EnsureVisible(_hoveredIndex);
-                Invalidate();
-            }
-
-            public void SelectPrevious()
-            {
-                int count = _owner.Items.Count;
-                if (count == 0) return;
-                _hoveredIndex = (_hoveredIndex - 1 + count) % count;
-                EnsureVisible(_hoveredIndex);
-                Invalidate();
-            }
-
-            public void ConfirmSelection()
-            {
-                if (_hoveredIndex >= 0 && _hoveredIndex < _owner.Items.Count)
-                {
-                    _owner.SelectedIndex = _hoveredIndex;
-                }
-            }
-
-            private void EnsureVisible(int index)
-            {
-                int visibleCount = Height / _itemHeight;
-                if (index < _scrollOffset)
-                {
-                    _scrollOffset = index;
-                    if (_vScrollBar.Visible) _vScrollBar.Value = _scrollOffset;
-                }
-                else if (index >= _scrollOffset + visibleCount)
-                {
-                    _scrollOffset = index - visibleCount + 1;
-                    if (_vScrollBar.Visible) _vScrollBar.Value = Math.Min(_vScrollBar.Maximum, _scrollOffset);
-                }
-            }
-
-            protected override void OnMouseMove(MouseEventArgs e)
-            {
-                base.OnMouseMove(e);
-                int index = (e.Y / _itemHeight) + _scrollOffset;
-                if (index >= 0 && index < _owner.Items.Count && index != _hoveredIndex)
-                {
-                    _hoveredIndex = index;
-                    Invalidate();
-                }
-            }
-
-            protected override void OnMouseClick(MouseEventArgs e)
-            {
-                base.OnMouseClick(e);
-                if (e.Button == MouseButtons.Left)
-                {
-                    int index = (e.Y / _itemHeight) + _scrollOffset;
-                    if (index >= 0 && index < _owner.Items.Count)
-                    {
-                        _owner.SelectedIndex = index;
-                        _owner.CloseDropDown();
-                    }
-                }
-            }
-
-            protected override void OnPaint(PaintEventArgs e)
-            {
-                var g = e.Graphics;
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-
-                var palette = _owner.CurrentPalette;
-                int count = _owner.Items.Count;
-                int renderW = _vScrollBar.Visible ? Width - _vScrollBar.Width : Width;
-                int visibleCount = (Height / _itemHeight) + 1;
-
-                using var selBgBrush = new SolidBrush(Color.FromArgb(40, palette.Primary));
-                using var hoverBgBrush = new SolidBrush(Color.FromArgb(20, palette.Primary));
-                using var borderPen = new Pen(palette.Border, 1f);
-
-                // Draw outer border
-                g.DrawRectangle(borderPen, 0, 0, Width - 1, Height - 1);
-
-                for (int i = 0; i < visibleCount; i++)
-                {
-                    int itemIdx = _scrollOffset + i;
-                    if (itemIdx >= count) break;
-
-                    int itemY = i * _itemHeight;
-                    var itemRect = new Rectangle(2, itemY, renderW - 4, _itemHeight);
-
-                    bool isSelected = (itemIdx == _owner.SelectedIndex);
-                    bool isHovered = (itemIdx == _hoveredIndex);
-
-                    if (isSelected)
-                    {
-                        g.FillRectangle(selBgBrush, itemRect);
-                        // Left indicator bar
-                        using var barBrush = new SolidBrush(palette.Primary);
-                        g.FillRectangle(barBrush, 2, itemY + 4, 3, _itemHeight - 8);
-                    }
-                    else if (isHovered)
-                    {
-                        g.FillRectangle(hoverBgBrush, itemRect);
-                    }
-
-                    string label = _owner.Items[itemIdx]?.ToString() ?? "";
-                    Color txtColor = isSelected ? palette.Primary : palette.TextPrimary;
-
-                    var textRect = new Rectangle(12, itemY, renderW - 20, _itemHeight);
-                    var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.WordEllipsis | TextFormatFlags.NoPrefix;
-                    TextRenderer.DrawText(g, label, Font, textRect, txtColor, flags);
-                }
             }
         }
     }

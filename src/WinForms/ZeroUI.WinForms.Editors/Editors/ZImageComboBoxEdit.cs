@@ -43,8 +43,8 @@ namespace ZeroUI.WinForms.Editors
     {
         private readonly List<ZImageComboBoxItem> _items = new List<ZImageComboBoxItem>();
         private int _selectedIndex = -1;
-        private readonly ComboBox _inner;
-        private string _placeholder = string.Empty;
+        private readonly ZComboBox _inner;
+        private bool _refreshing;
         private bool _hasError;
         private string? _errorText;
 
@@ -54,18 +54,16 @@ namespace ZeroUI.WinForms.Editors
         public ZImageComboBoxEdit()
         {
             Height = 28;
-            Padding = new Padding(1);
-            _inner = new ComboBox
+            _inner = new ZComboBox
             {
                 Dock = DockStyle.Fill,
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                DrawMode = DrawMode.OwnerDrawFixed,
-                ItemHeight = 22,
-                IntegralHeight = false
+                ItemHeight = 28,
+                Placeholder = string.Empty,
+                ItemImageSelector = item => (item as ZImageComboBoxItem)?.Image
             };
-            _inner.DrawItem += OnDrawItem;
             _inner.SelectedIndexChanged += (s, e) =>
             {
+                if (_refreshing) return;
                 _selectedIndex = _inner.SelectedIndex;
                 IsModified = true;
                 SelectedIndexChanged?.Invoke(this, EventArgs.Empty);
@@ -103,15 +101,15 @@ namespace ZeroUI.WinForms.Editors
         [DefaultValue("")]
         public string Placeholder
         {
-            get => _placeholder;
-            set { _placeholder = value ?? string.Empty; _inner.Invalidate(); }
+            get => _inner.Placeholder;
+            set => _inner.Placeholder = value;
         }
 
         [DefaultValue(false)]
         public bool HasError
         {
             get => _hasError;
-            set { _hasError = value; Invalidate(); }
+            set { _hasError = value; _inner.ShowErrorFrame = value; }
         }
 
         [DefaultValue(null)]
@@ -134,43 +132,17 @@ namespace ZeroUI.WinForms.Editors
 
         public void RefreshItems()
         {
-            _inner.BeginUpdate();
-            _inner.Items.Clear();
-            foreach (var item in _items)
-                _inner.Items.Add(item);
-            _inner.EndUpdate();
-            if (_selectedIndex >= 0 && _selectedIndex < _inner.Items.Count)
+            _refreshing = true;
+            try
+            {
+                _inner.SetItems(_items);
                 _inner.SelectedIndex = _selectedIndex;
-        }
-
-        private void OnDrawItem(object? sender, DrawItemEventArgs e)
-        {
-            var p = CurrentPalette;
-            bool selected = (e.State & DrawItemState.Selected) != 0;
-            using (var bg = new SolidBrush(selected ? p.Hover : p.Surface))
-            {
-                e.Graphics.FillRectangle(bg, e.Bounds);
             }
-            if (e.Index < 0 || e.Index >= _items.Count)
+            finally
             {
-                if (!string.IsNullOrEmpty(_placeholder))
-                {
-                    TextRenderer.DrawText(e.Graphics, _placeholder, Font, e.Bounds, p.TextSecondary,
-                        TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                }
-                return;
+                _refreshing = false;
             }
-            var item = _items[e.Index];
-            int x = e.Bounds.X + 4;
-            if (item.Image != null)
-            {
-                e.Graphics.DrawImage(item.Image, x, e.Bounds.Y + 3, 16, 16);
-                x += 20;
-            }
-            TextRenderer.DrawText(e.Graphics, item.Text, Font,
-                new Rectangle(x, e.Bounds.Y, Math.Max(0, e.Bounds.Right - x), e.Bounds.Height),
-                p.TextPrimary,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            _inner.Invalidate();
         }
 
         protected override void OnThemeChanged(ZeroSkin skin)
@@ -182,23 +154,8 @@ namespace ZeroUI.WinForms.Editors
         private void ApplyTheme(ZeroSkin skin)
         {
             if (IsDisposed || _inner == null) return;
-            var p = CurrentPalette;
-            _inner.BackColor = p.Surface;
-            _inner.ForeColor = p.TextPrimary;
-            BackColor = p.Surface;
-            _inner.Invalidate();
-            Invalidate();
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            base.OnPaint(e);
-            if (IsDisposed) return;
-            var p = CurrentPalette;
-            using (var pen = new Pen(_hasError ? p.Danger : p.Border, 1f))
-            {
-                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-            }
+            BackColor = Color.Transparent;
+            Invalidate(true);
         }
     }
 }

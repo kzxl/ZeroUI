@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using ZeroUI.WinForms.Charts;
+using ZeroUI.WinForms.Editors;
 
 namespace ZeroUI.WinForms.Design.Forms
 {
@@ -19,7 +20,7 @@ namespace ZeroUI.WinForms.Design.Forms
         private CheckBox _chkShowLegend = null!;
         private CheckBox _chkShowTooltip = null!;
         private CheckBox _chkShowCrosshair = null!;
-        private ComboBox _cboPalette = null!;
+        private ZComboBox _cboPalette = null!;
         private Panel _pnlPreview = null!;
         private Button _btnOk = null!;
         private Button _btnCancel = null!;
@@ -133,6 +134,7 @@ namespace ZeroUI.WinForms.Design.Forms
             var split = new SplitContainer
             {
                 Dock = DockStyle.Fill,
+                Size = new Size(800, 500), // panel minimums are validated against the current width
                 SplitterDistance = 300,
                 Panel1MinSize = 250,
                 Panel2MinSize = 400
@@ -166,8 +168,8 @@ namespace ZeroUI.WinForms.Design.Forms
             _txtChartTitle = new TextBox { Dock = DockStyle.Fill, Text = "Enterprise Production Telemetry" };
             _txtChartTitle.TextChanged += (s, e) => _pnlPreview?.Invalidate();
 
-            _cboPalette = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            _cboPalette.Items.AddRange(new object[] { "Obsidian Sapphire", "Emerald Industrial", "Sunset Amber", "Cyberpunk Neon" });
+            _cboPalette = new ZComboBox { Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, Height = 26, ItemHeight = 28 };
+            _cboPalette.SetItems(new object[] { "Obsidian Sapphire", "Emerald Industrial", "Sunset Amber", "Cyberpunk Neon" });
             _cboPalette.SelectedIndex = 0;
             _cboPalette.SelectedIndexChanged += (s, e) => _pnlPreview?.Invalidate();
 

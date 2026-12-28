@@ -112,6 +112,7 @@ namespace ZeroUI.WinForms.Editors
                 {
                     _innerBox.ReadOnly = value;
                     UpdateInnerTheme();
+                    UpdateInnerBounds();
                 }
             }
         }
@@ -262,11 +263,11 @@ namespace ZeroUI.WinForms.Editors
             Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
             ShowClearButton = true;
 
-            _innerBox = new TextBox
+            _innerBox = new PlaceholderTextBox(this)
             {
                 BorderStyle = BorderStyle.None,
                 Font = Font,
-                BackColor = CurrentPalette.Surface,
+                BackColor = CurrentPalette.BgInput,
                 ForeColor = CurrentPalette.TextPrimary
             };
 
@@ -282,11 +283,13 @@ namespace ZeroUI.WinForms.Editors
             {
                 OnGotFocus(e);
                 Invalidate();
+                _innerBox.Invalidate();
             };
             _innerBox.LostFocus += (s, e) =>
             {
                 OnLostFocus(e);
                 Invalidate();
+                _innerBox.Invalidate();
             };
             _innerBox.KeyDown += (s, e) => OnKeyDown(e);
             _innerBox.KeyPress += (s, e) => OnKeyPress(e);
@@ -295,17 +298,65 @@ namespace ZeroUI.WinForms.Editors
             Controls.Add(_innerBox);
             Size = new Size(220, 36);
 
-            ZeroUIConfig.CornerStyleChanged += (s, e) => Invalidate();
-            ZeroUIConfig.FontChanged += (s, e) =>
-            {
-                Font = ZeroUIConfig.DefaultFont;
-                _innerBox.Font = ZeroUIConfig.DefaultFont;
-                UpdateInnerBounds();
-                Invalidate();
-            };
+            ZeroUIConfig.CornerStyleChanged += OnCornerStyleChanged;
+            ZeroUIConfig.FontChanged += OnDefaultFontChanged;
 
             UpdateInnerTheme();
             UpdateInnerBounds();
+        }
+
+        protected override void OnPlaceholderChanged() => _innerBox?.Invalidate();
+
+        /// <summary>
+        /// Inner text box that draws the owner's placeholder over its own client area while it is empty.
+        /// </summary>
+        private sealed class PlaceholderTextBox : TextBox
+        {
+            private const int WM_PAINT = 0x000F;
+            private const int WM_PRINTCLIENT = 0x0318;
+            private readonly ZTextBox _owner;
+
+            public PlaceholderTextBox(ZTextBox owner)
+            {
+                _owner = owner;
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                base.WndProc(ref m);
+                if ((m.Msg != WM_PAINT && m.Msg != WM_PRINTCLIENT) || Focused || TextLength > 0 || string.IsNullOrEmpty(_owner.Placeholder)) return;
+
+                using (var g = m.Msg == WM_PRINTCLIENT ? Graphics.FromHdc(m.WParam) : Graphics.FromHwnd(Handle))
+                {
+                    var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis;
+                    if (TextAlign == HorizontalAlignment.Center) flags |= TextFormatFlags.HorizontalCenter;
+                    else if (TextAlign == HorizontalAlignment.Right) flags |= TextFormatFlags.Right;
+                    TextRenderer.DrawText(g, _owner.Placeholder, Font, ClientRectangle, _owner.CurrentPalette.TextSecondary, flags);
+                }
+            }
+        }
+
+        private void OnCornerStyleChanged(object? sender, EventArgs e) => Invalidate();
+
+        private void OnDefaultFontChanged(object? sender, EventArgs e) => Font = ZeroUIConfig.DefaultFont;
+
+        protected override void OnFontChanged(EventArgs e)
+        {
+            base.OnFontChanged(e);
+            if (_innerBox == null) return;
+            _innerBox.Font = Font;
+            UpdateInnerBounds();
+            Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                ZeroUIConfig.CornerStyleChanged -= OnCornerStyleChanged;
+                ZeroUIConfig.FontChanged -= OnDefaultFontChanged;
+            }
+            base.Dispose(disposing);
         }
 
         protected override void OnThemeChanged(ZeroSkin skin)
@@ -320,7 +371,7 @@ namespace ZeroUI.WinForms.Editors
         {
             if (_innerBox == null) return;
             var p = CurrentPalette;
-            _innerBox.BackColor = ReadOnly ? p.HeaderBackground : p.Surface;
+            _innerBox.BackColor = ReadOnly ? p.HeaderBackground : p.BgInput;
             _innerBox.ForeColor = Enabled ? p.TextPrimary : p.TextSecondary;
         }
 
@@ -366,13 +417,14 @@ namespace ZeroUI.WinForms.Editors
         {
             if (_innerBox == null) return;
 
-            int leftPad = 12;
+            int edgePad = Height <= 28 ? 8 : 12; // compact rows, matching ZComboBox
+            int leftPad = edgePad;
             if (!string.IsNullOrEmpty(_leadingIcon))
             {
                 leftPad += 22;
             }
 
-            int rightPad = 12;
+            int rightPad = edgePad;
             if (!string.IsNullOrEmpty(_trailingIcon))
             {
                 rightPad += 22;
@@ -507,13 +559,7 @@ namespace ZeroUI.WinForms.Editors
                     TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter);
             }
 
-            // 3. Draw Placeholder if empty
-            if (string.IsNullOrEmpty(_innerBox.Text) && !string.IsNullOrEmpty(Placeholder) && !IsEditorFocused)
-            {
-                Rectangle placeRect = new Rectangle(_innerBox.Left + 2, 0, _innerBox.Width, Height);
-                TextRenderer.DrawText(g, Placeholder, Font, placeRect, p.TextSecondary,
-                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
-            }
+            // 3. The placeholder is drawn by PlaceholderTextBox: the inner window covers this area.
 
             // 4. Draw Clear Button ('✕')
             if (!ClearButtonRect.IsEmpty)

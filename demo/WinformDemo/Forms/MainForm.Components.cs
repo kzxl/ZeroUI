@@ -286,21 +286,15 @@ namespace ZeroUI.Samples.WinformDemo.Forms
                 Font = new Font("Segoe UI", 8.5f),
                 ForeColor = colors.TextSecondary,
                 AutoSize = true,
-                Location = new Point(16, toastY + 4)
+                Location = new Point(16, toastY + 6)
             };
-            var cmbDeliveryMode = new ComboBox
+            var cmbDeliveryMode = new ZComboBox
             {
-                DropDownStyle = ComboBoxStyle.DropDownList,
                 Location = new Point(62, toastY),
-                Size = new Size(130, 26),
-                Font = new Font("Segoe UI", 8.5f)
+                Size = new Size(130, 28),
+                ItemHeight = 28
             };
-            cmbDeliveryMode.Items.AddRange(new object[] {
-                ZeroNotificationDeliveryMode.Auto,
-                ZeroNotificationDeliveryMode.InAppOnly,
-                ZeroNotificationDeliveryMode.SystemOnly,
-                ZeroNotificationDeliveryMode.Dual
-            });
+            cmbDeliveryMode.BindEnum<ZeroNotificationDeliveryMode>();
             cmbDeliveryMode.SelectedItem = ToastStackManager.DeliveryMode;
             cmbDeliveryMode.SelectedIndexChanged += (s, e) =>
             {
