@@ -148,6 +148,23 @@ namespace ZeroUI.WinForms.Base
             Show(popupX, popupY);
         }
 
+        /// <summary>
+        /// Raised for key presses while the popup is open. The framework redirects keyboard input from the owner
+        /// editor to the open popup, so list-style editors handle navigation keys here.
+        /// </summary>
+        public event KeyEventHandler? PopupKeyDown;
+
+        protected override bool ProcessCmdKey(ref Message m, Keys keyData)
+        {
+            if (PopupKeyDown != null && m.Msg == 0x0100) // WM_KEYDOWN
+            {
+                var args = new KeyEventArgs(keyData);
+                PopupKeyDown(this, args);
+                if (args.Handled) return true;
+            }
+            return base.ProcessCmdKey(ref m, keyData);
+        }
+
         protected override void OnClosed(ToolStripDropDownClosedEventArgs e)
         {
             base.OnClosed(e);

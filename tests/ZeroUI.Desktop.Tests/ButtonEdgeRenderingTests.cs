@@ -125,6 +125,17 @@ namespace ZeroUI.Desktop.Tests
                         using var bmp = RenderOnHost(card, Color.FromArgb(245, 246, 250));
                         AssertAllFourBordersPainted(bmp, Color.FromArgb(245, 246, 250), "ZCard");
                     }
+
+                    // 8. ZComboBox (frame must span the full client area like sibling editors)
+                    using (var combo = new ZComboBox { Items = { "Auto", "Dual" }, SelectedIndex = 0, Size = new Size(130, 28) })
+                    {
+                        Assert.Null(combo.Region);
+                        Color comboHostBg = Color.FromArgb(245, 246, 250);
+                        using var bmp = RenderOnHost(combo, comboHostBg);
+                        AssertAllFourBordersPainted(bmp, comboHostBg, "ZComboBox");
+                        Assert.True(SameRgb(bmp.GetPixel(0, 0), comboHostBg), "ZComboBox: top-left corner should blend cleanly with parent");
+                        Assert.True(SameRgb(bmp.GetPixel(bmp.Width - 1, bmp.Height - 1), comboHostBg), "ZComboBox: bottom-right corner should blend cleanly with parent");
+                    }
                 }
                 finally
                 {

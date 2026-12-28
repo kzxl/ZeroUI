@@ -1,0 +1,163 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using Xunit;
+using ZeroUI.Core.Data;
+using ZeroUI.Core.Theme;
+using ZeroUI.WinForms.Theme;
+using ZeroUI.WinForms.Data;
+using ZeroUI.WinForms.DataGrid;
+using ZeroUI.WinForms.Editors;
+using ZeroUI.WinForms.Overlays;
+using ZeroUI.WinForms.Reporting;
+
+namespace ZeroUI.Desktop.Tests
+{
+    /// <summary>
+    /// Guards the replacement of native ComboBox instances inside composite controls with <see cref="ZComboBox"/>.
+    /// </summary>
+    public class ComboBoxReplacementTests
+    {
+        private const int WM_KEYDOWN = 0x0100;
+
+        [DllImport("user32.dll")]
+        private static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        private static extern bool SetKeyboardState(byte[] state);
+
+        private static void PressKey(Control target, Keys key)
+        {
+            // Posted keys are translated with the thread's key state: a modifier held by the person at the machine
+            // would turn letters into control characters.
+            SetKeyboardState(new byte[256]);
+            PostMessage(target.Handle, WM_KEYDOWN, (IntPtr)(int)key, (IntPtr)1);
+            Application.DoEvents();
+        }
+
+        private static IEnumerable<Control> Descendants(Control root) =>
+            root.Controls.Cast<Control>().SelectMany(c => new[] { c }.Concat(Descendants(c)));
+
+        private static Form Host(Control control)
+        {
+            var form = new Form { ClientSize = new Size(900, 500), ShowInTaskbar = false };
+            form.Controls.Add(control);
+            form.Show();
+            Application.DoEvents();
+            return form;
+        }
+
+        private sealed class ChoiceTarget
+        {
+            public DayOfWeek Day { get; set; } = DayOfWeek.Tuesday;
+        }
+
+        [Fact]
+        public void ZComboBox_Keyboard_OpensNavigatesAndCommits()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var combo = new ZComboBox { Bounds = new Rectangle(10, 10, 200, 32) };
+                combo.SetItems(new[] { "A", "B", "C" });
+                combo.SelectedIndex = 0;
+                using var form = Host(combo);
+                combo.Focus();
+
+                PressKey(combo, Keys.Down);
+                Assert.True(combo.IsDroppedDown);
+                PressKey(combo, Keys.Down);
+                PressKey(combo, Keys.Enter);
+                Assert.False(combo.IsDroppedDown);
+                Assert.Equal(1, combo.SelectedIndex);
+
+                PressKey(combo, Keys.Down);
+                PressKey(combo, Keys.Escape);
+                Assert.False(combo.IsDroppedDown);
+                Assert.Equal(1, combo.SelectedIndex);
+            });
+        }
+
+        private static ZComboBox CreateZoomCombo()
+        {
+            var combo = new ZComboBox { Bounds = new Rectangle(10, 10, 200, 32) };
+            combo.SetItems(new[] { "Fit Width", "Fit Page", "Actual Size", "Automatic" });
+            return combo;
+        }
+
+        [Fact]
+        public void ZComboBox_TypeAhead_SelectsWhileClosed()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var combo = CreateZoomCombo();
+                using var form = Host(combo);
+                // A plain character must reach the combo instead of triggering a mnemonic on the form.
+                int clicks = 0;
+                var button = new Button { Text = "&Apply", Bounds = new Rectangle(10, 80, 80, 30) };
+                button.Click += (s, e) => clicks++;
+                form.Controls.Add(button);
+                combo.Focus();
+
+                PressKey(combo, Keys.A);
+                Assert.Equal("Actual Size", combo.SelectedItem);
+                PressKey(combo, Keys.A);
+                Assert.Equal("Automatic", combo.SelectedItem);
+                PressKey(combo, Keys.A);
+                Assert.Equal("Actual Size", combo.SelectedItem);
+                Assert.Equal(0, clicks);
+                Assert.False(combo.IsDroppedDown);
+
+                PressKey(combo, Keys.Escape); // starts a new prefix
+                foreach (var key in new[] { Keys.F, Keys.I, Keys.T, Keys.Space, Keys.P }) PressKey(combo, key);
+                Assert.Equal("Fit Page", combo.SelectedItem);
+                Assert.False(combo.IsDroppedDown);
+
+                PressKey(combo, Keys.Z);
+                Assert.Equal("Fit Page", combo.SelectedItem);
+            });
+        }
+
+        [Fact]
+        public void ZComboBox_TypeAhead_HighlightsWhileOpenAndCommitsOnEnter()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var combo = CreateZoomCombo();
+                combo.SelectedIndex = 0;
+                using var form = Host(combo);
+                combo.Focus();
+                int changes = 0;
+                combo.SelectedIndexChanged += (s, e) => changes++;
+
+                PressKey(combo, Keys.Down);
+                foreach (var key in new[] { Keys.F, Keys.I, Keys.T, Keys.Space, Keys.P }) PressKey(combo, key);
+                Assert.True(combo.IsDroppedDown);
+                Assert.Equal(0, changes);
+
+                PressKey(combo, Keys.Enter);
+                Assert.False(combo.IsDroppedDown);
+                Assert.Equal("Fit Page", combo.SelectedItem);
+                Assert.Equal(1, changes);
+            });
+        }
+
+        [Fact]
+        public void ZComboBox_TypeAhead_IgnoredWhenReadOnly()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var combo = CreateZoomCombo();
+                combo.SelectedIndex = 0;
+                combo.ReadOnly = true;
+                using var form = Host(combo);
+                combo.Focus();
+                PressKey(combo, Keys.A);
+                Assert.Equal(0, combo.SelectedIndex);
+            });
+        }
+    }
+}
