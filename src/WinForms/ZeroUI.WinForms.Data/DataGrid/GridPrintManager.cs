@@ -5,6 +5,7 @@ using System.Drawing.Printing;
 using System.Windows.Forms;
 using ZeroUI.Core.Common;
 using ZeroUI.Core.Data;
+using ZeroUI.WinForms.Reporting;
 using ZeroUI.WinForms.Theme;
 
 namespace ZeroUI.WinForms.DataGrid
@@ -55,12 +56,11 @@ namespace ZeroUI.WinForms.DataGrid
             _printDocument?.Dispose();
             _printDocument = CreatePrintDocument();
 
-            using (var previewDlg = new PrintPreviewDialog
+            using (var previewDlg = new ZPrintPreviewDialog
             {
                 Document = _printDocument,
-                Width = 900,
-                Height = 650,
-                ShowIcon = false
+                Text = string.IsNullOrWhiteSpace(ReportTitle) ? "Print Preview" : $"{ReportTitle} — Print Preview",
+                Subtitle = "ZeroUI Vector Print"
             })
             {
                 if (owner != null)

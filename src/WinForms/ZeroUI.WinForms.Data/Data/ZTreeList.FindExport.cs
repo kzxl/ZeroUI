@@ -5,6 +5,7 @@ using System.Drawing.Printing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using ZeroUI.WinForms.Reporting;
 
 namespace ZeroUI.WinForms.Data
 {
@@ -139,8 +140,9 @@ namespace ZeroUI.WinForms.Data
         /// </summary>
         public void ShowPrintPreview()
         {
-            var doc = new PrintDocument();
+            var doc = new PrintDocument { DocumentName = "TreeList Report" };
             int rowIndex = 0;
+            doc.BeginPrint += (s, e) => rowIndex = 0;
             doc.PrintPage += (s, e) =>
             {
                 if (e.Graphics == null)
@@ -166,11 +168,11 @@ namespace ZeroUI.WinForms.Data
                 e.HasMorePages = rowIndex < _visibleNodes.Count;
             };
 
-            using var preview = new PrintPreviewDialog
+            using var preview = new ZPrintPreviewDialog
             {
                 Document = doc,
-                Width = 900,
-                Height = 700
+                Text = "TreeList Print Preview",
+                Subtitle = "ZeroUI Vector Print"
             };
             preview.ShowDialog(FindForm());
         }
