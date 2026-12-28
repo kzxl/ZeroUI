@@ -377,7 +377,7 @@ namespace ZeroUI.WinForms.Editors
             }
 
             _calcPanel!.SetInitialValue(Value);
-            _popupHost.Show(this, 0, Height + 2);
+            _popupHost.ShowDropDown(this, _calcPanel.Width, _calcPanel.Height);
         }
 
         public void CloseCalculatorPopup()

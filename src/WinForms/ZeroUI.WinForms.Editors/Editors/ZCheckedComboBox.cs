@@ -570,7 +570,7 @@ namespace ZeroUI.WinForms.Editors
         public void OpenDropDown()
         {
             if (ReadOnly || !Enabled) return;
-            if (_dropdown.Visible) return;
+            if (_dropdown.Visible || _dropdown.IsDismissedByOwnerPress) return;
 
             _isDroppedDown = true;
             _popupControl.RefreshItems();

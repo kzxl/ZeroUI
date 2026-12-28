@@ -322,7 +322,7 @@ namespace ZeroUI.WinForms.Editors
             {
                 _dropdown.Close();
             }
-            else
+            else if (!_dropdown.IsDismissedByOwnerPress)
             {
                 _isDroppedDown = true;
                 _popupControl.SyncColor(_selectedColor);

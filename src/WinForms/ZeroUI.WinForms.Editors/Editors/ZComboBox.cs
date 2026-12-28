@@ -280,9 +280,10 @@ namespace ZeroUI.WinForms.Editors
             }
         }
 
-        protected override void OnClick(EventArgs e)
+        protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnClick(e);
+            base.OnMouseDown(e);
+            if (e.Button != MouseButtons.Left) return;
             Focus();
             if (_isDroppedDown) CloseDropDown();
             else ShowDropDown();
