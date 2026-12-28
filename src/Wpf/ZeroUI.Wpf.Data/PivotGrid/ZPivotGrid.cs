@@ -39,6 +39,20 @@ namespace ZeroUI.Wpf.PivotGrid
         public List<PivotGridField> Fields => _engine.Fields;
         public PivotResultModel? Model => _model;
 
+        public bool EnableDrillDown
+        {
+            get => _engine.EnableDrillDown;
+            set => _engine.EnableDrillDown = value;
+        }
+
+        public List<ZeroUI.Core.Data.ConditionalFormattingRule> FormatRules { get; } =
+            new List<ZeroUI.Core.Data.ConditionalFormattingRule>();
+
+        public IReadOnlyList<object> GetDrillDownRecords(int rowIndex, int colIndex) =>
+            _model?.GetDrillDownRecords(rowIndex, colIndex) ?? Array.Empty<object>();
+
+        public string ExportToCsv() => _model?.ExportToCsv() ?? string.Empty;
+
         public object? DataSource
         {
             get => GetValue(DataSourceProperty);

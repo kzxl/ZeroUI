@@ -13,6 +13,20 @@ namespace ZeroUI.WinForms.PivotGrid
 
         public bool IsUpdating => _updateSuspendCount > 0;
 
+        public bool EnableDrillDown
+        {
+            get => _engine.EnableDrillDown;
+            set => _engine.EnableDrillDown = value;
+        }
+
+        public System.Collections.Generic.List<ZeroUI.Core.Data.ConditionalFormattingRule> FormatRules { get; } =
+            new System.Collections.Generic.List<ZeroUI.Core.Data.ConditionalFormattingRule>();
+
+        public System.Collections.Generic.IReadOnlyList<object> GetDrillDownRecords(int rowIndex, int colIndex) =>
+            _model?.GetDrillDownRecords(rowIndex, colIndex) ?? Array.Empty<object>();
+
+        public string ExportToCsv() => _model?.ExportToCsv() ?? string.Empty;
+
         public void BeginUpdate() => _updateSuspendCount++;
 
         public void EndUpdate()

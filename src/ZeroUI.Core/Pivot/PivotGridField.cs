@@ -16,6 +16,27 @@ namespace ZeroUI.Core.Pivot
         private string? _formatString;
         private PivotSortOrder _sortOrder = PivotSortOrder.Ascending;
         private bool _visible = true;
+        private int _topValueCount;
+        private bool _topValueShowOthers;
+        private Func<System.Collections.Generic.IReadOnlyList<object?>, object?>? _customSummaryEvaluator;
+
+        public int TopValueCount
+        {
+            get => _topValueCount;
+            set => _topValueCount = Math.Max(0, value);
+        }
+
+        public bool TopValueShowOthers
+        {
+            get => _topValueShowOthers;
+            set => _topValueShowOthers = value;
+        }
+
+        public Func<System.Collections.Generic.IReadOnlyList<object?>, object?>? CustomSummaryEvaluator
+        {
+            get => _customSummaryEvaluator;
+            set => _customSummaryEvaluator = value;
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

@@ -54,7 +54,32 @@ namespace ZeroUI.Core.Pivot
         /// <summary>
         /// Finds the maximum value.
         /// </summary>
-        Max = 4
+        Max = 4,
+
+        /// <summary>
+        /// Evaluates a caller-provided custom summary delegate.
+        /// </summary>
+        Custom = 5,
+
+        /// <summary>
+        /// Calculates the cumulative running sum across columns for each row.
+        /// </summary>
+        RunningTotal = 6,
+
+        /// <summary>
+        /// Calculates each cell's percentage share of its row total.
+        /// </summary>
+        PercentOfRowTotal = 7,
+
+        /// <summary>
+        /// Calculates each cell's percentage share of its column total.
+        /// </summary>
+        PercentOfColumnTotal = 8,
+
+        /// <summary>
+        /// Calculates each cell's percentage share of the grand total.
+        /// </summary>
+        PercentOfGrandTotal = 9
     }
 
     /// <summary>

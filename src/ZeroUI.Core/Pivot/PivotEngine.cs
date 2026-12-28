@@ -82,9 +82,15 @@ namespace ZeroUI.Core.Pivot
         public double Sum { get; private set; }
         public double Min { get; private set; } = double.MaxValue;
         public double Max { get; private set; } = double.MinValue;
+        private List<object?>? _rawValues;
 
-        public void Add(object? value)
+        public void Add(object? value, bool captureRawValues = false)
         {
+            if (captureRawValues)
+            {
+                if (_rawValues == null) _rawValues = new List<object?>();
+                _rawValues.Add(value);
+            }
             if (value == null || value is DBNull) return;
 
             Count++;
@@ -110,8 +116,12 @@ namespace ZeroUI.Core.Pivot
             if (num > Max) Max = num;
         }
 
-        public object? GetValue(PivotSummaryType type)
+        public object? GetValue(PivotSummaryType type, Func<IReadOnlyList<object?>, object?>? customEvaluator = null)
         {
+            if (type == PivotSummaryType.Custom && customEvaluator != null)
+            {
+                return customEvaluator(_rawValues ?? (IReadOnlyList<object?>)Array.Empty<object?>());
+            }
             if (Count == 0) return null;
 
             switch (type)
@@ -149,6 +159,7 @@ namespace ZeroUI.Core.Pivot
         private readonly Dictionary<Tuple<PivotKey, int>, PivotAggregateCell> _rowTotals;
         private readonly Dictionary<Tuple<PivotKey, int>, PivotAggregateCell> _colTotals;
         private readonly Dictionary<int, PivotAggregateCell> _grandTotals;
+        private readonly Dictionary<Tuple<PivotKey, PivotKey>, List<object>>? _drillDown;
 
         public int RowCount => RowKeys.Count;
         public int ColumnCount => ColumnKeys.Count;
@@ -162,7 +173,8 @@ namespace ZeroUI.Core.Pivot
             Dictionary<Tuple<PivotKey, PivotKey, int>, PivotAggregateCell> cells,
             Dictionary<Tuple<PivotKey, int>, PivotAggregateCell> rowTotals,
             Dictionary<Tuple<PivotKey, int>, PivotAggregateCell> colTotals,
-            Dictionary<int, PivotAggregateCell> grandTotals)
+            Dictionary<int, PivotAggregateCell> grandTotals,
+            Dictionary<Tuple<PivotKey, PivotKey>, List<object>>? drillDown = null)
         {
             RowFields = rowFields;
             ColumnFields = colFields;
@@ -173,6 +185,7 @@ namespace ZeroUI.Core.Pivot
             _rowTotals = rowTotals;
             _colTotals = colTotals;
             _grandTotals = grandTotals;
+            _drillDown = drillDown;
         }
 
         public object? GetCellValue(int rowIndex, int colIndex, int dataFieldIndex = 0)
@@ -182,14 +195,82 @@ namespace ZeroUI.Core.Pivot
 
             var rKey = RowKeys[rowIndex];
             var cKey = ColumnKeys[colIndex];
-            var key = Tuple.Create(rKey, cKey, dataFieldIndex);
+            var field = dataFieldIndex < DataFields.Count ? DataFields[dataFieldIndex] : null;
+            var summaryType = field?.SummaryType ?? PivotSummaryType.Sum;
 
-            if (_cells.TryGetValue(key, out var agg))
+            if (summaryType == PivotSummaryType.RunningTotal)
             {
-                var summaryType = dataFieldIndex < DataFields.Count ? DataFields[dataFieldIndex].SummaryType : PivotSummaryType.Sum;
-                return agg.GetValue(summaryType);
+                double running = 0;
+                bool any = false;
+                for (int c = 0; c <= colIndex; c++)
+                {
+                    if (_cells.TryGetValue(Tuple.Create(rKey, ColumnKeys[c], dataFieldIndex), out var cAgg))
+                    {
+                        running += cAgg.Sum;
+                        any = true;
+                    }
+                }
+                return any ? (object)running : null;
             }
-            return null;
+
+            var key = Tuple.Create(rKey, cKey, dataFieldIndex);
+            if (!_cells.TryGetValue(key, out var agg))
+                return null;
+
+            if (summaryType == PivotSummaryType.PercentOfRowTotal)
+            {
+                double total = _rowTotals.TryGetValue(Tuple.Create(rKey, dataFieldIndex), out var rTot) ? rTot.Sum : 0;
+                return Math.Abs(total) < 1e-12 ? 0.0 : (agg.Sum / total) * 100.0;
+            }
+            if (summaryType == PivotSummaryType.PercentOfColumnTotal)
+            {
+                double total = _colTotals.TryGetValue(Tuple.Create(cKey, dataFieldIndex), out var cTot) ? cTot.Sum : 0;
+                return Math.Abs(total) < 1e-12 ? 0.0 : (agg.Sum / total) * 100.0;
+            }
+            if (summaryType == PivotSummaryType.PercentOfGrandTotal)
+            {
+                double total = _grandTotals.TryGetValue(dataFieldIndex, out var gTot) ? gTot.Sum : 0;
+                return Math.Abs(total) < 1e-12 ? 0.0 : (agg.Sum / total) * 100.0;
+            }
+
+            return agg.GetValue(summaryType, field?.CustomSummaryEvaluator);
+        }
+
+        public IReadOnlyList<object> GetDrillDownRecords(int rowIndex, int colIndex)
+        {
+            if (_drillDown == null || rowIndex < 0 || rowIndex >= RowKeys.Count || colIndex < 0 || colIndex >= ColumnKeys.Count)
+                return Array.Empty<object>();
+            var key = Tuple.Create(RowKeys[rowIndex], ColumnKeys[colIndex]);
+            return _drillDown.TryGetValue(key, out var list) ? list : (IReadOnlyList<object>)Array.Empty<object>();
+        }
+
+        public string ExportToCsv()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append("Row");
+            for (int c = 0; c < ColumnCount; c++)
+            {
+                sb.Append(',').Append(EscapeCsv(ColumnKeys[c].ToString()));
+            }
+            sb.AppendLine();
+
+            for (int r = 0; r < RowCount; r++)
+            {
+                sb.Append(EscapeCsv(RowKeys[r].ToString()));
+                for (int c = 0; c < ColumnCount; c++)
+                {
+                    sb.Append(',').Append(EscapeCsv(FormatValue(GetCellValue(r, c))));
+                }
+                sb.AppendLine();
+            }
+            return sb.ToString();
+        }
+
+        private static string EscapeCsv(string s)
+        {
+            if (s.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0)
+                return "\"" + s.Replace("\"", "\"\"") + "\"";
+            return s;
         }
 
         public object? GetRowTotal(int rowIndex, int dataFieldIndex = 0)
@@ -254,6 +335,8 @@ namespace ZeroUI.Core.Pivot
         private readonly List<PivotGridField> _fields = new List<PivotGridField>();
         private IEnumerable? _dataSource;
 
+        public bool EnableDrillDown { get; set; }
+
         public List<PivotGridField> Fields => _fields;
 
         public IEnumerable? DataSource
@@ -317,6 +400,7 @@ namespace ZeroUI.Core.Pivot
             var rowTotals = new Dictionary<Tuple<PivotKey, int>, PivotAggregateCell>();
             var colTotals = new Dictionary<Tuple<PivotKey, int>, PivotAggregateCell>();
             var grandTotals = new Dictionary<int, PivotAggregateCell>();
+            var drillDown = EnableDrillDown ? new Dictionary<Tuple<PivotKey, PivotKey>, List<object>>() : null;
 
             // Default empty key when no row or column fields are assigned
             var defaultEmptyKey = new PivotKey(Localizer.GetString(StringId.PivotTotal));
@@ -345,10 +429,22 @@ namespace ZeroUI.Core.Pivot
                     var cKey = colFields.Count > 0 ? new PivotKey(cVals) : defaultEmptyKey;
                     colKeySet.Add(cKey);
 
+                    if (drillDown != null)
+                    {
+                        var ddKey = Tuple.Create(rKey, cKey);
+                        if (!drillDown.TryGetValue(ddKey, out var ddList))
+                        {
+                            ddList = new List<object>();
+                            drillDown[ddKey] = ddList;
+                        }
+                        ddList.Add(item);
+                    }
+
                     // Accumulate Data Fields
                     for (int d = 0; d < dataFields.Count; d++)
                     {
                         object? val = dataExtractors[d](item);
+                        bool captureRaw = dataFields[d].SummaryType == PivotSummaryType.Custom;
 
                         // 1. Intersection cell
                         var cellKey = Tuple.Create(rKey, cKey, d);
@@ -357,7 +453,7 @@ namespace ZeroUI.Core.Pivot
                             agg = new PivotAggregateCell();
                             cells[cellKey] = agg;
                         }
-                        agg.Add(val);
+                        agg.Add(val, captureRaw);
 
                         // 2. Row Total
                         var rTotKey = Tuple.Create(rKey, d);
@@ -366,7 +462,7 @@ namespace ZeroUI.Core.Pivot
                             rAgg = new PivotAggregateCell();
                             rowTotals[rTotKey] = rAgg;
                         }
-                        rAgg.Add(val);
+                        rAgg.Add(val, captureRaw);
 
                         // 3. Column Total
                         var cTotKey = Tuple.Create(cKey, d);
@@ -375,7 +471,7 @@ namespace ZeroUI.Core.Pivot
                             cAgg = new PivotAggregateCell();
                             colTotals[cTotKey] = cAgg;
                         }
-                        cAgg.Add(val);
+                        cAgg.Add(val, captureRaw);
 
                         // 4. Grand Total
                         if (!grandTotals.TryGetValue(d, out var gAgg))
@@ -383,7 +479,7 @@ namespace ZeroUI.Core.Pivot
                             gAgg = new PivotAggregateCell();
                             grandTotals[d] = gAgg;
                         }
-                        gAgg.Add(val);
+                        gAgg.Add(val, captureRaw);
                     }
                 }
             }
@@ -402,6 +498,56 @@ namespace ZeroUI.Core.Pivot
                 sortedColKeys.Reverse();
             }
 
+            // Apply Top-N filtering on row axis when configured
+            if (rowFields.Count > 0 && rowFields[0].TopValueCount > 0 && sortedRowKeys.Count > rowFields[0].TopValueCount)
+            {
+                int topN = rowFields[0].TopValueCount;
+                bool showOthers = rowFields[0].TopValueShowOthers;
+                sortedRowKeys.Sort((a, b) =>
+                {
+                    double sa = rowTotals.TryGetValue(Tuple.Create(a, 0), out var aa) ? aa.Sum : 0;
+                    double sb = rowTotals.TryGetValue(Tuple.Create(b, 0), out var ab) ? ab.Sum : 0;
+                    return sb.CompareTo(sa);
+                });
+
+                var kept = sortedRowKeys.GetRange(0, topN);
+                if (showOthers)
+                {
+                    var othersKey = new PivotKey("Others");
+                    for (int i = topN; i < sortedRowKeys.Count; i++)
+                    {
+                        var droppedRow = sortedRowKeys[i];
+                        foreach (var cKey in sortedColKeys)
+                        {
+                            for (int d = 0; d < dataFields.Count; d++)
+                            {
+                                var srcCellKey = Tuple.Create(droppedRow, cKey, d);
+                                if (cells.TryGetValue(srcCellKey, out var srcCell))
+                                {
+                                    var dstCellKey = Tuple.Create(othersKey, cKey, d);
+                                    if (!cells.TryGetValue(dstCellKey, out var dstCell))
+                                    {
+                                        dstCell = new PivotAggregateCell();
+                                        cells[dstCellKey] = dstCell;
+                                    }
+                                    dstCell.Add(srcCell.Sum);
+
+                                    var rTotKey = Tuple.Create(othersKey, d);
+                                    if (!rowTotals.TryGetValue(rTotKey, out var rAgg))
+                                    {
+                                        rAgg = new PivotAggregateCell();
+                                        rowTotals[rTotKey] = rAgg;
+                                    }
+                                    rAgg.Add(srcCell.Sum);
+                                }
+                            }
+                        }
+                    }
+                    kept.Add(othersKey);
+                }
+                sortedRowKeys = kept;
+            }
+
             return new PivotResultModel(
                 rowFields,
                 colFields,
@@ -411,7 +557,8 @@ namespace ZeroUI.Core.Pivot
                 cells,
                 rowTotals,
                 colTotals,
-                grandTotals);
+                grandTotals,
+                drillDown);
         }
 
         private static List<Func<object, object?>> BuildExtractors(List<PivotGridField> fields)
