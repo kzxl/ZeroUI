@@ -82,9 +82,28 @@ namespace ZeroUI.WinForms.DataGrid
             RebuildTreeUI();
         }
 
+        /// <summary>
+        /// Removes the current rows and disposes them so their theme subscriptions are released.
+        /// Disposal is posted because a rebuild can be triggered from an event of one of the removed controls.
+        /// </summary>
+        private void ClearRows()
+        {
+            var rows = new Control[_treePanel.Controls.Count];
+            _treePanel.Controls.CopyTo(rows, 0);
+            _treePanel.Controls.Clear();
+            if (rows.Length == 0) return;
+
+            Action dispose = () =>
+            {
+                foreach (var row in rows) row.Dispose();
+            };
+            if (IsHandleCreated) BeginInvoke(dispose);
+            else dispose();
+        }
+
         public void RebuildTreeUI()
         {
-            _treePanel.Controls.Clear();
+            ClearRows();
             int curY = 6;
             RenderGroupNode(_rootGroup, 0, ref curY);
         }
@@ -215,16 +234,16 @@ namespace ZeroUI.WinForms.DataGrid
             condRow.Controls.Add(btnDel);
 
             // Field Dropdown
-            var cboField = new ComboBox
+            var cboField = new ZComboBox
             {
-                DropDownStyle = ComboBoxStyle.DropDownList,
+                ItemHeight = 28,
                 Font = new Font("Segoe UI", 9f),
                 Size = new Size(130, 26),
                 Location = new Point(32, 3)
             };
             if (_availableFields.Count > 0)
             {
-                cboField.Items.AddRange(_availableFields.ToArray());
+                cboField.SetItems(_availableFields);
                 cboField.SelectedItem = _availableFields.Contains(cond.FieldName) ? cond.FieldName : _availableFields[0];
             }
             else
@@ -240,9 +259,9 @@ namespace ZeroUI.WinForms.DataGrid
             condRow.Controls.Add(cboField);
 
             // Operator Dropdown
-            var cboOp = new ComboBox
+            var cboOp = new ZComboBox
             {
-                DropDownStyle = ComboBoxStyle.DropDownList,
+                ItemHeight = 28,
                 Font = new Font("Segoe UI", 9f),
                 Size = new Size(130, 26),
                 Location = new Point(168, 3)
@@ -275,8 +294,10 @@ namespace ZeroUI.WinForms.DataGrid
             // Value Inputs based on Operator
             if (cond.Operator == FilterComparisonOperator.Between)
             {
-                var txtVal1 = new TextBox
+                var txtVal1 = new ZTextBox
                 {
+                    TabStop = false, // the inner text box is the tab stop
+                    ShowClearButton = false,
                     Text = cond.Value,
                     Font = new Font("Segoe UI", 9f),
                     Size = new Size(80, 26),
@@ -299,8 +320,10 @@ namespace ZeroUI.WinForms.DataGrid
                 };
                 condRow.Controls.Add(lblAnd);
 
-                var txtVal2 = new TextBox
+                var txtVal2 = new ZTextBox
                 {
+                    TabStop = false, // the inner text box is the tab stop
+                    ShowClearButton = false,
                     Text = cond.Value2,
                     Font = new Font("Segoe UI", 9f),
                     Size = new Size(80, 26),
@@ -315,8 +338,10 @@ namespace ZeroUI.WinForms.DataGrid
             }
             else if (cond.Operator != FilterComparisonOperator.IsNull && cond.Operator != FilterComparisonOperator.IsNotNull)
             {
-                var txtValue = new TextBox
+                var txtValue = new ZTextBox
                 {
+                    TabStop = false, // the inner text box is the tab stop
+                    ShowClearButton = false,
                     Text = cond.Value,
                     Font = new Font("Segoe UI", 9f),
                     Size = new Size(140, 26),

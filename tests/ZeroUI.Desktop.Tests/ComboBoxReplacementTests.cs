@@ -164,6 +164,29 @@ namespace ZeroUI.Desktop.Tests
             ((ToolStripDropDown)typeof(ZMruEdit).GetField("_dropdown", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(editor)!).Visible;
 
         [Fact]
+        public void ZFilterControl_OperatorChange_RebuildsAndDisposesOldRows()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var filter = new ZFilterControl { Dock = DockStyle.Fill };
+                using var form = Host(filter);
+                var oldCombos = Descendants(filter).OfType<ZComboBox>().ToList();
+                Assert.Equal(2, oldCombos.Count);
+
+                int changes = 0;
+                filter.FilterChanged += (s, e) => changes++;
+                var op = oldCombos[1];
+                op.SelectedIndex = op.Items.Select(i => i.ToString()).ToList()
+                    .IndexOf(FilterComparisonOperator.Between.GetLocalizedName());
+                Application.DoEvents();
+
+                Assert.Equal(1, changes);
+                Assert.All(oldCombos, c => Assert.True(c.IsDisposed));
+                Assert.Equal(2, Descendants(filter).OfType<ZComboBox>().Count());
+            });
+        }
+
+        [Fact]
         public void ZMruEdit_SelectingHistoryEntry_UpdatesValue()
         {
             StaTestRunner.Run(() =>
@@ -216,6 +239,28 @@ namespace ZeroUI.Desktop.Tests
                 combo.EditValue = "OK";
                 Assert.Equal(1, changes);
                 Assert.Equal(0, combo.SelectedIndex);
+            });
+        }
+
+        [Fact]
+        public void ZFilterControl_EditingValue_UpdatesConditionAndTabsIntoText()
+        {
+            StaTestRunner.Run(() =>
+            {
+                var filter = new ZFilterControl { Dock = DockStyle.Fill };
+                using var form = Host(filter);
+                int changes = 0;
+                filter.FilterChanged += (s, e) => changes++;
+
+                var box = Descendants(filter).OfType<ZTextBox>().Single();
+                box.Controls.OfType<TextBox>().Single().Text = "Closed";
+                Assert.Equal(1, changes);
+                Assert.Contains("Closed", filter.GetSqlWhere());
+
+                var combo = Descendants(filter).OfType<ZComboBox>().Last();
+                combo.Focus();
+                form.SelectNextControl(combo, true, true, true, true);
+                Assert.True(box.Controls.OfType<TextBox>().Single().Focused);
             });
         }
     }
